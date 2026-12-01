@@ -51,11 +51,16 @@ export default {
       success: 'Pliki paragonów pobrane',
       error: 'Nie udało się pobrać plików paragonów',
     },
+    uploadReceipt: { error: 'Nie udało się przesłać paragonu' },
     uploadScan: { error: 'Nie udało się przesłać podpisanego rozliczenia' },
     fetch: { error: 'Nie udało się pobrać finansów' },
     updateSettings: {
       success: 'Ustawienia zapisane',
       error: 'Nie udało się zapisać ustawień',
+    },
+    linkParty: {
+      success: 'Przypisano do konta',
+      error: 'Nie udało się przypisać',
     },
   },
   fee: {

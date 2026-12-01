@@ -4,7 +4,7 @@
   <q-select
     v-model="model"
     :options="filtered"
-    :label="t('finance.field.category')"
+    :label="label ?? t('finance.field.category')"
     option-value="value"
     option-label="label"
     emit-value
@@ -27,6 +27,12 @@
         class="text-overline q-pb-xs"
       >
         {{ opt.label }}
+        <div
+          v-if="opt.caption"
+          class="text-caption"
+        >
+          {{ opt.caption }}
+        </div>
       </q-item-label>
       <q-item
         v-else
@@ -34,6 +40,11 @@
       >
         <q-item-section>
           <q-item-label>{{ opt.label }}</q-item-label>
+          <q-item-label
+            v-if="opt.caption"
+            caption
+            >{{ opt.caption }}</q-item-label
+          >
         </q-item-section>
       </q-item>
     </template>
@@ -54,8 +65,14 @@ import type { FinanceCategory } from '@camp-registration/common/entities';
 import { groupCategories } from '@/composables/financeFormat';
 import { useObjectTranslation } from '@/composables/objectTranslation';
 
-const { categories, keep = null } = defineProps<{
+const {
+  categories,
+  keep = null,
+  label = undefined,
+} = defineProps<{
   categories: readonly FinanceCategory[];
+  /** Defaults to "Category". */
+  label?: string | undefined;
   /** An archived category the expense already has: still shown, still picked. */
   keep?: string | null;
 }>();
@@ -82,6 +99,7 @@ const groups = computed(() =>
 interface Option {
   value: string;
   label: string;
+  caption?: string | undefined;
   /** A group's heading in the list; never picked. */
   header?: boolean;
   disable?: boolean;
@@ -94,9 +112,16 @@ function optionsMatching(needle: string): Option[] {
     const groupMatches =
       groupLabel !== null && groupLabel.toLocaleLowerCase().includes(needle);
     const items = group.categories
-      .map((c) => ({ value: c.id, label: to(c.name) }))
+      .map((c) => ({
+        value: c.id,
+        label: to(c.name),
+        caption: c.caption ? to(c.caption) : undefined,
+      }))
       .filter(
-        (o) => groupMatches || o.label.toLocaleLowerCase().includes(needle),
+        (o) =>
+          groupMatches ||
+          o.label.toLocaleLowerCase().includes(needle) ||
+          o.caption?.toLocaleLowerCase().includes(needle),
       );
     if (items.length === 0) {
       return [];
@@ -106,6 +131,7 @@ function optionsMatching(needle: string): Option[] {
           {
             value: `group:${group.group?.id ?? ''}`,
             label: groupLabel,
+            caption: group.group?.caption ? to(group.group.caption) : undefined,
             header: true,
             disable: true,
           },

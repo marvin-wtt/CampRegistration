@@ -22,8 +22,10 @@ async function request<T>(method: string, path: string): Promise<T> {
   // Node's fetch (undici) pools keep-alive sockets. MailDev closes idle
   // connections on its side, so a reused socket can race into `ECONNRESET`
   // ("TypeError: fetch failed"). These calls are cheap and idempotent, so
-  // retry transient connection failures a few times before giving up.
-  const maxAttempts = 3;
+  // retry transient connection failures before giving up. The window (~10s)
+  // also covers MailDev restarting after a crash: it is unreachable, even by
+  // name (ENOTFOUND), until it is back.
+  const maxAttempts = 10;
   for (let attempt = 1; ; attempt++) {
     try {
       const res = await fetch(`${baseUrl}${path}`, {
@@ -45,7 +47,9 @@ async function request<T>(method: string, path: string): Promise<T> {
       if (!isConnReset || attempt >= maxAttempts) {
         throw err;
       }
-      await new Promise((resolve) => setTimeout(resolve, 100 * attempt));
+      await new Promise((resolve) =>
+        setTimeout(resolve, Math.min(200 * attempt, 1500)),
+      );
     }
   }
 }

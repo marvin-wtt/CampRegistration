@@ -54,11 +54,16 @@ export default {
       success: 'Justificatifs téléchargés',
       error: 'Échec du téléchargement des justificatifs',
     },
+    uploadReceipt: { error: 'Échec de l’import du justificatif' },
     uploadScan: { error: 'Échec de l’import de la déclaration signée' },
     fetch: { error: 'Échec du chargement des finances' },
     updateSettings: {
       success: 'Paramètres enregistrés',
       error: "Échec de l'enregistrement des paramètres",
+    },
+    linkParty: {
+      success: 'Rattaché au compte',
+      error: 'Échec du rattachement',
     },
   },
   fee: {

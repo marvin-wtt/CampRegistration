@@ -125,9 +125,11 @@ npm run test:int:ui  # Integration tests with the Vitest UI
 
 - **Unit tests** mock dependencies (`vitest-mock-extended`) and perform no real
   I/O.
-- **Integration tests** require MariaDB. They run against a separate database
-  (port 3307) and execute serially; migrations are applied automatically before
-  the suite.
+- **Integration tests** require MariaDB. They run in parallel, one database per
+  Vitest worker: before the suite, `tests/integration/global-setup.ts` recreates
+  and migrates `<database>_1` … `<database>_N` next to the database named in
+  `DATABASE_URL` (port 3307), so that user needs CREATE and DROP on them. Set
+  `INTEGRATION_WORKERS=1` to run serially.
 
 ## Building for Production
 

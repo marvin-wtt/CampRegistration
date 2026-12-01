@@ -71,7 +71,7 @@ string>`), limited to the event's locales. Only managers see them, so a
 
 ```
 Expense  id, eventId, receiptNumber, type (EXPENSE | REFUND), amount,
-         originalAmount?, originalCurrency?, date, description, vendor?,
+         originalAmount?, originalCurrency?, date, paidOn?, description, vendor?,
          categoryId?, paidByUserId?, paidByName?, createdByUserId
 File     … expenseId?   (the receipt files)
 ```
@@ -92,6 +92,15 @@ File     … expenseId?   (the receipt files)
   counts all the same and the number is assigned now, to go on the paper once
   it arrives; the list badges and filters such expenses, the summary names
   them.
+- **Paid on** is when the money went out; empty means an invoice still to
+  pay. Such an invoice counts in the totals all the same, since the event will
+  pay it, and the summary names its share (`unpaid`, `receiptsUnpaid`). It
+  moves nobody's balance and is on no payout statement until it is paid: the
+  payer, set up front as who _will_ pay, hasn't laid anything out yet. The
+  capture form has a **Paid** box beside the receipt date, ticked by default,
+  which dates the payment on the receipt date (today while the receipt is to
+  come); **Mark as paid** dates one paid later, today by default. Expenses
+  from before this field were backfilled as paid on their receipt date.
 - **Paid by** is one of:
   - a manager (`paidByUserId`, with the name snapshotted in `paidByName` so it
     survives the manager leaving or deleting their account). The picker
@@ -360,14 +369,17 @@ them (`?tab=expenses&filter=pending`).
   on phones the filter button sits beside it. Rows without a file or a
   category are marked; the category mark can be turned off in the finance
   settings (event setting `finances`, for events that don't sort expenses).
+  Unpaid invoices carry an **Unpaid** badge.
   Filters: category, payer, missing receipt file, missing category (while
-  marked), still to come, kept in the query (`category`, `payer`, `noFile`,
-  `noCategory`, `pending`) so the summary and dashboard link to them. Tapping
+  marked), still to come, unpaid, kept in the query (`category`, `payer`,
+  `noFile`, `noCategory`, `pending`, `unpaid`) so the summary and dashboard
+  link to them. Tapping
   a receipt opens its details — amounts, date, payer, vendor, category, the
-  payout statements it is on and its files — for everyone who sees it. Like a
-  payout's, the dialog follows the record live and stays open: **Edit** is the
-  main button and opens on top, **Delete** is in its menu; it closes once the
-  receipt is gone. Neither the list rows nor the edit form offer delete.
+  payout statements it is on and its files — for everyone who sees it. The dialog
+  follows the record live. **Edit** opens on top: saving closes both dialogs,
+  cancelling returns to details. Edit is in the header menu on phones and also
+  has a main button on desktop. **Delete** is in the menu; the details close
+  once the receipt is gone. Neither the list rows nor the edit form offer delete.
 - **Balances.** A strip on top: still open (nothing arranged yet, by the
   cards' own status rule), agreed but not paid, what is still to come back
   (only when not zero), and how many people are settled. Then one card per
@@ -389,14 +401,17 @@ them (`?tab=expenses&filter=pending`).
   switch it. Counselors see their own card.
 - **Summary.** Totals per category with group subtotals, each row linking
   to its expenses, total spent, total still owed, and the receipts still to
-  complete (missing file, still to come, no category), each linking to the
+  complete (unpaid, missing file, still to come, no category), each linking to the
   filtered list. Export: CSV/XLSX (expenses, payouts and category totals on
   separate sheets) plus a ZIP of receipt files named by receipt number
   (`017.jpg`, `017-2.jpg`), either flat or with a folder per group
   (`?folders=group`); receipts without a group stay in the root.
 - **Category editor.** Groups as headers, up/down arrows to reorder and a
   "move to" menu to regroup (the whole tree goes in one request), inline
-  rename in the event's locales, delete or archive.
+  rename in the event's locales, optional translated captions, delete or archive.
+  Captions appear in category management and selection and are copied with the
+  category tree to a new event. Summary percentages use the overall total for
+  both groups and subcategories.
 
 ## Permissions
 

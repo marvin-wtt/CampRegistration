@@ -79,8 +79,8 @@ function openPrintWindow<T>(
 }
 
 /**
- * Answers the print page's payload request once, then drops the payload, so it
- * only ever lives in memory. Only messages from `printPage` are trusted.
+ * Answers payload requests until the print page acknowledges receipt, then drops
+ * the payload. It only ever lives in memory. Only messages from `printPage` are trusted.
  */
 function listenToPrintPage<T>(
   printPage: Window,
@@ -112,8 +112,10 @@ function listenToPrintPage<T>(
             { type: `${messagePrefix}:PAYLOAD`, payload: pending },
             window.location.origin,
           );
-          pending = null;
         }
+        return;
+      case `${messagePrefix}:LOADED`:
+        pending = null;
         return;
       case `${messagePrefix}:ERROR`:
         onError?.(ev.data.error as string);

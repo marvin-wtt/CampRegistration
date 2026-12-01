@@ -54,6 +54,7 @@ export default {
       success: 'Belegdateien heruntergeladen',
       error: 'Fehler beim Herunterladen der Belegdateien',
     },
+    uploadReceipt: { error: 'Fehler beim Hochladen des Belegs' },
     uploadScan: {
       error: 'Fehler beim Hochladen der unterschriebenen Erklärung',
     },
@@ -61,6 +62,10 @@ export default {
     updateSettings: {
       success: 'Einstellungen gespeichert',
       error: 'Fehler beim Speichern der Einstellungen',
+    },
+    linkParty: {
+      success: 'Dem Konto zugeordnet',
+      error: 'Zuordnen fehlgeschlagen',
     },
   },
   fee: {

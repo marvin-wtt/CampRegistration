@@ -1,5 +1,5 @@
 <template>
-  <!-- What a receipt is. It stays open: editing opens on top and returns. -->
+  <!-- Editing opens on top; saving closes both dialogs. -->
   <responsive-dialog
     ref="dialogRef"
     @hide="onDialogHide"
@@ -45,13 +45,40 @@
             "
             :warn="!expense.date"
           />
+          <!-- An invoice still to pay is flagged; marking it paid is at hand. -->
           <detail-row
-            icon="person"
+            :icon="expense.paidOn ? 'price_check' : 'schedule'"
             :label="
               expense.type === 'REFUND'
-                ? t('finance.field.receivedBy')
-                : t('finance.field.paidBy')
+                ? t('finance.field.refundReceivedOn')
+                : t('finance.field.paidOn')
             "
+            :value="paidValue"
+            :warn="!expense.paidOn"
+          >
+            <template
+              v-if="actions.markPaid"
+              #side
+            >
+              <m-btn
+                :label="
+                  quasar.screen.lt.sm ? undefined : actions.markPaid.label
+                "
+                :icon="quasar.screen.lt.sm ? actions.markPaid.icon : undefined"
+                :round="quasar.screen.lt.sm"
+                :aria-label="actions.markPaid.label"
+                color="primary"
+                text
+                rounded
+                no-caps
+                data-test="expense-details-mark-paid"
+                @click="actions.markPaid.onClick()"
+              />
+            </template>
+          </detail-row>
+          <detail-row
+            icon="person"
+            :label="payerLabel"
             :value="payerName(expense)"
           />
           <detail-row
@@ -105,12 +132,36 @@
             :label="t('finance.field.receipt')"
             :value="t('finance.noFile')"
             :warn="isMissingFile(expense)"
-          />
+          >
+            <!-- Attaching the forgotten file is the one fix kept at hand,
+                 like marking an invoice paid; anything else is Edit. -->
+            <template
+              v-if="actions.addReceipt"
+              #side
+            >
+              <m-btn
+                :label="
+                  quasar.screen.lt.sm ? undefined : actions.addReceipt.label
+                "
+                :icon="
+                  quasar.screen.lt.sm ? actions.addReceipt.icon : undefined
+                "
+                :round="quasar.screen.lt.sm"
+                :aria-label="actions.addReceipt.label"
+                color="primary"
+                text
+                rounded
+                no-caps
+                data-test="expense-details-add-receipt"
+                @click="actions.addReceipt.onClick()"
+              />
+            </template>
+          </detail-row>
         </q-list>
       </div>
 
       <template
-        v-if="actions.edit"
+        v-if="actions.edit && !quasar.screen.lt.sm"
         #actions
       >
         <m-btn
@@ -128,7 +179,7 @@
 
 <script lang="ts" setup>
 import { computed, watch } from 'vue';
-import { useDialogPluginComponent } from 'quasar';
+import { useDialogPluginComponent, useQuasar } from 'quasar';
 import { useI18n } from 'vue-i18n';
 import { MBtn } from '@anoyomoose/q2-fresh-paint-md3e/components/Md3eBtn';
 import type { Expense } from '@camp-registration/common/entities';
@@ -155,8 +206,9 @@ defineEmits([...useDialogPluginComponent.emits]);
 const { dialogRef, onDialogHide, onDialogCancel } = useDialogPluginComponent();
 
 const { t, d } = useI18n();
+const quasar = useQuasar();
 const { money, signedMoney, categoryPath, payerName } = useFinanceFormat();
-const { actionsFor } = useExpenseActions();
+const { actionsFor } = useExpenseActions(onDialogCancel);
 const financeStore = useFinanceStore();
 
 const current = computed(
@@ -172,9 +224,11 @@ watch(current, (found) => {
   }
 });
 
-// Destructive, so behind the menu rather than beside Edit.
+// Delete is destructive, so only here; Edit also has its own button.
 const menu = computed(() =>
-  [actions.value.remove].filter((a) => a !== undefined),
+  [actions.value.markPaid, actions.value.edit, actions.value.remove].filter(
+    (a) => a !== undefined,
+  ),
 );
 
 const caption = computed(() => {
@@ -187,6 +241,26 @@ const caption = computed(() => {
 });
 
 const category = computed(() => categoryPath(expense.value.categoryId));
+
+const paidValue = computed(() => {
+  const { paidOn, type } = expense.value;
+  if (paidOn) {
+    return d(parseLocalDate(paidOn), 'date');
+  }
+  return type === 'REFUND'
+    ? t('finance.unreceivedLong')
+    : t('finance.unpaidLong');
+});
+
+const payerLabel = computed(() => {
+  const { paidOn, type } = expense.value;
+  if (type === 'REFUND') {
+    return paidOn
+      ? t('finance.field.receivedBy')
+      : t('finance.field.toBeReceivedBy');
+  }
+  return paidOn ? t('finance.field.paidBy') : t('finance.field.toBePaidBy');
+});
 const missingCategory = computed(() =>
   financeStore.isMissingCategory(expense.value),
 );

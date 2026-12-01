@@ -88,7 +88,8 @@ docker-compose -f backend/docker-compose.yml --profile dev up -d
 
 Starts: MariaDB 10.11 (port 3306), Redis 7 (port 6379), MailDev (web: 1080, SMTP: 1025), PhpMyAdmin (port 8080).
 
-Integration tests use a separate DB on port 3307 and run serially (`maxWorkers: 1`).
+Integration tests use a separate DB on port 3307 and run in parallel, one database per worker
+(`<database>_1` … `_N`, created by `tests/integration/global-setup.ts`; `INTEGRATION_WORKERS=1` runs serially).
 
 ## Architecture
 

@@ -16,12 +16,12 @@
 
     <q-item-section class="expense-main">
       <q-item-label class="row items-center no-wrap q-gutter-x-sm">
-        <span class="ellipsis text-weight-medium">
+        <span class="expense-description ellipsis text-weight-medium">
           {{ expense.description }}
         </span>
         <span
-          v-if="expense.vendor"
-          class="ellipsis text-on-surface-variant"
+          v-if="!quasar.screen.lt.sm && expense.vendor"
+          class="expense-vendor ellipsis text-on-surface-variant"
         >
           {{ expense.vendor }}
         </span>
@@ -34,7 +34,7 @@
       </q-item-label>
       <q-item-label
         caption
-        class="row items-center q-gutter-x-xs no-wrap"
+        class="expense-status row items-center q-gutter-x-xs"
       >
         <span
           v-if="caption"
@@ -42,6 +42,14 @@
         >
           {{ caption }}
         </span>
+        <!-- Due, not a mistake: a calmer tone than the warnings. -->
+        <q-badge
+          v-if="unpaid"
+          color="secondary-container"
+          text-color="on-secondary-container"
+          :label="t('finance.unpaid')"
+          data-test="expense-unpaid"
+        />
         <q-badge
           v-if="financeStore.isMissingCategory(expense)"
           color="warning-container"
@@ -176,14 +184,14 @@
 
 <script lang="ts" setup>
 import { computed } from 'vue';
-import { openURL } from 'quasar';
+import { openURL, useQuasar } from 'quasar';
 import { useI18n } from 'vue-i18n';
 import { MBtn } from '@anoyomoose/q2-fresh-paint-md3e/components/Md3eBtn';
 import type { Expense } from '@camp-registration/common/entities';
 import ReceiptBadge from '@/components/event/finances/ReceiptBadge.vue';
 import { useFinanceFormat } from '@/composables/financeFormat';
 import { useFinanceStore } from '@/stores/finance-store';
-import { isMissingFile } from '@/utils/expenseState';
+import { isMissingFile, isUnpaid } from '@/utils/expenseState';
 
 const { expense, wide = false } = defineProps<{
   expense: Expense;
@@ -192,6 +200,7 @@ const { expense, wide = false } = defineProps<{
 }>();
 
 const { t } = useI18n();
+const quasar = useQuasar();
 // Handled by the list, like the cards on the balances tab.
 const emit = defineEmits<{ open: [expense: Expense] }>();
 const financeStore = useFinanceStore();
@@ -199,6 +208,7 @@ const { money, signedMoney, categoryName, categoryPath, payerName } =
   useFinanceFormat();
 
 const missingFile = computed(() => isMissingFile(expense));
+const unpaid = computed(() => isUnpaid(expense));
 
 // Wide: the category with its group. Narrow: category and payer, which has
 // no column there.
@@ -217,7 +227,23 @@ const caption = computed(() =>
   padding: 10px 16px;
 }
 
+.expense-status :deep(.q-badge) {
+  flex: none;
+  white-space: nowrap;
+}
+
 .expense-main {
+  min-width: 0;
+}
+
+/* Short of room, the vendor gives way before the description is cut. */
+.expense-description {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.expense-vendor {
+  flex: 0 1000 auto;
   min-width: 0;
 }
 
@@ -240,5 +266,11 @@ const caption = computed(() =>
   min-width: 112px;
   /* The list's side slot is muted by default; an amount must stay legible. */
   color: var(--md3-on-surface);
+}
+@media (max-width: 599px) {
+  .amount-cell {
+    min-width: 0;
+    padding-left: 8px;
+  }
 }
 </style>
