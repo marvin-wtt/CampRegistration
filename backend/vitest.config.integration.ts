@@ -10,6 +10,9 @@ export default defineConfig({
     // Each worker gets its own database, Redis database and storage
     // directories (`tests/integration/workers.ts`), created by globalSetup.
     maxWorkers: integrationWorkerCount(),
+    // Projects with different `maxWorkers` must run in separate groups; in
+    // the combined run (`vitest.config.ts`) this one goes after `unit`.
+    sequence: { groupOrder: 1 },
     globalSetup: ['tests/integration/global-setup.ts'],
     // Reuse one module graph per worker instead of re-importing the whole app
     // for every file — that import and boot was about half the suite's time.

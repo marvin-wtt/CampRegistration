@@ -107,6 +107,8 @@ jobs:
     if: (github.event_name != 'pull_request' || github.event.pull_request.draft == false) && !startsWith(github.head_ref, 'release-please--')
 
     strategy:
+      # A failure on one Node.js version shouldn't cancel the other's run.
+      fail-fast: false
       matrix:
         include:
           # Coverage is reported from Node 24 only, so Node 26 skips collecting it.

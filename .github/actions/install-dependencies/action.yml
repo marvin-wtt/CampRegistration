@@ -21,6 +21,9 @@ runs:
       uses: actions/setup-node@v6
       with:
         node-version: ${{ inputs.node-version }}
+        # Still worth having: it speeds up `npm ci` on a node_modules miss.
+        cache: npm
+        cache-dependency-path: package-lock.json
 
     - name: Resolve cache key
       id: key
