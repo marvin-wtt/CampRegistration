@@ -1,8 +1,12 @@
 import path from 'path';
 import fse from 'fs-extra';
+import config from '#config/index';
 
-function getStoragePath(name: string, dir = 'uploads') {
-  return path.join(__dirname, '..', '..', '..', 'tmp', 'storage', dir, name);
+function getStoragePath(name: string, dir: 'tmp' | 'uploads' = 'uploads') {
+  // The current worker's directories — see `worker-env.ts`.
+  const root = dir === 'tmp' ? config.storage.tmpDir : config.storage.uploadDir;
+
+  return path.join(root, name);
 }
 
 export async function uploadFile(name: string, newName?: string) {

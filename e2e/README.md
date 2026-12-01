@@ -76,8 +76,10 @@ Review the resulting PNG diffs before committing them.
   (configured to read `data-test` in `playwright.config.ts`).
 - Use `support/maildev.ts` to assert on outgoing emails via MailDev's REST API.
 - Use `otplib` (`support/totp.ts`) to generate TOTP codes when testing 2FA.
-- Tests share a single MySQL database and truncate/reseed it per test
-  (`support/fixtures.ts`), so the suite runs with `workers: 1` — don't
+- Tests share a single MySQL database and reseed it per test through a
+  long-lived seeder process per worker (`support/fixtures.ts`,
+  `backend/prisma/seeders/e2e/server.ts`), so the suite runs with
+  `workers: 1` — don't
   parallelize without giving each worker its own database.
 
 ## License

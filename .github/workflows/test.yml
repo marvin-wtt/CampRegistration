@@ -22,6 +22,10 @@ permissions:
   contents: read
   pull-requests: write
 
+# Database services keep their data directory on tmpfs (`--tmpfs
+# /var/lib/mysql`): every test empties and refills tables, and on tmpfs the
+# commits' fsyncs cost nothing. The data is thrown away with the job anyway.
+
 jobs:
   verify-migrations:
     runs-on: ubuntu-24.04
@@ -37,6 +41,7 @@ jobs:
           MYSQL_DATABASE: shadow_db
           MYSQL_ROOT_PASSWORD: admin123
         options: >-
+          --tmpfs /var/lib/mysql
           --health-cmd "mysqladmin ping -h 127.0.0.1 --silent"
           --health-interval 10s
           --health-timeout 5s
@@ -52,15 +57,10 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v6
+      - name: Install dependencies
+        uses: ./.github/actions/install-dependencies
         with:
           node-version: 24
-          cache: npm
-          cache-dependency-path: package-lock.json
-
-      - name: Install dependencies
-        run: npm ci
 
       - name: Verify migrations
         working-directory: backend
@@ -78,15 +78,10 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v6
+      - name: Install dependencies
+        uses: ./.github/actions/install-dependencies
         with:
           node-version: 24
-          cache: npm
-          cache-dependency-path: package-lock.json
-
-      - name: Install dependencies
-        run: npm ci
 
       - name: Typecheck common
         run: npm run typecheck --workspace common
@@ -105,16 +100,22 @@ jobs:
           comment-on: pr
           file-coverage-mode: changes
 
+  # Runs on the runner itself rather than in a node:<version> container:
+  # pulling that image cost ~20s, and setup-node covers both versions.
   test-backend:
     runs-on: ubuntu-24.04
     if: (github.event_name != 'pull_request' || github.event.pull_request.draft == false) && !startsWith(github.head_ref, 'release-please--')
 
     strategy:
+      # A failure on one Node.js version shouldn't cancel the other's run.
+      fail-fast: false
       matrix:
-        node: [24, 26]
-
-    container:
-      image: node:${{ matrix.node }}-bookworm
+        include:
+          # Coverage is reported from Node 24 only, so Node 26 skips collecting it.
+          - node: 24
+            coverage: true
+          - node: 26
+            coverage: false
 
     services:
       mariadb:
@@ -123,10 +124,13 @@ jobs:
           MYSQL_DATABASE: test_db
           MYSQL_ROOT_PASSWORD: admin123
         options: >-
+          --tmpfs /var/lib/mysql
           --health-cmd "mysqladmin ping"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 3
+        ports:
+          - 3306:3306
 
       redis:
         image: redis:7
@@ -135,13 +139,17 @@ jobs:
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
+        ports:
+          - 6379:6379
 
     env:
       APP_PORT: 3000
       APP_URL: http://localhost:3000
       APP_NAME: Test App
-      DATABASE_URL: mysql://root:admin123@mariadb:3306/test_db
-      SHADOW_DATABASE_URL: mysql://root:admin123@mariadb:3306/shadow_db
+      # The integration suite's globalSetup creates and migrates one database
+      # per worker (`test_db_1`, …) next to this one; root may create them.
+      DATABASE_URL: mysql://root:admin123@localhost:3306/test_db
+      SHADOW_DATABASE_URL: mysql://root:admin123@localhost:3306/shadow_db
       TMP_DIR: tests/tmp/storage/tmp/
       UPLOAD_DIR: tests/tmp/storage/uploads/
       STORAGE_LOCATION: disk
@@ -152,44 +160,42 @@ jobs:
       EMAIL_FROM: noreply@yourapp.com
       EMAIL_REPLY_TO: noreply@yourapp.com
       EMAIL_ADMIN: admin@yourapp.com
-      REDIS_HOST: redis
+      REDIS_HOST: localhost
       REDIS_PORT: 6379
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v6
+      - name: Install dependencies
+        uses: ./.github/actions/install-dependencies
         with:
           node-version: ${{ matrix.node }}
-          cache: npm
-          cache-dependency-path: package-lock.json
-
-      - name: Install dependencies
-        run: npm ci
 
       - name: Build common
         run: npm run build --workspace common
 
-      - name: Build backend
-        run: npm run build --workspace backend
+      # Only what the tests need from a build: the Prisma client and the
+      # compiled email views. Typecheck below covers the `tsc` half.
+      - name: Generate Prisma client
+        working-directory: backend
+        run: npx prisma generate
+
+      - name: Build email views
+        run: npm run build:views --workspace backend
 
       - name: Typecheck backend
         run: npm run typecheck --workspace backend
 
-      - name: Migrate test database
-        run: npm run migrate --workspace backend
-
       - name: Test backend
         run: >
           npm run test --workspace backend --
-          --coverage.enabled=true
+          --coverage.enabled=${{ matrix.coverage }}
           --coverage.reporter=json-summary
           --coverage.reporter=json
 
       - name: Report coverage
-        if: always() && matrix.node == 24 && github.event_name == 'pull_request'
+        if: always() && matrix.coverage && github.event_name == 'pull_request'
         uses: davelosert/vitest-coverage-report-action@v2
         with:
           name: Backend
@@ -217,11 +223,13 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
-      # No setup-node and no `playwright install` here: the image already
+      # No node-version and no `playwright install` here: the image already
       # provides both Node and the matching browser binary. Adding either
       # would reintroduce the environment drift this image exists to avoid.
       - name: Install dependencies
-        run: npm ci
+        uses: ./.github/actions/install-dependencies
+        with:
+          cache-scope: playwright-v1.65.0-noble
 
       - name: Build common
         run: npm run build --workspace common
@@ -257,15 +265,10 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v6
+      - name: Install dependencies
+        uses: ./.github/actions/install-dependencies
         with:
           node-version: 24
-          cache: npm
-          cache-dependency-path: package-lock.json
-
-      - name: Install dependencies
-        run: npm ci
 
       - name: Build common
         run: npm run build --workspace common
@@ -323,15 +326,10 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v6
+      - name: Install dependencies
+        uses: ./.github/actions/install-dependencies
         with:
           node-version: 24
-          cache: npm
-          cache-dependency-path: package-lock.json
-
-      - name: Install dependencies
-        run: npm ci
 
       - name: Build common
         run: npm run build --workspace common
@@ -384,6 +382,7 @@ jobs:
           MYSQL_DATABASE: test_db
           MYSQL_ROOT_PASSWORD: admin123
         options: >-
+          --tmpfs /var/lib/mysql
           --health-cmd "mysqladmin ping"
           --health-interval 10s
           --health-timeout 5s
@@ -404,6 +403,8 @@ jobs:
 
     env:
       CI: true
+      # The visual specs run in `test-e2e-visual`; see playwright.config.ts.
+      E2E_SKIP_VISUAL: true
       APP_PORT: 3001
       APP_URL: http://localhost:3001
       APP_NAME: Test App
@@ -428,15 +429,10 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v6
+      - name: Install dependencies
+        uses: ./.github/actions/install-dependencies
         with:
           node-version: 24
-          cache: npm
-          cache-dependency-path: package-lock.json
-
-      - name: Install dependencies
-        run: npm ci
 
       - name: Download E2E build
         uses: actions/download-artifact@v8
@@ -444,11 +440,27 @@ jobs:
           name: e2e-build-${{ github.sha }}
           path: .
 
+      # The browser binaries are cached per engine and lockfile (which pins
+      # the Playwright version). The system libraries they need are not part
+      # of the cache, so a hit still installs those.
+      - name: Restore Playwright browser
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ matrix.browser }}-${{ hashFiles('package-lock.json') }}
+
       # Mobile Chrome uses Chromium; Mobile Safari uses WebKit. Install only the
       # engine required by this matrix entry instead of all Playwright browsers.
       - name: Install Playwright browser
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
         working-directory: e2e
         run: npx playwright install --with-deps "${{ matrix.browser }}"
+
+      - name: Install Playwright system dependencies
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        working-directory: e2e
+        run: npx playwright install-deps "${{ matrix.browser }}"
 
       - name: Migrate test database
         run: npm run migrate --workspace backend
@@ -490,6 +502,7 @@ jobs:
           MYSQL_DATABASE: test_db
           MYSQL_ROOT_PASSWORD: admin123
         options: >-
+          --tmpfs /var/lib/mysql
           --health-cmd "mysqladmin ping"
           --health-interval 10s
           --health-timeout 5s
@@ -532,11 +545,13 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
-      # No setup-node and no `playwright install` here: the image already
+      # No node-version and no `playwright install` here: the image already
       # provides both Node and the matching browser binaries. Adding either
       # would reintroduce the environment drift this job exists to avoid.
       - name: Install dependencies
-        run: npm ci
+        uses: ./.github/actions/install-dependencies
+        with:
+          cache-scope: playwright-v1.65.0-noble
 
       - name: Download E2E build
         uses: actions/download-artifact@v8
