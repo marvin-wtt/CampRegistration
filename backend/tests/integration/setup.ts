@@ -5,32 +5,15 @@ import { afterAll, beforeAll, beforeEach, vi } from 'vitest';
 import fse from 'fs-extra';
 import { resolve } from '#core/ioc/container';
 import { JobScheduler } from '#core/scheduler/JobScheduler';
-import { boot, shutdown } from '#boot.js';
-import { createApp } from '#app.js';
 import config from '#config/index';
-import { mockQueue } from './mocks/mockQueue.js';
 import { mockMailer } from './mocks/mockMailer.js';
-import { setApp } from './utils/app.js';
+import { bootOnce } from './utils/app.js';
 
 export { app } from './utils/app.js';
 
-export async function bootApp() {
-  await boot({ overrideBindings: mockQueue });
-
-  setApp(createApp());
-}
-
-export async function restartApp() {
-  await stopApp();
-  await bootApp();
-}
-
-export async function stopApp() {
-  await shutdown();
-  setApp(undefined);
-}
-
-beforeAll(bootApp);
+// Once per worker — see `utils/app.ts`. The worker process exits after its
+// last file, so there is no matching shutdown.
+beforeAll(bootOnce);
 
 beforeEach(async () => {
   mockMailer();
@@ -51,5 +34,3 @@ afterAll(async () => {
   vi.clearAllMocks();
   vi.resetAllMocks();
 });
-
-afterAll(stopApp);
