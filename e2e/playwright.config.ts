@@ -13,6 +13,10 @@ loadEnv({ path: path.join(repoRoot, 'backend', '.env.e2e'), quiet: true });
 
 export default defineConfig({
   testDir: './tests',
+  // CI's per-browser jobs skip the visual specs: they run with
+  // `--ignore-snapshots`, and the `test-e2e-visual` job already runs them in
+  // the container image the baselines were captured in.
+  testIgnore: process.env.E2E_SKIP_VISUAL ? ['**/*.visual.spec.ts'] : [],
   // Every test truncates and reseeds a shared database, so specs must not
   // run concurrently against it
   fullyParallel: false,

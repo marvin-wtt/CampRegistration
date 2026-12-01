@@ -1,0 +1,54 @@
+name: Install dependencies
+description: >
+  Sets up Node.js (unless the job's image already provides it) and restores
+  node_modules from cache, running `npm ci` only on a cache miss.
+
+inputs:
+  node-version:
+    description: Node.js version to set up. Leave empty to use the Node.js already on the image.
+    required: false
+    default: ''
+  cache-scope:
+    description: Separates caches of jobs that install in different environments, e.g. the job's container image.
+    required: false
+    default: host
+
+runs:
+  using: composite
+  steps:
+    - name: Setup Node.js
+      if: inputs.node-version != ''
+      uses: actions/setup-node@v6
+      with:
+        node-version: ${{ inputs.node-version }}
+
+    - name: Resolve cache key
+      id: key
+      shell: bash
+      run: echo "node=$(node --version)" >> "$GITHUB_OUTPUT"
+
+    # node_modules rather than the npm cache: restoring the npm cache still
+    # leaves `npm ci` to unpack and link every package, which took 55–85s per
+    # job. The key covers everything an install depends on: the lockfile, the
+    # patch-package patches applied by `prepare`, the OS and the exact Node.js
+    # version (native modules), and the job's image.
+    - name: Restore node_modules
+      id: cache
+      uses: actions/cache@v4
+      with:
+        path: |
+          node_modules
+          */node_modules
+        key: node-modules-${{ runner.os }}-${{ inputs.cache-scope }}-${{ steps.key.outputs.node }}-${{ hashFiles('package-lock.json', 'patches/**') }}
+
+    - name: Install dependencies
+      if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      run: npm ci
+
+    # Lifecycle scripts that write outside node_modules don't come back with
+    # the cache: `quasar prepare` generates frontend/.quasar.
+    - name: Prepare frontend
+      if: steps.cache.outputs.cache-hit == 'true'
+      shell: bash
+      run: npm run postinstall --workspace frontend

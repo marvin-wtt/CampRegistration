@@ -5,19 +5,19 @@ import { afterAll, beforeAll, beforeEach, vi } from 'vitest';
 import fse from 'fs-extra';
 import { resolve } from '#core/ioc/container';
 import { JobScheduler } from '#core/scheduler/JobScheduler';
-import { Express } from 'express';
 import { boot, shutdown } from '#boot.js';
 import { createApp } from '#app.js';
-import path from 'path';
+import config from '#config/index';
 import { mockQueue } from './mocks/mockQueue.js';
 import { mockMailer } from './mocks/mockMailer.js';
+import { setApp } from './utils/app.js';
 
-export let app: Express | undefined;
+export { app } from './utils/app.js';
 
 export async function bootApp() {
   await boot({ overrideBindings: mockQueue });
 
-  app = createApp();
+  setApp(createApp());
 }
 
 export async function restartApp() {
@@ -27,6 +27,7 @@ export async function restartApp() {
 
 export async function stopApp() {
   await shutdown();
+  setApp(undefined);
 }
 
 beforeAll(bootApp);
@@ -35,8 +36,9 @@ beforeEach(async () => {
   mockMailer();
 
   await resetDb();
-  await clearDirectory(path.join(__dirname, '..', 'tmp', 'storage', 'tmp'));
-  await clearDirectory(path.join(__dirname, '..', 'tmp', 'storage', 'uploads'));
+  // This worker's own directories — see `worker-env.ts`.
+  await clearDirectory(config.storage.tmpDir);
+  await clearDirectory(config.storage.uploadDir);
   resolve(JobScheduler).stop();
 });
 
