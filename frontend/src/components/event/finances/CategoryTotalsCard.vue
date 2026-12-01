@@ -50,10 +50,10 @@
             {{ row.caption }}
           </span>
         </div>
-        <!-- A nested row is part of its group's share; another currency
+        <!-- Every category uses the overall total; another currency
              has none. -->
         <span class="share text-on-surface-variant">
-          {{ group.name || row.currency ? '' : share(row.total) }}
+          {{ row.currency ? '' : share(row.total) }}
         </span>
         <span class="text-right text-amount">
           {{ money(row.total, row.currency) }}

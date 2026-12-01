@@ -65,15 +65,24 @@
               :label="t('finance.categories.name')"
               :locales
               :initial="group.category.name"
+              :initial-caption="group.category.caption"
               :save="renameOf(group.category)"
               class="col"
               @saved="editingId = null"
               @cancel="editingId = null"
             />
             <template v-else>
-              <span class="col text-weight-medium ellipsis">
-                {{ to(group.category.name) }}
-              </span>
+              <div class="col">
+                <span class="text-weight-medium">{{
+                  to(group.category.name)
+                }}</span>
+                <div
+                  v-if="group.category.caption"
+                  class="text-caption"
+                >
+                  {{ to(group.category.caption) }}
+                </div>
+              </div>
               <m-btn
                 color="on-surface-variant"
                 icon="edit"
@@ -108,12 +117,18 @@
                   :label="t('finance.categories.name')"
                   :locales
                   :initial="category.name"
+                  :initial-caption="category.caption"
                   :save="renameOf(category)"
                   @saved="editingId = null"
                   @cancel="editingId = null"
                 />
                 <template v-else>
                   <q-item-label>{{ to(category.name) }}</q-item-label>
+                  <q-item-label
+                    v-if="category.caption"
+                    caption
+                    >{{ to(category.caption) }}</q-item-label
+                  >
                   <q-item-label caption>
                     {{
                       category.recordCount > 0
@@ -169,7 +184,9 @@
                 <category-name-form
                   :label="t('finance.categories.newCategory')"
                   :locales
-                  :save="(name) => createCategory(group.id, name)"
+                  :save="
+                    (name, caption) => createCategory(group.id, name, caption)
+                  "
                   @saved="stopAdding"
                   @cancel="stopAdding"
                 />
@@ -531,16 +548,26 @@ function stopAdding() {
 type CategoryName = string | Record<string, string>;
 
 function renameOf(category: FinanceCategory) {
-  return (name: CategoryName) =>
-    financeStore.updateCategory(category.id, { name }, listKind.value);
+  return (name: CategoryName, caption: CategoryName | null) =>
+    financeStore.updateCategory(category.id, { name, caption }, listKind.value);
 }
 
-function createCategory(parentId: string | null, name: CategoryName) {
-  return financeStore.createCategory({ name, parentId }, listKind.value);
+function createCategory(
+  parentId: string | null,
+  name: CategoryName,
+  caption: CategoryName | null,
+) {
+  return financeStore.createCategory(
+    { name, caption, parentId },
+    listKind.value,
+  );
 }
 
-async function createGroup(name: CategoryName) {
-  const created = await financeStore.createCategory({ name }, listKind.value);
+async function createGroup(name: CategoryName, caption: CategoryName | null) {
+  const created = await financeStore.createCategory(
+    { name, caption },
+    listKind.value,
+  );
   // Shown as a group although it holds no categories yet.
   groupIds.value = new Set([...groupIds.value, created.id]);
 }

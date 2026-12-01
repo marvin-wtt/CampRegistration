@@ -12,6 +12,7 @@ export interface FinanceCategory extends Identifiable {
   kind: FinanceCategoryKind;
   parentId: string | null;
   name: Translatable;
+  caption?: Translatable | null;
   position: number;
   archivedAt: string | null;
   /**
@@ -22,6 +23,7 @@ export interface FinanceCategory extends Identifiable {
 }
 
 export interface FinanceCategoryCreateData {
+  caption?: Translatable | null | undefined;
   kind?: FinanceCategoryKind | undefined;
   parentId?: string | null | undefined;
   name: Translatable;
@@ -29,6 +31,7 @@ export interface FinanceCategoryCreateData {
 }
 
 export interface FinanceCategoryUpdateData {
+  caption?: Translatable | null | undefined;
   name?: Translatable | undefined;
   archived?: boolean | undefined;
 }

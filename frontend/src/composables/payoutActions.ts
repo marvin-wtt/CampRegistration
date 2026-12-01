@@ -15,6 +15,7 @@ import { usePayoutSlip } from '@/composables/payoutSlip';
 import { isSigned } from '@/composables/payoutStatus';
 import { useFinanceStore } from '@/stores/finance-store';
 import { formatLocalDate } from '@/utils/date';
+import { pickFile } from '@/utils/pickFile';
 
 /** What the viewer may do with a payout now; absent where they may not. */
 export interface PayoutActions {
@@ -74,32 +75,10 @@ export function usePayoutActions() {
     return canSign(payout) && !isSigned(payout) && !payout.outdated;
   }
 
-  /**
-   * A picker per use: the camera or a PDF on phones. In the document while
-   * open, since a detached input may be collected or never fire `change`
-   * while a slow camera app is in front.
-   */
   function pickScan(payout: Payout) {
-    document.querySelector('[data-test="payout-scan-input"]')?.remove();
-    const input = document.createElement('input');
-    input.type = 'file';
-    input.accept = 'image/*,application/pdf';
-    input.hidden = true;
-    input.dataset.test = 'payout-scan-input';
-    input.addEventListener(
-      'change',
-      () => {
-        const file = input.files?.[0];
-        input.remove();
-        if (file) {
-          financeStore.attachPayoutScan(payout, file).catch(() => undefined);
-        }
-      },
-      { once: true },
-    );
-    input.addEventListener('cancel', () => input.remove(), { once: true });
-    document.body.append(input);
-    input.click();
+    pickFile('payout-scan-input', (file) => {
+      financeStore.attachPayoutScan(payout, file).catch(() => undefined);
+    });
   }
 
   function unsign(payout: Payout) {

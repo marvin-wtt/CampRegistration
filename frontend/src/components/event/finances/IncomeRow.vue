@@ -21,7 +21,7 @@
           {{ income.description }}
         </span>
         <span
-          v-if="!wide && income.payerName"
+          v-if="!wide && !quasar.screen.lt.sm && income.payerName"
           class="ellipsis text-on-surface-variant"
         >
           {{ income.payerName }}
@@ -106,7 +106,7 @@
 <script lang="ts" setup>
 import { computed } from 'vue';
 import { storeToRefs } from 'pinia';
-import { openURL } from 'quasar';
+import { openURL, useQuasar } from 'quasar';
 import { useI18n } from 'vue-i18n';
 import { MBtn } from '@anoyomoose/q2-fresh-paint-md3e/components/Md3eBtn';
 import type { Income } from '@camp-registration/common/entities';
@@ -125,6 +125,7 @@ const { income, wide = false } = defineProps<{
 const emit = defineEmits<{ open: [income: Income] }>();
 
 const { t, d } = useI18n();
+const quasar = useQuasar();
 const { to } = useObjectTranslation();
 const { money } = useFinanceFormat();
 const { incomeCategoriesById } = storeToRefs(useFinanceStore());
@@ -171,6 +172,12 @@ const caption = computed(() => {
   min-width: 112px;
   /* The list's side slot is muted by default; an amount must stay legible. */
   color: var(--md3-on-surface);
+}
+@media (max-width: 599px) {
+  .amount-cell {
+    min-width: 0;
+    padding-left: 8px;
+  }
 }
 </style>
 

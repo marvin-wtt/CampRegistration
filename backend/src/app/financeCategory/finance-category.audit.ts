@@ -4,6 +4,7 @@ import type { FinanceCategory } from '#generated/prisma/client';
 
 const FIELD_ALLOWLIST: (keyof FinanceCategory)[] = [
   'name',
+  'caption',
   'parentId',
   'position',
   'archivedAt',

@@ -521,6 +521,8 @@ model FinanceCategory {
   parentId   String?             @map("parent_id") @db.Char(26)
   /// ![string | Record<string, string>]
   name       Json                @db.Json
+  /// ![string | Record<string, string>]
+  caption    Json?               @db.Json
   position   Int                 @default(0) @db.UnsignedInt
   // Used categories are archived instead of deleted: hidden from the picker,
   // kept on their expenses.

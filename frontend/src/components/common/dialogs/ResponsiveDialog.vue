@@ -6,6 +6,7 @@
     v-if="quasar.screen.lt.sm"
     v-model="open"
     :persistent
+    :no-focus
     :snap-points
     no-padding
     @hide="emit('hide')"
@@ -16,6 +17,7 @@
     v-else
     v-model="open"
     :persistent
+    :no-focus
     @hide="emit('hide')"
   >
     <slot />
@@ -26,8 +28,13 @@
 import { useQuasar } from 'quasar';
 import BottomSheet, { type SnapPoint } from '@/components/BottomSheet.vue';
 
-const { persistent = false, snapPoints = undefined } = defineProps<{
+const {
+  persistent = false,
+  snapPoints = undefined,
+  noFocus = false,
+} = defineProps<{
   persistent?: boolean;
+  noFocus?: boolean;
   snapPoints?: SnapPoint[] | undefined;
 }>();
 

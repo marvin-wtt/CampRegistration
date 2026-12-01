@@ -343,7 +343,7 @@ export interface ExpensePrefill {
 </script>
 
 <script lang="ts" setup>
-import { computed, reactive, ref, useTemplateRef } from 'vue';
+import { computed, reactive, ref, useTemplateRef, watch } from 'vue';
 import { storeToRefs } from 'pinia';
 import { type QForm, useDialogPluginComponent, useQuasar } from 'quasar';
 import { useI18n } from 'vue-i18n';
@@ -481,6 +481,16 @@ function formOf(source: Expense): CaptureForm {
 }
 
 const form = reactive<CaptureForm>(expense ? formOf(expense) : emptyForm());
+
+watch(
+  () => form.date,
+  (date) => {
+    if (!expense && !date) {
+      form.paid = false;
+    }
+  },
+  { flush: 'sync' },
+);
 
 // Who will pay an invoice still due; who did once it is paid.
 const payerLabel = computed(() => {

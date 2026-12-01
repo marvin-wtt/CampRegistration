@@ -45,6 +45,7 @@ export default {
       success: 'Receipt files downloaded',
       error: 'Failed to download the receipt files',
     },
+    uploadReceipt: { error: 'Failed to upload the receipt' },
     uploadScan: { error: 'Failed to upload the signed slip' },
     fetch: { error: 'Failed to fetch the finances' },
     updateSettings: {

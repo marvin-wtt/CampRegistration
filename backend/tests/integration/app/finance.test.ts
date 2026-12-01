@@ -556,6 +556,35 @@ describe('finances', () => {
       return body.data as { id: string; kind: string };
     };
 
+    it('stores optional translated captions and preserves them on unrelated updates', async () => {
+      const { event, token } = await setup();
+      for (const kind of ['EXPENSE', 'INCOME']) {
+        const caption = {
+          en: 'Meals and groceries',
+          de: 'Essen und Lebensmittel',
+        };
+        const { body: created } = await request()
+          .post(`/api/v1/events/${event.id}/finance-categories`)
+          .send({ kind, name: 'Food', caption })
+          .auth(token, { type: 'bearer' })
+          .expect(201);
+        expect(created.data.caption).toEqual(caption);
+        const url = `/api/v1/events/${event.id}/finance-categories/${created.data.id}`;
+        const { body: renamed } = await request()
+          .patch(url)
+          .send({ name: 'Meals' })
+          .auth(token, { type: 'bearer' })
+          .expect(200);
+        expect(renamed.data.caption).toEqual(caption);
+        const { body: cleared } = await request()
+          .patch(url)
+          .send({ caption: null })
+          .auth(token, { type: 'bearer' })
+          .expect(200);
+        expect(cleared.data.caption).toBeNull();
+      }
+    });
+
     it('lets only directors and treasurers configure them', async () => {
       for (const [role, status] of [
         ['DIRECTOR', 201],

@@ -2,54 +2,56 @@
   <!-- Chips where there is room; on phones the active ones and a sheet. -->
   <div
     v-if="!quasar.screen.xs"
-    class="filter-row row items-center"
+    class="filter-row row no-wrap items-start"
   >
-    <filter-chip
-      v-for="choice in choices"
-      :key="choice.key"
-      :active="choice.value !== null"
-      :icon="choice.icon"
-      icon-right="arrow_drop_down"
-      clickable
-      :data-test="`expense-filter-${choice.key}`"
-    >
-      {{ selected(choice) ?? choice.label }}
-      <q-menu auto-close>
-        <q-list class="filter-menu">
-          <!-- Picking the active option again clears the filter. -->
-          <q-item
-            v-for="option in choice.options"
-            :key="option.value"
-            clickable
-            :active="choice.value === option.value"
-            @click="
-              choice.set(choice.value === option.value ? null : option.value)
-            "
-          >
-            <q-item-section>
-              <q-item-label>{{ option.label }}</q-item-label>
-              <q-item-label
-                v-if="option.caption"
-                caption
-              >
-                {{ option.caption }}
-              </q-item-label>
-            </q-item-section>
-          </q-item>
-        </q-list>
-      </q-menu>
-    </filter-chip>
-    <filter-chip
-      v-for="flag in shownFlags"
-      :key="flag.key"
-      :active="flag.active"
-      :icon="flag.icon"
-      clickable
-      :data-test="`expense-filter-${flag.key}`"
-      @click="flag.set(!flag.active)"
-    >
-      {{ flag.label }}
-    </filter-chip>
+    <div class="filter-choices row items-center col">
+      <filter-chip
+        v-for="choice in choices"
+        :key="choice.key"
+        :active="choice.value !== null"
+        :icon="choice.icon"
+        icon-right="arrow_drop_down"
+        clickable
+        :data-test="`expense-filter-${choice.key}`"
+      >
+        {{ selected(choice) ?? choice.label }}
+        <q-menu auto-close>
+          <q-list class="filter-menu">
+            <!-- Picking the active option again clears the filter. -->
+            <q-item
+              v-for="option in choice.options"
+              :key="option.value"
+              clickable
+              :active="choice.value === option.value"
+              @click="
+                choice.set(choice.value === option.value ? null : option.value)
+              "
+            >
+              <q-item-section>
+                <q-item-label>{{ option.label }}</q-item-label>
+                <q-item-label
+                  v-if="option.caption"
+                  caption
+                >
+                  {{ option.caption }}
+                </q-item-label>
+              </q-item-section>
+            </q-item>
+          </q-list>
+        </q-menu>
+      </filter-chip>
+      <filter-chip
+        v-for="flag in shownFlags"
+        :key="flag.key"
+        :active="flag.active"
+        :icon="flag.icon"
+        clickable
+        :data-test="`expense-filter-${flag.key}`"
+        @click="flag.set(!flag.active)"
+      >
+        {{ flag.label }}
+      </filter-chip>
+    </div>
     <m-btn
       v-if="active.length > 0"
       :label="t('finance.filter.reset')"
@@ -180,6 +182,15 @@ function selected(choice: ChoiceFilter): string | undefined {
 </script>
 
 <style scoped>
+.filter-row > * {
+  flex-shrink: 0;
+}
+
+.filter-choices {
+  gap: 8px;
+  min-width: 0;
+}
+
 .filter-row {
   gap: 8px;
 }

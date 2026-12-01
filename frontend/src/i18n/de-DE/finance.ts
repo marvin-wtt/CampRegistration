@@ -227,6 +227,8 @@ export default {
       'Die Papierbelege und der Export sind die Unterlagen; Dateien sind eine Kopie zur Bequemlichkeit.',
   },
   categories: {
+    caption: 'Beschreibung',
+    addCaption: 'Beschreibung hinzufügen',
     ungrouped: 'Ohne Gruppe',
     expenses: 'Ausgaben',
     income: 'Einnahmen',

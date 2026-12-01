@@ -226,6 +226,8 @@ export default {
       'Dokumentami są papierowe paragony i eksport; pliki to wygodna kopia.',
   },
   categories: {
+    caption: 'Opis',
+    addCaption: 'Dodaj opis',
     ungrouped: 'Bez grupy',
     expenses: 'Wydatki',
     income: 'Przychody',

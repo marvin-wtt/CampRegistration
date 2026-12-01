@@ -52,7 +52,12 @@
               #side
             >
               <m-btn
-                :label="actions.markPaid.label"
+                :label="
+                  quasar.screen.lt.sm ? undefined : actions.markPaid.label
+                "
+                :icon="quasar.screen.lt.sm ? actions.markPaid.icon : undefined"
+                :round="quasar.screen.lt.sm"
+                :aria-label="actions.markPaid.label"
                 text
                 rounded
                 color="primary"

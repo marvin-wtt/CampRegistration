@@ -225,6 +225,8 @@ export default {
       'The paper receipts and the export are the records; files are a convenience copy.',
   },
   categories: {
+    caption: 'Caption',
+    addCaption: 'Add caption',
     ungrouped: 'Without group',
     expenses: 'Expenses',
     income: 'Income',
