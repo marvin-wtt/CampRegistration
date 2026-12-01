@@ -110,7 +110,7 @@
             </q-item-section>
             <q-item-section side>
               <span class="text-amount text-body1 text-on-surface">
-                {{ money(row.received, row.currency) }}
+                {{ money(row.expected, row.currency) }}
               </span>
             </q-item-section>
             <q-item-section side>
@@ -142,7 +142,7 @@
                   v-for="other in feeTotal.others"
                   :key="other.currency"
                 >
-                  · +{{ money(other.received, other.currency) }}
+                  · +{{ money(other.expected, other.currency) }}
                 </template>
               </q-item-label>
             </q-item-section>
@@ -150,7 +150,7 @@
               <span
                 class="text-amount text-body1 text-weight-bold text-on-surface"
               >
-                {{ money(feeTotal.received) }}
+                {{ money(feeTotal.expected) }}
               </span>
             </q-item-section>
             <q-item-section side>
@@ -338,7 +338,7 @@ const feeTotal = computed(() => {
 
   return {
     count: relevant.length,
-    received: own?.received ?? 0,
+    expected: own?.expected ?? 0,
     outstanding: own?.outstanding ?? 0,
     others: byCurrency.filter((totals) => totals.currency !== currency.value),
   };

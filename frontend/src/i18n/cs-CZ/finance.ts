@@ -225,6 +225,8 @@ export default {
       'Doklady tvoří papírové účtenky a export; soubory jsou jen praktická kopie.',
   },
   categories: {
+    caption: 'Popis',
+    addCaption: 'Přidat popis',
     ungrouped: 'Bez skupiny',
     expenses: 'Výdaje',
     income: 'Příjmy',

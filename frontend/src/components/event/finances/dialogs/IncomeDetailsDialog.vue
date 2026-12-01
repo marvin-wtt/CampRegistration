@@ -82,7 +82,7 @@
       </div>
 
       <template
-        v-if="can('event.income.edit')"
+        v-if="can('event.income.edit') && !quasar.screen.lt.sm"
         #actions
       >
         <m-btn
@@ -188,8 +188,12 @@ function remove() {
 }
 
 // Destructive, so behind the menu rather than beside Edit.
-const menu = computed<ResponsiveMenuItem[]>(() =>
-  can('event.income.delete')
+// Edit lives here on phones, where the main button is left out.
+const menu = computed<ResponsiveMenuItem[]>(() => [
+  ...(can('event.income.edit')
+    ? [{ label: t('edit'), icon: 'edit', onClick: edit }]
+    : []),
+  ...(can('event.income.delete')
     ? [
         {
           label: t('finance.action.delete'),
@@ -198,8 +202,8 @@ const menu = computed<ResponsiveMenuItem[]>(() =>
           onClick: remove,
         },
       ]
-    : [],
-);
+    : []),
+]);
 </script>
 
 <i18n lang="yaml" locale="en">

@@ -1,3 +1,4 @@
+import { Prisma as PrismaValues } from '#generated/prisma/client';
 import type {
   FinanceCategory,
   FinanceCategoryKind,
@@ -60,6 +61,7 @@ export class FinanceCategoryService extends BaseService {
       kind?: FinanceCategoryKind;
       parentId?: string | null;
       name: Translatable;
+      caption?: Translatable | null;
       position?: number;
     },
   ) {
@@ -77,7 +79,14 @@ export class FinanceCategoryService extends BaseService {
         }));
 
       const category = await tx.financeCategory.create({
-        data: { eventId, kind, parentId, name: data.name, position },
+        data: {
+          eventId,
+          kind,
+          parentId,
+          name: data.name,
+          caption: data.caption ?? PrismaValues.DbNull,
+          position,
+        },
         include: withCount,
       });
 
@@ -89,7 +98,11 @@ export class FinanceCategoryService extends BaseService {
 
   async updateCategory(
     category: FinanceCategory,
-    data: { name?: Translatable | undefined; archived?: boolean | undefined },
+    data: {
+      name?: Translatable | undefined;
+      caption?: Translatable | null | undefined;
+      archived?: boolean | undefined;
+    },
   ) {
     return this.transaction(async (tx) => {
       const archivedAt =
@@ -101,7 +114,11 @@ export class FinanceCategoryService extends BaseService {
 
       const after = await tx.financeCategory.update({
         where: { id: category.id },
-        data: { name: data.name, archivedAt },
+        data: {
+          name: data.name,
+          caption: data.caption === null ? PrismaValues.DbNull : data.caption,
+          archivedAt,
+        },
         include: withCount,
       });
 
@@ -277,6 +294,7 @@ export class FinanceCategoryService extends BaseService {
           : null,
         kind: category.kind,
         name: category.name,
+        caption: category.caption ?? PrismaValues.DbNull,
         position: category.position,
       }));
   }

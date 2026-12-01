@@ -4,6 +4,7 @@
     v-model="model"
     position="bottom"
     :persistent="persistent"
+    :no-focus="noFocus"
     :no-backdrop-dismiss="noBackdropDismiss"
     :no-esc-dismiss="noEscDismiss"
     transition-show="slide-up"
@@ -57,6 +58,7 @@ import { useSheetDrag } from '@/composables/sheetDrag';
 
 const {
   persistent = false,
+  noFocus = false,
   noBackdropDismiss = false,
   noEscDismiss = false,
   noDragHandle = false,
@@ -66,6 +68,7 @@ const {
   maxHeight = 0.9,
 } = defineProps<{
   persistent?: boolean;
+  noFocus?: boolean;
   noBackdropDismiss?: boolean;
   noEscDismiss?: boolean;
   noDragHandle?: boolean;

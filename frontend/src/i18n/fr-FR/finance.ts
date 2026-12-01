@@ -228,6 +228,8 @@ export default {
       'Les justificatifs papier et l’export font foi ; les fichiers sont une copie pratique.',
   },
   categories: {
+    caption: 'Description',
+    addCaption: 'Ajouter une description',
     ungrouped: 'Sans groupe',
     expenses: 'Dépenses',
     income: 'Recettes',

@@ -1,6 +1,7 @@
 <template>
   <responsive-dialog
     ref="dialogRef"
+    no-focus
     @hide="onDialogHide"
   >
     <dialog-card
@@ -47,7 +48,6 @@
             v-model="amount"
             :currency
             :label="t('finance.field.amount')"
-            autofocus
             large
             data-test="payout-amount"
           />

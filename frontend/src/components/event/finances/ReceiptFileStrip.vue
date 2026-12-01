@@ -40,8 +40,6 @@
             size="sm"
             round
             unelevated
-            color="surface-container-highest"
-            text-color="on-surface"
             :aria-label="t('finance.action.removeFile')"
             @click="emit('remove', file.key)"
           />
@@ -197,9 +195,12 @@ function open(file: ReceiptFile) {
   position: absolute;
 }
 
+/* Inverse colors: legible on the tile and on any photo, in both themes. */
 .file-remove {
   position: absolute;
   top: 4px;
   right: 4px;
+  background: var(--md3-inverse-surface);
+  color: var(--md3-inverse-on-surface);
 }
 </style>

@@ -48,6 +48,7 @@ export default {
       success: 'Soubory dokladů staženy',
       error: 'Stažení souborů dokladů se nezdařilo',
     },
+    uploadReceipt: { error: 'Nahrání dokladu se nezdařilo' },
     uploadScan: { error: 'Nahrání podepsaného vyúčtování se nezdařilo' },
     fetch: { error: 'Načtení financí se nezdařilo' },
     updateSettings: {

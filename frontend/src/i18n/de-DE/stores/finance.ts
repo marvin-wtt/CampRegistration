@@ -54,6 +54,7 @@ export default {
       success: 'Belegdateien heruntergeladen',
       error: 'Fehler beim Herunterladen der Belegdateien',
     },
+    uploadReceipt: { error: 'Fehler beim Hochladen des Belegs' },
     uploadScan: {
       error: 'Fehler beim Hochladen der unterschriebenen Erklärung',
     },

@@ -375,10 +375,11 @@ them (`?tab=expenses&filter=pending`).
   `noFile`, `noCategory`, `pending`, `unpaid`) so the summary and dashboard
   link to them. Tapping
   a receipt opens its details — amounts, date, payer, vendor, category, the
-  payout statements it is on and its files — for everyone who sees it. Like a
-  payout's, the dialog follows the record live and stays open: **Edit** is the
-  main button and opens on top, **Delete** is in its menu; it closes once the
-  receipt is gone. Neither the list rows nor the edit form offer delete.
+  payout statements it is on and its files — for everyone who sees it. The dialog
+  follows the record live. **Edit** opens on top: saving closes both dialogs,
+  cancelling returns to details. Edit is in the header menu on phones and also
+  has a main button on desktop. **Delete** is in the menu; the details close
+  once the receipt is gone. Neither the list rows nor the edit form offer delete.
 - **Balances.** A strip on top: still open (nothing arranged yet, by the
   cards' own status rule), agreed but not paid, what is still to come back
   (only when not zero), and how many people are settled. Then one card per
@@ -407,7 +408,10 @@ them (`?tab=expenses&filter=pending`).
   (`?folders=group`); receipts without a group stay in the root.
 - **Category editor.** Groups as headers, up/down arrows to reorder and a
   "move to" menu to regroup (the whole tree goes in one request), inline
-  rename in the event's locales, delete or archive.
+  rename in the event's locales, optional translated captions, delete or archive.
+  Captions appear in category management and selection and are copied with the
+  category tree to a new event. Summary percentages use the overall total for
+  both groups and subcategories.
 
 ## Permissions
 

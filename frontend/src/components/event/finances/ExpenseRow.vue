@@ -20,7 +20,7 @@
           {{ expense.description }}
         </span>
         <span
-          v-if="expense.vendor"
+          v-if="!quasar.screen.lt.sm && expense.vendor"
           class="expense-vendor ellipsis text-on-surface-variant"
         >
           {{ expense.vendor }}
@@ -34,7 +34,7 @@
       </q-item-label>
       <q-item-label
         caption
-        class="row items-center q-gutter-x-xs no-wrap"
+        class="expense-status row items-center q-gutter-x-xs"
       >
         <span
           v-if="caption"
@@ -184,7 +184,7 @@
 
 <script lang="ts" setup>
 import { computed } from 'vue';
-import { openURL } from 'quasar';
+import { openURL, useQuasar } from 'quasar';
 import { useI18n } from 'vue-i18n';
 import { MBtn } from '@anoyomoose/q2-fresh-paint-md3e/components/Md3eBtn';
 import type { Expense } from '@camp-registration/common/entities';
@@ -200,6 +200,7 @@ const { expense, wide = false } = defineProps<{
 }>();
 
 const { t } = useI18n();
+const quasar = useQuasar();
 // Handled by the list, like the cards on the balances tab.
 const emit = defineEmits<{ open: [expense: Expense] }>();
 const financeStore = useFinanceStore();
@@ -224,6 +225,11 @@ const caption = computed(() =>
 .expense-row {
   min-height: 64px;
   padding: 10px 16px;
+}
+
+.expense-status :deep(.q-badge) {
+  flex: none;
+  white-space: nowrap;
 }
 
 .expense-main {
@@ -260,5 +266,11 @@ const caption = computed(() =>
   min-width: 112px;
   /* The list's side slot is muted by default; an amount must stay legible. */
   color: var(--md3-on-surface);
+}
+@media (max-width: 599px) {
+  .amount-cell {
+    min-width: 0;
+    padding-left: 8px;
+  }
 }
 </style>

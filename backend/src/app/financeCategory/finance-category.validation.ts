@@ -7,6 +7,9 @@ import type {
 } from '@camp-registration/common/entities';
 
 const NAME = translatedValue(z.string().trim().min(1).max(100));
+const CAPTION = translatedValue(z.string().trim().max(500))
+  .nullable()
+  .optional();
 const POSITION = z.number().int().min(0).max(10_000);
 
 const eventParams = z.object({ eventId: z.ulid() });
@@ -28,6 +31,7 @@ const store = z.object({
     kind: KIND.optional(),
     parentId: z.ulid().nullable().optional(),
     name: NAME,
+    caption: CAPTION,
     position: POSITION.optional(),
   }) satisfies ZodType<FinanceCategoryCreateData>,
 });
@@ -36,6 +40,7 @@ const update = z.object({
   params: categoryParams,
   body: z.object({
     name: NAME.optional(),
+    caption: CAPTION,
     archived: z.boolean().optional(),
   }) satisfies ZodType<FinanceCategoryUpdateData>,
 });

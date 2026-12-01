@@ -35,11 +35,27 @@
         class="column no-wrap q-gutter-y-md"
         @submit.prevent="save"
       >
+        <q-input
+          v-model="form.description"
+          :label="t('finance.field.description')"
+          :placeholder="t('descriptionPlaceholder')"
+          :rules="[
+            (val?: string) =>
+              !!val?.trim() || t('finance.validation.description'),
+          ]"
+          :autofocus="!income"
+          maxlength="255"
+          enterkeyhint="done"
+          hide-bottom-space
+          outlined
+          rounded
+          data-test="income-description"
+        />
+
         <amount-input
           v-model="form.amount"
           :currency
           :label="t('finance.field.amount')"
-          :autofocus="!income"
           hide-bottom-space
           large
           data-test="income-amount"
@@ -117,31 +133,6 @@
           />
         </div>
 
-        <q-input
-          v-model="form.description"
-          :label="t('finance.field.description')"
-          :placeholder="t('descriptionPlaceholder')"
-          :rules="[
-            (val?: string) =>
-              !!val?.trim() || t('finance.validation.description'),
-          ]"
-          maxlength="255"
-          enterkeyhint="done"
-          hide-bottom-space
-          outlined
-          rounded
-          data-test="income-description"
-        />
-
-        <!-- Empty while promised: it counts once it has arrived. -->
-        <event-date-input
-          v-model="form.receivedOn"
-          :label="t('receivedOn')"
-          :hint="form.receivedOn ? undefined : t('promisedHint')"
-          open-on-today
-          clearable
-        />
-
         <category-picker
           v-if="categories.length > 0"
           v-model="form.categoryId"
@@ -170,6 +161,15 @@
             :value="payer"
           />
         </datalist>
+
+        <!-- Empty while promised: it counts once it has arrived. -->
+        <event-date-input
+          v-model="form.receivedOn"
+          :label="t('receivedOn')"
+          :hint="form.receivedOn ? undefined : t('promisedHint')"
+          open-on-today
+          clearable
+        />
 
         <receipt-file-strip
           :files

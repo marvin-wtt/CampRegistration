@@ -1,5 +1,5 @@
 <template>
-  <!-- What a receipt is. It stays open: editing opens on top and returns. -->
+  <!-- Editing opens on top; saving closes both dialogs. -->
   <responsive-dialog
     ref="dialogRef"
     @hide="onDialogHide"
@@ -61,7 +61,12 @@
               #side
             >
               <m-btn
-                :label="actions.markPaid.label"
+                :label="
+                  quasar.screen.lt.sm ? undefined : actions.markPaid.label
+                "
+                :icon="quasar.screen.lt.sm ? actions.markPaid.icon : undefined"
+                :round="quasar.screen.lt.sm"
+                :aria-label="actions.markPaid.label"
                 color="primary"
                 text
                 rounded
@@ -127,12 +132,36 @@
             :label="t('finance.field.receipt')"
             :value="t('finance.noFile')"
             :warn="isMissingFile(expense)"
-          />
+          >
+            <!-- Attaching the forgotten file is the one fix kept at hand,
+                 like marking an invoice paid; anything else is Edit. -->
+            <template
+              v-if="actions.addReceipt"
+              #side
+            >
+              <m-btn
+                :label="
+                  quasar.screen.lt.sm ? undefined : actions.addReceipt.label
+                "
+                :icon="
+                  quasar.screen.lt.sm ? actions.addReceipt.icon : undefined
+                "
+                :round="quasar.screen.lt.sm"
+                :aria-label="actions.addReceipt.label"
+                color="primary"
+                text
+                rounded
+                no-caps
+                data-test="expense-details-add-receipt"
+                @click="actions.addReceipt.onClick()"
+              />
+            </template>
+          </detail-row>
         </q-list>
       </div>
 
       <template
-        v-if="actions.edit"
+        v-if="actions.edit && !quasar.screen.lt.sm"
         #actions
       >
         <m-btn
@@ -150,7 +179,7 @@
 
 <script lang="ts" setup>
 import { computed, watch } from 'vue';
-import { useDialogPluginComponent } from 'quasar';
+import { useDialogPluginComponent, useQuasar } from 'quasar';
 import { useI18n } from 'vue-i18n';
 import { MBtn } from '@anoyomoose/q2-fresh-paint-md3e/components/Md3eBtn';
 import type { Expense } from '@camp-registration/common/entities';
@@ -177,8 +206,9 @@ defineEmits([...useDialogPluginComponent.emits]);
 const { dialogRef, onDialogHide, onDialogCancel } = useDialogPluginComponent();
 
 const { t, d } = useI18n();
+const quasar = useQuasar();
 const { money, signedMoney, categoryPath, payerName } = useFinanceFormat();
-const { actionsFor } = useExpenseActions();
+const { actionsFor } = useExpenseActions(onDialogCancel);
 const financeStore = useFinanceStore();
 
 const current = computed(

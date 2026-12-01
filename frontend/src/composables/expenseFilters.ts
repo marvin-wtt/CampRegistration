@@ -89,7 +89,10 @@ export function useExpenseFilters(
       group.categories.map((c) => ({
         value: c.id,
         label: to(c.name),
-        caption: group.group ? to(group.group.name) : undefined,
+        caption:
+          [group.group && to(group.group.name), c.caption && to(c.caption)]
+            .filter(Boolean)
+            .join(' · ') || undefined,
       })),
     ),
   );
@@ -172,7 +175,7 @@ export function useExpenseFilters(
         'no_photography',
         t('finance.filter.missingFile', { count: count(isMissingFile) }),
         t('finance.noFile'),
-        true,
+        count(isMissingFile) > 0 || flag('noFile'),
       ),
     ];
   });

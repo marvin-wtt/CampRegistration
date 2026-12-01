@@ -310,6 +310,26 @@ export const useFinanceStore = defineStore('finance', () => {
     return expense;
   }
 
+  /** A receipt file added later, without opening the edit form. */
+  // Queued like the payout scans, so a second file keeps the first.
+  let receiptQueue: Promise<unknown> = Promise.resolve();
+
+  function attachExpenseFile(expense: Expense, file: File): Promise<Expense> {
+    const attach = async () => {
+      const uploaded = await run('uploadReceipt', () =>
+        api.createTemporaryFile({ file }),
+      );
+      const current =
+        expenses.data.value?.find((e) => e.id === expense.id) ?? expense;
+      return updateExpense(expense.id, {
+        fileIds: [...current.files.map((f) => f.id), uploaded.id],
+      });
+    };
+    const result = receiptQueue.then(attach, attach);
+    receiptQueue = result.catch(() => undefined);
+    return result;
+  }
+
   async function deleteExpense(expenseId: string): Promise<void> {
     await expenses.mutate(
       'delete',
@@ -509,6 +529,7 @@ export const useFinanceStore = defineStore('finance', () => {
     linkParty,
     createExpense,
     updateExpense,
+    attachExpenseFile,
     deleteExpense,
     createPayout,
     updatePayout,
