@@ -397,6 +397,9 @@ jobs:
           MAILDEV_WEB_PORT: 1081
           MAILDEV_INCOMING_USER: user
           MAILDEV_INCOMING_PASS: password
+        # MailDev 2.x crashes when its mailbox is cleared while a mail is still
+        # being saved; restart it instead of failing every later test.
+        options: --restart always
         ports:
           - 1025:1025
           - 1081:1081
@@ -515,6 +518,9 @@ jobs:
           MAILDEV_WEB_PORT: 1081
           MAILDEV_INCOMING_USER: user
           MAILDEV_INCOMING_PASS: password
+        # MailDev 2.x crashes when its mailbox is cleared while a mail is still
+        # being saved; restart it instead of failing every later test.
+        options: --restart always
 
     env:
       CI: true
