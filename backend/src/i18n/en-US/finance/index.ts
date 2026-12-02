@@ -66,8 +66,13 @@ export default {
     open: 'Open before this payout',
     OUT: 'Payout',
     IN: 'Repayment',
+    receiptsTotal: 'Total receipts',
+    uncategorized: 'Without category',
+    alreadyOUT: 'Already paid out',
+    alreadyIN: 'Already repaid',
+    remaining: 'Still open afterwards',
     balanceAfter: 'Balance after',
     declaration:
-      'I confirm that the expenses listed above were actually incurred for "{{event}}", that the amounts and receipts are correct, and that I have not claimed them anywhere else.',
+      'I confirm that the expenses listed on this statement were actually incurred for "{{event}}", that the amounts and receipts are correct, and that I have not claimed them anywhere else.',
   },
 };

@@ -44,6 +44,7 @@ const statementExpenseSelect = {
   date: true,
   paidOn: true,
   description: true,
+  categoryId: true,
   paidByUserId: true,
   paidByName: true,
 } as const satisfies Prisma.ExpenseSelect;
@@ -137,7 +138,7 @@ export class PayoutService extends BaseService {
       // receipts up to `lastReceiptNumber`, none committed in between.
       const number = await nextFinanceNumber(tx, eventId, 'payout');
       const recipient = await this.resolveRecipient(eventId, data);
-      const [event, finance, ledger] = await Promise.all([
+      const [event, finance, ledger, categories] = await Promise.all([
         tx.event.findUniqueOrThrow({
           where: { id: eventId },
           select: {
@@ -152,6 +153,10 @@ export class PayoutService extends BaseService {
           select: { payoutNumberPrefix: true, lastReceiptNumber: true },
         }),
         this.loadLedger(tx, eventId),
+        tx.financeCategory.findMany({
+          where: { eventId, kind: 'EXPENSE' },
+          select: { id: true, parentId: true, name: true, position: true },
+        }),
       ]);
 
       // Set here so the statement and the record agree on "as of when".
@@ -177,6 +182,7 @@ export class PayoutService extends BaseService {
           payoutNumberPrefix: finance.payoutNumberPrefix,
           eventName: event.name,
           organizer: event.organizer,
+          categories,
         },
       );
 

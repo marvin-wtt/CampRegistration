@@ -66,8 +66,13 @@ export default {
     open: 'Do rozliczenia przed tą wypłatą',
     OUT: 'Wypłata',
     IN: 'Zwrot',
+    receiptsTotal: 'Suma paragonów',
+    uncategorized: 'Bez kategorii',
+    alreadyOUT: 'Już wypłacono',
+    alreadyIN: 'Już zwrócono',
+    remaining: 'Pozostaje do rozliczenia',
     balanceAfter: 'Saldo po',
     declaration:
-      'Potwierdzam, że wymienione powyżej wydatki rzeczywiście poniesiono na „{{event}}”, że kwoty i paragony są prawidłowe oraz że nie zgłaszałem/-am ich nigdzie indziej do zwrotu.',
+      'Potwierdzam, że wymienione w tym rozliczeniu wydatki rzeczywiście poniesiono na „{{event}}”, że kwoty i paragony są prawidłowe oraz że nie zgłaszałem/-am ich nigdzie indziej do zwrotu.',
   },
 };

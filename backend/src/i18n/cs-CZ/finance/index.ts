@@ -66,8 +66,13 @@ export default {
     open: 'Otevřeno před touto výplatou',
     OUT: 'Výplata',
     IN: 'Vrácení',
+    receiptsTotal: 'Součet dokladů',
+    uncategorized: 'Bez kategorie',
+    alreadyOUT: 'Již vyplaceno',
+    alreadyIN: 'Již vráceno',
+    remaining: 'Poté zbývá',
     balanceAfter: 'Zůstatek potom',
     declaration:
-      'Potvrzuji, že výše uvedené výdaje skutečně vznikly pro „{{event}}“, že částky a doklady jsou správné a že jsem je nikde jinde neuplatnil(a) k proplacení.',
+      'Potvrzuji, že výdaje uvedené v tomto vyúčtování skutečně vznikly pro „{{event}}“, že částky a doklady jsou správné a že jsem je nikde jinde neuplatnil(a) k proplacení.',
   },
 };

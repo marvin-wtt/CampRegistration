@@ -66,8 +66,13 @@ export default {
     open: 'Offen vor dieser Auszahlung',
     OUT: 'Auszahlung',
     IN: 'Rückzahlung',
+    receiptsTotal: 'Summe der Belege',
+    uncategorized: 'Ohne Kategorie',
+    alreadyOUT: 'Bereits ausgezahlt',
+    alreadyIN: 'Bereits zurückgezahlt',
+    remaining: 'Danach noch offen',
     balanceAfter: 'Saldo danach',
     declaration:
-      'Ich bestätige, dass die oben aufgeführten Ausgaben tatsächlich für „{{event}}“ entstanden sind, die Beträge und Belege korrekt sind und ich sie nirgends anders zur Erstattung eingereicht habe.',
+      'Ich bestätige, dass die in dieser Abrechnung aufgeführten Ausgaben tatsächlich für „{{event}}“ entstanden sind, die Beträge und Belege korrekt sind und ich sie nirgends anders zur Erstattung eingereicht habe.',
   },
 };

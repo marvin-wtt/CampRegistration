@@ -66,8 +66,13 @@ export default {
     open: 'Solde avant ce versement',
     OUT: 'Versement',
     IN: 'Remboursement',
+    receiptsTotal: 'Total des justificatifs',
+    uncategorized: 'Sans catégorie',
+    alreadyOUT: 'Déjà versé',
+    alreadyIN: 'Déjà remboursé',
+    remaining: 'Reste ouvert ensuite',
     balanceAfter: 'Solde après',
     declaration:
-      'Je confirme que les dépenses ci-dessus ont réellement été engagées pour « {{event}} », que les montants et justificatifs sont exacts et que je ne les ai pas présentées ailleurs pour remboursement.',
+      'Je confirme que les dépenses figurant sur ce relevé ont réellement été engagées pour « {{event}} », que les montants et justificatifs sont exacts et que je ne les ai pas présentées ailleurs pour remboursement.',
   },
 };

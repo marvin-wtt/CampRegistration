@@ -24,6 +24,7 @@ export interface StatementExpense {
   /** `null` for an invoice still to pay: nobody has laid out the money yet. */
   paidOn: string | null;
   description: string;
+  categoryId: string | null;
   paidByUserId: string | null;
   paidByName: string | null;
 }
@@ -84,6 +85,16 @@ const FrozenStatementSchema = z.object({
     ),
     totals: z.array(line),
     balanceAfter: line,
+    breakdown: z
+      .object({
+        categories: z.array(line),
+        receipts: line,
+        earlier: z.array(line),
+        open: line.nullable(),
+        payout: line,
+        remaining: line.nullable(),
+      })
+      .optional(),
     declaration: z.string(),
   }),
   basis: z.object({
@@ -213,6 +224,13 @@ function sameBasis(a: PayoutStatementBasis, b: PayoutStatementBasis): boolean {
   );
 }
 
+export interface StatementCategory {
+  id: string;
+  parentId: string | null;
+  name: Translatable;
+  position: number;
+}
+
 export interface StatementContext {
   locale: string;
   currency: string;
@@ -220,6 +238,45 @@ export interface StatementContext {
   payoutNumberPrefix: string;
   eventName: Translatable;
   organizer: PerGroup<string>;
+  /** The event's expense categories, to sum the receipts by top level. */
+  categories: readonly StatementCategory[];
+}
+
+/**
+ * Net receipts per top-level category, in the categories' order, those
+ * without one last. Empty when no receipt has a category: one line would
+ * only repeat the total.
+ */
+function sumByCategory(
+  expenses: readonly StatementExpense[],
+  categories: readonly StatementCategory[],
+): { category: StatementCategory | null; amount: number }[] {
+  const byId = new Map(categories.map((c) => [c.id, c]));
+  const topLevel = (id: string | null) => {
+    const category = id ? byId.get(id) : undefined;
+    return category?.parentId
+      ? (byId.get(category.parentId) ?? category)
+      : (category ?? null);
+  };
+
+  const sums = new Map<StatementCategory | null, number>();
+  for (const e of expenses) {
+    const key = topLevel(e.categoryId);
+    const amount = e.type === 'REFUND' ? -e.amount : e.amount;
+    sums.set(key, (sums.get(key) ?? 0) + amount);
+  }
+  if (sums.size === 1 && sums.has(null)) {
+    return [];
+  }
+
+  return [...sums]
+    .map(([category, amount]) => ({ category, amount }))
+    .sort((a, b) => {
+      if (!a.category || !b.category) {
+        return a.category ? -1 : 1;
+      }
+      return a.category.position - b.category.position;
+    });
 }
 
 /** The slip's text, formatted once; it is printed as is from then on. */
@@ -247,6 +304,7 @@ function renderStatementContent(
     `${p.direction === 'OUT' ? '−' : '+'}${money(p.amount)}`;
 
   const eventName = translate(context.eventName, locale) ?? '';
+  const settled = statement.after === 0;
 
   return {
     locale,
@@ -275,12 +333,51 @@ function renderStatementContent(
       })),
       { label: t('open'), amount: money(statement.before), strong: true },
       {
-        label: `${label(payout)} · ${t(payout.direction)}`,
+        // The slip's own number is in its header.
+        label: t(payout.direction),
         amount: sign(payout),
         strong: true,
       },
     ],
     balanceAfter: { label: t('balanceAfter'), amount: money(statement.after) },
+    breakdown: {
+      categories: sumByCategory(statement.expenses, context.categories).map(
+        ({ category, amount }) => ({
+          label: category
+            ? (translate(category.name, locale) ?? '')
+            : t('uncategorized'),
+          amount: money(amount),
+        }),
+      ),
+      receipts: {
+        label: t('receiptsTotal'),
+        amount: money(statement.paid - statement.refunds),
+      },
+      earlier: statement.earlier.map((p) => ({
+        label: [t(`already${p.direction}`), label(p), p.paidOn && day(p.paidOn)]
+          .filter(Boolean)
+          .join(' · '),
+        amount: sign(p),
+      })),
+      // Settled, the payout is the result; otherwise the gap is spelled out.
+      ...(settled
+        ? {
+            open: null,
+            payout: {
+              label: t(payout.direction),
+              amount: money(payout.amount),
+            },
+            remaining: null,
+          }
+        : {
+            open: { label: t('open'), amount: money(statement.before) },
+            payout: { label: t(payout.direction), amount: sign(payout) },
+            remaining: {
+              label: t('remaining'),
+              amount: money(statement.after),
+            },
+          }),
+    },
     declaration: t('declaration', {
       event: eventName,
     }),

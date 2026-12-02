@@ -1173,7 +1173,7 @@ describe('finances', () => {
           expect.objectContaining({ number: '#1', amount: '€47.80' }),
         ]);
         expect(payout.statement.totals.at(-1)).toEqual(
-          expect.objectContaining({ label: 'P1 · Payout', amount: '−€47.80' }),
+          expect.objectContaining({ label: 'Payout', amount: '−€47.80' }),
         );
         expect(payout.statement.declaration).toContain(
           'not claimed them anywhere else',

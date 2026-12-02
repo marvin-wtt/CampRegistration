@@ -71,7 +71,22 @@ export interface PayoutStatementContent {
   /** Ends with this payout, the line the slip highlights. */
   totals: PayoutStatementLine[];
   balanceAfter: PayoutStatementLine;
+  /** The slip's calculation; missing on statements frozen before it existed. */
+  breakdown?: PayoutStatementBreakdown | undefined;
   declaration: string;
+}
+
+/** From the receipts per category down to this payout's amount. */
+export interface PayoutStatementBreakdown {
+  /** Per top-level category; empty when no receipt has one. */
+  categories: PayoutStatementLine[];
+  /** Also the sum under the receipt list. */
+  receipts: PayoutStatementLine;
+  earlier: PayoutStatementLine[];
+  /** Set, with `remaining`, only when the payout doesn't settle the balance. */
+  open: PayoutStatementLine | null;
+  payout: PayoutStatementLine;
+  remaining: PayoutStatementLine | null;
 }
 
 /** Drawn in a 600 × 200 box; see `SIGNATURE_VIEWBOX`. */
