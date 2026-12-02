@@ -79,7 +79,8 @@ Request → Router → Controller → Service (business logic) → Prisma → Re
 
 - **Prisma** with MySQL/MariaDB; schema in `backend/prisma/schema.prisma`
 - Primary keys are **ULID strings** (26 chars), never integers
-- Multilingual fields stored as **JSON columns**
+- Multilingual fields stored as **JSON columns**, always a locale record (`Translatable`); untranslated text
+  sits under `default`. Per-group values (`organizer`, `price`, …) are `PerGroup`, which may be bare
 - After changing `schema.prisma`, run `prisma migrate dev`. Never edit a migration that has already been applied;
   hand-written backfill SQL added with `--create-only` _before_
   the first apply is fine, and is sometimes the only option — **data migrations (`migration.ts`) run only after

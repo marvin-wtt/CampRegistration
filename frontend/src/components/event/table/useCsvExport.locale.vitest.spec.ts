@@ -14,6 +14,7 @@ vi.mock('vue-i18n', () => ({
     te: () => false,
     d: (key: string) => key,
     locale: ref('de'),
+    fallbackLocale: ref('en'),
   }),
 }));
 
@@ -36,13 +37,13 @@ describe('useCsvExport with a German locale', () => {
   it('separates fields with a semicolon instead of a comma', async () => {
     const nameColumn: CTableColumnTemplate = {
       name: 'name',
-      label: 'Name',
+      label: { default: 'Name' },
       field: (row) => (row as Registration & { name: string }).name,
       fieldName: 'name',
     };
     const ageColumn: CTableColumnTemplate = {
       name: 'age',
-      label: 'Age',
+      label: { default: 'Age' },
       field: (row) => (row as Registration & { age: number }).age,
       fieldName: 'age',
     };
@@ -52,8 +53,8 @@ describe('useCsvExport with a German locale', () => {
     const { exportRegistrationsToCsv } = useCsvExport();
 
     exportRegistrationsToCsv({
-      event: { name: 'Sommercamp' } as EventDetails,
-      templateTitle: 'Alle',
+      event: { name: { default: 'Sommercamp' } } as unknown as EventDetails,
+      templateTitle: { default: 'Alle' },
       columns: [nameColumn, ageColumn],
       renderers: new Map(),
       rows,

@@ -15,7 +15,7 @@
           :label="t('fields.name.label')"
           :locales="props.locales"
           :rules="[
-            (val: string | Record<string, string> | undefined) =>
+            (val: string | undefined) =>
               !!val || t('fields.name.rules.required'),
           ]"
           hide-bottom-space

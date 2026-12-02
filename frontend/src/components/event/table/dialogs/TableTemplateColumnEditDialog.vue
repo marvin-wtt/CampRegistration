@@ -20,7 +20,7 @@
             :label="t('field.label.label')"
             :locales="event.locales"
             :rules="[
-              (val: string | Record<string, string> | undefined) =>
+              (val: string | undefined) =>
                 !!val || t('field.label.rules.required'),
             ]"
             hide-bottom-space

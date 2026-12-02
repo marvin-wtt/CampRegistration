@@ -1,7 +1,11 @@
 import { inject, injectable } from 'inversify';
 import httpStatus from 'http-status';
 import type { PermissionScope } from '@camp-registration/common/permissions';
-import { ADMIN_ACCESS_GRANT_MINUTES } from '@camp-registration/common/entities';
+import {
+  ADMIN_ACCESS_GRANT_MINUTES,
+  type Translatable,
+} from '@camp-registration/common/entities';
+import { untranslated } from '@camp-registration/common/utils';
 import type { AdminAccessGrant, Prisma } from '#generated/prisma/client';
 import { BaseService } from '#core/base/BaseService';
 import ApiError from '#core/router/ApiError';
@@ -156,7 +160,7 @@ export class AdminAccessService extends BaseService {
 
   private async getSubjectNames(
     grants: AdminAccessGrant[],
-  ): Promise<Map<string, Prisma.JsonValue>> {
+  ): Promise<Map<string, Translatable>> {
     const ids = (scope: PermissionScope) => ({
       where: {
         id: {
@@ -171,9 +175,13 @@ export class AdminAccessService extends BaseService {
       this.prisma.organization.findMany(ids('organization')),
     ]);
 
-    return new Map<string, Prisma.JsonValue>(
-      [...events, ...newsletters, ...organizations].map((s) => [s.id, s.name]),
-    );
+    // Only an event's name is translatable; the others are a single text.
+    return new Map<string, Translatable>([
+      ...events.map((s) => [s.id, s.name] as const),
+      ...[...newsletters, ...organizations].map(
+        (s) => [s.id, untranslated(s.name)] as const,
+      ),
+    ]);
   }
 
   private async assertSubjectExists(

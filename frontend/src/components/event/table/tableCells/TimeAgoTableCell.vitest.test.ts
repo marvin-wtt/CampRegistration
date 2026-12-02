@@ -12,6 +12,7 @@ vi.mock('vue-i18n', () => ({
     t: (key: string) => key,
     d: (val: string) => `${val}`,
     locale: { value: 'en' },
+    fallbackLocale: { value: 'en' },
   }),
 }));
 
@@ -54,7 +55,7 @@ const createEvent = (
   organizationId: crypto.randomUUID(),
   organizationName: 'Test Organization',
   organizationVerificationStatus: 'VERIFIED',
-  name: 'Test Event',
+  name: { default: 'Test Event' },
   confirmationMode: 'AUTOMATIC' as const,
   listed: true,
   registrationOpensAt: null,
@@ -71,7 +72,7 @@ const createEvent = (
   maxAge: 30,
   price: 5000,
   currency: 'EUR',
-  location: 'Test Location',
+  location: { default: 'Test Location' },
   freePlaces: 10,
   freePlacesTotal: 10,
   registrationStatus: 'closed' as const,

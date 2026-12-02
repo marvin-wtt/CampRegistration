@@ -63,16 +63,17 @@ describe('TranslatedInput', () => {
     expect(inputs.length).toBe(1);
 
     await inputs[0]!.setValue('Test Value 1');
-    expect(wrapper.props().modelValue).toBe('Test Value 1');
+    expect(wrapper.props().modelValue).toEqual({ default: 'Test Value 1' });
   });
 
-  it('should set a single number', async () => {
+  it('should set a single number for every group', async () => {
     const wrapper = mount(TranslatedInput, {
       props: {
         modelValue: undefined,
         modelModifiers: {
           number: true,
         },
+        perGroup: true,
         'onUpdate:modelValue': (e) => wrapper.setProps({ modelValue: e }),
       },
     });
@@ -141,7 +142,39 @@ describe('TranslatedInput', () => {
 
     await wrapper.find('button[aria-label="action.disable"]').trigger('click');
 
-    expect(wrapper.props().modelValue).toBe('Test Value de');
+    expect(wrapper.props().modelValue).toEqual({ default: 'Test Value de' });
+  });
+
+  it('should edit untranslated text in the single input', () => {
+    const wrapper = mount(TranslatedInput, {
+      props: { modelValue: { default: 'Camp' }, locales: ['de', 'fr'] },
+    });
+
+    const inputs = wrapper.findAll('input');
+    expect(inputs.length).toBe(1);
+    expect(inputs[0]!.element.value).toBe('Camp');
+  });
+
+  it('should keep the untranslated text as the catch-all next to translations', async () => {
+    const wrapper = mount(TranslatedInput, {
+      props: {
+        modelValue: { default: 'Camp' },
+        locales: ['de', 'fr'],
+        'onUpdate:modelValue': (e) => wrapper.setProps({ modelValue: e }),
+      },
+    });
+
+    await wrapper.find('button[aria-label="action.enable"]').trigger('click');
+    const inputs = wrapper.findAll('input');
+    // The untranslated text first, then one field per locale.
+    expect(inputs.length).toBe(3);
+    expect(inputs[0]!.element.value).toBe('Camp');
+
+    await inputs[2]!.setValue('Camp FR');
+    expect(wrapper.props().modelValue).toMatchObject({
+      default: 'Camp',
+      fr: 'Camp FR',
+    });
   });
 
   // Mirrors how the event edit/create forms use this component for
@@ -175,7 +208,7 @@ describe('TranslatedInput', () => {
         },
         type: 'number' as const,
         countries: ['de', 'fr'],
-        noTranslation: true,
+        perGroup: true,
         'onUpdate:modelValue': (e) => wrapper.setProps({ modelValue: e }),
       },
     });

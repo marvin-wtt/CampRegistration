@@ -404,7 +404,7 @@ const exceptionScopeOptions = computed(() => [
   ...content.value.purposes.map((purpose) => ({
     value: purpose.key,
     label: isCustomKey(purpose.key)
-      ? to(purpose.label ?? '')
+      ? to(purpose.label)
       : gt(`privacy.purpose.${purpose.key}`),
   })),
   // From what is taken, not from the list length: deleting an entry used to let

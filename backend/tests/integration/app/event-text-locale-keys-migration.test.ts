@@ -61,7 +61,7 @@ describe('data migration: event_text_locale_keys', () => {
   it('leaves plain values and missing locations alone, and is idempotent', async () => {
     const event = await EventFactory.create({
       countries: ['de'],
-      name: 'Lager',
+      name: { default: 'Lager' },
       location: Prisma.DbNull,
     });
 

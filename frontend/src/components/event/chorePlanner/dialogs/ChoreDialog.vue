@@ -15,8 +15,7 @@
           :label="t('field.name.label')"
           :placeholder="t('field.name.placeholder')"
           :rules="[
-            (val: string | Record<string, string> | undefined) =>
-              !!val || t('field.name.rule.required'),
+            (val: string | undefined) => !!val || t('field.name.rule.required'),
           ]"
           :locales="locales"
           hide-bottom-space
@@ -131,7 +130,7 @@
               :label="t('field.slotName.label')"
               :placeholder="t('field.slotName.placeholder')"
               :rules="[
-                (val: string | Record<string, string> | undefined) =>
+                (val: string | undefined) =>
                   !!val || t('field.slotName.rule.required'),
               ]"
               :locales="locales"
@@ -249,7 +248,7 @@ const hasMultipleGroups = computed<boolean>(
 );
 
 const data = reactive<Required<Omit<ChoreCreateData, 'slots'>>>({
-  name: props.chore?.name ?? '',
+  name: props.chore?.name ?? {},
   defaultCount: props.chore?.defaultCount ?? null,
   supervisorCount: props.chore?.supervisorCount ?? 0,
   eligibility: props.chore?.eligibility ?? 'PARTICIPANTS',
@@ -319,7 +318,7 @@ function newSlot(from: Omit<EditableSlot, 'id' | 'key' | 'name'>) {
   return {
     id: undefined,
     key: nextKey++,
-    name: '',
+    name: {},
     headcount: from.headcount,
     supervisorCount: from.supervisorCount,
     effort: from.effort,

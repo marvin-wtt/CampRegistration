@@ -1,3 +1,4 @@
+import type { Translatable } from './Translatable.js';
 import type { Identifiable } from './Identifiable.js';
 import type { EventPhase } from './Event.js';
 import type { Registration } from './Registration.js';
@@ -29,7 +30,7 @@ export const TABLE_COMPUTED_FIELDS = [
 ] as const;
 
 export interface TableTemplate extends Identifiable {
-  title: string | Record<string, string>;
+  title: Translatable;
   columns: TableColumnTemplate[];
   order: number;
   filter?: string | null | undefined;
@@ -56,7 +57,7 @@ export type TableTemplateUpdateData = Partial<TableTemplateCreateData>;
 
 export interface TableColumnTemplate {
   name: string;
-  label: string | Record<string, string>;
+  label: Translatable;
   source?: 'form' | 'custom' | 'computed' | 'meta' | undefined;
   field: string;
   required?: boolean | undefined;

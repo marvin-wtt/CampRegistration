@@ -111,26 +111,26 @@ export function usePrivacyLabels(notice?: NoticeLawGetter) {
 
   function categoryLabel(entry: PrivacyDataCategoryEntry): string {
     return isCustomKey(entry.key)
-      ? to(entry.label ?? '')
+      ? to(entry.label)
       : t(`privacy.dataCategory.${entry.key}`);
   }
 
   function purposeLabel(entry: PrivacyPurposeEntry): string {
     return isCustomKey(entry.key)
-      ? to(entry.label ?? '')
+      ? to(entry.label)
       : t(`privacy.purpose.${entry.key}`);
   }
 
   /** A catalogue purpose is already translated; one the author added is not. */
   function exceptionLabel(exception: PrivacyRetentionException): string {
     return isCustomKey(exception.scope)
-      ? to(exception.label ?? '')
+      ? to(exception.label)
       : t(`privacy.purpose.${exception.scope}`);
   }
 
   function recipientLabel(entry: PrivacyRecipientEntry): string {
     return isCustomKey(entry.key)
-      ? to(entry.label ?? '')
+      ? to(entry.label)
       : t(`privacy.recipient.${entry.key}`);
   }
 

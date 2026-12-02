@@ -7,6 +7,7 @@ import {
   fromMinorUnits,
   translate,
 } from '@camp-registration/common/utils';
+import type { Translatable } from '@camp-registration/common/entities';
 import type { FeeExportPayment } from '#app/payment/payment.service';
 import type {
   Expense,
@@ -50,7 +51,7 @@ export function buildFinanceSheets(
   const t = i18n.getFixedT(locale, 'finance', 'export');
   const money = (minor: number) => fromMinorUnits(minor, data.currency);
   const name = (value: unknown) =>
-    translate(value as string | Record<string, string>, locale) ?? '';
+    translate(value as Translatable | null, locale) ?? '';
 
   const categories = new Map(data.categories.map((c) => [c.id, c]));
   const categoryName = (id: string | null) => {

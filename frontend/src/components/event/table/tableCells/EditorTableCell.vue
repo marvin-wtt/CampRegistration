@@ -156,9 +156,10 @@
 import type { TableCellProps } from '@/components/event/table/tableCells/TableCellProps';
 import { computed, ref, watch, watchEffect } from 'vue';
 import { useRegistrationsStore } from '@/stores/registration-store';
+import { useObjectTranslation } from '@/composables/objectTranslation';
+import type { Translatable } from '@camp-registration/common/entities';
 import { updateObjectAtPath } from '@/utils/updateObjectAtPath';
 import { useI18n } from 'vue-i18n';
-import { useObjectTranslation } from '@/composables/objectTranslation';
 import { usePermissions } from '@/composables/permissions';
 import { useQuasar } from 'quasar';
 import { formatPersonName } from '@/utils/formatters';
@@ -174,7 +175,6 @@ const {
 
 const quasar = useQuasar();
 const { t } = useI18n();
-const { to } = useObjectTranslation();
 const { can } = usePermissions();
 const registrationsStore = useRegistrationsStore();
 
@@ -182,7 +182,12 @@ const editMode = ref<boolean>(false);
 const loading = ref<boolean>(false);
 const modelValue = ref<string>(getDefaultValue());
 
-const label = computed<string>(() => to(cellProps.col.label));
+const { to } = useObjectTranslation();
+
+// The template's label: q-table passes the column through untranslated.
+const label = computed<string>(() =>
+  to(cellProps.col.label as unknown as Translatable),
+);
 
 const fieldName = computed<string | undefined>(() => {
   const fieldName = getStringValue(cellProps.col, 'fieldName');

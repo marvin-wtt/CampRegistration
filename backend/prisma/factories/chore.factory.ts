@@ -7,7 +7,7 @@ export const ChoreFactory = {
     data: Partial<Prisma.ChoreCreateInput> = {},
   ): Prisma.ChoreCreateInput => {
     return {
-      name: faker.lorem.words(2),
+      name: { default: faker.lorem.words(2) },
       event: {},
       ...data,
     };

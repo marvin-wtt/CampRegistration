@@ -55,7 +55,7 @@ vi.mock('@/stores/realtime-store', () => ({
 function room(id: string, beds: [string, string | null][]): Room {
   return {
     id,
-    name: id,
+    name: { default: id },
     sortOrder: 0,
     beds: beds.map(([bedId, registrationId]) => ({
       id: bedId,
@@ -155,10 +155,10 @@ describe('room store', () => {
       ]),
     );
 
-    await store.updateData('a', { name: 'A', capacity: 2 });
+    await store.updateData('a', { name: { default: 'A' }, capacity: 2 });
 
     expect(mocks.api.updateRoom).toHaveBeenCalledWith('event-1', 'a', {
-      name: 'A',
+      name: { default: 'A' },
       capacity: 2,
     });
     expect(store.data![0]!.beds.map((b) => b.id)).toEqual(['bed-1', 'bed-2']);
@@ -182,7 +182,7 @@ describe('room store', () => {
     const store = await loadedStore([room('a', [])]);
 
     mocks.api.createRoom.mockResolvedValueOnce(room('b', []));
-    await store.createData({ name: 'b', capacity: 0 });
+    await store.createData({ name: { default: 'b' }, capacity: 0 });
     expect(store.data?.map((r) => r.id)).toEqual(['a', 'b']);
 
     mocks.api.bulkUpdateRooms.mockResolvedValueOnce([

@@ -6,7 +6,7 @@ import { buildProgramPublicPageMeta } from '#app/programPublic/program-public.me
 const event = (data: Partial<Event> = {}): Event =>
   ({
     id: '01JB000000000000000000000X',
-    name: 'Sommerlager',
+    name: { default: 'Sommerlager' },
     ...data,
   }) as Event;
 

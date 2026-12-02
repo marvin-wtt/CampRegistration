@@ -1,4 +1,5 @@
 import { useI18n } from 'vue-i18n';
+import type { Translatable } from '@camp-registration/common/entities';
 import { translate } from '@camp-registration/common/utils';
 
 export function useObjectTranslation() {
@@ -6,28 +7,17 @@ export function useObjectTranslation() {
     useScope: 'global',
   });
 
-  function to(
-    value: string | Record<string, string> | undefined | null,
-  ): string {
-    if (value == null || typeof value === 'string') {
-      return value ?? '';
-    }
-
+  function to(value: Translatable | undefined | null): string {
     const fallback =
       typeof fallbackLocale.value === 'string' ? fallbackLocale.value : 'en';
 
     return translate(value, locale.value, fallback) ?? '';
   }
 
-  function toAll(
-    value: string | Record<string, string> | undefined | null,
-  ): string {
+  /** Every distinct text, for where no single locale applies. */
+  function toAll(value: Translatable | undefined | null): string {
     if (value == null) {
       return '';
-    }
-
-    if (typeof value === 'string') {
-      return value;
     }
 
     return [...new Set(Object.values(value).filter(Boolean))].join(' / ');

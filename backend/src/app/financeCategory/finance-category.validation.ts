@@ -1,15 +1,13 @@
 import { z, type ZodType } from 'zod';
-import { translatedValue } from '#core/validation/helper';
+import { translatable } from '#core/validation/helper';
 import type {
   FinanceCategoryCreateData,
   FinanceCategoryOrderData,
   FinanceCategoryUpdateData,
 } from '@camp-registration/common/entities';
 
-const NAME = translatedValue(z.string().trim().min(1).max(100));
-const CAPTION = translatedValue(z.string().trim().max(500))
-  .nullable()
-  .optional();
+const NAME = translatable(z.string().trim().min(1).max(100));
+const CAPTION = translatable(z.string().trim().max(500)).nullable().optional();
 const POSITION = z.number().int().min(0).max(10_000);
 
 const eventParams = z.object({ eventId: z.ulid() });

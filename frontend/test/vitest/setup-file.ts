@@ -11,5 +11,6 @@ vi.mock('vue-i18n', () => ({
     te: () => false,
     d: (key: string) => key,
     locale: ref('en'),
+    fallbackLocale: ref('en'),
   }),
 })); // This file will be run before each test file

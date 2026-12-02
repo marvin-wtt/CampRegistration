@@ -1,9 +1,5 @@
 import { z, type ZodType } from 'zod';
-import {
-  translatedValue,
-  DateSchema,
-  TimeSchema,
-} from '#core/validation/helper';
+import { translatable, DateSchema, TimeSchema } from '#core/validation/helper';
 import type {
   ProgramItemCreateData,
   ProgramItemUpdateData,
@@ -30,9 +26,9 @@ const store = z.object({
     eventId: z.ulid(),
   }),
   body: z.object({
-    title: translatedValue(z.string()),
-    details: translatedValue(z.string()).optional().nullable(),
-    location: translatedValue(z.string()).optional().nullable(),
+    title: translatable(z.string()),
+    details: translatable(z.string()).optional().nullable(),
+    location: translatable(z.string()).optional().nullable(),
     date: DateSchema.optional().nullable(),
     time: TimeSchema.optional().nullable(),
     duration: z.number().min(1).optional().nullable(),
@@ -48,9 +44,9 @@ const update = z.object({
   }),
   body: z
     .object({
-      title: translatedValue(z.string()),
-      details: translatedValue(z.string()).nullable(),
-      location: translatedValue(z.string()).nullable(),
+      title: translatable(z.string()),
+      details: translatable(z.string()).nullable(),
+      location: translatable(z.string()).nullable(),
       date: DateSchema.nullable(),
       time: TimeSchema.nullable(),
       duration: z.number().min(1).nullable(),

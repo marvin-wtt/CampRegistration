@@ -213,20 +213,20 @@ describe('/api/v1/events/:eventId/messages', () => {
 
       await assertMessages(body.data.id, [
         {
-          subject: `Hi, ${registrationA.data.first_name}, welcome to ${event.name as string}`,
+          subject: `Hi, ${registrationA.data.first_name}, welcome to ${event.name.default}`,
           body:
             `Hello ${esc(registrationA.data.first_name)}, the min age is ${esc(event.minAge)}. ` +
-            `${esc(event.maxAge)} ${esc(event.maxParticipants as number)} ${esc(event.location as string)} ${esc(event.organizer as string)} ${esc(price)} ` +
+            `${esc(event.maxAge)} ${esc(event.maxParticipants as number)} ${esc(event.location?.default)} ${esc(event.organizer as string)} ${esc(price)} ` +
             `[${esc(formatMoney(12345, 'EUR', registrationA.locale))}]`,
           priority: 'high',
           replyTo: event.contactEmail as string,
           emails: registrationA.emails!,
         },
         {
-          subject: `Hi, ${registrationB.data.first_name}, welcome to ${event.name as string}`,
+          subject: `Hi, ${registrationB.data.first_name}, welcome to ${event.name.default}`,
           body:
             `Hello ${esc(registrationB.data.first_name)}, the min age is ${esc(event.minAge)}. ` +
-            `${esc(event.maxAge)} ${esc(event.maxParticipants as number)} ${esc(event.location as string)} ${esc(event.organizer as string)} ${esc(price)} []`,
+            `${esc(event.maxAge)} ${esc(event.maxParticipants as number)} ${esc(event.location?.default)} ${esc(event.organizer as string)} ${esc(price)} []`,
           priority: 'high',
           replyTo: event.contactEmail as string,
           emails: registrationB.emails!,
@@ -369,7 +369,7 @@ describe('/api/v1/events/:eventId/messages', () => {
 
     it('should send the subject as plain text without HTML entities', async () => {
       const { event, accessToken } = await crateEventWithManager({
-        name: "Camp d'enfants & <co>",
+        name: { default: "Camp d'enfants & <co>" },
       });
       const registration = await RegistrationFactory.create({
         event: { connect: { id: event.id } },
@@ -396,7 +396,7 @@ describe('/api/v1/events/:eventId/messages', () => {
 
     it('should flatten a subject saved as rich-text HTML', async () => {
       const { event, accessToken } = await crateEventWithManager({
-        name: "Camp d'enfants",
+        name: { default: "Camp d'enfants" },
       });
       const registration = await RegistrationFactory.create({
         event: { connect: { id: event.id } },
@@ -633,7 +633,7 @@ describe('/api/v1/events/:eventId/messages', () => {
   describe('POST /api/v1/events/:eventId/messages/preview', () => {
     it('should render the placeholders for the registration without sending', async () => {
       const { event, accessToken } = await crateEventWithManager({
-        name: "Camp d'enfants",
+        name: { default: "Camp d'enfants" },
       });
       const registration = await RegistrationFactory.create({
         event: { connect: { id: event.id } },

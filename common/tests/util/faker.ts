@@ -2,7 +2,7 @@ import { Data } from '../../src/form/variables/variables.js';
 
 export const fakeEventData = (data: Partial<Data> = {}): Data => {
   return {
-    name: '',
+    name: {},
     organizer: '',
     contactEmail: '',
     countries: ['de'],
@@ -12,7 +12,7 @@ export const fakeEventData = (data: Partial<Data> = {}): Data => {
     minAge: 0,
     maxAge: 0,
     price: 0,
-    location: '',
+    location: {},
     freePlaces: null,
     logo: null,
     ...data,

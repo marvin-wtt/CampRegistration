@@ -1,5 +1,5 @@
 import { z, type ZodType } from 'zod';
-import { translatedValue } from '#core/validation/helper';
+import { translatable } from '#core/validation/helper';
 import {
   DATA_PROTECTION_FRAMEWORKS,
   LEGAL_BASIS_KEYS,
@@ -17,7 +17,7 @@ import {
   type PrivacyNoticeUpdateData,
 } from '@camp-registration/common/privacy';
 
-const TranslatableSchema = translatedValue(z.string());
+const TranslatableSchema = translatable(z.string());
 
 /**
  * A catalogue key or a `custom:<id>` reference. The id is bounded and kept to

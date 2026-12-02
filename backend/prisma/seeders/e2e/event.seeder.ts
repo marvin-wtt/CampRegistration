@@ -11,7 +11,7 @@ export async function seedE2eEvents(): Promise<void> {
   await EventFactory.create({
     price: E2E_EVENT_PRICE,
     id: '01JHP0CXJFR4MQS8SF1HQJCY38',
-    name: 'Simple Event',
+    name: { default: 'Simple Event' },
     maxParticipants: 10,
     listed: true,
     organization: { connect: { id: E2E_ORGANIZATION_ID } },
@@ -37,7 +37,7 @@ export async function seedE2eEvents(): Promise<void> {
   await EventFactory.create({
     price: E2E_EVENT_PRICE,
     id: '01JKEMXG5C62NBMA6V0QQDJ7JD',
-    name: 'Files Event',
+    name: { default: 'Files Event' },
     maxParticipants: 10,
     listed: true,
     organization: { connect: { id: E2E_ORGANIZATION_ID } },
@@ -66,11 +66,11 @@ export async function seedE2eEvents(): Promise<void> {
   await EventFactory.create({
     price: E2E_EVENT_PRICE,
     id: '01JHP0CXJFR4MQS8SF1HQJCA10',
-    name: 'Upcoming Event',
+    name: { default: 'Upcoming Event' },
     // Shown on the status page, which has a visual baseline.
     startAt: '2027-07-01T09:00:00.000Z',
     endAt: '2027-07-14T17:00:00.000Z',
-    location: 'Lakeside Camp',
+    location: { default: 'Lakeside Camp' },
     listed: true,
     organization: { connect: { id: E2E_ORGANIZATION_ID } },
     contactEmail: 'upcoming-event@example.com',
@@ -83,11 +83,11 @@ export async function seedE2eEvents(): Promise<void> {
   await EventFactory.create({
     price: E2E_EVENT_PRICE,
     id: '01JHP0CXJFR4MQS8SF1HQJCA20',
-    name: 'Closed Event',
+    name: { default: 'Closed Event' },
     // Shown on the status page, which has a visual baseline.
     startAt: '2027-07-01T09:00:00.000Z',
     endAt: '2027-07-14T17:00:00.000Z',
-    location: 'Lakeside Camp',
+    location: { default: 'Lakeside Camp' },
     listed: true,
     organization: { connect: { id: E2E_ORGANIZATION_ID } },
     contactEmail: 'closed-event@example.com',
@@ -102,10 +102,10 @@ export async function seedE2eEvents(): Promise<void> {
   await EventFactory.create({
     price: E2E_EVENT_PRICE,
     id: E2E_PRIVACY_BLOCKED_EVENT_ID,
-    name: 'Privacy Blocked Event',
+    name: { default: 'Privacy Blocked Event' },
     startAt: '2027-07-01T09:00:00.000Z',
     endAt: '2027-07-14T17:00:00.000Z',
-    location: 'Lakeside Camp',
+    location: { default: 'Lakeside Camp' },
     listed: false,
     organization: { connect: { id: E2E_ORGANIZATION_ID } },
     contactEmail: 'privacy-event@example.com',
@@ -125,7 +125,7 @@ export async function seedE2eEvents(): Promise<void> {
   await EventFactory.create({
     price: E2E_EVENT_PRICE,
     id: E2E_CONSENT_FILE_EVENT_ID,
-    name: 'Consent File Event',
+    name: { default: 'Consent File Event' },
     maxParticipants: 10,
     listed: false,
     organization: { connect: { id: E2E_ORGANIZATION_ID } },
@@ -150,14 +150,14 @@ export async function seedE2eEvents(): Promise<void> {
   await EventFactory.create({
     price: E2E_EVENT_PRICE,
     id: E2E_GROUP_EVENT_ID,
-    name: 'Group Event',
+    name: { default: 'Group Event' },
     listed: false,
     organization: { connect: { id: E2E_ORGANIZATION_ID } },
     contactEmail: 'group-event@example.com',
     // Shown on the group choice, which has a visual baseline.
     startAt: '2027-07-01T09:00:00.000Z',
     endAt: '2027-07-14T17:00:00.000Z',
-    location: 'Lakeside Camp',
+    location: { default: 'Lakeside Camp' },
     countries: ['de', 'fr'],
     maxParticipants: { de: 10, fr: 10 },
     registrationClosesAt: null,
@@ -181,11 +181,11 @@ export async function seedE2eEvents(): Promise<void> {
   await EventFactory.create({
     price: E2E_EVENT_PRICE,
     id: E2E_GROUP_CLOSED_EVENT_ID,
-    name: 'Closed Group Event',
+    name: { default: 'Closed Group Event' },
     // Shown on the status page, which has a visual baseline.
     startAt: '2027-07-01T09:00:00.000Z',
     endAt: '2027-07-14T17:00:00.000Z',
-    location: 'Lakeside Camp',
+    location: { default: 'Lakeside Camp' },
     listed: false,
     organization: { connect: { id: E2E_ORGANIZATION_ID } },
     countries: ['de', 'at', 'fr'],
@@ -203,11 +203,11 @@ export async function seedE2eEvents(): Promise<void> {
   await EventFactory.create({
     price: E2E_EVENT_PRICE,
     id: E2E_GROUP_UPCOMING_EVENT_ID,
-    name: 'Upcoming Group Event',
+    name: { default: 'Upcoming Group Event' },
     // Shown on the status page, which has a visual baseline.
     startAt: '2027-07-01T09:00:00.000Z',
     endAt: '2027-07-14T17:00:00.000Z',
-    location: 'Lakeside Camp',
+    location: { default: 'Lakeside Camp' },
     listed: false,
     organization: { connect: { id: E2E_ORGANIZATION_ID } },
     countries: ['de', 'fr'],
@@ -226,7 +226,7 @@ export async function seedE2eEvents(): Promise<void> {
   await EventFactory.create({
     price: E2E_EVENT_PRICE,
     id: E2E_WAITLIST_EVENT_ID,
-    name: 'Waitlist Event',
+    name: { default: 'Waitlist Event' },
     listed: false,
     organization: { connect: { id: E2E_ORGANIZATION_ID } },
     contactEmail: 'waitlist-event@example.com',

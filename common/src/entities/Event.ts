@@ -1,7 +1,8 @@
 import type { FormJson } from './FormJson.js';
 import { Identifiable } from './Identifiable.js';
 import { ITheme } from 'survey-core';
-import type { PerGroup, Translatable } from './Translatable.js';
+import type { PerGroup } from './PerGroup.js';
+import type { Translatable } from './Translatable.js';
 import type { OrganizationVerificationStatus } from './Organization.js';
 
 export const EVENT_PRESET_NAMES = ['camp', 'seminar', 'general'] as const;

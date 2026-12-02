@@ -1,4 +1,4 @@
-import type { Prisma } from '#generated/prisma/client.js';
+import type { Translatable } from '@camp-registration/common/entities';
 import type { EventRetentionDeadlineKind } from '@camp-registration/common/privacy';
 import { MailBase } from '#core/mail/mail.base';
 import { translate } from '@camp-registration/common/utils';
@@ -7,7 +7,7 @@ import { resolveActionCardText } from '#core/mail/actionCardText';
 import type { ActionCardProps, LocalContext } from '#views/emails/types';
 
 export interface EventRetentionDeadlinePayload {
-  event: { id: string; name: Prisma.JsonValue };
+  event: { id: string; name: Translatable };
   /** A manager who can delete registrations, and so act on it. */
   recipient: { name: string | null; email: string; locale: string | null };
   kind: EventRetentionDeadlineKind;
@@ -78,7 +78,7 @@ export class EventRetentionDeadlineMessage extends MailBase<EventRetentionDeadli
 
     return {
       event: {
-        name: translate(event.name as string | Record<string, string>, locale),
+        name: translate(event.name, locale),
       },
       // Nested into the texts: `$t(retention:kind.{{kindKey}})`.
       kindKey: kind,

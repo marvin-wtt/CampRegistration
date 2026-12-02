@@ -8,8 +8,9 @@ describe('localeText', () => {
     expect(localeText({ en: 'Hi', de: 'Hallo' }, 'de')).toBe('Hallo');
   });
 
-  it('reads a plain string for every locale', () => {
-    expect(localeText('Hi', 'de')).toBe('Hi');
+  it('reads the untranslated text for a locale without its own', () => {
+    expect(localeText({ default: 'Hi' }, 'de')).toBe('Hi');
+    expect(localeText({ default: 'Hi', de: 'Hallo' }, 'de')).toBe('Hallo');
   });
 
   it('reads nothing as empty', () => {
@@ -20,26 +21,39 @@ describe('localeText', () => {
 });
 
 describe('withLocaleText', () => {
+  const locales = ['en', 'de'];
+
   it('sets one locale and keeps the others', () => {
-    expect(withLocaleText({ en: 'Hi' }, 'de', 'Hallo')).toEqual({
+    expect(withLocaleText({ en: 'Hi' }, 'de', 'Hallo', locales)).toEqual({
       en: 'Hi',
       de: 'Hallo',
     });
   });
 
   it('removes a locale set to empty', () => {
-    expect(withLocaleText({ en: 'Hi', de: 'Hallo' }, 'de', '')).toEqual({
+    expect(
+      withLocaleText({ en: 'Hi', de: 'Hallo' }, 'de', '', locales),
+    ).toEqual({
       en: 'Hi',
     });
   });
 
   it('is null once no locale has text', () => {
-    expect(withLocaleText({ en: 'Hi' }, 'en', '')).toBeNull();
-    expect(withLocaleText(null, 'en', '')).toBeNull();
+    expect(withLocaleText({ en: 'Hi' }, 'en', '', locales)).toBeNull();
+    expect(withLocaleText(null, 'en', '', locales)).toBeNull();
   });
 
-  it('turns a plain string into per-locale text', () => {
-    expect(withLocaleText('Hi', 'de', 'Hallo')).toEqual({ de: 'Hallo' });
+  it('spreads untranslated text over the locales before editing one', () => {
+    expect(withLocaleText({ default: 'Hi' }, 'de', 'Hallo', locales)).toEqual({
+      en: 'Hi',
+      de: 'Hallo',
+    });
+  });
+
+  it('clears one locale of untranslated text', () => {
+    expect(withLocaleText({ default: 'Hi' }, 'de', '', locales)).toEqual({
+      en: 'Hi',
+    });
   });
 });
 
@@ -53,6 +67,7 @@ describe('useLocaleTextModel', () => {
         set: (value) => (field.value = value),
       },
       locale,
+      () => ['en', 'de'],
     );
 
     model.value = 'Hallo';

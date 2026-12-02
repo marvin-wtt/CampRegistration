@@ -1,5 +1,5 @@
 import z, { type ZodType } from 'zod';
-import { translatedValue } from '#core/validation/helper';
+import { translatable } from '#core/validation/helper';
 import type {
   RoomCreateData,
   RoomUpdateData,
@@ -27,7 +27,7 @@ const store = z.object({
     eventId: z.ulid(),
   }),
   body: z.object({
-    name: translatedValue(z.string()),
+    name: translatable(z.string()),
     capacity: z.number().int().positive().max(MAX_BEDS).default(1),
   }) satisfies ZodType<RoomCreateData>,
 });
@@ -39,7 +39,7 @@ const update = z.object({
   }),
   body: z
     .object({
-      name: translatedValue(z.string()),
+      name: translatable(z.string()),
       sortOrder: z.number(),
       capacity: z.number().int().positive().max(MAX_BEDS),
     })
@@ -55,7 +55,7 @@ const bulkUpdate = z.object({
       .array(
         z.object({
           id: z.ulid(),
-          name: translatedValue(z.string()).optional(),
+          name: translatable(z.string()).optional(),
           sortOrder: z.number().int().optional(),
         }),
       )

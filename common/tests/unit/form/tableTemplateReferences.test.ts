@@ -80,7 +80,7 @@ function column(
   field: string,
   extra: Partial<TableColumnTemplate> = {},
 ): TableColumnTemplate {
-  return { name: 'col', label: 'Col', field, ...extra };
+  return { name: 'col', label: { default: 'Col' }, field, ...extra };
 }
 
 function iconMapping(field: string, values: (string | number)[]) {

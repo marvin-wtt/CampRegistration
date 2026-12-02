@@ -229,7 +229,7 @@
                 val.length <= 255 || t('validation.organizer.length'),
             ]"
             hide-bottom-space
-            no-translation
+            per-group
             outlined
             rounded
           >
@@ -249,7 +249,7 @@
             ]"
             type="email"
             hide-bottom-space
-            no-translation
+            per-group
             outlined
             rounded
           >
@@ -349,7 +349,7 @@
                 val >= 0 || t('validation.maxParticipants.positive'),
             ]"
             hide-bottom-space
-            no-translation
+            per-group
             outlined
             rounded
             type="number"
@@ -461,7 +461,7 @@
             ]"
             hide-bottom-space
             input-class="text-right"
-            no-translation
+            per-group
             outlined
             rounded
             :suffix="currencySymbol(data.currency ?? 'EUR', locale)"

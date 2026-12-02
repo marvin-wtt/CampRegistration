@@ -7,7 +7,7 @@ export const ProgramItemFactory = {
     data: Partial<Prisma.ProgramItemCreateInput> = {},
   ): Prisma.ProgramItemCreateInput => {
     return {
-      title: faker.lorem.words(3),
+      title: { default: faker.lorem.words(3) },
       date: faker.date.future().toISOString().split('T')[0],
       time: '10:00',
       duration: faker.number.int({ min: 30, max: 120 }),

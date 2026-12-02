@@ -38,7 +38,7 @@ const context = {
   currency: 'EUR',
   timezone: 'Europe/Berlin',
   payoutNumberPrefix: 'P',
-  eventName: 'Sommerlager',
+  eventName: { default: 'Sommerlager' },
   organizer: 'Verein',
 };
 
