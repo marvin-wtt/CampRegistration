@@ -272,7 +272,7 @@
               :aria-checked="form.paid"
               class="paid-toggle"
               data-test="expense-paid"
-              @click="form.paid = !form.paid"
+              @click="togglePaid"
             />
           </div>
 
@@ -496,15 +496,23 @@ function formOf(source: Expense): CaptureForm {
 
 const form = reactive<CaptureForm>(expense ? formOf(expense) : emptyForm());
 
+// A new receipt's paid state follows its date until tapped: without a date,
+// the receipt and usually the payment are still to come.
+const paidTouched = ref(false);
 watch(
   () => form.date,
   (date) => {
-    if (!expense && !date) {
-      form.paid = false;
+    if (!expense && !paidTouched.value) {
+      form.paid = date !== null;
     }
   },
   { flush: 'sync' },
 );
+
+function togglePaid() {
+  form.paid = !form.paid;
+  paidTouched.value = true;
+}
 
 // Who will pay an invoice still due; who did once it is paid.
 const payerLabel = computed(() => {
@@ -598,6 +606,8 @@ function restoreDraft() {
     }
     const draft = JSON.parse(raw) as StoredDraft;
     Object.assign(form, draft.form);
+    // A paid state that differs from the date's was chosen: kept.
+    paidTouched.value = draft.form.paid !== (draft.form.date !== null);
     resetFiles(
       draft.files.map((f) => ({
         ...f,
@@ -617,6 +627,7 @@ function discardDraft() {
   clearDraft();
   restored.value = false;
   Object.assign(form, emptyForm());
+  paidTouched.value = false;
   resetFiles();
 }
 
@@ -698,7 +709,8 @@ async function save() {
 function startNext() {
   const { payer, date } = form;
   saved.value = null;
-  Object.assign(form, emptyForm(), { payer, date });
+  Object.assign(form, emptyForm(), { payer, date, paid: date !== null });
+  paidTouched.value = false;
   resetFiles();
   showOriginal.value = false;
 }
