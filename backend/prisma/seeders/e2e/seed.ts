@@ -8,32 +8,25 @@ import { seedE2eRegistrations } from './registration.seeder.js';
 let tableNames: string[] | undefined;
 
 /**
- * Empties every table. DELETE rather than TRUNCATE: TRUNCATE is DDL, so each
- * table pays for an implicit commit, and this runs before every e2e test.
- * The table list is read once per process.
+ * Empties every table in one TRUNCATE: naming all of them at once satisfies
+ * the foreign keys. The table list is read once per process.
  */
 async function clearAll(): Promise<void> {
   tableNames ??= (
-    await prisma.$queryRaw<Array<{ TABLE_NAME: string }>>`
-      SELECT TABLE_NAME FROM information_schema.tables
-      WHERE table_schema = DATABASE() AND TABLE_NAME <> '_prisma_migrations'`
-  ).map((row) => row.TABLE_NAME);
+    await prisma.$queryRaw<Array<{ table_name: string }>>`
+      SELECT table_name FROM information_schema.tables
+      WHERE table_schema = 'public'
+        AND table_type = 'BASE TABLE'
+        AND table_name <> '_prisma_migrations'`
+  ).map((row) => row.table_name);
 
-  const tables = tableNames;
+  if (tableNames.length === 0) return;
 
-  // Interactive, so `SET FOREIGN_KEY_CHECKS` (session-scoped) and the
-  // deletes share one connection. The default 5s timeout is too short on a
-  // loaded CI runner.
-  await prisma.$transaction(
-    async (tx) => {
-      await tx.$executeRaw`SET FOREIGN_KEY_CHECKS = 0`;
-      for (const table of tables) {
-        await tx.$executeRawUnsafe(`DELETE FROM \`${table}\``);
-      }
-      await tx.$executeRaw`SET FOREIGN_KEY_CHECKS = 1`;
-    },
-    { maxWait: 10_000, timeout: 60_000 },
-  );
+  const tables = tableNames
+    .map((table) => `public."${table.replace(/"/g, '""')}"`)
+    .join(', ');
+
+  await prisma.$executeRawUnsafe(`TRUNCATE TABLE ${tables} RESTRICT`);
 }
 
 /**

@@ -57,9 +57,8 @@ npx prisma migrate diff --exit-code \
 ```
 
 This is the CI `verify-migrations` gate — it fails when the migrations don't
-reproduce the schema. CI uses **MySQL 8** as the shadow database, not MariaDB:
-Prisma's `mysql` provider models native JSON, while MariaDB aliases JSON to
-LONGTEXT and reports a spurious "type changed" on every JSON column.
+reproduce the schema. It needs `SHADOW_DATABASE_URL` pointing at an empty
+PostgreSQL database; CI uses a `postgres:18-alpine` service.
 
 `npm run db:reset --workspace backend` is `prisma db push --force-reset` — it drops
 the database. The destructive-command hook will ask first; don't reach for it to

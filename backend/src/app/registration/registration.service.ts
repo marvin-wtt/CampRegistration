@@ -155,9 +155,9 @@ export class RegistrationService extends BaseService {
     assertPriceUnchanged(quotedAmount, displayed.total);
 
     // Which privacy information this person was shown, resolved before the
-    // transaction: it is a read of published state, and the create runs
-    // Serializable. Sensitive answers need the consent they rest on
-    // (docs/privacy.md, 5), checked against that same notice.
+    // transaction: it is a read of published state. Sensitive answers need the
+    // consent they rest on (docs/privacy.md, 5), checked against that same
+    // notice.
     const { stamp: privacyStamp, notice } =
       await this.privacyNoticeService.getNoticeForRegistration(
         event.id,
@@ -174,8 +174,8 @@ export class RegistrationService extends BaseService {
         // Re-read inside the transaction: a deletion that started after this
         // request loaded the event must still stop it.
         await assertNotPurged(transaction, event.id);
-        // First, so concurrent registrations of the event queue on this row
-        // lock instead of deadlocking over the capacity reads below.
+        // Concurrent registrations of the event queue on this row lock, so
+        // the capacity count below sees every one committed before it.
         const paymentReference = await nextPaymentReference(
           transaction,
           event.id,
@@ -228,7 +228,9 @@ export class RegistrationService extends BaseService {
 
         return registration;
       },
-      { isolationLevel: Prisma.TransactionIsolationLevel.Serializable },
+      // Not Serializable: in Postgres every registration queued behind the
+      // counter lock would then fail with a serialization error instead.
+      { isolationLevel: Prisma.TransactionIsolationLevel.ReadCommitted },
     );
   }
 
@@ -565,6 +567,9 @@ async function assertNotPurged(
   tx: PrismaTransaction,
   eventId: string,
 ): Promise<void> {
+  // Shared lock: a purge marks the event under its row lock, so it waits for
+  // this registration and then deletes it with the rest.
+  await tx.$queryRaw`SELECT id FROM events WHERE id = ${eventId} FOR SHARE`;
   const open = await tx.event.count({
     where: { id: eventId, ...notRetentionPurged },
   });

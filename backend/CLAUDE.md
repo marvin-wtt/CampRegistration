@@ -77,9 +77,14 @@ Request → Router → Controller → Service (business logic) → Prisma → Re
 
 ## Database
 
-- **Prisma** with MySQL/MariaDB; schema in `backend/prisma/schema.prisma`
+- **Prisma** with PostgreSQL (`@prisma/adapter-pg`); schema in `backend/prisma/schema.prisma`
 - Primary keys are **ULID strings** (26 chars), never integers
-- Multilingual fields stored as **JSON columns**
+- Multilingual fields stored as **`jsonb` columns** — jsonb doesn't keep key order, so compare JSON
+  structurally (`isDeepStrictEqual`), never as strings
+- Text comparisons are **case-sensitive**: filters use `mode: 'insensitive'`, and emails are stored lowercased
+  (`EmailSchema` in `#core/validation/helper`)
+- Prefer a row lock (`FOR UPDATE`/`FOR SHARE`) or advisory lock under `READ COMMITTED` over `Serializable`: in
+  Postgres a conflicting serializable transaction fails (P2034) instead of waiting
 - After changing `schema.prisma`, run `prisma migrate dev`. Never edit a migration that has already been applied;
   hand-written backfill SQL added with `--create-only` _before_
   the first apply is fine, and is sometimes the only option — **data migrations (`migration.ts`) run only after

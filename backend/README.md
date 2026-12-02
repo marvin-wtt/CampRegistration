@@ -8,7 +8,7 @@ room assignments, users, files, and email notifications.
 
 - **Node.js** v22+ with **TypeScript** (ESM)
 - **Express 5** — web framework
-- **Prisma ORM** — database access and migrations (MySQL / MariaDB)
+- **Prisma ORM** — database access and migrations (PostgreSQL)
 - **InversifyJS** — dependency injection
 - **BullMQ** — background job queue (Redis-backed)
 - **Passport.js** + JWT — authentication, with TOTP 2FA
@@ -20,7 +20,7 @@ room assignments, users, files, and email notifications.
 ## Prerequisites
 
 - Node.js `>=24`
-- MySQL >= 8.0.1 or MariaDB >= 10.6
+- PostgreSQL >= 15
 - Redis 7 — optional, only required when `QUEUE_DRIVER=redis`
 
 The easiest way to get the database, a dev mail server (and optionally Redis)
@@ -59,8 +59,9 @@ The application is configured through environment variables. Key variables
 include:
 
 - `APP_PORT`, `APP_URL`, `APP_NAME` — application host configuration
-- `DATABASE_URL` — MySQL / MariaDB connection string
-- `SHADOW_DATABASE_URL` — shadow database used by Prisma migrations
+- `DATABASE_URL` — PostgreSQL connection string
+- `SHADOW_DATABASE_URL` — shadow database used by `prisma migrate dev` and
+  `migrate diff`
 - `JWT_SECRET`, `CSRF_SECRET`, `TOTP_RECOVERY_CODE_SECRET` — security secrets
   (generate fresh values with `npm run secrets:generate`)
 - `QUEUE_DRIVER` — queue backend (`database` or `redis`)
@@ -125,10 +126,10 @@ npm run test:int:ui  # Integration tests with the Vitest UI
 
 - **Unit tests** mock dependencies (`vitest-mock-extended`) and perform no real
   I/O.
-- **Integration tests** require MariaDB. They run in parallel, one database per
-  Vitest worker: before the suite, `tests/integration/global-setup.ts` recreates
-  and migrates `<database>_1` … `<database>_N` next to the database named in
-  `DATABASE_URL` (port 3307), so that user needs CREATE and DROP on them. Set
+- **Integration tests** require PostgreSQL. They run in parallel, one database
+  per Vitest worker: before the suite, `tests/integration/global-setup.ts`
+  recreates and migrates `<database>_1` … `<database>_N` next to the database
+  named in `DATABASE_URL` (port 5433), so that user needs `CREATEDB`. Set
   `INTEGRATION_WORKERS=1` to run serially.
 
 ## Building for Production

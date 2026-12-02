@@ -236,7 +236,8 @@ export class AuditService extends BaseService {
   }
 
   async listActorsForEvent(eventId: string): Promise<AuditActor[]> {
-    // Not `distinct`: Prisma applies it in memory on MySQL, reading every row.
+    // Not `distinct`: without the `nativeDistinct` preview, Prisma applies it
+    // in memory, reading every row.
     const rows = await this.prisma.auditLog.groupBy({
       by: ['actorId'],
       where: { eventId, actorId: { not: null } },

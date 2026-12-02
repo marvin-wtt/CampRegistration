@@ -1,4 +1,5 @@
 import { z, type ZodType } from 'zod';
+import { EmailSchema } from '#core/validation/helper';
 import type {
   NewsletterSubscriberCreateData,
   NewsletterSubscriberImportData,
@@ -15,7 +16,7 @@ const store = z.object({
     newsletterId: z.ulid(),
   }),
   body: z.object({
-    email: z.email(),
+    email: EmailSchema,
     name: z.string().max(255).nullable().optional(),
     consentConfirmed: z.boolean().refine((value) => value, {
       message: 'The subscriber must have agreed to receive this newsletter.',

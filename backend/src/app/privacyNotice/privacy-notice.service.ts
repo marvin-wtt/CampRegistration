@@ -38,7 +38,7 @@ import {
 } from '@camp-registration/common/privacy';
 import type { Translatable } from '@camp-registration/common/entities';
 import { LegalService } from '#app/legal/legal.service';
-import { Prisma, type PrivacyNoticeVersion } from '#generated/prisma/client.js';
+import type { Prisma, PrivacyNoticeVersion } from '#generated/prisma/client.js';
 import type { PrivacyNoticeScope } from '#generated/prisma/enums';
 
 /** Lets the version lookups run either standalone or inside a publish transaction. */
@@ -409,43 +409,42 @@ export class PrivacyNoticeService extends BaseService {
    * transaction, so a concurrent publish cannot make the author's response
    * describe someone else's write.
    *
-   * Both sides of the comparison come out of the same sanitizer, so key order
-   * matches and a string compare is enough — and a false "changed" only costs a
-   * version number, where a false "same" would silently drop a real edit.
+   * Compared structurally, since jsonb doesn't keep key order — and a false
+   * "changed" only costs a version number, where a false "same" would silently
+   * drop a real edit.
    */
   private async appendVersion(
     scope: PrivacyNoticeScope,
     scopeId: string,
     content: PrivacyNoticeContent | PrivacyNoticeAddendum,
   ): Promise<PrivacyNoticeVersion> {
-    // Serializable: the version number is derived from the read, and
+    // Locked per notice: the version number is derived from the read, and
     // `@@unique([scope, scopeId, version])` turns two concurrent publishes into
     // a P2002 the author sees as a 500 — with no draft on the server to retry
-    // from.
-    return this.transaction(
-      async (tx) => {
-        const latest = await this.latestVersion(scope, scopeId, tx);
+    // from. Serializable would fail the second publish instead of queueing it.
+    return this.transaction(async (tx) => {
+      const lockKey = `privacy-notice:${scope}:${scopeId}`;
+      await tx.$queryRaw`SELECT 1 FROM pg_advisory_xact_lock(hashtext(${lockKey}))`;
+      const latest = await this.latestVersion(scope, scopeId, tx);
 
-        // jsonb reorders keys, so compare structurally; the round trip drops
-        // `undefined` the way storing does.
-        if (
-          latest &&
-          isDeepStrictEqual(latest.content, JSON.parse(JSON.stringify(content)))
-        ) {
-          return latest;
-        }
+      // jsonb reorders keys, so compare structurally; the round trip drops
+      // `undefined` the way storing does.
+      if (
+        latest &&
+        isDeepStrictEqual(latest.content, JSON.parse(JSON.stringify(content)))
+      ) {
+        return latest;
+      }
 
-        return tx.privacyNoticeVersion.create({
-          data: {
-            scope,
-            scopeId,
-            version: (latest?.version ?? 0) + 1,
-            content,
-          },
-        });
-      },
-      { isolationLevel: Prisma.TransactionIsolationLevel.Serializable },
-    );
+      return tx.privacyNoticeVersion.create({
+        data: {
+          scope,
+          scopeId,
+          version: (latest?.version ?? 0) + 1,
+          content,
+        },
+      });
+    });
   }
 
   private async latestVersion(

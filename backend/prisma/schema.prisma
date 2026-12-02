@@ -199,9 +199,9 @@ model Event {
   /// ![string | Record<string, string>]
   organizer                Json
   /// ![string | Record<string, string>]
-  contactEmail             Json
+  contactEmail             Json             @map("contact_email")
   /// ![number | Record<string, number>]
-  maxParticipants          Json
+  maxParticipants          Json             @map("max_participants")
   minAge                   Int              @map("min_age")
   maxAge                   Int              @map("max_age")
   startAt                  DateTime         @map("start_at") @db.Timestamp(0)
@@ -523,7 +523,7 @@ model FinanceCategory {
   /// ![string | Record<string, string>]
   name       Json
   /// ![string | Record<string, string>]
-  caption    Json?               @db.Json
+  caption    Json?
   position   Int                 @default(0)
   // Used categories are archived instead of deleted: hidden from the picker,
   // kept on their expenses.

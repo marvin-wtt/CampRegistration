@@ -115,7 +115,11 @@ export class AdminAccessService extends BaseService {
                     name: { contains: filter.search, mode: 'insensitive' },
                   },
                 },
-                { user: { email: { contains: filter.search } } },
+                {
+                  user: {
+                    email: { contains: filter.search, mode: 'insensitive' },
+                  },
+                },
               ],
             },
           }

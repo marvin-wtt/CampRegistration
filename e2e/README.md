@@ -21,8 +21,8 @@ The tests run against a real backend and frontend build. Before running them:
    npm run build
    ```
 
-2. Start the supporting services (database and MailDev). The test profile uses a
-   separate database on port 3307:
+2. Start the supporting services (PostgreSQL and MailDev). The test profile uses
+   a separate database on port 5433:
 
    ```bash
    docker-compose -f backend/docker-compose.yml --profile test up -d
@@ -76,7 +76,7 @@ Review the resulting PNG diffs before committing them.
   (configured to read `data-test` in `playwright.config.ts`).
 - Use `support/maildev.ts` to assert on outgoing emails via MailDev's REST API.
 - Use `otplib` (`support/totp.ts`) to generate TOTP codes when testing 2FA.
-- Tests share a single MySQL database and reseed it per test through a
+- Tests share a single PostgreSQL database and reseed it per test through a
   long-lived seeder process per worker (`support/fixtures.ts`,
   `backend/prisma/seeders/e2e/server.ts`), so the suite runs with
   `workers: 1` — don't

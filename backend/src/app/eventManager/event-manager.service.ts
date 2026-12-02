@@ -186,10 +186,8 @@ export class EventManagerService extends BaseService {
 
   async resolveManagerInvitations({ id: userId, email }: VerifiedAccount) {
     await this.transaction(async (tx) => {
-      // Selected first: MySQL rejects an UPDATE whose filter subqueries the
-      // same table (error 1093), which the `event` relation filter would do.
-      // Only the oldest invitation per event is claimed, to respect the
-      // (eventId, userId) unique constraint.
+      // Selected first: only the oldest invitation per event is claimed, to
+      // respect the (eventId, userId) unique constraint.
       const claimable = await tx.eventManager.groupBy({
         by: ['eventId'],
         where: {

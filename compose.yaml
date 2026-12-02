@@ -1,5 +1,5 @@
 # Production stack for Coolify. Both services share the CI-built image; the
-# migrate service just overrides the command. MariaDB and Redis are separate
+# migrate service just overrides the command. PostgreSQL and Redis are separate
 # Coolify-managed resources, pointed at via env settings.
 name: camp-registration
 

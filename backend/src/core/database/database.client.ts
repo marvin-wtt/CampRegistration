@@ -12,7 +12,7 @@ function createClient(): PrismaClient {
 const prisma: PrismaClient = createClient();
 
 export async function verifyDatabaseConnection() {
-  // The mariadb driver adapter connects lazily, so `$connect()` resolves even
+  // The pg driver adapter connects lazily, so `$connect()` resolves even
   // when the database is unreachable. Run a real query to fail fast at startup.
   try {
     await prisma.$queryRaw`SELECT 1`;

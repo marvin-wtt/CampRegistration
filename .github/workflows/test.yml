@@ -23,7 +23,7 @@ permissions:
   pull-requests: write
 
 # Database services keep their data directory on tmpfs (`--tmpfs
-# /var/lib/mysql`): every test empties and refills tables, and on tmpfs the
+# /var/lib/postgresql`): every test empties and refills tables, and on tmpfs the
 # commits' fsyncs cost nothing. The data is thrown away with the job anyway.
 
 jobs:
@@ -40,7 +40,7 @@ jobs:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: admin123
         options: >-
-          --tmpfs /var/lib/mysql
+          --tmpfs /var/lib/postgresql
           --health-cmd "pg_isready -h 127.0.0.1 -U postgres -d shadow_db"
           --health-interval 10s
           --health-timeout 5s
@@ -51,6 +51,7 @@ jobs:
 
     env:
       DATABASE_URL: postgresql://postgres:admin123@localhost:5432/postgres
+      SHADOW_DATABASE_URL: postgresql://postgres:admin123@localhost:5432/shadow_db
 
     steps:
       - name: Checkout code
@@ -124,13 +125,13 @@ jobs:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: admin123
         options: >-
-          --tmpfs /var/lib/mysql
+          --tmpfs /var/lib/postgresql
           --health-cmd "pg_isready -h 127.0.0.1 -U postgres -d test_db"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 3
         ports:
-          - 3306:3306
+          - 5432:5432
 
       redis:
         image: redis:7
@@ -146,7 +147,9 @@ jobs:
       APP_PORT: 3000
       APP_URL: http://localhost:3000
       APP_NAME: Test App
-      DATABASE_URL: postgresql://postgres:admin123@postgres:5432/test_db
+      # The integration suite's globalSetup creates and migrates one database
+      # per worker (`test_db_1`, …) next to this one.
+      DATABASE_URL: postgresql://postgres:admin123@localhost:5432/test_db
       TMP_DIR: tests/tmp/storage/tmp/
       UPLOAD_DIR: tests/tmp/storage/uploads/
       STORAGE_LOCATION: disk
@@ -379,7 +382,7 @@ jobs:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: admin123
         options: >-
-          --tmpfs /var/lib/mysql
+          --tmpfs /var/lib/postgresql
           --health-cmd "pg_isready -h 127.0.0.1 -U postgres -d test_db"
           --health-interval 10s
           --health-timeout 5s
@@ -502,7 +505,7 @@ jobs:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: admin123
         options: >-
-          --tmpfs /var/lib/mysql
+          --tmpfs /var/lib/postgresql
           --health-cmd "pg_isready -h 127.0.0.1 -U postgres -d test_db"
           --health-interval 10s
           --health-timeout 5s

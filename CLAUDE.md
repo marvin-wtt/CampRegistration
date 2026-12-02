@@ -86,9 +86,9 @@ Before opening a PR, `/verify` runs the same gates CI does.
 docker-compose -f backend/docker-compose.yml --profile dev up -d
 ```
 
-Starts: MariaDB 10.11 (port 3306), Redis 7 (port 6379), MailDev (web: 1080, SMTP: 1025), PhpMyAdmin (port 8080).
+Starts: PostgreSQL 18 (port 5432), Redis 7 (port 6379), MailDev (web: 1080, SMTP: 1025).
 
-Integration tests use a separate DB on port 3307 and run in parallel, one database per worker
+Integration tests use a separate DB on port 5433 and run in parallel, one database per worker
 (`<database>_1` … `_N`, created by `tests/integration/global-setup.ts`; `INTEGRATION_WORKERS=1` runs serially).
 
 ## Architecture
@@ -101,6 +101,7 @@ is opened. Read the relevant one before changing that workspace:
 - **`frontend/CLAUDE.md`** — Pinia/API conventions, i18n, MD3 styling and tokens
 - **`docs/organizations.md`**, **`docs/live-updates-plan.md`**,
   **`docs/country-groups.md`**, **`docs/pricing.md`** and **`docs/privacy.md`** — the full designs
+- **`docs/postgres-migration.md`** — moving an install from MySQL / MariaDB (`db:import-mysql`)
 - **`backend/prisma/data-migrations/README.md`** — the data migration runner
 
 ### Skills
@@ -123,7 +124,7 @@ scripts) before finishing.
 ## Testing
 
 - **Unit tests** (backend): mock dependencies with `vitest-mock-extended`; no real I/O
-- **Integration tests** (backend): require MariaDB + Redis; migrations run automatically before the suite via `tests/integration/setup.ts`
+- **Integration tests** (backend): require PostgreSQL + Redis; migrations run automatically before the suite via `tests/integration/setup.ts`
 - **E2E** (Playwright): prefer `data-test` attributes for selectors (`page.getByTestId()`); use `support/maildev.ts` (
   MailDev REST API) for email assertions and `otplib` for TOTP code generation; suite runs `workers: 1` against a shared
   database, truncated/reseeded per test; desktop (Chromium/Firefox/WebKit) and mobile (Pixel 7/iPhone 14) device

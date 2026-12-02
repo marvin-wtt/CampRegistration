@@ -97,13 +97,17 @@ export class UserService extends BaseService {
       ...(filter.search
         ? {
             OR: [
-              { name: { contains: filter.search } },
-              { email: { contains: filter.search } },
+              { name: { contains: filter.search, mode: 'insensitive' } },
+              { email: { contains: filter.search, mode: 'insensitive' } },
             ],
           }
         : {}),
-      name: filter.name ? { contains: filter.name } : undefined,
-      email: filter.email ? { contains: filter.email } : undefined,
+      name: filter.name
+        ? { contains: filter.name, mode: 'insensitive' }
+        : undefined,
+      email: filter.email
+        ? { contains: filter.email, mode: 'insensitive' }
+        : undefined,
       role: filter.role,
       ...status,
     };
