@@ -31,10 +31,15 @@
     <template #option="{ itemProps, opt }">
       <q-item v-bind="itemProps">
         <q-item-section avatar>
-          <q-icon :name="opt.icon" />
+          <q-icon
+            :name="opt.icon"
+            :color="opt.expired ? 'on-surface-variant' : undefined"
+          />
         </q-item-section>
         <q-item-section>
-          <q-item-label>{{ opt.label }}</q-item-label>
+          <q-item-label :class="{ 'text-on-surface-variant': opt.expired }">
+            {{ opt.label }}
+          </q-item-label>
           <q-item-label
             v-if="opt.caption"
             caption
@@ -94,6 +99,7 @@ interface PartyOption extends PartyValue {
   label: string;
   caption?: string | undefined;
   icon: string;
+  expired?: boolean;
 }
 
 const {
@@ -123,6 +129,11 @@ const fundsOption = computed<PartyOption>(() => ({
   icon: 'account_balance',
 }));
 
+function managerCaption(m: FinanceParties['managers'][number]): string {
+  const role = t(`finance.role.${m.role.toLowerCase()}`);
+  return m.expired ? t('finance.party.expired', { role }) : role;
+}
+
 const options = computed<PartyOption[]>(() => {
   const managers: PartyOption[] = (parties?.managers ?? []).map((m) => ({
     key: `user:${m.userId}`,
@@ -132,8 +143,9 @@ const options = computed<PartyOption[]>(() => {
       m.userId === parties?.selfUserId
         ? t('finance.party.me', { name: m.name })
         : m.name,
-    caption: t(`finance.role.${m.role.toLowerCase()}`),
-    icon: 'person',
+    caption: managerCaption(m),
+    icon: m.expired ? 'person_off' : 'person',
+    expired: m.expired,
   }));
   const names: PartyOption[] = (parties?.names ?? []).map((name) => ({
     key: `name:${name}`,

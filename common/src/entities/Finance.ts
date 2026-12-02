@@ -133,7 +133,13 @@ export interface FinancePartyLinkResult {
 
 /** Who can be picked as payer or recipient: managers first, then names typed before. */
 export interface FinanceParties {
-  managers: { userId: string; name: string; role: EventManagerRole }[];
+  managers: {
+    userId: string;
+    name: string;
+    role: EventManagerRole;
+    /** Their access has expired; still pickable, as money owed doesn't expire. */
+    expired: boolean;
+  }[];
   /** Free-text names already used in the event's expenses and payouts. */
   names: string[];
   /** The requester's own user id: the default payer. */

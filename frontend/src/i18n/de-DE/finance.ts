@@ -71,6 +71,7 @@ export default {
   },
   party: {
     me: 'Ich ({name})',
+    expired: '{role} · Zugang abgelaufen',
     fundsCaption: 'Kasse oder Vereinskonto',
     typeName: 'Tippe einen Namen, um jemand anderen hinzuzufügen',
     enterToAdd: 'Drücke Enter, um „{name}“ hinzuzufügen',

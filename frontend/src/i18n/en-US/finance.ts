@@ -71,6 +71,7 @@ export default {
   },
   party: {
     me: 'Me ({name})',
+    expired: '{role} · access expired',
     fundsCaption: 'Cash box or the association’s account',
     typeName: 'Type a name to add someone else',
     enterToAdd: 'Press Enter to add “{name}”',

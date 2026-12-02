@@ -71,6 +71,7 @@ export default {
   },
   party: {
     me: 'Moi ({name})',
+    expired: '{role} · accès expiré',
     fundsCaption: 'Caisse ou compte de l’association',
     typeName: 'Saisissez un nom pour ajouter quelqu’un d’autre',
     enterToAdd: 'Appuyez sur Entrée pour ajouter « {name} »',

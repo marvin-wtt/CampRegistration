@@ -30,7 +30,11 @@
           <template #option="{ opt, itemProps }">
             <q-item v-bind="itemProps">
               <q-item-section>
-                <q-item-label>{{ opt.label }}</q-item-label>
+                <q-item-label
+                  :class="{ 'text-on-surface-variant': opt.expired }"
+                >
+                  {{ opt.label }}
+                </q-item-label>
                 <q-item-label caption>{{ opt.caption }}</q-item-label>
               </q-item-section>
             </q-item>
@@ -99,11 +103,15 @@ const financeStore = useFinanceStore();
 const { parties } = storeToRefs(financeStore);
 
 const managers = computed(() =>
-  (parties.value?.managers ?? []).map((m) => ({
-    value: m.userId,
-    label: m.name,
-    caption: t(`finance.role.${m.role.toLowerCase()}`),
-  })),
+  (parties.value?.managers ?? []).map((m) => {
+    const role = t(`finance.role.${m.role.toLowerCase()}`);
+    return {
+      value: m.userId,
+      label: m.name,
+      caption: m.expired ? t('finance.party.expired', { role }) : role,
+      expired: m.expired,
+    };
+  }),
 );
 
 const userId = ref<string | null>(suggested);

@@ -70,6 +70,7 @@ export default {
   },
   party: {
     me: 'Já ({name})',
+    expired: '{role} · přístup vypršel',
     fundsCaption: 'Pokladna nebo účet spolku',
     typeName: 'Napiš jméno a přidej někoho dalšího',
     enterToAdd: 'Stiskni Enter a přidej „{name}“',

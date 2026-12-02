@@ -13,12 +13,17 @@ import { uploadFile } from './utils/file.js';
 import type { Event } from '#generated/prisma/client.js';
 
 describe('finances', () => {
-  const addManager = async (event: Event, role: string) => {
+  const addManager = async (
+    event: Event,
+    role: string,
+    { expired = false } = {},
+  ) => {
     const user = await UserFactory.create();
     await EventManagerFactory.create({
       event: { connect: { id: event.id } },
       user: { connect: { id: user.id } },
       role,
+      ...(expired && { expiresAt: new Date(Date.now() - 60_000) }),
     });
 
     return { user, token: generateAccessToken(user) };
@@ -871,6 +876,74 @@ describe('finances', () => {
       ).toBe(2);
     });
 
+    it('files money under a manager whose access expired', async () => {
+      const { event, token } = await setup('TREASURER');
+      const { user: anna } = await addManager(event, 'COUNSELOR', {
+        expired: true,
+      });
+      await prisma.user.update({
+        where: { id: anna.id },
+        data: { name: 'Anna Berg' },
+      });
+
+      // Picked by account, and a typed name matches the account too.
+      await createExpense(event, token, {
+        amount: 3000,
+        paidByUserId: anna.id,
+      });
+      await createExpense(event, token, {
+        amount: 1000,
+        paidByName: 'anna berg',
+      });
+      await request()
+        .post(`/api/v1/events/${event.id}/payouts`)
+        .send({
+          recipientUserId: anna.id,
+          direction: 'OUT',
+          amount: 4000,
+          paidOn: '2026-08-10',
+        })
+        .auth(token, { type: 'bearer' })
+        .expect(201);
+
+      const { body } = await request()
+        .get(`/api/v1/events/${event.id}/finances/balances?view=all`)
+        .auth(token, { type: 'bearer' })
+        .expect(200);
+      expect(body.data).toEqual([
+        expect.objectContaining({
+          userId: anna.id,
+          name: 'Anna Berg',
+          paid: 4000,
+          paidOut: 4000,
+        }),
+      ]);
+    });
+
+    it('links a typed name to a manager whose access expired', async () => {
+      const { event, token } = await setup('TREASURER');
+      // Written directly: typed before Anna had an account here.
+      await prisma.expense.create({
+        data: {
+          eventId: event.id,
+          receiptNumber: 901,
+          amount: 700,
+          description: 'Older',
+          paidByName: 'Anna',
+        },
+      });
+      const { user: anna } = await addManager(event, 'COUNSELOR', {
+        expired: true,
+      });
+
+      const { body } = await request()
+        .post(`/api/v1/events/${event.id}/finances/parties/link`)
+        .send({ name: 'Anna', userId: anna.id })
+        .auth(token, { type: 'bearer' })
+        .expect(200);
+      expect(body.data).toEqual({ expenses: 1, payouts: 0 });
+    });
+
     it('links only to a manager, and only with full edit rights', async () => {
       const { event, token } = await setup('TREASURER');
       await createExpense(event, token, { paidByName: 'Anna' });
@@ -1592,10 +1665,29 @@ describe('finances', () => {
       .expect(200);
 
     expect(body.data.managers).toEqual([
-      { userId: user.id, name: user.name, role: 'DIRECTOR' },
+      { userId: user.id, name: user.name, role: 'DIRECTOR', expired: false },
     ]);
     expect(body.data.names).toEqual(['Club']);
     expect(body.data.selfUserId).toBe(user.id);
+  });
+
+  it('suggests managers whose access expired, after the others', async () => {
+    const { event, user, token } = await setup();
+    const { user: former } = await addManager(event, 'COUNSELOR', {
+      expired: true,
+    });
+    await prisma.user.update({ where: { id: former.id }, data: { name: 'A' } });
+    await prisma.user.update({ where: { id: user.id }, data: { name: 'Z' } });
+
+    const { body } = await request()
+      .get(`/api/v1/events/${event.id}/finances/parties`)
+      .auth(token, { type: 'bearer' })
+      .expect(200);
+
+    expect(body.data.managers).toEqual([
+      { userId: user.id, name: 'Z', role: 'DIRECTOR', expired: false },
+      { userId: former.id, name: 'A', role: 'COUNSELOR', expired: true },
+    ]);
   });
 
   describe('export', () => {

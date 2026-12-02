@@ -71,6 +71,7 @@ export default {
   },
   party: {
     me: 'Ja ({name})',
+    expired: '{role} · dostęp wygasł',
     fundsCaption: 'Kasa lub konto stowarzyszenia',
     typeName: 'Wpisz imię, aby dodać kogoś innego',
     enterToAdd: 'Naciśnij Enter, aby dodać „{name}”',
