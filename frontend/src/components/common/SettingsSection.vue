@@ -1,20 +1,20 @@
 <template>
-  <!-- One topic of a privacy notice. What applies is shown; the rest of the
-       catalogue waits behind "add more", so a page opens on a handful of
-       entries instead of every option there is. -->
+  <!-- One topic of a settings page: icon, title and summary over its content.
+       An optional catalogue waits behind "add more", so a page opens on a
+       handful of entries instead of every option there is. -->
   <q-card
     flat
-    class="privacy-section rounded-xl"
-    :class="{ 'privacy-section--danger': danger }"
+    class="settings-section rounded-xl"
+    :class="{ 'settings-section--danger': danger }"
   >
-    <div class="privacy-section__header">
-      <div class="privacy-section__icon">
+    <div class="settings-section__header">
+      <div class="settings-section__icon">
         <q-icon
           :name="icon"
           size="20px"
         />
       </div>
-      <div class="privacy-section__title">
+      <div class="settings-section__title">
         <div class="text-subtitle1 text-weight-medium">{{ title }}</div>
         <div
           v-if="summary"
@@ -25,7 +25,7 @@
       </div>
       <div
         v-if="$slots.aside"
-        class="privacy-section__aside"
+        class="settings-section__aside"
       >
         <slot name="aside" />
       </div>
@@ -33,7 +33,7 @@
 
     <div
       v-if="$slots.default"
-      class="privacy-section__body"
+      class="settings-section__body"
     >
       <slot />
     </div>
@@ -42,12 +42,12 @@
       <q-slide-transition>
         <div
           v-show="open"
-          class="privacy-section__body"
+          class="settings-section__body"
         >
           <slot name="more" />
         </div>
       </q-slide-transition>
-      <div class="privacy-section__more">
+      <div class="settings-section__more">
         <m-btn
           :label="open ? t('less') : t('more', { count: moreCount })"
           :icon="open ? 'expand_less' : 'add'"
@@ -61,7 +61,7 @@
 
     <div
       v-if="$slots.actions"
-      class="privacy-section__actions"
+      class="settings-section__actions"
     >
       <slot name="actions" />
     </div>
@@ -89,7 +89,7 @@ const open = defineModel<boolean>('open', { default: false });
 </script>
 
 <style lang="scss" scoped>
-.privacy-section {
+.settings-section {
   container-type: inline-size;
   background-color: var(--md3-surface-container-low);
   padding: 1rem 1.25rem;

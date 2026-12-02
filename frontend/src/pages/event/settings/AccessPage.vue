@@ -3,236 +3,240 @@
     padding
     :error
     :loading
-    class="access-page row justify-center"
+    class="row justify-center"
   >
     <div
-      class="access-content col-12 col-md-11 col-lg-10 column no-wrap q-gutter-y-lg"
+      class="access-shell column no-wrap col-12 col-md-11 col-lg-10 q-gutter-md"
     >
       <page-header
         :title="t('title')"
         :subtitle="t('subtitle')"
       >
         <template #actions>
-          <q-btn
-            :label="quasar.screen.gt.sm ? t('action.roles') : undefined"
+          <m-btn
+            :label="quasar.screen.gt.xs ? t('action.roles') : undefined"
             :aria-label="t('action.roles')"
+            :round="quasar.screen.xs"
             icon="info_outline"
-            flat
+            text
+            primary
             no-caps
-            dense
-            class="text-grey-6"
             @click="showPermissionsDialog"
           />
           <m-btn
             v-if="can('event.managers.create')"
             :label="t('action.add')"
-            color="primary"
             icon="person_add"
+            primary
+            no-caps
             @click="showAddDialog"
           />
         </template>
       </page-header>
 
       <!-- Members / pending invitations -->
-      <q-card
+      <settings-section
         v-for="section in sections"
         :key="section.key"
-        flat
-        bordered
-        class="section-card"
+        :icon="section.icon"
+        :title="t('section.' + section.key)"
       >
-        <q-card-section class="q-pb-none">
-          <div class="row items-center no-wrap q-gutter-sm">
-            <q-icon
-              :name="section.icon"
-              color="primary"
-              size="20px"
-            />
-            <div class="text-subtitle2 text-weight-bold">
-              {{ t('section.' + section.key) }}
-            </div>
-            <q-badge
-              rounded
-              class="count-badge"
-              :label="section.managers.length"
-            />
-          </div>
-        </q-card-section>
+        <template #aside>
+          <q-chip
+            dense
+            square
+            color="surface-container-highest"
+            text-color="on-surface-variant"
+            class="q-ma-none"
+            :label="section.managers.length"
+          />
+        </template>
 
-        <q-card-section class="q-px-none q-pb-xs">
-          <q-list>
-            <q-item
-              v-for="manager in section.managers"
-              :key="manager.id"
-              class="member-row"
-            >
-              <q-item-section avatar>
-                <q-avatar
-                  size="44px"
-                  font-size="15px"
-                  class="member-avatar"
-                  :class="roleClass(manager.role)"
-                >
-                  <q-icon
-                    v-if="section.key === 'invitations'"
-                    name="mail_outline"
-                    size="20px"
-                  />
-                  <template v-else>
-                    {{ initials(manager) }}
-                  </template>
-                </q-avatar>
-              </q-item-section>
-
-              <q-item-section>
-                <q-item-label class="member-name">
-                  <span class="ellipsis">
-                    {{ manager.name ?? manager.email }}
-                  </span>
-                  <q-chip
-                    v-if="userEmail === manager.email"
-                    :label="t('you')"
-                    class="md3-chip you-chip"
-                  />
-                </q-item-label>
-                <q-item-label
-                  v-if="manager.name"
-                  class="member-email ellipsis"
-                >
-                  {{ manager.email }}
-                </q-item-label>
-              </q-item-section>
-
-              <q-item-section
-                side
-                class="member-meta"
+        <q-list class="member-list">
+          <q-item
+            v-for="manager in section.managers"
+            :key="manager.id"
+            class="member-row bg-surface-container rounded-lg"
+          >
+            <q-item-section avatar>
+              <q-avatar
+                size="40px"
+                font-size="14px"
+                class="text-weight-medium"
+                :color="ROLE_COLORS[manager.role].color"
+                :text-color="ROLE_COLORS[manager.role].textColor"
               >
-                <q-chip
-                  v-if="isExpired(manager)"
-                  class="md3-chip expired-chip"
-                  icon="schedule"
-                  :label="t('expiry.expired')"
+                <q-icon
+                  v-if="section.key === 'invitations'"
+                  name="mail_outline"
+                  size="20px"
                 />
-                <span
-                  v-else-if="manager.expiresAt"
-                  class="member-expiry"
-                >
-                  <q-icon
-                    name="schedule"
-                    size="14px"
-                  />
-                  {{
-                    t('expiry.until', {
-                      date: d(manager.expiresAt, 'dateTime'),
-                    })
-                  }}
+                <template v-else>
+                  {{ initials(manager) }}
+                </template>
+              </q-avatar>
+            </q-item-section>
+
+            <q-item-section>
+              <q-item-label class="member-name text-weight-medium">
+                <span class="ellipsis">
+                  {{ manager.name ?? manager.email }}
                 </span>
                 <q-chip
-                  class="md3-chip role-chip"
-                  :class="roleClass(manager.role)"
-                  :label="t('role.' + manager.role.toLowerCase())"
+                  v-if="userEmail === manager.email"
+                  dense
+                  square
+                  color="surface-container-highest"
+                  text-color="on-surface-variant"
+                  class="q-ma-none"
+                  :label="t('you')"
                 />
-              </q-item-section>
-
-              <q-item-section
-                v-if="canManage(manager) || canLeave(manager)"
-                side
-                class="member-actions"
+              </q-item-label>
+              <q-item-label
+                v-if="manager.name"
+                caption
+                class="ellipsis"
               >
-                <q-btn
-                  :aria-label="t('action.menu')"
-                  icon="more_vert"
-                  flat
-                  round
-                  size="sm"
-                >
-                  <q-menu>
-                    <q-list style="min-width: 180px">
-                      <q-item
-                        v-if="canManage(manager) && can('event.managers.edit')"
-                        clickable
-                        v-close-popup
-                        @click="showEditDialog(manager)"
-                      >
-                        <q-item-section avatar>
-                          <q-icon
-                            name="edit"
-                            size="sm"
-                          />
-                        </q-item-section>
-                        <q-item-section>
-                          {{ t('action.edit') }}
-                        </q-item-section>
-                      </q-item>
-                      <q-item
-                        v-if="
-                          canManage(manager) && can('event.managers.delete')
-                        "
-                        clickable
-                        v-close-popup
-                        class="text-negative"
-                        @click="showDeleteDialog(manager)"
-                      >
-                        <q-item-section avatar>
-                          <q-icon
-                            name="delete"
-                            size="sm"
-                          />
-                        </q-item-section>
-                        <q-item-section>
-                          {{ t('action.delete') }}
-                        </q-item-section>
-                      </q-item>
-                      <q-item
-                        v-if="canLeave(manager)"
-                        clickable
-                        v-close-popup
-                        class="text-negative"
-                        @click="showLeaveDialog(manager)"
-                      >
-                        <q-item-section avatar>
-                          <q-icon
-                            name="logout"
-                            size="sm"
-                          />
-                        </q-item-section>
-                        <q-item-section>
-                          {{ t('action.leave') }}
-                        </q-item-section>
-                      </q-item>
-                    </q-list>
-                  </q-menu>
-                </q-btn>
-              </q-item-section>
-            </q-item>
-          </q-list>
-        </q-card-section>
-      </q-card>
+                {{ manager.email }}
+              </q-item-label>
+            </q-item-section>
+
+            <q-item-section
+              side
+              class="member-meta"
+            >
+              <q-chip
+                v-if="isExpired(manager)"
+                dense
+                square
+                icon="schedule"
+                color="warning-container"
+                text-color="on-warning-container"
+                class="q-ma-none"
+                :label="t('expiry.expired')"
+              />
+              <span
+                v-else-if="manager.expiresAt"
+                class="member-expiry text-caption text-on-surface-variant"
+              >
+                <q-icon
+                  name="schedule"
+                  size="14px"
+                />
+                {{
+                  t('expiry.until', {
+                    date: d(manager.expiresAt, 'dateTime'),
+                  })
+                }}
+              </span>
+              <q-chip
+                dense
+                square
+                class="q-ma-none"
+                :color="ROLE_COLORS[manager.role].color"
+                :text-color="ROLE_COLORS[manager.role].textColor"
+                :label="t('role.' + manager.role.toLowerCase())"
+              />
+            </q-item-section>
+
+            <q-item-section
+              v-if="canManage(manager) || canLeave(manager)"
+              side
+            >
+              <m-btn
+                :aria-label="t('action.menu')"
+                icon="more_vert"
+                text
+                round
+                size="sm"
+                color="on-surface-variant"
+                allow-color
+              >
+                <q-menu>
+                  <q-list style="min-width: 180px">
+                    <q-item
+                      v-if="canManage(manager) && can('event.managers.edit')"
+                      clickable
+                      v-close-popup
+                      @click="showEditDialog(manager)"
+                    >
+                      <q-item-section avatar>
+                        <q-icon
+                          name="edit"
+                          size="sm"
+                        />
+                      </q-item-section>
+                      <q-item-section>
+                        {{ t('action.edit') }}
+                      </q-item-section>
+                    </q-item>
+                    <q-item
+                      v-if="canManage(manager) && can('event.managers.delete')"
+                      clickable
+                      v-close-popup
+                      class="text-error"
+                      @click="showDeleteDialog(manager)"
+                    >
+                      <q-item-section avatar>
+                        <q-icon
+                          name="delete"
+                          size="sm"
+                        />
+                      </q-item-section>
+                      <q-item-section>
+                        {{ t('action.delete') }}
+                      </q-item-section>
+                    </q-item>
+                    <q-item
+                      v-if="canLeave(manager)"
+                      clickable
+                      v-close-popup
+                      class="text-error"
+                      @click="showLeaveDialog(manager)"
+                    >
+                      <q-item-section avatar>
+                        <q-icon
+                          name="logout"
+                          size="sm"
+                        />
+                      </q-item-section>
+                      <q-item-section>
+                        {{ t('action.leave') }}
+                      </q-item-section>
+                    </q-item>
+                  </q-list>
+                </q-menu>
+              </m-btn>
+            </q-item-section>
+          </q-item>
+        </q-list>
+      </settings-section>
 
       <!-- Empty state -->
       <q-card
         v-if="rows.length === 0"
         flat
-        bordered
-        class="section-card"
+        class="bg-surface-container-low rounded-xl"
       >
         <q-card-section class="column items-center text-center q-pa-xl">
-          <q-icon
-            name="group_add"
+          <q-avatar
             size="56px"
-            class="empty-icon"
+            color="secondary-container"
+            text-color="on-secondary-container"
+            icon="group_add"
           />
           <div class="text-subtitle1 text-weight-medium q-mt-md">
             {{ t('empty.title') }}
           </div>
-          <div class="text-body2 text-grey-6 q-mt-xs">
+          <div class="text-body2 text-on-surface-variant q-mt-xs">
             {{ t('empty.message') }}
           </div>
           <m-btn
             v-if="can('event.managers.create')"
             :label="t('action.add')"
-            color="primary"
             icon="person_add"
+            primary
+            no-caps
             class="q-mt-md"
             @click="showAddDialog"
           />
@@ -240,39 +244,23 @@
       </q-card>
 
       <!-- Access held outside this list, so it is not read as exhaustive. -->
-      <q-card
+      <settings-section
         v-if="organizationName"
-        flat
-        bordered
-        class="section-card org-card"
+        icon="apartment"
+        :title="t('organization.title', { organization: organizationName })"
+        :summary="t('organization.message')"
       >
-        <q-card-section class="row items-start no-wrap q-gutter-sm">
-          <q-icon
-            name="apartment"
-            color="primary"
-            size="20px"
-            class="org-icon"
+        <template #actions>
+          <m-btn
+            :label="t('action.roles')"
+            icon="info_outline"
+            text
+            primary
+            no-caps
+            @click="showPermissionsDialog"
           />
-          <div class="col">
-            <div class="text-subtitle2 text-weight-bold">
-              {{ t('organization.title', { organization: organizationName }) }}
-            </div>
-            <div class="text-body2 text-grey-6 q-mt-xs">
-              {{ t('organization.message') }}
-            </div>
-            <q-btn
-              :label="t('action.roles')"
-              icon="info_outline"
-              flat
-              no-caps
-              dense
-              color="primary"
-              class="q-mt-sm"
-              @click="showPermissionsDialog"
-            />
-          </div>
-        </q-card-section>
-      </q-card>
+        </template>
+      </settings-section>
     </div>
   </page-state-handler>
 </template>
@@ -280,6 +268,7 @@
 <script lang="ts" setup>
 import { initials as nameInitials } from '@/utils/initials';
 import PageHeader from '@/components/common/PageHeader.vue';
+import SettingsSection from '@/components/common/SettingsSection.vue';
 import { useI18n } from 'vue-i18n';
 import { useEventManagerStore } from '@/stores/event-manager-store';
 import { computed } from 'vue';
@@ -384,10 +373,29 @@ function sortManagers(managers: EventManager[]): EventManager[] {
   });
 }
 
-function roleClass(role: string): string {
-  const normalized = role.toLowerCase();
-  return `role--${roleOrder.includes(normalized) ? normalized : 'viewer'}`;
-}
+// Avatar and role chip share the role's MD3 container colour.
+const ROLE_COLORS: Record<
+  EventManagerRole,
+  { color: string; textColor: string }
+> = {
+  DIRECTOR: { color: 'primary-container', textColor: 'on-primary-container' },
+  COORDINATOR: {
+    color: 'secondary-container',
+    textColor: 'on-secondary-container',
+  },
+  TREASURER: {
+    color: 'secondary-container',
+    textColor: 'on-secondary-container',
+  },
+  COUNSELOR: {
+    color: 'tertiary-container',
+    textColor: 'on-tertiary-container',
+  },
+  VIEWER: {
+    color: 'surface-container-highest',
+    textColor: 'on-surface-variant',
+  },
+};
 
 function initials(manager: EventManager): string {
   return nameInitials(manager.name ?? manager.email);
@@ -505,76 +513,25 @@ async function leaveEvent(manager: EventManager) {
 </script>
 
 <style scoped>
-.access-content {
+.access-shell {
   max-width: 960px;
-  padding-bottom: 24px;
 }
 
-/* The default page padding feels cramped under the app bar on phones. */
-@media (max-width: 599px) {
-  .access-page {
-    padding-top: 24px;
-  }
-}
-
-.section-card {
-  border-radius: 16px;
-}
-
-.org-card {
-  background: var(--md3-surface-container-low);
-}
-
-.org-icon {
-  margin-top: 2px;
-}
-
-.count-badge {
-  min-width: 20px;
-  padding: 2px 8px;
-  justify-content: center;
-
-  background: var(--md3-surface-container-high);
-  color: var(--md3-on-surface-variant);
-
-  font-size: 12px;
-  font-weight: 600;
+.member-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
 .member-row {
-  padding: 12px 16px;
-}
-
-.member-row + .member-row {
-  border-top: 1px solid var(--md3-outline-variant);
-}
-
-.member-row .q-item__section--avatar {
-  min-width: 0;
-  padding-right: 12px;
-}
-
-.member-row .q-item__section--side {
-  padding-left: 12px;
-}
-
-.member-avatar {
-  font-weight: 600;
-  letter-spacing: 0.5px;
+  padding: 0.75rem 1rem;
 }
 
 .member-name {
   display: flex;
   align-items: center;
-  gap: 8px;
-
+  gap: 0.5rem;
   min-width: 0;
-  font-weight: 500;
-}
-
-.member-email {
-  color: var(--md3-on-surface-variant);
-  font-size: 12px;
 }
 
 .member-meta {
@@ -582,92 +539,28 @@ async function leaveEvent(manager: EventManager) {
   align-items: center;
   justify-content: flex-end;
   flex-wrap: wrap;
-  gap: 8px;
-}
-
-.member-actions {
-  color: var(--md3-on-surface-variant);
+  gap: 0.5rem;
 }
 
 .member-expiry {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-
-  color: var(--md3-on-surface-variant);
-  font-size: 12px;
+  gap: 0.25rem;
   white-space: nowrap;
 }
 
-.md3-chip {
-  height: 24px;
-  margin: 0;
-  padding: 0 10px;
-  border-radius: 8px;
-
-  font-size: 12px;
-  font-weight: 500;
-}
-
-.md3-chip :deep(.q-icon) {
-  font-size: 14px;
-}
-
-.you-chip {
-  flex: none;
-  background: var(--md3-surface-container-highest);
-  color: var(--md3-on-surface-variant);
-}
-
-.expired-chip {
-  background: var(--md3-warning-container);
-  color: var(--md3-on-warning-container);
-}
-
-.role--director {
-  background: var(--md3-primary-container);
-  color: var(--md3-on-primary-container);
-}
-
-.role--coordinator {
-  background: var(--md3-secondary-container);
-  color: var(--md3-on-secondary-container);
-}
-
-.role--treasurer {
-  background: var(--md3-secondary-container);
-  color: var(--md3-on-secondary-container);
-}
-
-.role--counselor {
-  background: var(--md3-tertiary-container);
-  color: var(--md3-on-tertiary-container);
-}
-
-.role--viewer {
-  background: var(--md3-surface-container-highest);
-  color: var(--md3-on-surface-variant);
-}
-
-.empty-icon {
-  color: var(--md3-on-surface-variant);
-  opacity: 0.6;
-}
-
-/* On phones the chips drop to a full-width second line, aligned with the
-   text column next to the avatar. */
+/* On phones the chips drop to a second line, aligned with the text column. */
 @media (max-width: 599px) {
   .member-row {
     flex-wrap: wrap;
   }
 
   .member-meta {
-    padding-top: 10px;
     order: 5;
     flex: 0 0 100%;
-    justify-content: flex-end;
-    padding-left: 56px;
     flex-direction: row-reverse;
+    padding-top: 0.5rem;
+    padding-left: 56px;
   }
 }
 </style>

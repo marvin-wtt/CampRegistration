@@ -4,7 +4,9 @@
     :error="eventError"
     class="settings-page row justify-center"
   >
-    <div class="col-12 col-md-10 col-xl-8 column no-wrap q-gutter-y-lg">
+    <div
+      class="settings-content col-12 col-md-11 col-lg-10 column no-wrap q-gutter-y-lg"
+    >
       <page-header
         :title="t('title')"
         :subtitle="t('subtitle')"
@@ -182,6 +184,10 @@ const groups = computed<SettingsGroup[]>(() =>
 
 <style scoped>
 /* Fills as many ~300px columns as fit: one on phones, up to three on desktop. */
+.settings-content {
+  max-width: 960px;
+}
+
 .settings-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));

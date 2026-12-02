@@ -5,7 +5,7 @@
     class="navigation-settings-page row justify-center"
   >
     <div
-      class="col-12 col-sm-10 col-md-8 col-lg-6 column no-wrap q-gutter-y-lg"
+      class="navigation-content col-12 col-md-11 col-lg-10 column no-wrap q-gutter-y-lg"
     >
       <page-header
         :title="t('title')"
@@ -157,6 +157,10 @@ function setVisible(name: string, visible: boolean) {
 </script>
 
 <style scoped>
+.navigation-content {
+  max-width: 960px;
+}
+
 .read-only-banner {
   background-color: var(--md3-surface-container-high);
   color: var(--md3-on-surface-variant);
