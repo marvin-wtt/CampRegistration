@@ -3,135 +3,165 @@
     padding
     :error="pageError"
     :loading
-    class="templates-page row justify-center"
+    class="row justify-center"
   >
     <div
-      class="templates-content col-12 col-md-11 col-lg-10 column no-wrap q-gutter-y-lg"
+      class="templates-content column no-wrap col-12 col-md-11 col-lg-10 q-gutter-md"
     >
       <page-header
         :title="t('page.title')"
         :subtitle="t('page.description')"
       />
 
-      <!-- Registration events -->
+      <!-- One group at a time: its emails are usually written together, in
+           the group's language. -->
+      <m-btn-group
+        v-if="groups.length > 1"
+        connected
+        class="group-switch self-start"
+      >
+        <m-btn
+          v-for="group in groups"
+          :key="group"
+          class="q-btn--toggle"
+          :class="{ 'q-btn--selected': group === activeGroup }"
+          :aria-pressed="group === activeGroup"
+          primary
+          no-caps
+          @click="selectedGroup = group"
+        >
+          <country-icon
+            :country="group"
+            class="group-flag q-mr-sm"
+          />
+          <span class="ellipsis">{{ countryName(group, locale) }}</span>
+        </m-btn>
+      </m-btn-group>
+
+      <!-- A missing template means nothing is sent for that trigger. -->
       <q-card
         flat
-        bordered
-        class="section-card"
+        class="bg-surface-container-low rounded-xl q-pa-sm"
       >
-        <q-list class="q-py-xs">
-          <q-expansion-item
-            v-for="{ trigger, templates: triggerTemplates } in templates"
+        <q-list class="template-list">
+          <q-item
+            v-for="{ trigger, template } in rows"
             :key="trigger"
-            :content-inset-level="1"
-            expand-separator
-            group="templates"
+            :clickable="!!template"
+            :aria-label="template ? t('action.edit') : undefined"
+            class="template-row rounded-lg"
+            @click="editTemplate(template)"
           >
-            <template #header>
-              <q-item-section avatar>
-                <q-icon
-                  :name="TEMPLATE_ICONS[trigger] ?? 'mail_outline'"
-                  color="primary"
-                />
-              </q-item-section>
+            <q-item-section avatar>
+              <q-avatar
+                size="40px"
+                font-size="20px"
+                :icon="TEMPLATE_ICONS[trigger] ?? 'mail_outline'"
+                :color="
+                  template ? 'secondary-container' : 'surface-container-highest'
+                "
+                :text-color="
+                  template ? 'on-secondary-container' : 'on-surface-variant'
+                "
+              />
+            </q-item-section>
 
-              <q-item-section>
-                <q-item-label>
-                  {{ t(`template.${trigger ?? 'default'}.label`) }}
-                </q-item-label>
-                <q-item-label caption>
-                  {{ t(`template.${trigger ?? 'default'}.description`) }}
-                </q-item-label>
-              </q-item-section>
-            </template>
-
-            <q-list>
-              <q-item
-                v-for="{ group, template } in triggerTemplates"
-                :key="group"
-                :clickable="!!template"
-                :aria-label="!!template ? t('action.edit') : undefined"
-                @click="editTemplate(template)"
+            <q-item-section>
+              <q-item-label class="text-weight-medium">
+                {{ t(`template.${trigger}.label`) }}
+              </q-item-label>
+              <q-item-label
+                caption
+                class="ellipsis"
               >
-                <q-item-section avatar>
-                  <country-icon :country="group" />
-                </q-item-section>
+                <template v-if="template">
+                  {{ subjectPreview(template.subject) }}
+                </template>
+                <span
+                  v-else
+                  class="row items-center no-wrap q-gutter-x-xs"
+                >
+                  <q-icon
+                    name="block"
+                    size="14px"
+                  />
+                  <span>{{ t('status.notSent') }}</span>
+                </span>
+              </q-item-label>
+            </q-item-section>
 
-                <q-item-section>
-                  {{ t(`template.${trigger ?? 'default'}.label`) }}
-                  ({{ countryName(group, locale) }})
-                </q-item-section>
-
-                <q-item-section side>
-                  <template v-if="template?.id">
-                    <q-btn
-                      v-if="
-                        can('event.message_templates.edit') ||
-                        can('event.message_templates.delete')
-                      "
-                      :aria-label="t('action.menu')"
-                      icon="more_vert"
-                      flat
-                      round
-                      size="sm"
-                      @click.stop
+            <q-item-section side>
+              <m-btn
+                v-if="
+                  template?.id &&
+                  (can('event.message_templates.edit') ||
+                    can('event.message_templates.delete'))
+                "
+                :aria-label="t('action.menu')"
+                icon="more_vert"
+                text
+                round
+                size="sm"
+                color="on-surface-variant"
+                allow-color
+                @click.stop
+              >
+                <q-menu>
+                  <q-list style="min-width: 180px">
+                    <q-item
+                      v-if="can('event.message_templates.edit')"
+                      clickable
+                      v-close-popup
+                      @click="editTemplate(template)"
                     >
-                      <q-menu>
-                        <q-list style="min-width: 180px">
-                          <q-item
-                            v-if="can('event.message_templates.edit')"
-                            clickable
-                            v-close-popup
-                            @click="editTemplate(template)"
-                          >
-                            <q-item-section avatar>
-                              <q-icon
-                                name="edit"
-                                size="sm"
-                              />
-                            </q-item-section>
-                            <q-item-section>
-                              {{ t('action.edit') }}
-                            </q-item-section>
-                          </q-item>
-                          <q-item
-                            v-if="can('event.message_templates.delete')"
-                            clickable
-                            v-close-popup
-                            class="text-negative"
-                            @click="deleteTemplate(template.id)"
-                          >
-                            <q-item-section avatar>
-                              <q-icon
-                                name="delete"
-                                size="sm"
-                              />
-                            </q-item-section>
-                            <q-item-section>
-                              {{ t('action.delete') }}
-                            </q-item-section>
-                          </q-item>
-                        </q-list>
-                      </q-menu>
-                    </q-btn>
-                  </template>
+                      <q-item-section avatar>
+                        <q-icon
+                          name="edit"
+                          size="sm"
+                        />
+                      </q-item-section>
+                      <q-item-section>
+                        {{ t('action.edit') }}
+                      </q-item-section>
+                    </q-item>
+                    <q-item
+                      v-if="can('event.message_templates.delete')"
+                      clickable
+                      v-close-popup
+                      class="text-error"
+                      @click="deleteTemplate(template.id)"
+                    >
+                      <q-item-section avatar>
+                        <q-icon
+                          name="delete"
+                          size="sm"
+                        />
+                      </q-item-section>
+                      <q-item-section>
+                        {{ t('action.delete') }}
+                      </q-item-section>
+                    </q-item>
+                  </q-list>
+                </q-menu>
+              </m-btn>
 
-                  <template v-else>
-                    <q-btn
-                      v-if="can('event.message_templates.create')"
-                      :aria-label="t('action.add')"
-                      icon="add"
-                      color="primary"
-                      round
-                      dense
-                      unelevated
-                      @click="addTemplate(trigger, group)"
-                    />
-                  </template>
-                </q-item-section>
-              </q-item>
-            </q-list>
-          </q-expansion-item>
+              <m-btn
+                v-else-if="
+                  !template &&
+                  activeGroup &&
+                  can('event.message_templates.create')
+                "
+                :label="quasar.screen.xs ? undefined : t('action.add')"
+                :aria-label="t('action.add')"
+                :round="quasar.screen.xs"
+                icon="add"
+                tonal
+                primary
+                no-caps
+                @click="addTemplate(trigger, activeGroup)"
+              />
+            </q-item-section>
+          </q-item>
         </q-list>
       </q-card>
     </div>
@@ -140,8 +170,12 @@
 
 <script setup lang="ts">
 import PageHeader from '@/components/common/PageHeader.vue';
+import ConfirmDialog from '@/components/common/dialogs/ConfirmDialog.vue';
+import { MBtn } from '@anoyomoose/q2-fresh-paint-md3e/components/Md3eBtn';
+import { MBtnGroup } from '@anoyomoose/q2-fresh-paint-md3e/components/Md3eBtnGroup';
+import { useObjectTranslation } from '@/composables/objectTranslation';
 import PageStateHandler from '@/components/common/PageStateHandler.vue';
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { countryName } from '@/utils/countries';
 import { useQuasar } from 'quasar';
@@ -167,6 +201,7 @@ const { t, locale } = useI18n();
 const eventDetailsStore = useEventDetailsStore();
 const { data: event } = storeToRefs(eventDetailsStore);
 const { can } = usePermissions();
+const { to } = useObjectTranslation();
 
 void Promise.allSettled([eventDetailsStore.fetchData(), load()]);
 
@@ -196,20 +231,36 @@ const pageError = computed<string | null>(() => {
   return error.value ?? eventDetailsStore.error;
 });
 
-interface MappedTemplate {
-  trigger: string;
-  templates: {
-    group: string;
-    template: MessageTemplate | undefined;
-  }[];
+// The subject as recipients roughly see it: the event name filled in, other
+// placeholders shortened.
+function subjectPreview(subject: string): string {
+  const eventName = to(event.value?.name);
+  return subject
+    .replace(/\{\{\s*event\.name\s*\}\}/g, eventName)
+    .replace(/\{\{[^}]*\}\}/g, '…');
 }
 
-const templates = computed<MappedTemplate[]>(() => {
+// An event's groups are its countries.
+const groups = computed<string[]>(() => event.value?.countries ?? []);
+
+// Only the explicit choice is stored; the first group is the default.
+const selectedGroup = ref<string>();
+const activeGroup = computed<string | undefined>(() =>
+  selectedGroup.value && groups.value.includes(selectedGroup.value)
+    ? selectedGroup.value
+    : groups.value[0],
+);
+
+interface TemplateRow {
+  trigger: string;
+  template: MessageTemplate | undefined;
+}
+
+const rows = computed<TemplateRow[]>(() => {
   const values = data.value;
-  // An event's groups are its countries.
-  const groups = event.value?.countries;
+  const group = activeGroup.value;
   const confirmationMode = event.value?.confirmationMode;
-  if (!values || !groups || !confirmationMode) {
+  if (!values || !group || !confirmationMode) {
     return [];
   }
 
@@ -218,14 +269,9 @@ const templates = computed<MappedTemplate[]>(() => {
       confirmationMode === 'MANUAL' || trigger !== 'registration_submitted',
   ).map((trigger) => ({
     trigger,
-    templates: groups.map((group) => {
-      return {
-        group,
-        template: values.find(
-          (t) => t.trigger === trigger && t.group === group,
-        ),
-      };
-    }),
+    template: values.find(
+      (template) => template.trigger === trigger && template.group === group,
+    ),
   }));
 });
 
@@ -242,8 +288,10 @@ function addTemplate(trigger: string, group: string) {
     component: MessageEditDialog,
     componentProps: {
       name: t(`template.${trigger}.label`),
+      description: t(`template.${trigger}.description`),
+      icon: TEMPLATE_ICONS[trigger],
       trigger,
-      group,
+      group: groups.value.length > 1 ? group : undefined,
       form: event.form,
       subject: template?.subject ?? '',
       body: template?.body ?? '',
@@ -285,8 +333,11 @@ function editTemplate(template: MessageTemplate | undefined) {
     component: MessageEditDialog,
     componentProps: {
       name: t(`template.${template.trigger}.label`),
+      description: t(`template.${template.trigger}.description`),
+      icon: TEMPLATE_ICONS[template.trigger],
       trigger: template.trigger,
-      group: template.group,
+      group:
+        groups.value.length > 1 ? (template.group ?? undefined) : undefined,
       form: event.form,
       subject: template.subject,
       body: template.body,
@@ -312,33 +363,56 @@ function editTemplate(template: MessageTemplate | undefined) {
   });
 }
 
-async function deleteTemplate(id: string | undefined) {
-  if (!id) {
-    return;
-  }
-
-  await mutate('delete', (eventId) => api.deleteMessageTemplate(eventId, id), {
-    feedback: 'result',
-    reload: true,
-  });
+function deleteTemplate(id: string) {
+  quasar
+    .dialog({
+      component: ConfirmDialog,
+      componentProps: {
+        title: t('dialog.delete.title'),
+        message: t('dialog.delete.message'),
+        okLabel: t('action.delete'),
+        color: 'error',
+      },
+    })
+    .onOk(() => {
+      void mutate(
+        'delete',
+        (eventId) => api.deleteMessageTemplate(eventId, id),
+        { feedback: 'result', reload: true },
+      );
+    });
 }
 </script>
 
 <style scoped>
 .templates-content {
   max-width: 960px;
-  padding-bottom: 24px;
 }
 
-/* The default page padding feels cramped under the app bar on phones. */
+.template-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.template-row {
+  padding: 0.625rem 0.75rem;
+}
+
+.group-flag {
+  height: 14px;
+}
+
+/* On phones the switch spans the width, its segments shared equally. */
 @media (max-width: 599px) {
-  .templates-page {
-    padding-top: 24px;
+  .group-switch {
+    align-self: stretch;
   }
-}
 
-.section-card {
-  border-radius: 16px;
+  .group-switch > :deep(.q-btn) {
+    flex: 1 1 0;
+    min-width: 0;
+  }
 }
 </style>
 
@@ -366,23 +440,31 @@ request:
 
 template:
   registration_submitted:
-    label: 'Registration Submitted'
+    label: 'Registration submitted'
     description: 'Triggered when a user submits a new registration.'
   registration_confirmed:
-    label: 'Registration Confirmed'
+    label: 'Registration confirmed'
     description: 'Triggered when a registration is accepted.'
   registration_waitlisted:
-    label: 'Registration Waitlisted'
+    label: 'Registration waitlisted'
     description: 'Triggered when a registration is placed on the waitlist because the limit for this group has been reached.'
   registration_waitlist_accepted:
-    label: 'Waitlist Registration Accepted'
+    label: 'Accepted from the waitlist'
     description: 'Triggered when a registration from the waitlist is accepted.'
   registration_updated:
-    label: 'Registration Updated'
+    label: 'Registration updated'
     description: 'Triggered when any details of a registration are updated after submission.'
   registration_canceled:
-    label: 'Registration Canceled'
+    label: 'Registration canceled'
     description: 'Triggered when a registration is canceled.'
+
+status:
+  notSent: 'No email is sent'
+
+dialog:
+  delete:
+    title: 'Delete template?'
+    message: 'This email will no longer be sent.'
 </i18n>
 
 <i18n lang="yaml" locale="de">
@@ -409,23 +491,31 @@ request:
 
 template:
   registration_submitted:
-    label: 'Anmeldung Eingereicht'
+    label: 'Anmeldung eingereicht'
     description: 'Wird ausgelöst, wenn ein Benutzer eine neue Anmeldung einreicht.'
   registration_confirmed:
-    label: 'Anmeldung Bestätigt'
+    label: 'Anmeldung bestätigt'
     description: 'Wird ausgelöst, wenn eine Anmeldung bestätigt wird.'
   registration_waitlisted:
     label: 'Anmeldung auf Warteliste'
     description: 'Wird ausgelöst, wenn eine Registrierung auf die Warteliste gesetzt wird, weil das Limit für diese Gruppe erreicht ist.'
   registration_waitlist_accepted:
-    label: 'Wartelistenanmeldung Akzeptiert'
+    label: 'Von der Warteliste aufgenommen'
     description: 'Wird ausgelöst, wenn eine Registrierung von der Warteliste akzeptiert wird.'
   registration_updated:
-    label: 'Anmeldung Aktualisiert'
+    label: 'Anmeldung aktualisiert'
     description: 'Wird ausgelöst, wenn nach der Einreichung einer Anmeldung Details aktualisiert werden.'
   registration_canceled:
-    label: 'Anmeldung Storniert'
+    label: 'Anmeldung storniert'
     description: 'Wird ausgelöst, wenn eine Anmeldung storniert wird.'
+
+status:
+  notSent: 'Es wird keine E-Mail gesendet'
+
+dialog:
+  delete:
+    title: 'Vorlage löschen?'
+    message: 'Diese E-Mail wird danach nicht mehr gesendet.'
 </i18n>
 
 <i18n lang="yaml" locale="fr">
@@ -452,23 +542,31 @@ request:
 
 template:
   registration_submitted:
-    label: 'Inscription Soumise'
+    label: 'Inscription soumise'
     description: "Déclenché lorsqu'un utilisateur soumet une nouvelle inscription."
   registration_confirmed:
-    label: 'Inscription Confirmée'
+    label: 'Inscription confirmée'
     description: "Déclenché lorsqu'une inscription est acceptée."
   registration_waitlisted:
-    label: "Inscription en Liste d'Attente"
+    label: "Inscription en liste d'attente"
     description: "Déclenché lorsqu'une inscription est placée sur la liste d'attente parce que la limite pour ce groupe a été atteinte."
   registration_waitlist_accepted:
-    label: "Inscription Acceptée depuis la Liste d'Attente"
+    label: "Acceptée depuis la liste d'attente"
     description: "Déclenché lorsqu'une inscription provenant de la liste d'attente est acceptée."
   registration_updated:
-    label: 'Inscription Mise à Jour'
+    label: 'Inscription mise à jour'
     description: "Déclenché lorsque des détails d'une inscription sont mis à jour après sa soumission."
   registration_canceled:
-    label: 'Inscription Annulée'
+    label: 'Inscription annulée'
     description: "Déclenché lorsque l'inscription est annulée."
+
+status:
+  notSent: "Aucun e-mail n'est envoyé"
+
+dialog:
+  delete:
+    title: 'Supprimer le modèle ?'
+    message: 'Cet e-mail ne sera plus envoyé.'
 </i18n>
 
 <i18n lang="yaml" locale="pl">
@@ -512,6 +610,14 @@ template:
   registration_canceled:
     label: 'Rejestracja anulowana'
     description: 'Wyzwalane, gdy rejestracja zostaje anulowana.'
+
+status:
+  notSent: 'Żaden e-mail nie jest wysyłany'
+
+dialog:
+  delete:
+    title: 'Usunąć szablon?'
+    message: 'Ten e-mail nie będzie już wysyłany.'
 </i18n>
 
 <i18n lang="yaml" locale="cs">
@@ -555,4 +661,12 @@ template:
   registration_canceled:
     label: 'Registrace zrušena'
     description: 'Spouští se, když je registrace zrušena.'
+
+status:
+  notSent: 'Žádný e-mail se neodesílá'
+
+dialog:
+  delete:
+    title: 'Smazat šablonu?'
+    message: 'Tento e-mail se již nebude odesílat.'
 </i18n>

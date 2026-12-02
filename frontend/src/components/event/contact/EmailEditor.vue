@@ -1,7 +1,7 @@
 <template>
   <q-field
     :model-value="model"
-    dense
+    :dense
     class="email-editor"
     :class="singleLine ? '' : 'email-editor__multiline'"
     @focus="onFieldClick"
@@ -343,11 +343,14 @@ const {
   singleLine = false,
   plainText = false,
   placeholder,
+  dense = true,
 } = defineProps<{
   tokens?: TokenItem[];
   plainText?: boolean | undefined;
   singleLine?: boolean | undefined;
   placeholder?: string | undefined;
+  /** Off where the editor stands among full-size fields, as in a dialog. */
+  dense?: boolean | undefined;
 }>();
 
 const variables = computed<VariableList>(() =>
@@ -559,12 +562,20 @@ async function onAddButton() {
   }
 }
 
-/* Form style */
+/* Form style. The control must not clip: the outlined label floats above it. */
 .email-editor__multiline {
   .q-field__control {
     display: flex;
     height: 100%;
-    overflow: hidden;
+  }
+}
+
+/* One line never scrolls: a token chip is a few pixels taller than the text,
+   which the field's padding absorbs. */
+.email-editor:not(.email-editor__multiline) {
+  .email-editor__content,
+  .editor {
+    overflow: visible;
   }
 }
 
@@ -668,6 +679,11 @@ async function onAddButton() {
 
   :first-child {
     margin-top: 0;
+  }
+
+  // Else the last paragraph's margin overflows the field and shows a scrollbar.
+  > :last-child {
+    margin-bottom: 0;
   }
 
   /* List styles */
