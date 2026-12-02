@@ -42,6 +42,8 @@ export interface Payout extends Identifiable, Ownable, Timestamps {
   statementExpenseIds: string[];
   /** The last receipt number when frozen: later receipts aren't listed. */
   statementReceiptsUpTo: number;
+  /** It lists invoices still to pay; older statements list paid ones only. */
+  statementIncludesUnpaid: boolean;
   /** The data behind the statement changed since it was frozen. */
   outdated: boolean;
   createdByUserId: string | null;

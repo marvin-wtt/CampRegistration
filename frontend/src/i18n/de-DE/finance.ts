@@ -164,7 +164,7 @@ export default {
     emptyMessage:
       'Salden erscheinen, sobald jemand für die Veranstaltung bezahlt.',
     formula:
-      'Saldo = bezahlt − erhaltene Erstattungen − ausgezahlt + zurückgezahlt. Ausgaben aus der gemeinsamen Kasse verändern keinen Saldo.',
+      'Saldo = bezahlt + noch nicht bezahlt − erhaltene Erstattungen − ausgezahlt + zurückgezahlt. Noch nicht bezahlte Rechnungen zählen mit; eine Auszahlung kann sie auslassen, bis sie bezahlt sind. Ausgaben aus der gemeinsamen Kasse verändern keinen Saldo.',
     ownOnly:
       'Das ist dein eigener Saldo. Frag die Kasse oder Leitung nach einer Auszahlung.',
   },

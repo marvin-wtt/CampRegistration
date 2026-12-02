@@ -47,6 +47,11 @@ export interface StatementPayout {
 interface PayoutStatementBasis {
   /** The event's last receipt number at creation: later ones aren't listed. */
   receiptsUpTo: number;
+  /**
+   * Lists invoices still to pay too, so paying one later changes nothing.
+   * Missing on statements frozen before, which list paid receipts only.
+   */
+  includesUnpaid?: boolean | undefined;
   expenses: {
     id: string;
     receiptNumber: number;
@@ -99,6 +104,7 @@ const FrozenStatementSchema = z.object({
   }),
   basis: z.object({
     receiptsUpTo: z.number().int(),
+    includesUnpaid: z.boolean().optional(),
     expenses: z.array(
       z.object({
         id: z.string(),
@@ -124,11 +130,17 @@ export function readStatement(json: unknown): FrozenStatement {
 
 interface Statement {
   receiptsUpTo: number;
+  includesUnpaid: boolean;
   expenses: StatementExpense[];
   earlier: StatementPayout[];
   paid: number;
   refunds: number;
-  /** Balance before this payout: paid − refunds − earlier out + earlier in. */
+  /** Invoices still to pay, net of refunds still to receive. */
+  unpaid: number;
+  /**
+   * Balance before this payout: paid − refunds + unpaid − earlier out +
+   * earlier in.
+   */
   before: number;
   after: number;
 }
@@ -147,34 +159,43 @@ export function buildPayoutStatement(
   expenses: readonly StatementExpense[],
   payouts: readonly StatementPayout[],
   receiptsUpTo: number,
+  includesUnpaid = true,
 ): Statement {
   const recipient = recipientKey(payout);
   const own = expenses
     .filter(
       (e) =>
         e.receiptNumber <= receiptsUpTo &&
-        e.paidOn !== null &&
+        (includesUnpaid || e.paidOn !== null) &&
         payerKey(e) === recipient,
     )
     .sort((a, b) => a.receiptNumber - b.receiptNumber);
+  const settledOwn = own.filter((e) => e.paidOn !== null);
   const earlier = payouts
     .filter((p) => p.number < payout.number && recipientKey(p) === recipient)
     .sort((a, b) => a.number - b.number);
 
   const paid = sum(
-    own.filter((e) => e.type === 'EXPENSE').map((e) => e.amount),
+    settledOwn.filter((e) => e.type === 'EXPENSE').map((e) => e.amount),
   );
   const refunds = sum(
-    own.filter((e) => e.type === 'REFUND').map((e) => e.amount),
+    settledOwn.filter((e) => e.type === 'REFUND').map((e) => e.amount),
   );
-  const before = paid - refunds + moved(earlier);
+  const unpaid = sum(
+    own
+      .filter((e) => e.paidOn === null)
+      .map((e) => (e.type === 'REFUND' ? -e.amount : e.amount)),
+  );
+  const before = paid - refunds + unpaid + moved(earlier);
 
   return {
     receiptsUpTo,
+    includesUnpaid,
     expenses: own,
     earlier,
     paid,
     refunds,
+    unpaid,
     before,
     after: before + moved([payout]),
   };
@@ -183,6 +204,7 @@ export function buildPayoutStatement(
 function statementBasis(statement: Statement): PayoutStatementBasis {
   return {
     receiptsUpTo: statement.receiptsUpTo,
+    ...(statement.includesUnpaid && { includesUnpaid: true }),
     expenses: statement.expenses.map((e) => ({
       id: e.id,
       receiptNumber: e.receiptNumber,
@@ -317,12 +339,21 @@ function renderStatementContent(
     }).format(payout.createdAt),
     expenses: statement.expenses.map((e) => ({
       number: `#${e.receiptNumber.toString()}`,
-      date: e.date ? day(e.date) : t('receiptPending'),
+      // Marked, so the slip shows what the recipient still has to pay.
+      date: [
+        e.date ? day(e.date) : t('receiptPending'),
+        e.paidOn === null && t('notPaidYet'),
+      ]
+        .filter(Boolean)
+        .join(' · '),
       description: e.description,
       amount: money(e.type === 'REFUND' ? -e.amount : e.amount),
     })),
     totals: [
       { label: t('paid'), amount: money(statement.paid) },
+      ...(statement.unpaid !== 0
+        ? [{ label: t('unpaid'), amount: money(statement.unpaid) }]
+        : []),
       ...(statement.refunds > 0
         ? [{ label: t('refunds'), amount: `−${money(statement.refunds)}` }]
         : []),
@@ -351,7 +382,7 @@ function renderStatementContent(
       ),
       receipts: {
         label: t('receiptsTotal'),
-        amount: money(statement.paid - statement.refunds),
+        amount: money(statement.paid - statement.refunds + statement.unpaid),
       },
       earlier: statement.earlier.map((p) => ({
         label: [t(`already${p.direction}`), label(p), p.paidOn && day(p.paidOn)]
@@ -378,9 +409,12 @@ function renderStatementContent(
             },
           }),
     },
-    declaration: t('declaration', {
-      event: eventName,
-    }),
+    declaration: [
+      t('declaration', { event: eventName }),
+      statement.unpaid !== 0 && t('declarationUnpaid'),
+    ]
+      .filter(Boolean)
+      .join(' '),
   };
 }
 
@@ -413,7 +447,13 @@ export function isStatementOutdated(
 ): boolean {
   const frozen = readStatement(payout.statement);
   const current = statementBasis(
-    buildPayoutStatement(payout, expenses, payouts, frozen.basis.receiptsUpTo),
+    buildPayoutStatement(
+      payout,
+      expenses,
+      payouts,
+      frozen.basis.receiptsUpTo,
+      frozen.basis.includesUnpaid ?? false,
+    ),
   );
 
   return !sameBasis(frozen.basis, current);

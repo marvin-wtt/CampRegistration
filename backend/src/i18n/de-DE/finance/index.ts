@@ -69,6 +69,8 @@ export default {
   statement: {
     receiptPending: 'Beleg ausstehend',
     paid: 'Bezahlt',
+    unpaid: 'Noch nicht bezahlte Rechnungen',
+    notPaidYet: 'Noch nicht bezahlt',
     refunds: 'Erstattungen erhalten',
     open: 'Offen vor dieser Auszahlung',
     OUT: 'Auszahlung',
@@ -81,5 +83,7 @@ export default {
     balanceAfter: 'Saldo danach',
     declaration:
       'Ich bestätige, dass die in dieser Abrechnung aufgeführten Ausgaben tatsächlich für „{{event}}“ entstanden sind, die Beträge und Belege korrekt sind und ich sie nirgends anders zur Erstattung eingereicht habe.',
+    declarationUnpaid:
+      'Die als noch nicht bezahlt markierten Rechnungen bezahle ich selbst und reiche den Zahlungsnachweis nach.',
   },
 };

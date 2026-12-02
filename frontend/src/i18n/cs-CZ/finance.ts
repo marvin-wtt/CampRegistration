@@ -161,7 +161,7 @@ export default {
     emptyTitle: 'Nikomu se nic nedluží',
     emptyMessage: 'Zůstatky se objeví, jakmile někdo za akci zaplatí.',
     formula:
-      'Zůstatek = zaplaceno − přijaté vratky − vyplaceno + vráceno. Výdaje ze společné pokladny zůstatek nemění.',
+      'Zůstatek = zaplaceno + zatím nezaplaceno − přijaté vratky − vyplaceno + vráceno. Nezaplacené faktury se počítají; výplata je může vynechat, dokud nejsou zaplacené. Výdaje ze společné pokladny zůstatek nemění.',
     ownOnly:
       'Tohle je tvůj vlastní zůstatek. O výplatu požádej pokladnu nebo vedení.',
   },

@@ -21,6 +21,11 @@ export interface FinanceBalance {
    * status go by this, so an agreed payout isn't offered twice.
    */
   open: number;
+  /**
+   * Their invoices still to pay, net of refunds still to receive. Part of
+   * `balance` and `open`; a payout may leave it out until they are paid.
+   */
+  unpaid: number;
 }
 
 export interface FinanceCategoryTotal {

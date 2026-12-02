@@ -15,6 +15,7 @@
           .filter(Boolean)
           .join(' · ')
       "
+      :stats
       data-test="expense-totals"
     />
 
@@ -140,6 +141,7 @@
 import { computed, ref } from 'vue';
 import { useQuasar } from 'quasar';
 import { useI18n } from 'vue-i18n';
+import { useRoute } from 'vue-router';
 import type {
   Expense,
   FinanceCategory,
@@ -153,10 +155,13 @@ import FinanceTabLayout from '@/components/event/finances/FinanceTabLayout.vue';
 import { useExpenseFilters } from '@/composables/expenseFilters';
 import { useFinanceDialogs } from '@/composables/financeDialogs';
 import { useFinanceFormat } from '@/composables/financeFormat';
+import { usePermissions } from '@/composables/permissions';
+import { useFinanceStore } from '@/stores/finance-store';
 import { useQuerySort } from '@/composables/querySort';
 import { parseLocalDate } from '@/utils/date';
 import { LEDGER_SORTS, groupsByDay, sortLedger } from '@/utils/ledgerSort';
 import { matchesText } from '@/utils/textSearch';
+import { partyKey, payerKey } from '@camp-registration/common/utils';
 
 const { expenses, categories } = defineProps<{
   expenses: readonly Expense[];
@@ -241,6 +246,49 @@ const totals = computed(() =>
   ),
 );
 const net = computed(() => totals.value.expenses - totals.value.refunds);
+
+const route = useRoute();
+const { can } = usePermissions();
+const financeStore = useFinanceStore();
+
+const sumOf = (list: readonly Expense[]) =>
+  list.reduce((sum, e) => sum + signedAmount(e), 0);
+
+// What the total holds that no balance does yet, and, in one's own view,
+// receipts entered for others: so it reads against the balance card.
+const stats = computed(() => {
+  const unpaid = shown.value.filter((e) => e.paidOn === null);
+  const unpaidFiltered = flags.value.some(
+    (f) => f.key === 'unpaid' && f.active,
+  );
+  const self = partyKey(financeStore.parties?.selfUserId, null);
+  const forOthers = can('event.expenses.view')
+    ? []
+    : shown.value.filter((e) => payerKey(e) !== self);
+
+  return [
+    {
+      key: 'unpaid',
+      label: t('headline.unpaid'),
+      value: money(sumOf(unpaid)),
+      tone: 'info' as const,
+      shown: unpaid.length > 0 && !unpaidFiltered,
+      to: { query: { ...route.query, unpaid: 'true' } },
+    },
+    {
+      key: 'byYou',
+      label: t('headline.byYou'),
+      value: money(net.value - sumOf(forOthers)),
+      shown: forOthers.length > 0,
+    },
+    {
+      key: 'forOthers',
+      label: t('headline.forOthers'),
+      value: money(sumOf(forOthers)),
+      shown: forOthers.length > 0,
+    },
+  ];
+});
 </script>
 
 <style scoped>
@@ -269,6 +317,9 @@ const net = computed(() => totals.value.expenses - totals.value.refunds);
 
 <i18n lang="yaml" locale="en">
 headline:
+  unpaid: 'Not paid yet'
+  byYou: 'Paid by you'
+  forOthers: 'Entered for others'
   spent: 'Spent'
   refunds: 'after {amount} in refunds'
 search: 'Search or #number'
@@ -280,6 +331,9 @@ sort:
 
 <i18n lang="yaml" locale="de">
 headline:
+  unpaid: 'Noch nicht bezahlt'
+  byYou: 'Von dir bezahlt'
+  forOthers: 'Für andere erfasst'
   spent: 'Ausgegeben'
   refunds: 'nach {amount} Erstattungen'
 search: 'Suchen oder #Nummer'
@@ -291,6 +345,9 @@ sort:
 
 <i18n lang="yaml" locale="fr">
 headline:
+  unpaid: 'Pas encore payé'
+  byYou: 'Payé par toi'
+  forOthers: 'Saisi pour d’autres'
   spent: 'Dépensé'
   refunds: 'après {amount} de remboursements'
 search: 'Rechercher ou n°'
@@ -302,6 +359,9 @@ sort:
 
 <i18n lang="yaml" locale="pl">
 headline:
+  unpaid: 'Jeszcze niezapłacone'
+  byYou: 'Zapłacone przez ciebie'
+  forOthers: 'Wpisane za innych'
   spent: 'Wydano'
   refunds: 'po zwrotach {amount}'
 search: 'Szukaj lub #numer'
@@ -313,6 +373,9 @@ sort:
 
 <i18n lang="yaml" locale="cs">
 headline:
+  unpaid: 'Zatím nezaplaceno'
+  byYou: 'Zaplaceno tebou'
+  forOthers: 'Zadáno za ostatní'
   spent: 'Utraceno'
   refunds: 'po vratkách {amount}'
 search: 'Hledat nebo #číslo'

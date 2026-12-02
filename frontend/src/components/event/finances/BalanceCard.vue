@@ -79,6 +79,25 @@
       <dl class="breakdown">
         <dt>{{ t('finance.balance.paid') }}</dt>
         <dd>{{ money(balance.paid) }}</dd>
+        <!-- Stays until the invoices are marked paid, even once paid out. -->
+        <template v-if="balance.unpaid !== 0">
+          <dt>
+            <router-link
+              :to="unpaidLink"
+              class="unpaid-link row items-center no-wrap"
+              data-test="balance-unpaid"
+            >
+              {{ t('unpaid') }}
+              <q-icon
+                name="schedule"
+                color="tertiary"
+                size="16px"
+                class="q-ml-xs"
+              />
+            </router-link>
+          </dt>
+          <dd>{{ money(balance.unpaid) }}</dd>
+        </template>
         <!-- Refunds and money handed back are rare: shown when there are any. -->
         <template v-if="balance.refunds > 0">
           <dt>{{ t('finance.balance.refunds') }}</dt>
@@ -207,7 +226,7 @@ import {
 } from '@/composables/payoutStatus';
 import { usePermissions } from '@/composables/permissions';
 import { useFinanceStore } from '@/stores/finance-store';
-import { partyNameKey } from '@camp-registration/common/utils';
+import { partyKey, partyNameKey } from '@camp-registration/common/utils';
 
 const {
   balance,
@@ -255,6 +274,14 @@ const rows = computed(() =>
 
 const initial = computed(() => initials(balance.name));
 
+const unpaidLink = computed(() => ({
+  query: {
+    tab: 'expenses',
+    payer: partyKey(balance.userId, balance.name) ?? undefined,
+    unpaid: 'true',
+  },
+}));
+
 const financeStore = useFinanceStore();
 const { parties } = storeToRefs(financeStore);
 
@@ -278,6 +305,14 @@ const match = computed(() => {
 // By what is left to arrange: an agreed payout no longer reads as owed.
 const status = computed(() => {
   const first = balance.name.split(' ')[0] ?? balance.name;
+  // All that is open are invoices they haven't paid yet.
+  if (balance.open > 0 && balance.open <= balance.unpaid) {
+    return {
+      color: 'tertiary-container',
+      textColor: 'on-tertiary-container',
+      label: t('waitingForInvoices'),
+    };
+  }
   if (balance.open > 0) {
     return {
       color: 'primary-container',
@@ -324,6 +359,17 @@ const status = computed(() => {
   margin: 0;
 }
 
+.unpaid-link,
+.unpaid-link:visited {
+  color: var(--md3-on-surface-variant);
+  text-decoration: none;
+}
+
+.unpaid-link:hover,
+.unpaid-link:focus-visible {
+  color: var(--md3-on-surface);
+}
+
 .breakdown dt {
   color: var(--md3-on-surface-variant);
 }
@@ -339,28 +385,38 @@ const status = computed(() => {
 link: 'Link to an account'
 linkShort: 'Link'
 matchHint: '{name} is a manager now. Link these records to their account?'
+unpaid: 'Not paid yet'
+waitingForInvoices: 'Waiting for invoices'
 </i18n>
 
 <i18n lang="yaml" locale="de">
 link: 'Mit einem Konto verknüpfen'
 linkShort: 'Verknüpfen'
 matchHint: '{name} ist jetzt Leitungsperson. Diese Einträge mit dem Konto verknüpfen?'
+unpaid: 'Noch nicht bezahlt'
+waitingForInvoices: 'Wartet auf Rechnungen'
 </i18n>
 
 <i18n lang="yaml" locale="fr">
 link: 'Rattacher à un compte'
 linkShort: 'Rattacher'
 matchHint: '{name} est maintenant responsable. Rattacher ces écritures à son compte ?'
+unpaid: 'Pas encore payé'
+waitingForInvoices: 'En attente des factures'
 </i18n>
 
 <i18n lang="yaml" locale="pl">
 link: 'Połącz z kontem'
 linkShort: 'Połącz'
 matchHint: '{name} jest teraz osobą zarządzającą. Połączyć te wpisy z jej kontem?'
+unpaid: 'Jeszcze niezapłacone'
+waitingForInvoices: 'Czeka na faktury'
 </i18n>
 
 <i18n lang="yaml" locale="cs">
 link: 'Propojit s účtem'
 linkShort: 'Propojit'
 matchHint: '{name} je teď vedoucí. Propojit tyto záznamy s jeho účtem?'
+unpaid: 'Zatím nezaplaceno'
+waitingForInvoices: 'Čeká na faktury'
 </i18n>

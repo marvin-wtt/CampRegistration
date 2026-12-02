@@ -69,6 +69,8 @@ export default {
   statement: {
     receiptPending: 'Receipt pending',
     paid: 'Paid',
+    unpaid: 'Invoices not paid yet',
+    notPaidYet: 'Not paid yet',
     refunds: 'Refunds received',
     open: 'Open before this payout',
     OUT: 'Payout',
@@ -81,5 +83,7 @@ export default {
     balanceAfter: 'Balance after',
     declaration:
       'I confirm that the expenses listed on this statement were actually incurred for "{{event}}", that the amounts and receipts are correct, and that I have not claimed them anywhere else.',
+    declarationUnpaid:
+      'I will pay the invoices marked as not paid yet myself and hand in proof of payment.',
   },
 };

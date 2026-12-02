@@ -164,7 +164,7 @@ export default {
     emptyMessage:
       'Les soldes apparaissent dès que quelqu’un paie pour l’événement.',
     formula:
-      'Solde = payé − remboursements reçus − versé + rendu. Les dépenses payées par la caisse ne modifient aucun solde.',
+      'Solde = payé + pas encore payé − remboursements reçus − versé + rendu. Les factures pas encore payées comptent ; un remboursement peut les laisser de côté jusqu’à leur paiement. Les dépenses payées par la caisse ne modifient aucun solde.',
     ownOnly:
       'Voici votre propre solde. Demandez un versement à la trésorerie ou à la direction.',
   },

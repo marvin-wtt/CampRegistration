@@ -162,7 +162,7 @@ export default {
     emptyTitle: 'Nikomu nic nie należy',
     emptyMessage: 'Salda pojawią się, gdy ktoś zapłaci za wydarzenie.',
     formula:
-      'Saldo = zapłacone − otrzymane zwroty − wypłacone + zwrócone. Wydatki ze wspólnej kasy nie zmieniają żadnego salda.',
+      'Saldo = zapłacone + jeszcze niezapłacone − otrzymane zwroty − wypłacone + zwrócone. Niezapłacone faktury się liczą; wypłata może je pominąć do czasu ich opłacenia. Wydatki ze wspólnej kasy nie zmieniają żadnego salda.',
     ownOnly:
       'To Twoje własne saldo. O wypłatę poproś skarbnika lub kierownictwo.',
   },

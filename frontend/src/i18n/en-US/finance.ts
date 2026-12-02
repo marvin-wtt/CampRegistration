@@ -161,7 +161,7 @@ export default {
     emptyTitle: 'Nobody is owed anything',
     emptyMessage: 'Balances appear once someone pays for the event.',
     formula:
-      'Balance = paid − refunds received − paid out + paid back. Expenses paid from shared funds move no balance.',
+      'Balance = paid + not paid yet − refunds received − paid out + paid back. Invoices not paid yet count; a payout can leave them out until they are paid. Expenses paid from shared funds move no balance.',
     ownOnly:
       'This is your own balance. Ask the treasurer or director for a payout.',
   },

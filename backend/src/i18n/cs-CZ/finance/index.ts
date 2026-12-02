@@ -69,6 +69,8 @@ export default {
   statement: {
     receiptPending: 'Doklad chybí',
     paid: 'Zaplaceno',
+    unpaid: 'Zatím nezaplacené faktury',
+    notPaidYet: 'Zatím nezaplaceno',
     refunds: 'Přijaté vratky',
     open: 'Otevřeno před touto výplatou',
     OUT: 'Výplata',
@@ -81,5 +83,7 @@ export default {
     balanceAfter: 'Zůstatek potom',
     declaration:
       'Potvrzuji, že výdaje uvedené v tomto vyúčtování skutečně vznikly pro „{{event}}“, že částky a doklady jsou správné a že jsem je nikde jinde neuplatnil(a) k proplacení.',
+    declarationUnpaid:
+      'Faktury označené jako zatím nezaplacené uhradím z vlastních prostředků a doložím doklad o zaplacení.',
   },
 };

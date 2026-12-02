@@ -69,6 +69,8 @@ export default {
   statement: {
     receiptPending: 'Paragon oczekiwany',
     paid: 'Zapłacone',
+    unpaid: 'Jeszcze niezapłacone faktury',
+    notPaidYet: 'Jeszcze niezapłacone',
     refunds: 'Otrzymane zwroty',
     open: 'Do rozliczenia przed tą wypłatą',
     OUT: 'Wypłata',
@@ -81,5 +83,7 @@ export default {
     balanceAfter: 'Saldo po',
     declaration:
       'Potwierdzam, że wymienione w tym rozliczeniu wydatki rzeczywiście poniesiono na „{{event}}”, że kwoty i paragony są prawidłowe oraz że nie zgłaszałem/-am ich nigdzie indziej do zwrotu.',
+    declarationUnpaid:
+      'Faktury oznaczone jako jeszcze niezapłacone opłacę we własnym zakresie i dostarczę potwierdzenie zapłaty.',
   },
 };

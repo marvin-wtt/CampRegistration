@@ -73,7 +73,27 @@ describe('buildPayoutStatement', () => {
     expect(statement.earlier).toEqual([advance]);
   });
 
-  it('leaves out invoices the recipient has not paid yet', () => {
+  it('lists invoices the recipient has not paid yet, apart', () => {
+    const statement = buildPayoutStatement(
+      payout({ number: 1, amount: 1000 }),
+      [
+        expense({ receiptNumber: 1 }),
+        expense({ receiptNumber: 2, amount: 3000, paidOn: null }),
+      ],
+      [],
+      2,
+    );
+
+    expect(statement.expenses.map((e) => e.receiptNumber)).toEqual([1, 2]);
+    expect(statement).toMatchObject({
+      paid: 1000,
+      unpaid: 3000,
+      before: 4000,
+      after: 3000,
+    });
+  });
+
+  it('leaves out unpaid invoices for a statement frozen before', () => {
     const statement = buildPayoutStatement(
       payout({ number: 1 }),
       [
@@ -82,6 +102,7 @@ describe('buildPayoutStatement', () => {
       ],
       [],
       2,
+      false,
     );
 
     expect(statement.expenses.map((e) => e.receiptNumber)).toEqual([1]);
@@ -243,6 +264,47 @@ describe('frozen statements', () => {
       true,
     );
     expect(outdated([])).toBe(true);
+  });
+
+  it('stays current when a listed invoice is paid later', () => {
+    const invoice = expense({ amount: 4780, paidOn: null });
+    const payout1 = {
+      ...settle,
+      statement: freezeStatement(settle, [invoice], [], 1, context),
+    };
+
+    expect(payout1.statement.content.expenses[0]?.date).toContain(
+      'Noch nicht bezahlt',
+    );
+    expect(payout1.statement.content.declaration).toContain(
+      'bezahle ich selbst',
+    );
+    expect(
+      isStatementOutdated(payout1, [{ ...invoice, paidOn: '2026-07-30' }], []),
+    ).toBe(false);
+  });
+
+  // Frozen before unpaid invoices were listed: paying one still joins it.
+  it('keeps the old rule for a statement without unpaid invoices', () => {
+    const paid = expense({ receiptNumber: 1, amount: 4780 });
+    const invoice = expense({ receiptNumber: 2, paidOn: null });
+    const statement = freezeStatement(settle, [paid], [], 2, context);
+    const legacy = {
+      ...settle,
+      statement: {
+        ...statement,
+        basis: { ...statement.basis, includesUnpaid: undefined },
+      },
+    };
+
+    expect(isStatementOutdated(legacy, [paid, invoice], [])).toBe(false);
+    expect(
+      isStatementOutdated(
+        legacy,
+        [paid, { ...invoice, paidOn: '2026-07-30' }],
+        [],
+      ),
+    ).toBe(true);
   });
 
   it('is outdated when an earlier payout changes', () => {
