@@ -119,6 +119,8 @@ export default {
     receiptNumber: 'Belegnummer',
     writeNumber: 'Schreib diese Nummer auf den Papierbeleg.',
     noFile: 'Noch keine Belegdatei — du kannst sie später hinzufügen.',
+    fileWithoutDate:
+      'Ein Beleg ist angehängt, aber das Datum fehlt. Trag das Belegdatum ein, sonst gilt der Beleg als ausstehend.',
     restored:
       'Deine nicht gespeicherte Ausgabe wurde aufbewahrt. Speichere sie erneut oder verwirf sie.',
     uploadFailed:

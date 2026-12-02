@@ -119,6 +119,8 @@ export default {
     receiptNumber: 'Numéro de justificatif',
     writeNumber: 'Notez ce numéro sur le justificatif papier.',
     noFile: 'Pas encore de fichier — vous pourrez l’ajouter plus tard.',
+    fileWithoutDate:
+      'Un justificatif est joint, mais la date est vide. Saisissez la date du justificatif, sinon il reste considéré comme à venir.',
     restored:
       'Votre dépense non enregistrée a été conservée. Enregistrez-la à nouveau ou abandonnez-la.',
     uploadFailed: 'Le fichier n’a pas pu être envoyé. Réessayez.',

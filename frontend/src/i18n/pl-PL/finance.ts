@@ -119,6 +119,8 @@ export default {
     receiptNumber: 'Numer paragonu',
     writeNumber: 'Zapisz ten numer na papierowym paragonie.',
     noFile: 'Brak pliku — możesz dodać go później.',
+    fileWithoutDate:
+      'Dołączono plik paragonu, ale brakuje daty. Wpisz datę paragonu, inaczej będzie uznany za oczekiwany.',
     restored:
       'Niezapisany wydatek został zachowany. Zapisz go ponownie lub odrzuć.',
     uploadFailed: 'Nie udało się przesłać pliku. Spróbuj ponownie.',

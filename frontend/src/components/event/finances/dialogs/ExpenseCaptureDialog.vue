@@ -276,6 +276,20 @@
             />
           </div>
 
+          <!-- The file is the receipt, so it can't be still to come. -->
+          <q-banner
+            v-if="files.length > 0 && !form.date"
+            dense
+            rounded
+            class="bg-warning-container text-on-warning-container"
+            data-test="expense-file-without-date"
+          >
+            <template #avatar>
+              <q-icon name="event_busy" />
+            </template>
+            {{ t('finance.capture.fileWithoutDate') }}
+          </q-banner>
+
           <party-select
             v-model="form.payer"
             :parties

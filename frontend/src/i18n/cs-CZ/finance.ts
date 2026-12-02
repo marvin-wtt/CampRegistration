@@ -118,6 +118,8 @@ export default {
     receiptNumber: 'Číslo dokladu',
     writeNumber: 'Napiš toto číslo na papírový doklad.',
     noFile: 'Zatím bez souboru — můžeš ho přidat později.',
+    fileWithoutDate:
+      'Soubor dokladu je přiložen, ale chybí datum. Zadej datum dokladu, jinak se doklad bere jako teprve očekávaný.',
     restored:
       'Tvůj neuložený výdaj zůstal zachován. Ulož ho znovu, nebo ho zahoď.',
     uploadFailed: 'Soubor se nepodařilo nahrát. Zkus to znovu.',

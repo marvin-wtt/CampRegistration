@@ -119,6 +119,8 @@ export default {
     receiptNumber: 'Receipt number',
     writeNumber: 'Write this number on the paper receipt.',
     noFile: 'No receipt file yet — you can add it later.',
+    fileWithoutDate:
+      'A receipt file is attached, but the date is empty. Enter the receipt’s date, or it counts as still to come.',
     restored: 'Your unsaved expense was kept. Save it again or discard it.',
     uploadFailed: 'The file could not be uploaded. Try again.',
     onStatement: {
