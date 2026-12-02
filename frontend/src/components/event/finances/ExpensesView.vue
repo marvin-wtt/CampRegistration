@@ -50,6 +50,7 @@
         <expense-filter-bar
           :choices
           :flags
+          :open-count
           :active
           @reset="reset"
         />
@@ -62,6 +63,7 @@
       v-model:sheet-open="filterSheetOpen"
       :choices
       :flags
+      :open-count
       :active
       @reset="reset"
     />
@@ -170,10 +172,11 @@ const { money, payerName, categoryPath } = useFinanceFormat();
 // Payer, receipt and actions get their own columns once there is room.
 const wide = computed(() => quasar.screen.gt.sm);
 
-const { choices, flags, active, filtered, reset } = useExpenseFilters(
-  () => expenses,
-  () => categories,
-);
+const { choices, flags, openCount, active, filtered, reset } =
+  useExpenseFilters(
+    () => expenses,
+    () => categories,
+  );
 const filterSheetOpen = ref(false);
 
 function signedAmount(expense: Expense): number {

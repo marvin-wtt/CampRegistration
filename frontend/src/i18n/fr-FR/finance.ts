@@ -68,6 +68,8 @@ export default {
     missingFile: 'Fichier manquant ({count})',
     missingCategory: 'Sans catégorie ({count})',
     noMatch: 'Aucune dépense ne correspond à ces filtres.',
+    open: 'À traiter ({count})',
+    openSelected: 'À traiter : {count} choisis',
   },
   party: {
     me: 'Moi ({name})',

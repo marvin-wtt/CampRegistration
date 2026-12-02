@@ -67,6 +67,8 @@ export default {
     missingFile: 'Chybí soubor dokladu ({count})',
     missingCategory: 'Bez kategorie ({count})',
     noMatch: 'Těmto filtrům neodpovídá žádný výdaj.',
+    open: 'Nevyřízené ({count})',
+    openSelected: 'Nevyřízené: {count} vybrané',
   },
   party: {
     me: 'Já ({name})',

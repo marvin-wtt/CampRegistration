@@ -44,6 +44,18 @@ describe('missing receipt file filter', () => {
     expect(filters.active.value).toEqual([]);
   });
 
+  it('matches expenses with any of the active flags', () => {
+    const noFile = { date: '2026-11-30', files: [] } as unknown as Expense;
+    const fine = { date: '2026-11-30', files: [{}] } as unknown as Expense;
+    const filters = useExpenseFilters([noFile, fine], []);
+    expect(filters.openCount.value).toBe(1);
+    query.noFile = 'true';
+    query.unpaid = 'true';
+    expect(filters.filtered.value).toEqual([noFile]);
+    filters.reset();
+    expect(filters.filtered.value).toEqual([noFile, fine]);
+  });
+
   it('does not flag an undated receipt as a missing file', () => {
     const filters = useExpenseFilters(
       [{ date: null, files: [] } as unknown as Expense],

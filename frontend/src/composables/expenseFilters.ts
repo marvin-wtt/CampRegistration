@@ -188,18 +188,26 @@ export function useExpenseFilters(
     pending: isPending,
   };
 
+  const testsOf = (list: FlagFilter[]) =>
+    list.map((f) => flagTests[f.key]).filter((test) => test !== undefined);
+
+  /** Expenses with any offered issue, for the combined chip's label. */
+  const openCount = computed(() => {
+    const tests = testsOf(flags.value.filter((f) => f.shown));
+    return toValue(expenses).filter((e) => tests.some((test) => test(e)))
+      .length;
+  });
+
+  // Flags are all "still missing something", so they match any of them.
   const filtered = computed(() => {
     const category = value('category');
     const payer = value('payer');
-    const tests = flags.value
-      .filter((f) => f.active)
-      .map((f) => flagTests[f.key])
-      .filter((test) => test !== undefined);
+    const tests = testsOf(flags.value.filter((f) => f.active));
     return toValue(expenses).filter(
       (e) =>
         (!category || e.categoryId === category) &&
         (!payer || payerFilterKey(e) === payer) &&
-        tests.every((test) => test(e)),
+        (tests.length === 0 || tests.some((test) => test(e))),
     );
   });
 
@@ -228,5 +236,5 @@ export function useExpenseFilters(
     setQueryParams(Object.fromEntries(QUERY_KEYS.map((key) => [key, null])));
   }
 
-  return { choices, flags, active, filtered, reset };
+  return { choices, flags, openCount, active, filtered, reset };
 }

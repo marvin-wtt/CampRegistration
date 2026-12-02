@@ -68,6 +68,8 @@ export default {
     missingFile: 'Brak pliku paragonu ({count})',
     missingCategory: 'Bez kategorii ({count})',
     noMatch: 'Żaden wydatek nie pasuje do tych filtrów.',
+    open: 'Do uzupełnienia ({count})',
+    openSelected: 'Do uzupełnienia: {count} wybrane',
   },
   party: {
     me: 'Ja ({name})',

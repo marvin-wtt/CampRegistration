@@ -68,6 +68,8 @@ export default {
     missingFile: 'Belegdatei fehlt ({count})',
     missingCategory: 'Ohne Kategorie ({count})',
     noMatch: 'Keine Ausgaben passen zu diesen Filtern.',
+    open: 'Offen ({count})',
+    openSelected: 'Offen: {count} gewählt',
   },
   party: {
     me: 'Ich ({name})',

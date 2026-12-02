@@ -68,6 +68,8 @@ export default {
     missingFile: 'Missing receipt file ({count})',
     missingCategory: 'Without category ({count})',
     noMatch: 'No expenses match these filters.',
+    open: 'Open ({count})',
+    openSelected: 'Open: {count} selected',
   },
   party: {
     me: 'Me ({name})',
