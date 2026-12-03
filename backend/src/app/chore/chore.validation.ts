@@ -1,5 +1,5 @@
 import { z, type ZodType } from 'zod';
-import { translatedValue } from '#core/validation/helper';
+import { translatable } from '#core/validation/helper';
 import type {
   ChoreCreateData,
   ChoreUpdateData,
@@ -13,7 +13,7 @@ const ROTATION_UNIT = z.enum(['PERSON', 'ROOM']);
 
 const SLOT = z.object({
   id: z.ulid().optional(),
-  name: translatedValue(z.string().min(1)),
+  name: translatable(z.string().min(1)),
   headcount: COUNT.nullable().optional(),
   supervisorCount: COUNT.nullable().optional(),
   effort: EFFORT.nullable().optional(),
@@ -38,7 +38,7 @@ const store = z.object({
     eventId: z.ulid(),
   }),
   body: z.object({
-    name: translatedValue(z.string().min(1)),
+    name: translatable(z.string().min(1)),
     defaultCount: DEFAULT_COUNT.optional(),
     supervisorCount: COUNT.optional(),
     eligibility: ELIGIBILITY.optional(),
@@ -56,7 +56,7 @@ const update = z.object({
   }),
   body: z
     .object({
-      name: translatedValue(z.string().min(1)),
+      name: translatable(z.string().min(1)),
       sortOrder: z.number().int(),
       defaultCount: DEFAULT_COUNT,
       supervisorCount: COUNT,

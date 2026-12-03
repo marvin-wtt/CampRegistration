@@ -5,7 +5,8 @@
     "moduleResolution": "bundler",
     "lib": ["ES2022", "DOM"],
     "types": ["node"],
-    "strict": true
+    "strict": true,
+    "noUnusedLocals": true
   },
   "include": ["**/*.ts"],
   "exclude": ["node_modules", "playwright-report", "test-results"]

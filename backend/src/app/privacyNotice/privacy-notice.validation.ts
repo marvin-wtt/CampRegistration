@@ -1,5 +1,5 @@
 import { z, type ZodType } from 'zod';
-import { translatedValue } from '#core/validation/helper';
+import { nullableTranslatable } from '#core/validation/helper';
 import {
   DATA_PROTECTION_FRAMEWORKS,
   LEGAL_BASIS_KEYS,
@@ -17,7 +17,7 @@ import {
   type PrivacyNoticeUpdateData,
 } from '@camp-registration/common/privacy';
 
-const TranslatableSchema = translatedValue(z.string());
+const TranslatableSchema = nullableTranslatable(z.string());
 
 /**
  * A catalogue key or a `custom:<id>` reference. The id is bounded and kept to
@@ -37,23 +37,23 @@ const PurposeSchema = z.object({
   key: refSchema(PRIVACY_PURPOSE_KEYS),
   // Null until chosen; the completeness check refuses publishing without it.
   legalBasis: z.enum(LEGAL_BASIS_KEYS).nullable(),
-  legitimateInterest: TranslatableSchema.nullish(),
-  label: TranslatableSchema.nullish(),
+  legitimateInterest: TranslatableSchema.optional(),
+  label: TranslatableSchema.optional(),
   allEvents: z.boolean().nullish(),
 });
 
 const DataCategorySchema = z.object({
   key: refSchema(PRIVACY_DATA_CATEGORY_KEYS),
   specialCategoryBasis: z.enum(SPECIAL_CATEGORY_BASIS_KEYS).nullish(),
-  legalReference: TranslatableSchema.nullish(),
-  label: TranslatableSchema.nullish(),
+  legalReference: TranslatableSchema.optional(),
+  label: TranslatableSchema.optional(),
   special: z.boolean().optional(),
   allEvents: z.boolean().nullish(),
 });
 
 const RecipientSchema = z.object({
   key: refSchema(PRIVACY_RECIPIENT_KEYS),
-  label: TranslatableSchema.nullish(),
+  label: TranslatableSchema.optional(),
   name: z.string().max(255).nullish(),
   country: z.string().length(2).toLowerCase().nullish(),
   allEvents: z.boolean().nullish(),
@@ -61,8 +61,8 @@ const RecipientSchema = z.object({
 
 const RetentionExceptionBase = {
   scope: refSchema(PRIVACY_PURPOSE_KEYS),
-  label: TranslatableSchema.nullish(),
-  reason: TranslatableSchema.nullish(),
+  label: TranslatableSchema.optional(),
+  reason: TranslatableSchema.optional(),
 };
 
 const RetentionPeriodExceptionSchema = z.object({
@@ -108,7 +108,7 @@ const ThirdCountryTransfersSchema = z.object({
   enabled: z.boolean(),
   countries: z.array(z.string().length(2).toLowerCase()).max(50),
   safeguard: z.enum(TRANSFER_SAFEGUARDS).nullish(),
-  note: TranslatableSchema.nullish(),
+  note: TranslatableSchema.optional(),
 });
 
 const DpoSchema = z.object({
@@ -150,9 +150,9 @@ const ContentSchema = z
     thirdCountryTransfers: ThirdCountryTransfersSchema,
     dpo: DpoSchema.nullable(),
     automatedDecisionMaking: z.boolean(),
-    automatedDecisionMakingDetails: TranslatableSchema.nullable(),
-    additional: TranslatableSchema.nullable(),
-    freeText: TranslatableSchema.nullable(),
+    automatedDecisionMakingDetails: TranslatableSchema,
+    additional: TranslatableSchema,
+    freeText: TranslatableSchema,
   })
   // Event entries have a key range of their own so that composition, which
   // merges by key, can never let one replace an organization entry.
@@ -210,7 +210,7 @@ const AddendumSchema = z.object({
     .optional(),
   retention: RetentionSchema.nullish(),
   thirdCountryTransfers: ThirdCountryTransfersSchema.nullish(),
-  additional: TranslatableSchema.nullish(),
+  additional: TranslatableSchema.optional(),
   excluded: ExclusionsSchema.nullish(),
 }) satisfies ZodType<PrivacyNoticeAddendum>;
 

@@ -37,7 +37,7 @@ describe('/api/v1/events/:eventId/chores', () => {
 
   const createSlottedAssignment = async (event: Event, chore: Chore) => {
     const slot = await prisma.choreSlot.create({
-      data: { choreId: chore.id, name: 'Lunch' },
+      data: { choreId: chore.id, name: { default: 'Lunch' } },
     });
     return prisma.choreAssignment.create({
       data: {
@@ -218,12 +218,12 @@ describe('/api/v1/events/:eventId/chores', () => {
       });
       expect(body.data.slots).toMatchObject([
         {
-          name: 'Breakfast',
+          name: { default: 'Breakfast' },
           headcount: 2,
           effort: 'LIGHT',
           sortOrder: 0,
         },
-        { name: 'Dinner', headcount: null, sortOrder: 1 },
+        { name: { default: 'Dinner' }, headcount: null, sortOrder: 1 },
       ]);
     });
 
@@ -338,7 +338,7 @@ describe('/api/v1/events/:eventId/chores', () => {
         .auth(accessToken, { type: 'bearer' })
         .expect(200);
 
-      expect(body).toHaveProperty('data.name', 'Dishwashing');
+      expect(body).toHaveProperty('data.name.default', 'Dishwashing');
       expect(body).toHaveProperty('data.sortOrder', 2);
       expect(body).toHaveProperty('data.eligibility', 'EVERYONE');
       expect(body).toHaveProperty('data.balanceGroups', true);
@@ -348,10 +348,10 @@ describe('/api/v1/events/:eventId/chores', () => {
       const { event, accessToken } = await createEventWithManagerAndToken();
       const chore = await createChoreForEvent(event);
       const lunch = await prisma.choreSlot.create({
-        data: { choreId: chore.id, name: 'Lunch', sortOrder: 0 },
+        data: { choreId: chore.id, name: { default: 'Lunch' }, sortOrder: 0 },
       });
       await prisma.choreSlot.create({
-        data: { choreId: chore.id, name: 'Snack', sortOrder: 1 },
+        data: { choreId: chore.id, name: { default: 'Snack' }, sortOrder: 1 },
       });
 
       const { body } = await request()
@@ -366,8 +366,13 @@ describe('/api/v1/events/:eventId/chores', () => {
         .expect(200);
 
       expect(body.data.slots).toMatchObject([
-        { name: 'Breakfast', sortOrder: 0 },
-        { id: lunch.id, name: 'Lunch', headcount: 4, sortOrder: 1 },
+        { name: { default: 'Breakfast' }, sortOrder: 0 },
+        {
+          id: lunch.id,
+          name: { default: 'Lunch' },
+          headcount: 4,
+          sortOrder: 1,
+        },
       ]);
     });
 
@@ -375,7 +380,7 @@ describe('/api/v1/events/:eventId/chores', () => {
       const { event, accessToken } = await createEventWithManagerAndToken();
       const chore = await createChoreForEvent(event);
       const slot = await prisma.choreSlot.create({
-        data: { choreId: chore.id, name: 'Lunch' },
+        data: { choreId: chore.id, name: { default: 'Lunch' } },
       });
       await prisma.choreAssignment.create({
         data: {

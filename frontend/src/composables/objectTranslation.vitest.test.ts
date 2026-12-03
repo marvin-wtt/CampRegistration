@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { ref } from 'vue';
 import { useObjectTranslation } from '@/composables/objectTranslation';
+import type { Translatable } from '@camp-registration/common/entities';
 
 const locale = ref('en-US');
 const fallbackLocale = ref('en-US');
@@ -10,7 +11,7 @@ vi.mock('vue-i18n', () => ({
 }));
 
 function to(
-  value: string | Record<string, string> | null | undefined,
+  value: Translatable | null | undefined,
   readerLocale = 'en-US',
 ): string {
   locale.value = readerLocale;
@@ -19,8 +20,18 @@ function to(
 }
 
 describe('useObjectTranslation', () => {
-  it('passes plain values through', () => {
-    expect(to('Summer Camp')).toBe('Summer Camp');
+  it('reads untranslated text in every locale', () => {
+    expect(to({ default: 'Summer Camp' })).toBe('Summer Camp');
+    expect(to({ default: 'Summer Camp' }, 'de-DE')).toBe('Summer Camp');
+  });
+
+  it('prefers the untranslated text over the fallback locale', () => {
+    expect(to({ en: 'Summer Camp', default: 'Sommerlager' }, 'pl-PL')).toBe(
+      'Sommerlager',
+    );
+  });
+
+  it('reads nothing as empty', () => {
     expect(to(null)).toBe('');
     expect(to(undefined)).toBe('');
     expect(to({})).toBe('');

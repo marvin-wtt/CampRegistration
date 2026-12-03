@@ -209,9 +209,10 @@ import {
   type EventBox,
 } from '@/pages/print/calendarLayout';
 import { cssString, pageRule, usePageStyle } from '@/utils/printMarginBoxes';
-import type {
-  ProgramItem,
-  Translatable,
+import {
+  DEFAULT_LOCALE_KEY,
+  type ProgramItem,
+  type Translatable,
 } from '@camp-registration/common/entities';
 
 interface PrintEvent {
@@ -587,17 +588,15 @@ function chipStyle(event: ProgramItem): Record<string, string> {
   return colorStyle(event);
 }
 
-// The printed languages' translations, deduplicated, in locale order. Text
-// missing in all of them falls back to whatever translations exist.
+// The printed languages' translations, deduplicated, in locale order, each
+// falling back to the untranslated text. Text missing in all of them falls
+// back to whatever translations exist.
 function translations(value: Translatable | null | undefined): string[] {
   if (!value) {
     return [];
   }
-  if (typeof value === 'string') {
-    return [value];
-  }
   const printed = eventLocales.value
-    .map((l) => value[l])
+    .map((l) => value[l] || value[DEFAULT_LOCALE_KEY])
     .filter((text): text is string => !!text);
 
   return [

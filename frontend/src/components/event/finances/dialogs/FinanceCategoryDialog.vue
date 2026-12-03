@@ -310,6 +310,7 @@ import { MBtnGroup } from '@anoyomoose/q2-fresh-paint-md3e/components/Md3eBtnGro
 import type {
   FinanceCategory,
   FinanceCategoryKind,
+  Translatable,
 } from '@camp-registration/common/entities';
 import ResponsiveDialog from '@/components/common/dialogs/ResponsiveDialog.vue';
 import DialogCard from '@/components/common/dialogs/DialogCard.vue';
@@ -545,7 +546,7 @@ function stopAdding() {
   addingGroup.value = false;
 }
 
-type CategoryName = string | Record<string, string>;
+type CategoryName = Translatable;
 
 function renameOf(category: FinanceCategory) {
   return (name: CategoryName, caption: CategoryName | null) =>

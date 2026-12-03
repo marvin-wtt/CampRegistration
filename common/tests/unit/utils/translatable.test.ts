@@ -5,8 +5,8 @@ import {
   eventGroupFields,
   forGroup,
   sumGroupValues,
-  translate,
-} from '../../../src/utils/translatable.js';
+} from '../../../src/utils/perGroup.js';
+import { translate } from '../../../src/utils/translatable.js';
 import { localeForCountry, localesForCountries } from '../../../src/locales.js';
 
 describe('translate', () => {
@@ -50,8 +50,17 @@ describe('translate', () => {
     expect(translate({ en: '', fr: 'Salut' }, 'de')).toBe('Salut');
   });
 
-  it('should pass a plain value through', () => {
-    expect(translate('Hello', 'de')).toBe('Hello');
+  it('should read the untranslated text for a locale without its own', () => {
+    expect(translate({ default: 'Sommercamp' }, 'pl')).toBe('Sommercamp');
+    expect(translate({ default: 'Camp', de: 'Lager' }, 'de')).toBe('Lager');
+  });
+
+  it('should prefer the untranslated text over the fallback locale', () => {
+    expect(translate({ en: 'Hello', default: 'Servus' }, 'pl')).toBe('Servus');
+    expect(translate({ en: 'Hello', default: '' }, 'pl')).toBe('Hello');
+  });
+
+  it('should resolve nothing for no value', () => {
     expect(translate(null, 'de')).toBeUndefined();
   });
 });

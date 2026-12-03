@@ -8,6 +8,7 @@
   },
   "include": [
     "src/**/*.ts",
+    "@types/**/*.d.ts",
     "prisma/**/*.ts",
     "tests/**/*.ts",
     "**/*.test.ts",

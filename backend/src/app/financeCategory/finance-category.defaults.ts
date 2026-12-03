@@ -1,3 +1,4 @@
+import type { Translatable } from '@camp-registration/common/entities';
 import {
   localesForCountries,
   type Localized,
@@ -62,7 +63,7 @@ const DEFAULT_INCOME_CATEGORIES: Localized[] = [
 ];
 
 export interface DefaultFinanceCategory {
-  name: string | Record<string, string>;
+  name: Translatable;
   position: number;
 }
 
@@ -76,11 +77,7 @@ export function defaultFinanceCategoriesForCountries(
     kind === 'INCOME' ? DEFAULT_INCOME_CATEGORIES : DEFAULT_CATEGORIES;
 
   return list.map((names, position) => ({
-    // A single language is stored as a plain string, like other event texts.
-    name:
-      locales.length === 1
-        ? names[locales[0] ?? 'en']
-        : Object.fromEntries(locales.map((locale) => [locale, names[locale]])),
+    name: Object.fromEntries(locales.map((locale) => [locale, names[locale]])),
     position,
   }));
 }

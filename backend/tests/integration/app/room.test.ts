@@ -96,11 +96,11 @@ describe('/api/v1/events/:eventId/rooms/', () => {
   describe('PATCH /api/v1/events/:eventId/rooms/', async () => {
     const createRooms = async (event: Event): Promise<Room[]> => {
       const rooms = [
-        { name: 'Room 1', sortOrder: 1 },
-        { name: 'Room 2', sortOrder: 2 },
-        { name: 'Room 3', sortOrder: 3 },
-        { name: 'Room 4', sortOrder: 4 },
-        { name: 'Room 5', sortOrder: 5 },
+        { name: { default: 'Room 1' }, sortOrder: 1 },
+        { name: { default: 'Room 2' }, sortOrder: 2 },
+        { name: { default: 'Room 3' }, sortOrder: 3 },
+        { name: { default: 'Room 4' }, sortOrder: 4 },
+        { name: { default: 'Room 5' }, sortOrder: 5 },
       ];
 
       const createdRooms: Room[] = [];
@@ -155,15 +155,15 @@ describe('/api/v1/events/:eventId/rooms/', () => {
       expect(body.data).toHaveLength(4);
 
       expect(body.data[0]).toHaveProperty('id', rooms[0].id);
-      expect(body.data[0]).toHaveProperty('name', 'Updated Room 1');
+      expect(body.data[0]).toHaveProperty('name.default', 'Updated Room 1');
       expect(body.data[0]).toHaveProperty('sortOrder', 1);
 
       expect(body.data[1]).toHaveProperty('id', rooms[1].id);
-      expect(body.data[1]).toHaveProperty('name', 'Room 2');
+      expect(body.data[1]).toHaveProperty('name.default', 'Room 2');
       expect(body.data[1]).toHaveProperty('sortOrder', 3);
 
       expect(body.data[2]).toHaveProperty('id', rooms[2].id);
-      expect(body.data[2]).toHaveProperty('name', 'Updated Room 3');
+      expect(body.data[2]).toHaveProperty('name.default', 'Updated Room 3');
       expect(body.data[2]).toHaveProperty('sortOrder', 2);
 
       expect(body.data[3]).toHaveProperty('id', rooms[3].id);
@@ -392,11 +392,14 @@ describe('/api/v1/events/:eventId/rooms/', () => {
           .expect(expectedStatus);
 
         if (expectedStatus === 200) {
-          expect(response.body).toHaveProperty('data.name', 'Updated Room');
+          expect(response.body).toHaveProperty(
+            'data.name.default',
+            'Updated Room',
+          );
 
           const updatedRoom = await prisma.room.findFirst();
           expect(updatedRoom).toBeDefined();
-          expect(updatedRoom).toHaveProperty('name', 'Updated Room');
+          expect(updatedRoom).toHaveProperty('name.default', 'Updated Room');
         }
       },
     );
@@ -457,7 +460,9 @@ describe('/api/v1/events/:eventId/rooms/', () => {
 
       it('should respond with `409` and change nothing when occupied beds would be removed', async () => {
         const { event, accessToken } = await createEventWithManagerAndToken();
-        const room = await createRoomWithEvent(event, { name: 'Before' });
+        const room = await createRoomWithEvent(event, {
+          name: { default: 'Before' },
+        });
         await createBeds(room, [true, true, false]);
 
         await request()
@@ -475,7 +480,7 @@ describe('/api/v1/events/:eventId/rooms/', () => {
         const unchanged = await prisma.room.findUnique({
           where: { id: room.id },
         });
-        expect(unchanged?.name).toBe('Before');
+        expect(unchanged?.name).toEqual({ default: 'Before' });
       });
 
       it.each([0, -1, 1.5])(
@@ -500,7 +505,7 @@ describe('/api/v1/events/:eventId/rooms/', () => {
       const data = {
         name: {
           de: 'German name',
-          em: 'English name',
+          en: 'English name',
         },
       };
 

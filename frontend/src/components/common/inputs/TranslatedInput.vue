@@ -45,7 +45,7 @@
               <!-- Numeric inputs -->
               <q-input
                 v-for="(locale, index) in shownKeys"
-                :key="index"
+                :key="locale"
                 v-model.number="translations[locale]"
                 v-bind="inputProps"
                 :autofocus="props.autofocus && index === 0"
@@ -135,7 +135,7 @@
             <template v-else>
               <q-input
                 v-for="(locale, index) in shownKeys"
-                :key="index"
+                :key="locale"
                 v-model="translations[locale]"
                 v-bind="inputProps"
                 :autofocus="props.autofocus && index === 0"
@@ -257,6 +257,7 @@ import {
 import { useTranslationStore } from '@/stores/translation-store';
 import { COUNTRY_LOCALES } from '@/i18n/locales';
 import { useAddedLocales, useLanguageName } from '@/composables/addedLocales';
+import { DEFAULT_LOCALE_KEY } from '@camp-registration/common/entities';
 
 type Translations = Record<string, string | number>;
 type ModelValueType = undefined | null | string | number | Translations;
@@ -280,6 +281,9 @@ interface Props extends Omit<
   // Show the user's language and those with text, adding others one at a
   // time. Ignored with `countries`: every country group needs its own value.
   addLanguages?: boolean | undefined;
+  // A `PerGroup` value: a single value is stored bare. Otherwise the value is
+  // a `Translatable`, and a single text is stored under its `default` key.
+  perGroup?: boolean | undefined;
   // A native attribute, not a QInput prop — declared so it is forwarded to the
   // inputs instead of falling through to the wrapper's root element.
   placeholder?: string | undefined;
@@ -298,7 +302,10 @@ const { t } = useI18n();
 // language-translation API makes no sense.
 const translationStore = useTranslationStore();
 const translationAvailable = computed<boolean>(
-  () => !props.noTranslation && translationStore.available === true,
+  () =>
+    !props.noTranslation &&
+    !props.perGroup &&
+    translationStore.available === true,
 );
 
 const [model, modifiers] = defineModel<ModelValueType>();
@@ -310,6 +317,7 @@ const props = withDefaults(defineProps<Props>(), {
   defaultUntranslated: false,
   noTranslation: false,
   addLanguages: false,
+  perGroup: false,
 });
 
 // `autofocus` goes to the first input only: on each of them, the last
@@ -322,6 +330,7 @@ const inputProps = usePassthroughProps(props, [
   'defaultUntranslated',
   'noTranslation',
   'addLanguages',
+  'perGroup',
 ]);
 
 const keys = computed<string[]>(() => props.countries ?? props.locales);
@@ -408,33 +417,75 @@ function defaultUseTranslations(): boolean {
     return !props.defaultUntranslated;
   }
 
-  return typeof model.value === 'object';
+  return isTranslated(model.value);
+}
+
+// Translated once a key other than the untranslated text is set.
+function isTranslated(value: ModelValueType): value is Translations {
+  if (typeof value !== 'object' || value === null) {
+    return false;
+  }
+
+  return (
+    props.perGroup ||
+    Object.keys(value).some((key) => key !== DEFAULT_LOCALE_KEY)
+  );
 }
 
 function defaultValue(): string | number {
-  // If the model value if an object and there is only one locale, we assume that the object is a translation and
-  //  contains a translation for the given locale
-  if (
-    keys.value.length === 1 &&
-    model.value !== null &&
-    typeof model.value === 'object'
-  ) {
-    const locale = keys.value[0]!;
-
-    if (!(locale in model.value)) {
-      return Object.values(model.value)[0] ?? '';
-    }
-
-    return model.value[locale] ?? '';
+  const current = model.value;
+  if (current == null) {
+    return '';
   }
 
-  return typeof model.value === 'string' || typeof model.value === 'number'
-    ? model.value
-    : '';
+  if (typeof current !== 'object') {
+    return current;
+  }
+
+  // A single locale edits one value; the untranslated text wins over it.
+  const single = props.perGroup ? undefined : current[DEFAULT_LOCALE_KEY];
+  const locale = keys.value.length === 1 ? keys.value[0] : undefined;
+
+  return (
+    single ??
+    (locale !== undefined ? current[locale] : undefined) ??
+    Object.values(current)[0] ??
+    ''
+  );
 }
 
 function defaultTranslations(): Translations {
-  return typeof model.value === 'object' && model.value ? model.value : {};
+  return typeof model.value === 'object' && model.value
+    ? toTranslations(model.value)
+    : {};
+}
+
+// Only what the fields show: untranslated text next to translations fills the
+// locales without their own and is dropped, never stored unseen.
+function toTranslations(value: Translations): Translations {
+  if (props.perGroup) {
+    return { ...value };
+  }
+
+  const { [DEFAULT_LOCALE_KEY]: untranslated, ...result } = value;
+  if (untranslated !== undefined && hasContent(untranslated)) {
+    for (const key of keys.value) {
+      if (!hasContent(result[key])) {
+        result[key] = untranslated;
+      }
+    }
+  }
+  return result;
+}
+
+// What the single input stores: a translatable keeps even a lone text in a
+// record, and is none at all without text — an empty record would read as set.
+function singleModelValue(single: string | number): ModelValueType {
+  if (props.perGroup) {
+    return single;
+  }
+
+  return hasContent(single) ? { [DEFAULT_LOCALE_KEY]: single } : null;
 }
 
 const lastEmittedValue = ref<ModelValueType>();
@@ -442,9 +493,11 @@ watch(
   [translations, value, useTranslations],
   () => {
     const v =
-      useTranslations.value && enabled.value ? translations.value : value.value;
+      useTranslations.value && enabled.value
+        ? translatedModelValue()
+        : singleModelValue(value.value);
 
-    if (v !== lastEmittedValue.value) {
+    if (!sameValue(v, lastEmittedValue.value)) {
       lastEmittedValue.value = v;
 
       model.value = v;
@@ -452,6 +505,27 @@ watch(
   },
   { deep: true },
 );
+
+// What the per-locale inputs store: only the locales with text, and none at
+// all without any — an empty entry would read as written.
+function translatedModelValue(): ModelValueType {
+  if (props.perGroup) {
+    return { ...translations.value };
+  }
+
+  const entries = Object.entries(translations.value).filter(([, text]) =>
+    hasContent(text),
+  );
+  return entries.length > 0 ? Object.fromEntries(entries) : null;
+}
+
+function sameValue(a: ModelValueType, b: ModelValueType): boolean {
+  if (typeof a !== 'object' || a === null) {
+    return a === b;
+  }
+
+  return JSON.stringify(a) === JSON.stringify(b);
+}
 
 // With languages added one at a time, clearing one removes its field too.
 function clearTranslation(locale: string) {
@@ -472,7 +546,7 @@ const autoTranslating = computed<boolean>(
 const userLocale = computed<string>(() => locale.value.split('-')[0]!);
 
 function hasContent(value: string | number | undefined): boolean {
-  return value != null && value !== '';
+  return value != null && String(value).trim() !== '';
 }
 
 // True while this locale's field is being filled by an in-flight request — it
@@ -642,15 +716,19 @@ watch(
 watch(
   () => model.value,
   (newValue) => {
-    if (typeof newValue === 'string' || typeof newValue === 'number') {
-      value.value = newValue;
-      useTranslations.value = false;
-    } else if (typeof newValue === 'object' && newValue !== null) {
-      translations.value = newValue;
-      useTranslations.value = true;
-    } else {
+    if (sameValue(newValue, lastEmittedValue.value)) {
+      return;
+    }
+
+    if (newValue == null) {
       value.value = '';
       translations.value = {};
+    } else if (isTranslated(newValue)) {
+      translations.value = toTranslations(newValue);
+      useTranslations.value = true;
+    } else {
+      value.value = defaultValue();
+      useTranslations.value = false;
     }
   },
 );

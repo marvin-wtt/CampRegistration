@@ -5,9 +5,9 @@ import { buildEventPageMeta } from '#app/event/event.meta';
 const event = (data: Partial<Event> = {}): Event =>
   ({
     id: '01JB000000000000000000000X',
-    name: 'Sommerlager',
+    name: { default: 'Sommerlager' },
     organizer: 'Beispiel e.V.',
-    location: 'Berlin',
+    location: { default: 'Berlin' },
     startAt: '2026-07-12T12:00:00',
     endAt: '2026-07-26T12:00:00',
     ...data,
@@ -61,6 +61,8 @@ describe('buildEventPageMeta', () => {
   it('leaves whitespace and length to the renderer', () => {
     const name = `  ${'a'.repeat(200)}\n\n  `;
 
-    expect(buildEventPageMeta(event({ name }), 'en-US').title).toBe(name);
+    expect(
+      buildEventPageMeta(event({ name: { default: name } }), 'en-US').title,
+    ).toBe(name);
   });
 });

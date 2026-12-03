@@ -3,6 +3,7 @@ import { exportFile } from 'quasar';
 import type {
   EventDetails,
   Registration,
+  Translatable,
 } from '@camp-registration/common/entities';
 import { useObjectTranslation } from '@/composables/objectTranslation';
 import { FormSelectCache } from '@/components/event/table/tableCells/FormSelectCache';
@@ -18,7 +19,7 @@ import type { CTableColumnTemplate } from '@/types/CTableTemplate';
 
 export interface ExportRegistrationsToCsvOptions {
   event: EventDetails;
-  templateTitle: string | Record<string, string>;
+  templateTitle: Translatable;
   columns: CTableColumnTemplate[];
   renderers: Map<string, TableCellRenderer>;
   rows: Registration[];
@@ -36,7 +37,7 @@ export function useCsvExport() {
 
   function buildFilename(
     event: EventDetails,
-    templateTitle: string | Record<string, string>,
+    templateTitle: Translatable,
   ): string {
     const parts = [
       to(event.name),

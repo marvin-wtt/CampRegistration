@@ -33,7 +33,12 @@ async function open(
 ) {
   const wrapper = mount(TableTemplateColumnEditDialog, {
     props: {
-      column: { name: 'col', label: 'Col', source: 'form', ...column },
+      column: {
+        name: 'col',
+        label: { default: 'Col' },
+        source: 'form',
+        ...column,
+      },
       event,
       checker: new TableTemplateReferenceChecker(event.form, registrations),
     },

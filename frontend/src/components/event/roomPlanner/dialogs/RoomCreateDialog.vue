@@ -14,7 +14,7 @@
           v-model="room.name"
           :label="t('fields.name.label')"
           :rules="[
-            (val: string | Record<string, string> | undefined) =>
+            (val: string | undefined) =>
               !!val || t('fields.name.rules.required'),
           ]"
           :locales="locales"
@@ -76,7 +76,7 @@ const { dialogRef, onDialogHide, onDialogOK, onDialogCancel } =
   useDialogPluginComponent();
 
 const room = reactive<RoomCreateData>({
-  name: '',
+  name: {},
   capacity: 4,
 });
 

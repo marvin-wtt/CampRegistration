@@ -79,7 +79,11 @@ Request → Router → Controller → Service (business logic) → Prisma → Re
 
 - **Prisma** with PostgreSQL (`@prisma/adapter-pg`); schema in `backend/prisma/schema.prisma`
 - Primary keys are **ULID strings** (26 chars), never integers
-- Multilingual fields stored as **`jsonb` columns** — jsonb doesn't keep key order, so compare JSON
+- Multilingual fields stored as **`jsonb` columns**, always a locale record (`Translatable`): either
+  `{ default }` alone (untranslated) or locale keys alone, never both and never empty — validate them with
+  `translatable()` / `nullableTranslatable()` from `#core/validation/helper`. Per-group values (`organizer`,
+  `price`, …) are `PerGroup`, which may be bare
+- jsonb doesn't keep key order, so compare JSON
   structurally (`isDeepStrictEqual`), never as strings
 - Text comparisons are **case-sensitive**: filters use `mode: 'insensitive'`, and emails are stored lowercased
   (`EmailSchema` in `#core/validation/helper`)

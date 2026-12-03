@@ -40,7 +40,7 @@ describe('useCsvExport', () => {
     // on-screen per-element rendering).
     const tagsColumn: CTableColumnTemplate = {
       name: 'tags',
-      label: 'Tags',
+      label: { default: 'Tags' },
       field: (row) => (row as Registration & { tags: string[] }).tags,
       fieldName: 'tags',
       isArray: true,
@@ -50,7 +50,7 @@ describe('useCsvExport', () => {
     // TableCellWrapper's `v-if="renderer.isVisible(...)"`.
     const noteColumn: CTableColumnTemplate = {
       name: 'note',
-      label: 'Note',
+      label: { default: 'Note' },
       field: (row) => (row as Registration & { note: string }).note,
       fieldName: 'note',
       showIf: "{status} = 'ACCEPTED'",
@@ -74,8 +74,8 @@ describe('useCsvExport', () => {
     const { exportRegistrationsToCsv } = useCsvExport();
 
     exportRegistrationsToCsv({
-      event: { name: 'Summer Camp' } as EventDetails,
-      templateTitle: 'All',
+      event: { name: { default: 'Summer Camp' } } as unknown as EventDetails,
+      templateTitle: { default: 'All' },
       columns: [tagsColumn, noteColumn],
       renderers,
       rows,

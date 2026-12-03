@@ -295,18 +295,16 @@ describe('/api/v1/events/:eventId/table-templates', () => {
 
         if (expectedStatus === 200) {
           expect(response.body).toHaveProperty('data');
-          expect(response.body.data).toHaveProperty(
-            'title',
-            'Updated Template',
-          );
+          expect(response.body.data).toHaveProperty('title', {
+            default: 'Updated Template',
+          });
           expect(response.body.data.columns).toHaveLength(2);
 
           const updatedTemplate = await prisma.tableTemplate.findFirst();
           expect(updatedTemplate).toBeDefined();
-          expect(updatedTemplate?.data).toHaveProperty(
-            'title',
-            'Updated Template',
-          );
+          expect(updatedTemplate?.data).toHaveProperty('title', {
+            default: 'Updated Template',
+          });
         }
       },
     );

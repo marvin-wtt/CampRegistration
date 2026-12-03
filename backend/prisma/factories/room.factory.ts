@@ -7,7 +7,7 @@ export const RoomFactory = {
     data: Partial<Prisma.RoomCreateInput> = {},
   ): Prisma.RoomCreateInput => {
     return {
-      name: faker.string.alpha(),
+      name: { default: faker.string.alpha() },
       event: {},
       ...data,
     };

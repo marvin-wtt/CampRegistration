@@ -1,8 +1,9 @@
+import type { Translatable } from '@camp-registration/common/entities';
 import { Prisma } from '#generated/prisma/client';
 import { BaseService } from '#core/base/BaseService';
 import { injectable } from 'inversify';
 
-type NullableTranslation = string | Record<string, string> | null | undefined;
+type NullableTranslation = Translatable | null | undefined;
 
 interface ProgramItemUpdateDto extends Omit<
   Prisma.ProgramItemUpdateInput,

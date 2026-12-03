@@ -7,7 +7,10 @@ import { seedReceiptFile } from './file.seeder';
 import { initI18n } from '#core/i18n/i18n.client.js';
 import { freezeStatement } from '#app/payout/payout.statement.js';
 import type { Prisma } from '#generated/prisma/client.js';
-import type { Translatable } from '@camp-registration/common/entities';
+import type {
+  PerGroup,
+  Translatable,
+} from '@camp-registration/common/entities';
 
 type Payer = keyof typeof USER_IDS | { name: string } | null;
 
@@ -395,14 +398,18 @@ class FinanceSeeder extends BaseSeeder {
     for (const set of ledger.categories) {
       const group = set.group
         ? await prisma.financeCategory.create({
-            data: { eventId, name: set.group, position: position++ },
+            data: {
+              eventId,
+              name: { default: set.group },
+              position: position++,
+            },
           })
         : null;
       await prisma.financeCategory.createMany({
         data: set.names.map((name, index) => ({
           eventId,
           parentId: group?.id ?? null,
-          name,
+          name: { default: name },
           position: group ? index : position++,
         })),
       });
@@ -507,8 +514,8 @@ class FinanceSeeder extends BaseSeeder {
           currency: event.currency,
           timezone: event.timezone,
           payoutNumberPrefix: finance.payoutNumberPrefix,
-          eventName: event.name as Translatable,
-          organizer: event.organizer as Translatable,
+          eventName: event.name,
+          organizer: event.organizer as PerGroup<string>,
           categories: categories
             .filter((c) => c.kind === 'EXPENSE')
             .map((c) => ({

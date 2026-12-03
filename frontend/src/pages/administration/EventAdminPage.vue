@@ -507,7 +507,9 @@ function onDeleteEvent(event: Event) {
         title: t('dialog.delete.title'),
         message: t('dialog.delete.message', {
           name: to(event.name),
-          organizer: to(event.organizer),
+          organizer: allGroupValues(event.organizer)
+            .filter(Boolean)
+            .join(' / '),
         }),
         value: to(event.name),
         label: t('dialog.delete.label'),

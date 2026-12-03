@@ -40,7 +40,7 @@ const context = {
   currency: 'EUR',
   timezone: 'Europe/Berlin',
   payoutNumberPrefix: 'P',
-  eventName: 'Sommerlager',
+  eventName: { default: 'Sommerlager' },
   organizer: 'Verein',
   categories: [] as StatementCategory[],
 };
@@ -180,9 +180,9 @@ describe('frozen statements', () => {
 
   describe('breakdown', () => {
     const categories: StatementCategory[] = [
-      { id: 'food', parentId: null, name: 'Essen', position: 1 },
-      { id: 'travel', parentId: null, name: 'Fahrt', position: 0 },
-      { id: 'bus', parentId: 'travel', name: 'Bus', position: 0 },
+      { id: 'food', parentId: null, name: { default: 'Essen' }, position: 1 },
+      { id: 'travel', parentId: null, name: { default: 'Fahrt' }, position: 0 },
+      { id: 'bus', parentId: 'travel', name: { default: 'Bus' }, position: 0 },
     ];
     const receipts = [
       expense({ receiptNumber: 1, amount: 12000, categoryId: 'food' }),
