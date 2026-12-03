@@ -21,22 +21,26 @@
     @filter="onFilter"
   >
     <template #option="{ opt, itemProps }">
-      <q-item-label
+      <div
         v-if="opt.header"
-        header
-        class="text-overline q-pb-xs"
+        class="category-header"
       >
-        {{ opt.label }}
+        <div class="text-label-medium">{{ opt.label }}</div>
         <div
           v-if="opt.caption"
           class="text-caption"
         >
           {{ opt.caption }}
         </div>
-      </q-item-label>
+      </div>
       <q-item
         v-else
         v-bind="itemProps"
+        class="category-option"
+        :class="{
+          'category-option--first': opt.first,
+          'category-option--last': opt.last,
+        }"
       >
         <q-item-section>
           <q-item-label>{{ opt.label }}</q-item-label>
@@ -102,6 +106,9 @@ interface Option {
   caption?: string | undefined;
   /** A group's heading in the list; never picked. */
   header?: boolean;
+  /** Ends of a group's block, which get its rounded corners. */
+  first?: boolean;
+  last?: boolean;
   disable?: boolean;
 }
 
@@ -111,7 +118,7 @@ function optionsMatching(needle: string): Option[] {
     const groupLabel = group.group ? to(group.group.name) : null;
     const groupMatches =
       groupLabel !== null && groupLabel.toLocaleLowerCase().includes(needle);
-    const items = group.categories
+    const items: Option[] = group.categories
       .map((c) => ({
         value: c.id,
         label: to(c.name),
@@ -122,7 +129,12 @@ function optionsMatching(needle: string): Option[] {
           groupMatches ||
           o.label.toLocaleLowerCase().includes(needle) ||
           o.caption?.toLocaleLowerCase().includes(needle),
-      );
+      )
+      .map((o, i, all) => ({
+        ...o,
+        first: i === 0,
+        last: i === all.length - 1,
+      }));
     if (items.length === 0) {
       return [];
     }
@@ -151,3 +163,37 @@ function onFilter(value: string, update: (fn: () => void) => void) {
   });
 }
 </script>
+
+<style scoped>
+/* Each group is a segmented block, like the expense list; its label sits
+   above it. Selectors must outrank the MD3 menu item styles. */
+.category-header {
+  padding: 16px 16px 6px;
+  color: var(--md3-on-surface-variant);
+}
+
+.q-item.category-option {
+  min-height: 40px;
+  margin-top: 2px;
+  border-radius: 4px;
+}
+
+.q-item.category-option:not(.q-item--active) {
+  background: var(--md3-surface-container-high);
+}
+
+.q-item.category-option--first {
+  margin-top: 0;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+}
+
+.q-item.category-option--last {
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
+}
+
+.category-option .q-item__label:not(.q-item__label--caption) {
+  font-weight: 400;
+}
+</style>
