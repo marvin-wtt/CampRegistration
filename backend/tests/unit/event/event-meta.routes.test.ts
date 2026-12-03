@@ -40,7 +40,7 @@ const buildEvent = (
     startAt: new Date('2026-07-12T12:00:00.000Z'),
     endAt: new Date('2026-07-26T12:00:00.000Z'),
     price: 100,
-    location: 'Berlin',
+    location: { default: 'Berlin' },
     freePlaces: 5,
     registrations: [],
     hasLogo: false,
