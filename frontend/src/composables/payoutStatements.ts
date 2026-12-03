@@ -29,36 +29,27 @@ type StatementFields =
 
 /**
  * The current statements an edit would make outdated: those listing the
- * receipt, and those of the payer it now falls under: a new payer, or one
- * whose invoice is now paid. Unpaid invoices are on no statement.
+ * receipt whose figures change or that it leaves, and those of the payer it
+ * now joins. Older statements list paid receipts only.
  */
 function affectedStatementLabels(
   before: Expense,
   after: Pick<Expense, StatementFields>,
   payouts: readonly Payout[] | undefined,
 ): string {
-  const newPayer = payerKey(after);
-  const samePayer = payerKey(before) === newPayer;
-  const samePaid = (before.paidOn === null) === (after.paidOn === null);
-  if (
-    samePayer &&
-    samePaid &&
-    before.type === after.type &&
-    before.amount === after.amount
-  ) {
-    return '';
-  }
-  const joins = after.paidOn !== null && (!samePayer || !samePaid);
+  const figuresChanged =
+    before.type !== after.type || before.amount !== after.amount;
+  const affects = (p: Payout) => {
+    const listed = p.statementExpenseIds.includes(before.id);
+    const belongs =
+      recipientKey(p) === payerKey(after) &&
+      before.receiptNumber <= p.statementReceiptsUpTo &&
+      (after.paidOn !== null || p.statementIncludesUnpaid);
+    return listed ? !belongs || figuresChanged : belongs;
+  };
 
   return (payouts ?? [])
-    .filter(
-      (p) =>
-        !p.outdated &&
-        (p.statementExpenseIds.includes(before.id) ||
-          (joins &&
-            recipientKey(p) === newPayer &&
-            before.receiptNumber <= p.statementReceiptsUpTo)),
-    )
+    .filter((p) => !p.outdated && affects(p))
     .map((p) => p.label)
     .join(', ');
 }

@@ -1,15 +1,15 @@
 <template>
   <div>
-    <q-card-section class="q-pb-none">
+    <div>
       <div class="text-subtitle2 text-weight-bold">{{ t('title') }}</div>
       <div class="text-body2 text-on-surface-variant q-mt-xs">
         {{ t('description') }}
       </div>
-    </q-card-section>
+    </div>
 
     <!-- Generated codes -->
     <template v-if="codes && codes.length">
-      <q-card-section>
+      <div class="q-mt-md">
         <q-banner
           dense
           class="recovery-banner rounded-md q-mb-md"
@@ -29,9 +29,9 @@
             {{ code }}
           </code>
         </div>
-      </q-card-section>
+      </div>
 
-      <q-card-actions>
+      <div class="row items-center q-gutter-x-sm q-mt-md">
         <m-btn
           :label="t('action.copy')"
           icon="content_copy"
@@ -52,7 +52,7 @@
           color="primary"
           @click="emit('done')"
         />
-      </q-card-actions>
+      </div>
     </template>
 
     <!-- Generation form -->
@@ -60,7 +60,7 @@
       v-else
       @submit="onGenerate"
     >
-      <q-card-section>
+      <div class="q-mt-md">
         <div class="row q-col-gutter-md">
           <q-input
             v-model="password"
@@ -101,16 +101,16 @@
           </template>
           {{ error }}
         </q-banner>
-      </q-card-section>
+      </div>
 
-      <q-card-actions>
+      <div class="row items-center q-gutter-x-sm q-mt-md">
         <m-btn
           :label="t('action.generate')"
           type="submit"
           color="primary"
           :loading
         />
-      </q-card-actions>
+      </div>
     </q-form>
   </div>
 </template>

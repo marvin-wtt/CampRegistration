@@ -68,9 +68,12 @@ export default {
     missingFile: 'Fichier manquant ({count})',
     missingCategory: 'Sans catégorie ({count})',
     noMatch: 'Aucune dépense ne correspond à ces filtres.',
+    open: 'À traiter ({count})',
+    openSelected: 'À traiter : {count} choisis',
   },
   party: {
     me: 'Moi ({name})',
+    expired: '{role} · accès expiré',
     fundsCaption: 'Caisse ou compte de l’association',
     typeName: 'Saisissez un nom pour ajouter quelqu’un d’autre',
     enterToAdd: 'Appuyez sur Entrée pour ajouter « {name} »',
@@ -118,6 +121,8 @@ export default {
     receiptNumber: 'Numéro de justificatif',
     writeNumber: 'Notez ce numéro sur le justificatif papier.',
     noFile: 'Pas encore de fichier — vous pourrez l’ajouter plus tard.',
+    fileWithoutDate:
+      'Un justificatif est joint, mais la date est vide. Saisissez la date du justificatif, sinon il reste considéré comme à venir.',
     restored:
       'Votre dépense non enregistrée a été conservée. Enregistrez-la à nouveau ou abandonnez-la.',
     uploadFailed: 'Le fichier n’a pas pu être envoyé. Réessayez.',
@@ -159,7 +164,7 @@ export default {
     emptyMessage:
       'Les soldes apparaissent dès que quelqu’un paie pour l’événement.',
     formula:
-      'Solde = payé − remboursements reçus − versé + rendu. Les dépenses payées par la caisse ne modifient aucun solde.',
+      'Solde = payé + pas encore payé − remboursements reçus − versé + rendu. Les factures pas encore payées comptent ; un remboursement peut les laisser de côté jusqu’à leur paiement. Les dépenses payées par la caisse ne modifient aucun solde.',
     ownOnly:
       'Voici votre propre solde. Demandez un versement à la trésorerie ou à la direction.',
   },

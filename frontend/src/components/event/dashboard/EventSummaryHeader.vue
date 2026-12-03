@@ -1,7 +1,6 @@
 <template>
   <q-card
     flat
-    bordered
     class="header-card"
   >
     <div class="header-accent" />
@@ -236,7 +235,8 @@ const showRegistrationStatus = computed<boolean>(
 .header-card {
   position: relative;
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: 28px;
+  background: var(--md3-surface-container);
 }
 
 .header-accent {
@@ -359,8 +359,7 @@ const showRegistrationStatus = computed<boolean>(
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
   padding: 12px 16px 16px;
-  background: var(--md3-surface-container-low);
-  border-top: 1px solid var(--md3-outline-variant);
+  background: var(--md3-surface);
 }
 
 @media (max-width: 599px) {

@@ -50,9 +50,8 @@
       </div>
       <q-list
         v-else
-        bordered
         separator
-        class="rounded-lg"
+        class="bg-surface-container rounded-lg overflow-hidden"
       >
         <q-item
           v-for="{ row, assignment } in dayEntries(day)"

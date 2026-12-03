@@ -21,16 +21,23 @@ export interface FinanceParty {
 }
 
 export interface KnownParties {
-  managers: { userId: string; name: string; role: EventManagerRole }[];
+  managers: {
+    userId: string;
+    name: string;
+    role: EventManagerRole;
+    expired: boolean;
+  }[];
   names: string[];
 }
 
-/** A manager record that still grants access, with an account. */
-function currentManager() {
-  return {
-    user: { isNot: null },
-    OR: [{ expiresAt: null }, { expiresAt: { gt: new Date() } }],
-  };
+/**
+ * A manager record with an account. Expired access counts: money owed to
+ * them doesn't expire, and leaving them out would split their balance.
+ */
+const accountManager = { user: { isNot: null } };
+
+function isExpired(expiresAt: Date | null): boolean {
+  return expiresAt !== null && expiresAt <= new Date();
 }
 
 /**
@@ -50,7 +57,7 @@ export class FinancePartyService extends BaseService {
   ): Promise<FinanceParty> {
     if (party.userId) {
       const manager = await this.db.eventManager.findFirst({
-        where: { eventId, userId: party.userId, ...currentManager() },
+        where: { eventId, userId: party.userId, ...accountManager },
         select: { user: { select: { name: true } } },
       });
 
@@ -75,15 +82,19 @@ export class FinancePartyService extends BaseService {
   }
 
   /**
-   * Who an event's money can be filed under: its current managers with an
-   * account, and every name typed before. `distinct` runs in Prisma, so
-   * spellings that differ in case stay apart, as they do in the balances.
+   * Who an event's money can be filed under: its managers with an account,
+   * expired ones included, and every name typed before. `distinct` runs in
+   * Prisma, so spellings that differ in case stay apart, as in the balances.
    */
   async listKnown(eventId: string): Promise<KnownParties> {
     const [managers, expenses, payouts] = await Promise.all([
       this.db.eventManager.findMany({
-        where: { eventId, ...currentManager() },
-        select: { role: true, user: { select: { id: true, name: true } } },
+        where: { eventId, ...accountManager },
+        select: {
+          role: true,
+          expiresAt: true,
+          user: { select: { id: true, name: true } },
+        },
       }),
       this.db.expense.findMany({
         where: { eventId, paidByUserId: null, paidByName: { not: null } },
@@ -98,13 +109,14 @@ export class FinancePartyService extends BaseService {
     ]);
 
     return {
-      managers: managers.flatMap(({ role, user }) =>
+      managers: managers.flatMap(({ role, expiresAt, user }) =>
         user
           ? [
               {
                 userId: user.id,
                 name: user.name,
                 role: role as EventManagerRole,
+                expired: isExpired(expiresAt),
               },
             ]
           : [],

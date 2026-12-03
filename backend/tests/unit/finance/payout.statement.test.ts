@@ -4,6 +4,7 @@ import {
   buildPayoutStatement,
   freezeStatement,
   isStatementOutdated,
+  type StatementCategory,
   type StatementExpense,
   type StatementPayout,
 } from '#app/payout/payout.statement';
@@ -16,6 +17,7 @@ const expense = (overrides: Partial<StatementExpense>): StatementExpense => ({
   date: '2026-07-20',
   paidOn: '2026-07-20',
   description: 'Groceries',
+  categoryId: null,
   paidByUserId: 'lena',
   paidByName: 'Lena',
   ...overrides,
@@ -40,6 +42,7 @@ const context = {
   payoutNumberPrefix: 'P',
   eventName: { default: 'Sommerlager' },
   organizer: 'Verein',
+  categories: [] as StatementCategory[],
 };
 
 describe('buildPayoutStatement', () => {
@@ -70,7 +73,27 @@ describe('buildPayoutStatement', () => {
     expect(statement.earlier).toEqual([advance]);
   });
 
-  it('leaves out invoices the recipient has not paid yet', () => {
+  it('lists invoices the recipient has not paid yet, apart', () => {
+    const statement = buildPayoutStatement(
+      payout({ number: 1, amount: 1000 }),
+      [
+        expense({ receiptNumber: 1 }),
+        expense({ receiptNumber: 2, amount: 3000, paidOn: null }),
+      ],
+      [],
+      2,
+    );
+
+    expect(statement.expenses.map((e) => e.receiptNumber)).toEqual([1, 2]);
+    expect(statement).toMatchObject({
+      paid: 1000,
+      unpaid: 3000,
+      before: 4000,
+      after: 3000,
+    });
+  });
+
+  it('leaves out unpaid invoices for a statement frozen before', () => {
     const statement = buildPayoutStatement(
       payout({ number: 1 }),
       [
@@ -79,6 +102,7 @@ describe('buildPayoutStatement', () => {
       ],
       [],
       2,
+      false,
     );
 
     expect(statement.expenses.map((e) => e.receiptNumber)).toEqual([1]);
@@ -146,12 +170,72 @@ describe('frozen statements', () => {
       },
     ]);
     expect(content.totals.at(-1)).toEqual({
-      label: 'P2 · Auszahlung',
+      label: 'Auszahlung',
       amount: '−47,80 €',
       strong: true,
     });
     expect(content.balanceAfter.amount).toBe('0,00 €');
     expect(content.declaration).toContain('„Sommerlager“');
+  });
+
+  describe('breakdown', () => {
+    const categories: StatementCategory[] = [
+      { id: 'food', parentId: null, name: 'Essen', position: 1 },
+      { id: 'travel', parentId: null, name: 'Fahrt', position: 0 },
+      { id: 'bus', parentId: 'travel', name: 'Bus', position: 0 },
+    ];
+    const receipts = [
+      expense({ receiptNumber: 1, amount: 12000, categoryId: 'food' }),
+      expense({ receiptNumber: 2, amount: 3000, categoryId: 'bus' }),
+      expense({ receiptNumber: 3, amount: 1550, categoryId: 'travel' }),
+      expense({ receiptNumber: 4, amount: 1000 }),
+      expense({
+        receiptNumber: 5,
+        type: 'REFUND',
+        amount: 500,
+        categoryId: 'food',
+      }),
+    ];
+    const advance = payout({ number: 1, amount: 5000, paidOn: '2026-07-01' });
+    const freeze = (amount: number) =>
+      freezeStatement(payout({ number: 2, amount }), receipts, [advance], 5, {
+        ...context,
+        categories,
+      }).content.breakdown;
+
+    it('sums the receipts per top-level category, refunds netted', () => {
+      expect(freeze(12050)?.categories).toEqual([
+        { label: 'Fahrt', amount: '45,50 €' },
+        { label: 'Essen', amount: '115,00 €' },
+        { label: 'Ohne Kategorie', amount: '10,00 €' },
+      ]);
+      expect(freeze(12050)?.receipts.amount).toBe('170,50 €');
+      expect(freeze(12050)?.earlier).toEqual([
+        { label: 'Bereits ausgezahlt · P1 · 01.07.2026', amount: '−50,00 €' },
+      ]);
+    });
+
+    it('ends on the payout when it settles the balance', () => {
+      expect(freeze(12050)).toMatchObject({
+        open: null,
+        payout: { label: 'Auszahlung', amount: '120,50 €' },
+        remaining: null,
+      });
+    });
+
+    it('spells out what stays open after a partial payout', () => {
+      expect(freeze(10000)).toMatchObject({
+        open: { amount: '120,50 €' },
+        payout: { amount: '−100,00 €' },
+        remaining: { label: 'Danach noch offen', amount: '20,50 €' },
+      });
+    });
+
+    it('leaves out the categories when no receipt has one', () => {
+      const { content } = freezeStatement(settle, expenses, [], 1, context);
+
+      expect(content.breakdown?.categories).toEqual([]);
+    });
   });
 
   it('names the event in its language and every group’s organizer', () => {
@@ -180,6 +264,47 @@ describe('frozen statements', () => {
       true,
     );
     expect(outdated([])).toBe(true);
+  });
+
+  it('stays current when a listed invoice is paid later', () => {
+    const invoice = expense({ amount: 4780, paidOn: null });
+    const payout1 = {
+      ...settle,
+      statement: freezeStatement(settle, [invoice], [], 1, context),
+    };
+
+    expect(payout1.statement.content.expenses[0]?.date).toContain(
+      'Noch nicht bezahlt',
+    );
+    expect(payout1.statement.content.declaration).toContain(
+      'bezahle ich selbst',
+    );
+    expect(
+      isStatementOutdated(payout1, [{ ...invoice, paidOn: '2026-07-30' }], []),
+    ).toBe(false);
+  });
+
+  // Frozen before unpaid invoices were listed: paying one still joins it.
+  it('keeps the old rule for a statement without unpaid invoices', () => {
+    const paid = expense({ receiptNumber: 1, amount: 4780 });
+    const invoice = expense({ receiptNumber: 2, paidOn: null });
+    const statement = freezeStatement(settle, [paid], [], 2, context);
+    const legacy = {
+      ...settle,
+      statement: {
+        ...statement,
+        basis: { ...statement.basis, includesUnpaid: undefined },
+      },
+    };
+
+    expect(isStatementOutdated(legacy, [paid, invoice], [])).toBe(false);
+    expect(
+      isStatementOutdated(
+        legacy,
+        [paid, { ...invoice, paidOn: '2026-07-30' }],
+        [],
+      ),
+    ).toBe(true);
   });
 
   it('is outdated when an earlier payout changes', () => {

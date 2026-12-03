@@ -1,6 +1,6 @@
 <template>
   <q-form @submit="onSave">
-    <q-card-section>
+    <div>
       <div class="row q-col-gutter-md">
         <q-input
           v-model="data.currentPassword"
@@ -65,15 +65,15 @@
           </template>
         </q-input>
       </div>
-    </q-card-section>
+    </div>
 
-    <q-card-actions>
+    <div class="row items-center q-gutter-x-sm q-mt-md">
       <m-btn
         :label="t('action.save')"
         type="submit"
         color="primary"
       />
-    </q-card-actions>
+    </div>
   </q-form>
 </template>
 

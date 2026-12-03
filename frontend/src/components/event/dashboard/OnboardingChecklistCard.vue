@@ -2,7 +2,6 @@
   <q-card
     v-if="isLoading || (!settings.hidden && items.length > 0)"
     flat
-    bordered
     class="onboarding-card"
     data-test="dashboard-onboarding"
   >
@@ -340,7 +339,8 @@ function statusIcon(item: OnboardingItem): string {
 
 <style scoped>
 .onboarding-card {
-  border-radius: 16px;
+  border-radius: 28px;
+  background: var(--md3-surface-container);
 }
 
 .onboarding-list {

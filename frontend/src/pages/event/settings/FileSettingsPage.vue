@@ -5,7 +5,9 @@
     :loading
     class="files-page row justify-center"
   >
-    <div class="files-content col-12 col-md-11 col-lg-10 q-gutter-y-lg">
+    <div
+      class="files-content column no-wrap col-12 col-md-11 col-lg-10 q-gutter-y-md"
+    >
       <page-header
         :title="t('title')"
         :subtitle="t('subtitle')"
@@ -25,91 +27,81 @@
 
       <!-- Missing documents — surfaced above Logo/Banner since it's a
            required action item, not an optional branding tweak. -->
-      <q-card
+      <settings-section
         v-if="missingDocuments.length > 0"
-        flat
-        bordered
-        class="section-card"
+        icon="upload_file"
+        :title="t('section.missing')"
       >
-        <q-card-section class="q-pb-none">
-          <div class="row items-center no-wrap q-gutter-sm">
-            <q-icon
-              name="upload_file"
-              color="primary"
-              size="20px"
-            />
-            <div class="text-subtitle2 text-weight-bold">
-              {{ t('section.missing') }}
-            </div>
-            <q-badge
-              rounded
-              class="count-badge"
-              :label="missingDocuments.length"
-            />
-          </div>
-        </q-card-section>
+        <template #aside>
+          <q-chip
+            dense
+            square
+            color="surface-container-highest"
+            text-color="on-surface-variant"
+            class="q-ma-none"
+            :label="missingDocuments.length"
+          />
+        </template>
 
-        <q-card-section class="q-px-none q-pb-xs">
-          <q-list>
-            <q-item
-              v-for="doc in missingDocuments"
-              :key="doc.id"
-              clickable
-              class="file-row file-row--clickable"
-              @click="uploadForSlot(doc.field, doc.locale, doc.group)"
-            >
-              <q-item-section avatar>
-                <q-avatar
-                  size="44px"
-                  rounded
-                  class="file-tile tile--missing"
-                >
-                  <q-icon
-                    name="cloud_upload"
-                    size="20px"
-                  />
-                </q-avatar>
-              </q-item-section>
-
-              <q-item-section class="file-main">
-                <q-item-label class="file-name">
-                  <span class="ellipsis">
-                    {{ getUploadHint(doc.field, doc.locale) }}
-                  </span>
-                </q-item-label>
-              </q-item-section>
-
-              <q-item-section
-                side
-                class="file-meta file-meta--inline"
-              >
-                <q-chip
-                  v-if="doc.group"
-                  class="md3-chip locale-chip"
-                  :label="doc.group.toUpperCase()"
-                  icon="flag"
-                  :title="countryName(doc.group, locale)"
-                />
-                <q-chip
-                  v-if="doc.locale"
-                  class="md3-chip locale-chip"
-                  :label="doc.locale.toUpperCase()"
-                />
-              </q-item-section>
-
-              <q-item-section
-                side
-                class="file-chevron"
+        <q-list class="file-list">
+          <q-item
+            v-for="doc in missingDocuments"
+            :key="doc.id"
+            clickable
+            class="file-row bg-surface rounded-lg"
+            @click="uploadForSlot(doc.field, doc.locale, doc.group)"
+          >
+            <q-item-section avatar>
+              <q-avatar
+                size="44px"
+                rounded
+                class="file-tile tile--missing"
               >
                 <q-icon
-                  name="chevron_right"
+                  name="cloud_upload"
                   size="20px"
                 />
-              </q-item-section>
-            </q-item>
-          </q-list>
-        </q-card-section>
-      </q-card>
+              </q-avatar>
+            </q-item-section>
+
+            <q-item-section class="file-main">
+              <q-item-label class="file-name">
+                <span class="ellipsis">
+                  {{ getUploadHint(doc.field, doc.locale) }}
+                </span>
+              </q-item-label>
+            </q-item-section>
+
+            <q-item-section
+              side
+              class="file-meta file-meta--inline"
+            >
+              <q-chip
+                v-if="doc.group"
+                class="md3-chip locale-chip"
+                :label="doc.group.toUpperCase()"
+                icon="flag"
+                :title="countryName(doc.group, locale)"
+              />
+              <q-chip
+                v-if="doc.locale"
+                class="md3-chip locale-chip"
+                :label="doc.locale.toUpperCase()"
+              />
+            </q-item-section>
+
+            <q-item-section
+              side
+              class="file-chevron"
+            >
+              <q-icon
+                name="chevron_right"
+                size="20px"
+              />
+            </q-item-section>
+          </q-item>
+        </q-list>
+      </settings-section>
 
       <!-- Logo -->
       <file-slot-card
@@ -197,231 +189,222 @@
       </file-slot-card>
 
       <!-- Files -->
-      <q-card
+      <settings-section
         v-if="files.length > 0"
-        flat
-        bordered
-        class="section-card"
+        icon="folder"
+        :title="t('section.files')"
       >
-        <q-card-section class="q-pb-none">
-          <div class="row items-center no-wrap q-gutter-sm">
-            <q-icon
-              name="folder"
-              color="primary"
-              size="20px"
-            />
-            <div class="text-subtitle2 text-weight-bold">
-              {{ t('section.files') }}
-            </div>
-            <q-badge
-              rounded
-              class="count-badge"
-              :label="files.length"
-            />
-          </div>
-        </q-card-section>
+        <template #aside>
+          <q-chip
+            dense
+            square
+            color="surface-container-highest"
+            text-color="on-surface-variant"
+            class="q-ma-none"
+            :label="files.length"
+          />
+        </template>
 
-        <q-card-section class="q-px-none q-pb-xs">
-          <q-list>
-            <q-item
-              v-for="file in files"
-              :key="file.id"
-              class="file-row"
-            >
-              <q-item-section avatar>
-                <q-avatar
-                  size="44px"
+        <q-list class="file-list">
+          <q-item
+            v-for="file in files"
+            :key="file.id"
+            class="file-row bg-surface rounded-lg"
+          >
+            <q-item-section avatar>
+              <q-avatar
+                size="44px"
+                rounded
+                class="file-tile"
+                :class="fileTileClass(file.type)"
+              >
+                <q-icon
+                  :name="fileIcon(file.type)"
+                  size="20px"
+                />
+              </q-avatar>
+            </q-item-section>
+
+            <q-item-section class="file-main">
+              <q-item-label class="file-name">
+                <a
+                  :href="eventFileStore.getUrl(file.id)"
+                  target="_blank"
+                  class="file-name-link ellipsis"
+                >
+                  {{ file.name }}
+                </a>
+              </q-item-label>
+              <q-item-label class="file-caption">
+                <q-badge
+                  v-if="file.group"
                   rounded
-                  class="file-tile"
-                  :class="fileTileClass(file.type)"
+                  class="locale-badge"
+                  :label="file.group.toUpperCase()"
+                  :title="countryName(file.group, locale)"
                 >
                   <q-icon
-                    :name="fileIcon(file.type)"
-                    size="20px"
+                    name="flag"
+                    size="12px"
+                    class="q-mr-xs"
                   />
-                </q-avatar>
-              </q-item-section>
-
-              <q-item-section class="file-main">
-                <q-item-label class="file-name">
-                  <a
-                    :href="eventFileStore.getUrl(file.id)"
-                    target="_blank"
-                    class="file-name-link ellipsis"
-                  >
-                    {{ file.name }}
-                  </a>
-                </q-item-label>
-                <q-item-label class="file-caption">
-                  <q-badge
-                    v-if="file.group"
-                    rounded
-                    class="locale-badge"
-                    :label="file.group.toUpperCase()"
-                    :title="countryName(file.group, locale)"
-                  >
-                    <q-icon
-                      name="flag"
-                      size="12px"
-                      class="q-mr-xs"
-                    />
-                  </q-badge>
-                  <q-badge
-                    v-if="file.locale"
-                    rounded
-                    class="locale-badge"
-                    :label="file.locale.toUpperCase()"
-                  />
-                  <span class="ellipsis">
-                    {{ formatBytes(file.size) }}
-                    ·
-                    {{ formatUtcDateTime(file.createdAt) }}
-                  </span>
-                </q-item-label>
-              </q-item-section>
-
-              <q-item-section
-                side
-                class="file-meta"
-              >
-                <q-chip
-                  v-if="file.field"
-                  class="md3-chip field-chip"
-                  icon="sell"
-                  :label="file.field"
+                </q-badge>
+                <q-badge
+                  v-if="file.locale"
+                  rounded
+                  class="locale-badge"
+                  :label="file.locale.toUpperCase()"
                 />
-                <q-chip
-                  v-if="file.accessLevel"
-                  class="md3-chip"
-                  :class="
-                    file.accessLevel === 'public'
-                      ? 'access-chip--public'
-                      : 'access-chip--private'
-                  "
-                  :icon="file.accessLevel === 'public' ? 'public' : 'lock'"
-                  :label="t('access_level.' + file.accessLevel)"
-                />
-              </q-item-section>
+                <span class="ellipsis">
+                  {{ formatBytes(file.size) }}
+                  ·
+                  {{ formatUtcDateTime(file.createdAt) }}
+                </span>
+              </q-item-label>
+            </q-item-section>
 
-              <q-item-section
-                side
-                class="file-buttons"
+            <q-item-section
+              side
+              class="file-meta"
+            >
+              <q-chip
+                v-if="file.field"
+                class="md3-chip field-chip"
+                icon="sell"
+                :label="file.field"
+              />
+              <q-chip
+                v-if="file.accessLevel"
+                class="md3-chip"
+                :class="
+                  file.accessLevel === 'public'
+                    ? 'access-chip--public'
+                    : 'access-chip--private'
+                "
+                :icon="file.accessLevel === 'public' ? 'public' : 'lock'"
+                :label="t('access_level.' + file.accessLevel)"
+              />
+            </q-item-section>
+
+            <q-item-section
+              side
+              class="file-buttons"
+            >
+              <m-btn
+                :aria-label="t('action.menu')"
+                icon="more_vert"
+                text
+                round
+                size="sm"
+                color="on-surface-variant"
+                allow-color
               >
-                <q-btn
-                  :aria-label="t('action.menu')"
-                  icon="more_vert"
-                  class="file-action-btn"
-                  flat
-                  round
-                  size="sm"
-                >
-                  <q-menu>
-                    <q-list style="min-width: 180px">
-                      <q-item
-                        clickable
-                        v-close-popup
-                        @click="copyLink(eventFileStore.getUrl(file.id))"
-                      >
-                        <q-item-section avatar>
-                          <q-icon
-                            name="link"
-                            size="sm"
-                          />
-                        </q-item-section>
-                        <q-item-section>
-                          {{ t('action.copy_link') }}
-                        </q-item-section>
-                      </q-item>
-                      <q-item
-                        clickable
-                        v-close-popup
-                        @click="downloadFile(file)"
-                      >
-                        <q-item-section avatar>
-                          <q-icon
-                            name="cloud_download"
-                            size="sm"
-                          />
-                        </q-item-section>
-                        <q-item-section>
-                          {{ t('action.download') }}
-                        </q-item-section>
-                      </q-item>
-                      <q-item
-                        v-if="can('event.files.edit')"
-                        clickable
-                        v-close-popup
-                        @click="openEditDialog(file)"
-                      >
-                        <q-item-section avatar>
-                          <q-icon
-                            name="edit"
-                            size="sm"
-                          />
-                        </q-item-section>
-                        <q-item-section>
-                          {{ t('action.edit') }}
-                        </q-item-section>
-                      </q-item>
-                      <q-item
-                        v-if="can('event.files.create')"
-                        clickable
-                        v-close-popup
-                        @click="openReplaceDialog(file)"
-                      >
-                        <q-item-section avatar>
-                          <q-icon
-                            name="cloud_upload"
-                            size="sm"
-                          />
-                        </q-item-section>
-                        <q-item-section>
-                          {{ t('action.replace') }}
-                        </q-item-section>
-                      </q-item>
-                      <q-item
-                        v-if="can('event.files.delete')"
-                        clickable
-                        v-close-popup
-                        class="text-negative"
-                        @click="showDeleteDialog(file)"
-                      >
-                        <q-item-section avatar>
-                          <q-icon
-                            name="delete"
-                            size="sm"
-                          />
-                        </q-item-section>
-                        <q-item-section>
-                          {{ t('action.delete') }}
-                        </q-item-section>
-                      </q-item>
-                    </q-list>
-                  </q-menu>
-                </q-btn>
-              </q-item-section>
-            </q-item>
-          </q-list>
-        </q-card-section>
-      </q-card>
+                <q-menu>
+                  <q-list style="min-width: 180px">
+                    <q-item
+                      clickable
+                      v-close-popup
+                      @click="copyLink(eventFileStore.getUrl(file.id))"
+                    >
+                      <q-item-section avatar>
+                        <q-icon
+                          name="link"
+                          size="sm"
+                        />
+                      </q-item-section>
+                      <q-item-section>
+                        {{ t('action.copy_link') }}
+                      </q-item-section>
+                    </q-item>
+                    <q-item
+                      clickable
+                      v-close-popup
+                      @click="downloadFile(file)"
+                    >
+                      <q-item-section avatar>
+                        <q-icon
+                          name="cloud_download"
+                          size="sm"
+                        />
+                      </q-item-section>
+                      <q-item-section>
+                        {{ t('action.download') }}
+                      </q-item-section>
+                    </q-item>
+                    <q-item
+                      v-if="can('event.files.edit')"
+                      clickable
+                      v-close-popup
+                      @click="openEditDialog(file)"
+                    >
+                      <q-item-section avatar>
+                        <q-icon
+                          name="edit"
+                          size="sm"
+                        />
+                      </q-item-section>
+                      <q-item-section>
+                        {{ t('action.edit') }}
+                      </q-item-section>
+                    </q-item>
+                    <q-item
+                      v-if="can('event.files.create')"
+                      clickable
+                      v-close-popup
+                      @click="openReplaceDialog(file)"
+                    >
+                      <q-item-section avatar>
+                        <q-icon
+                          name="cloud_upload"
+                          size="sm"
+                        />
+                      </q-item-section>
+                      <q-item-section>
+                        {{ t('action.replace') }}
+                      </q-item-section>
+                    </q-item>
+                    <q-item
+                      v-if="can('event.files.delete')"
+                      clickable
+                      v-close-popup
+                      class="text-error"
+                      @click="showDeleteDialog(file)"
+                    >
+                      <q-item-section avatar>
+                        <q-icon
+                          name="delete"
+                          size="sm"
+                        />
+                      </q-item-section>
+                      <q-item-section>
+                        {{ t('action.delete') }}
+                      </q-item-section>
+                    </q-item>
+                  </q-list>
+                </q-menu>
+              </m-btn>
+            </q-item-section>
+          </q-item>
+        </q-list>
+      </settings-section>
 
       <!-- Empty state -->
       <q-card
         v-if="files.length === 0 && missingDocuments.length === 0"
         flat
-        bordered
-        class="section-card"
+        class="bg-surface-container rounded-xl"
       >
         <q-card-section class="column items-center text-center q-pa-xl">
-          <q-icon
-            name="cloud_upload"
+          <q-avatar
             size="56px"
-            class="empty-icon"
+            color="secondary-container"
+            text-color="on-secondary-container"
+            icon="cloud_upload"
           />
           <div class="text-subtitle1 text-weight-medium q-mt-md">
             {{ t('empty.title') }}
           </div>
-          <div class="text-body2 text-grey-6 q-mt-xs">
+          <div class="text-body2 text-on-surface-variant q-mt-xs">
             {{ t('empty.message') }}
           </div>
           <m-btn
@@ -448,6 +431,7 @@ import { countryName } from '@/utils/countries';
 import { computed, ref } from 'vue';
 import { copyToClipboard, useQuasar } from 'quasar';
 import FileUploadDialog from '@/components/event/settings/files/FileUploadDialog.vue';
+import SettingsSection from '@/components/common/SettingsSection.vue';
 import FileSlotCard from '@/components/event/settings/files/FileSlotCard.vue';
 import EventCover from '@/components/listedEvents/EventCover.vue';
 import type { ServiceFile } from '@camp-registration/common/entities';
@@ -732,7 +716,7 @@ function copyLink(url: string) {
 .banner-preview__frame {
   padding-bottom: 24px;
   border: 1px solid var(--md3-outline-variant);
-  background: var(--md3-surface-container-low);
+  background: var(--md3-surface);
   overflow: hidden;
 }
 
@@ -747,30 +731,16 @@ function copyLink(url: string) {
   }
 }
 
-.section-card {
-  border-radius: 16px;
-}
-
-.count-badge {
-  min-width: 20px;
-  padding: 2px 8px;
-  justify-content: center;
-
-  background: var(--md3-surface-container-high);
-  color: var(--md3-on-surface-variant);
-
-  font-size: 12px;
-  font-weight: 600;
+.file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
 .file-row {
   align-items: flex-start;
   min-width: 0;
   padding: 12px 16px;
-}
-
-.file-row + .file-row {
-  border-top: 1px solid var(--md3-outline-variant);
 }
 
 .file-row .q-item__section--avatar {
@@ -786,16 +756,6 @@ function copyLink(url: string) {
 .file-main {
   min-width: 0;
   overflow: hidden;
-}
-
-.file-row--clickable {
-  transition: background-color 0.15s ease;
-}
-
-.file-row--clickable:hover,
-.file-row--clickable:focus-visible {
-  background: var(--md3-surface-container);
-  outline: none;
 }
 
 .file-tile {
@@ -900,10 +860,6 @@ function copyLink(url: string) {
   align-items: center;
 }
 
-.file-action-btn {
-  color: var(--md3-on-surface-variant);
-}
-
 .file-chevron {
   color: var(--md3-on-surface-variant);
 }
@@ -951,11 +907,6 @@ function copyLink(url: string) {
 .access-chip--private {
   background: var(--md3-surface-container-highest);
   color: var(--md3-on-surface-variant);
-}
-
-.empty-icon {
-  color: var(--md3-on-surface-variant);
-  opacity: 0.6;
 }
 
 /* On phones the chips drop to a full-width second line, aligned with the

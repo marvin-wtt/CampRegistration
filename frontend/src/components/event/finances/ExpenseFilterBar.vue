@@ -40,16 +40,37 @@
           </q-list>
         </q-menu>
       </filter-chip>
+      <!-- One chip for all "still missing something" flags; they combine with OR. -->
       <filter-chip
-        v-for="flag in shownFlags"
-        :key="flag.key"
-        :active="flag.active"
-        :icon="flag.icon"
+        v-if="shownFlags.length > 0"
+        :active="activeFlags.length > 0"
+        icon="pending_actions"
+        icon-right="arrow_drop_down"
         clickable
-        :data-test="`expense-filter-${flag.key}`"
-        @click="flag.set(!flag.active)"
+        data-test="expense-filter-flags"
       >
-        {{ flag.label }}
+        {{ flagsLabel }}
+        <q-menu>
+          <q-list class="filter-menu">
+            <q-item
+              v-for="flag in shownFlags"
+              :key="flag.key"
+              tag="label"
+              :data-test="`expense-filter-${flag.key}`"
+            >
+              <q-item-section avatar>
+                <q-icon :name="flag.icon" />
+              </q-item-section>
+              <q-item-section>{{ flag.label }}</q-item-section>
+              <q-item-section side>
+                <q-checkbox
+                  :model-value="flag.active"
+                  @update:model-value="flag.set"
+                />
+              </q-item-section>
+            </q-item>
+          </q-list>
+        </q-menu>
       </filter-chip>
     </div>
     <m-btn
@@ -160,9 +181,10 @@ import type {
   FlagFilter,
 } from '@/composables/expenseFilters';
 
-const { choices, flags, active } = defineProps<{
+const { choices, flags, openCount, active } = defineProps<{
   choices: ChoiceFilter[];
   flags: FlagFilter[];
+  openCount: number;
   active: ActiveFilter[];
 }>();
 
@@ -175,6 +197,17 @@ const quasar = useQuasar();
 const { t } = useI18n();
 
 const shownFlags = computed(() => flags.filter((f) => f.shown));
+const activeFlags = computed(() => shownFlags.value.filter((f) => f.active));
+
+const flagsLabel = computed(() => {
+  const [first, ...rest] = activeFlags.value;
+  if (!first) {
+    return t('finance.filter.open', { count: openCount });
+  }
+  return rest.length === 0
+    ? first.activeLabel
+    : t('finance.filter.openSelected', { count: activeFlags.value.length });
+});
 
 function selected(choice: ChoiceFilter): string | undefined {
   return choice.options.find((o) => o.value === choice.value)?.label;

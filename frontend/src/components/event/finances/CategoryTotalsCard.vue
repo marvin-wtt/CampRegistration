@@ -3,8 +3,7 @@
        its subtotal, its categories indented below. Rows lead to records. -->
   <q-card
     flat
-    bordered
-    class="rounded-xl column no-wrap"
+    class="bg-surface-container rounded-xl column no-wrap"
   >
     <q-card-section class="text-subtitle1 text-weight-medium">
       {{ title }}
@@ -115,8 +114,9 @@ function share(amount: number): string {
   border-top: 1px solid var(--md3-outline-variant);
 }
 
+/* A group's subtotal, set into the card like the rows elsewhere. */
 .group-row {
-  background: var(--md3-surface-container-low);
+  background: var(--md3-surface);
 }
 
 .category-row {
@@ -126,7 +126,7 @@ function share(amount: number): string {
 
 .category-row:hover,
 .category-row:focus-visible {
-  background: var(--md3-surface-container);
+  background: var(--md3-surface-container-high);
 }
 
 .category-row--nested {

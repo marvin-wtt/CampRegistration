@@ -1,7 +1,6 @@
 <template>
   <q-card
     flat
-    bordered
     class="tasks-card"
   >
     <q-card-section>
@@ -205,7 +204,8 @@ function isMine(task: Task): boolean {
 
 <style scoped>
 .tasks-card {
-  border-radius: 16px;
+  border-radius: 28px;
+  background: var(--md3-surface-container);
 }
 
 .tasks-section {
@@ -231,11 +231,10 @@ function isMine(task: Task): boolean {
   margin-top: 2px;
 }
 
+/* As on the tasks page: an inset edge that follows the rounded corners. */
 .task-item--mine {
-  padding-left: 5px;
-  background: color-mix(in srgb, var(--md3-primary) 5%, transparent);
-  border-left: 3px solid var(--md3-primary);
-  border-radius: 0 8px 8px 0;
+  background: color-mix(in srgb, var(--md3-primary) 8%, transparent);
+  box-shadow: inset 3px 0 0 var(--md3-primary);
 }
 
 .due-marker-section {

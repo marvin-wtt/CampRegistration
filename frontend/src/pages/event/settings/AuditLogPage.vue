@@ -5,7 +5,7 @@
     class="audit-log-page row justify-center"
   >
     <div
-      class="audit-log-content col-12 col-md-11 col-lg-10 column no-wrap q-gutter-y-lg"
+      class="audit-log-content col-12 col-md-11 col-lg-10 column no-wrap q-gutter-y-md"
     >
       <!-- Icon-only on phones so it stays beside the title. -->
       <page-header
@@ -147,23 +147,24 @@
       <!-- Empty state -->
       <div
         v-else-if="items.length === 0"
-        class="empty-state column items-center justify-center"
+        class="empty-state bg-surface-container rounded-xl column items-center justify-center"
       >
-        <q-icon
-          name="history"
-          size="64px"
-          class="empty-icon"
+        <q-avatar
+          size="56px"
+          color="secondary-container"
+          text-color="on-secondary-container"
+          icon="history"
         />
-        <div class="text-h6 q-mt-md">
+        <div class="text-subtitle1 text-weight-medium q-mt-md">
           {{ filtered ? t('empty.filteredTitle') : t('empty.title') }}
         </div>
-        <div class="text-body2 text-variant q-mt-xs text-center">
+        <div class="text-body2 text-on-surface-variant q-mt-xs text-center">
           {{ filtered ? t('empty.filteredMessage') : t('empty.message') }}
         </div>
       </div>
 
       <!-- Entries, grouped by day. One virtual item per day heading or entry;
-           the entry rows draw their day's card between them. -->
+           the entry rows paint their day's filled card between them. -->
       <q-virtual-scroll
         v-else
         ref="scroller"
@@ -192,7 +193,7 @@
           >
             <q-item
               :clickable="!!item.entry.openLabel"
-              class="audit-entry"
+              class="audit-entry rounded-lg"
               @click="openEntry(item.entry)"
             >
               <q-item-section
@@ -600,17 +601,8 @@ const dateRangeLabel = computed<string | null>(() => {
   padding-bottom: 24px;
 }
 
-.text-variant {
-  color: var(--md3-on-surface-variant);
-}
-
 .empty-state {
   padding: 48px 16px;
-}
-
-.empty-icon {
-  color: var(--md3-on-surface-variant);
-  opacity: 0.6;
 }
 
 .filter-row {
@@ -640,21 +632,23 @@ const dateRangeLabel = computed<string | null>(() => {
   padding: 16px 0 4px;
 }
 
+/* Each row paints its share of the day's card (28px = .rounded-xl); the
+   inset keeps the rounded hover inside it, as in the other settings lists. */
 .audit-row {
-  border-inline: 1px solid var(--md3-outline-variant);
-  border-top: 1px solid var(--md3-outline-variant);
-  overflow: hidden;
+  padding-inline: 8px;
+  background-color: var(--md3-surface-container);
 }
 
 .audit-row--first {
-  border-top-left-radius: 16px;
-  border-top-right-radius: 16px;
+  padding-top: 8px;
+  border-top-left-radius: 28px;
+  border-top-right-radius: 28px;
 }
 
 .audit-row--last {
-  border-bottom: 1px solid var(--md3-outline-variant);
-  border-bottom-left-radius: 16px;
-  border-bottom-right-radius: 16px;
+  padding-bottom: 8px;
+  border-bottom-left-radius: 28px;
+  border-bottom-right-radius: 28px;
 }
 
 .audit-entry {

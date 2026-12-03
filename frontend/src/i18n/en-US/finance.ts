@@ -68,9 +68,12 @@ export default {
     missingFile: 'Missing receipt file ({count})',
     missingCategory: 'Without category ({count})',
     noMatch: 'No expenses match these filters.',
+    open: 'Open ({count})',
+    openSelected: 'Open: {count} selected',
   },
   party: {
     me: 'Me ({name})',
+    expired: '{role} · access expired',
     fundsCaption: 'Cash box or the association’s account',
     typeName: 'Type a name to add someone else',
     enterToAdd: 'Press Enter to add “{name}”',
@@ -118,6 +121,8 @@ export default {
     receiptNumber: 'Receipt number',
     writeNumber: 'Write this number on the paper receipt.',
     noFile: 'No receipt file yet — you can add it later.',
+    fileWithoutDate:
+      'A receipt file is attached, but the date is empty. Enter the receipt’s date, or it counts as still to come.',
     restored: 'Your unsaved expense was kept. Save it again or discard it.',
     uploadFailed: 'The file could not be uploaded. Try again.',
     onStatement: {
@@ -156,7 +161,7 @@ export default {
     emptyTitle: 'Nobody is owed anything',
     emptyMessage: 'Balances appear once someone pays for the event.',
     formula:
-      'Balance = paid − refunds received − paid out + paid back. Expenses paid from shared funds move no balance.',
+      'Balance = paid + not paid yet − refunds received − paid out + paid back. Invoices not paid yet count; a payout can leave them out until they are paid. Expenses paid from shared funds move no balance.',
     ownOnly:
       'This is your own balance. Ask the treasurer or director for a payout.',
   },

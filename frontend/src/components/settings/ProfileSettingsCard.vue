@@ -3,7 +3,7 @@
     @submit="onSave"
     @reset="onReset"
   >
-    <q-card-section>
+    <div>
       <div class="row q-col-gutter-md">
         <q-input
           v-model="data.name"
@@ -45,9 +45,9 @@
           </template>
         </locale-input>
       </div>
-    </q-card-section>
+    </div>
 
-    <q-card-actions>
+    <div class="row items-center q-gutter-x-sm q-mt-md">
       <m-btn
         :label="t('action.save')"
         type="submit"
@@ -60,7 +60,7 @@
         flat
         color="primary"
       />
-    </q-card-actions>
+    </div>
   </q-form>
 </template>
 

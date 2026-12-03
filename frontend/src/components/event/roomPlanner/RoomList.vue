@@ -225,10 +225,9 @@ function deleteRoom(): void {
   display: flex;
   flex-direction: column;
 
-  border: 1px solid var(--md3-outline-variant);
   border-radius: 16px;
 
-  background: var(--md3-surface);
+  background: var(--md3-surface-container);
   color: var(--md3-on-surface);
 }
 

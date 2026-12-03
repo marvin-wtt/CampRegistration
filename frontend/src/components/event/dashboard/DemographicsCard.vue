@@ -9,7 +9,6 @@
   <q-card
     v-else
     flat
-    bordered
     class="summary-card"
   >
     <q-card-section>
@@ -243,7 +242,8 @@ const topCountries = computed<string>(() => {
 
 <style scoped>
 .summary-card {
-  border-radius: 16px;
+  border-radius: 28px;
+  background: var(--md3-surface-container);
 }
 
 .summary-section {
@@ -259,7 +259,7 @@ const topCountries = computed<string>(() => {
 .summary-tile {
   min-width: 0;
   padding: 10px 14px;
-  background: var(--md3-surface-container-low);
+  background: var(--md3-surface);
   border-radius: 12px;
 }
 

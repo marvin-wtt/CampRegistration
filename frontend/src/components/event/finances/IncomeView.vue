@@ -389,8 +389,7 @@ const expected = computed(
 
 .income-list {
   overflow: hidden;
-  border: 1px solid var(--md3-outline-variant);
-  background: var(--md3-surface-container-low);
+  background: var(--md3-surface-container);
 }
 
 .income-empty {

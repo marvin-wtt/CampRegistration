@@ -1,7 +1,10 @@
 import i18n from '#core/i18n/i18n.client';
 import type { CellValue, Sheet } from '#utils/spreadsheet';
 import { zipPathSegment } from '#utils/zip';
-import { computeCategoryTotals } from '#app/finance/finance.balances';
+import {
+  computeCategoryTotals,
+  summarizeIncome,
+} from '#app/finance/finance.balances';
 import {
   formatIban,
   fromMinorUnits,
@@ -40,8 +43,8 @@ function excelDate(date: string | null): Date | null {
 }
 
 /**
- * Expenses, payouts and category totals as sheets for the treasurer's own
- * tool. Payouts stay on a sheet of their own: they are transfers, not costs,
+ * Expenses, payouts, income and category totals as sheets for the
+ * treasurer's own tool. Payouts stay on a sheet of their own: they are transfers, not costs,
  * and a tool importing everything as expenses would count money twice.
  */
 export function buildFinanceSheets(
@@ -81,25 +84,45 @@ export function buildFinanceSheets(
     e.files.length,
   ]);
 
-  const totals = computeCategoryTotals(data.expenses);
-  const categoryRows: CellValue[][] = totals
-    .map((total) => [
-      groupName(total.categoryId),
-      total.categoryId
-        ? categoryName(total.categoryId)
-        : t('value.uncategorized'),
-      money(total.expenses),
-      money(total.refunds),
-      money(total.total),
-      total.count,
-    ])
-    .sort(
-      (a, b) =>
-        String(a[0]).localeCompare(String(b[0])) ||
-        String(a[1]).localeCompare(String(b[1])),
-    );
-  const sum = (key: 'expenses' | 'refunds' | 'total') =>
-    money(totals.reduce((acc, total) => acc + total[key], 0));
+  const expenseTotals = computeCategoryTotals(data.expenses);
+  const incomeTotals = summarizeIncome(data.incomes).incomeByCategory;
+  const byGroupAndCategory = (a: CellValue[], b: CellValue[]) =>
+    String(a[1]).localeCompare(String(b[1])) ||
+    String(a[2]).localeCompare(String(b[2]));
+  const categoryLabel = (id: string | null) =>
+    id ? categoryName(id) : t('value.uncategorized');
+
+  // Each amount column holds one kind only, so no cell changes meaning by row.
+  const categoryRows: CellValue[][] = [
+    ...expenseTotals
+      .map((total): CellValue[] => [
+        t('value.kind.EXPENSE'),
+        groupName(total.categoryId),
+        categoryLabel(total.categoryId),
+        money(total.expenses),
+        money(total.refunds),
+        money(total.total),
+        null,
+        null,
+        total.count,
+      ])
+      .sort(byGroupAndCategory),
+    ...incomeTotals
+      .map((total): CellValue[] => [
+        t('value.kind.INCOME'),
+        groupName(total.categoryId),
+        categoryLabel(total.categoryId),
+        null,
+        null,
+        null,
+        money(total.received),
+        money(total.expected),
+        total.count,
+      ])
+      .sort(byGroupAndCategory),
+  ];
+  const sum = <T>(totals: T[], pick: (total: T) => number) =>
+    money(totals.reduce((acc, total) => acc + pick(total), 0));
 
   const feeSheets: Sheet[] = data.fees ? [feeSheet(data.fees, t, money)] : [];
 
@@ -189,22 +212,28 @@ export function buildFinanceSheets(
     {
       name: t('sheet.categories'),
       columns: [
+        { header: t('column.kind'), width: 16 },
         { header: t('column.group'), width: 20 },
         { header: t('column.category'), width: 20 },
         { header: t('column.expenses'), width: 12, numFmt: MONEY },
         { header: t('column.refunds'), width: 12, numFmt: MONEY },
-        { header: t('column.total'), width: 12, numFmt: MONEY },
-        { header: t('column.count'), width: 9 },
+        { header: t('column.netExpenses'), width: 14, numFmt: MONEY },
+        { header: t('column.received'), width: 12, numFmt: MONEY },
+        { header: t('column.expected'), width: 12, numFmt: MONEY },
+        { header: t('column.entries'), width: 9 },
       ],
       rows: categoryRows,
       footer: [
         [
           t('value.total'),
           null,
-          sum('expenses'),
-          sum('refunds'),
-          sum('total'),
-          data.expenses.length,
+          null,
+          sum(expenseTotals, (total) => total.expenses),
+          sum(expenseTotals, (total) => total.refunds),
+          sum(expenseTotals, (total) => total.total),
+          sum(incomeTotals, (total) => total.received),
+          sum(incomeTotals, (total) => total.expected),
+          data.expenses.length + data.incomes.length,
         ],
       ],
     },
