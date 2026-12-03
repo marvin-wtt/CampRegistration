@@ -11,7 +11,7 @@ import {
 import { useI18n } from 'vue-i18n';
 import type { RealtimeResource } from '@camp-registration/common/realtime';
 import { useAuthBus } from '@/composables/bus';
-import { isAPIServiceError } from '@/services/APIService';
+import { isAPIServiceError, isNotFoundError } from '@/services/APIService';
 import { useErrorExtractor } from '@/composables/errorText';
 import { useAction } from '@/composables/action';
 import type { ActionOptions, ReportProgress } from '@/composables/action';
@@ -87,6 +87,8 @@ function createResource<T>(options: ResourceOptions<T>) {
   const data = ref<T>();
   const isLoading = ref<boolean>(false);
   const error = ref<string | null>(null);
+  // The server has nothing with the key (404), as opposed to refusing it.
+  const notFound = ref<boolean>(false);
   const pendingCount = ref<number>(0);
   // The scope the data belongs to; set when a load for it starts.
   const loadedKey = shallowRef<string>();
@@ -159,6 +161,7 @@ function createResource<T>(options: ResourceOptions<T>) {
     loadedKey.value = key;
     data.value = undefined;
     error.value = null;
+    notFound.value = false;
     isLoading.value = true;
     fetchesInFlight++;
     try {
@@ -170,6 +173,7 @@ function createResource<T>(options: ResourceOptions<T>) {
     } catch (err: unknown) {
       if (ticket === token) {
         error.value = extractErrorText(err);
+        notFound.value = isNotFoundError(err);
       }
     } finally {
       fetchesInFlight--;
@@ -204,6 +208,7 @@ function createResource<T>(options: ResourceOptions<T>) {
       if (ticket === token) {
         data.value = result;
         error.value = null;
+        notFound.value = false;
         stale = false;
       }
     } catch (err: unknown) {
@@ -211,6 +216,7 @@ function createResource<T>(options: ResourceOptions<T>) {
         stale = true;
         if (supersedesLoad) {
           error.value = extractErrorText(err);
+          notFound.value = isNotFoundError(err);
         }
       }
     } finally {
@@ -236,6 +242,7 @@ function createResource<T>(options: ResourceOptions<T>) {
     loadedKey.value = undefined;
     data.value = undefined;
     error.value = null;
+    notFound.value = false;
     isLoading.value = false;
     stale = true;
   }
@@ -249,6 +256,7 @@ function createResource<T>(options: ResourceOptions<T>) {
     loadedKey.value = key;
     data.value = value;
     error.value = null;
+    notFound.value = false;
     isLoading.value = false;
     stale = key === undefined;
   }
@@ -347,6 +355,7 @@ function createResource<T>(options: ResourceOptions<T>) {
     data: computed(() => data.value),
     isLoading: readonly(isLoading),
     error: readonly(error),
+    notFound: readonly(notFound),
     /** Whether a write or background reload is running. */
     pending: computed(() => pendingCount.value > 0),
     load,

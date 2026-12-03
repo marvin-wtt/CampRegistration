@@ -85,6 +85,7 @@ export const useOrganizationDetailsStore = defineStore(
       data: details.data,
       isLoading: details.isLoading,
       error: details.error,
+      notFound: details.notFound,
       reset: details.reset,
       invalidate: details.invalidate,
       reload: details.reload,
