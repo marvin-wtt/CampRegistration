@@ -6,7 +6,7 @@
     class="row justify-center"
   >
     <div
-      class="privacy-shell column no-wrap col-12 col-md-11 col-lg-10 q-gutter-md"
+      class="privacy-shell column no-wrap col-12 col-md-11 col-lg-10 q-gutter-y-md"
     >
       <page-header
         :title="t('title')"

@@ -5,7 +5,7 @@
     class="navigation-settings-page row justify-center"
   >
     <div
-      class="navigation-content col-12 col-md-11 col-lg-10 column no-wrap q-gutter-y-lg"
+      class="navigation-content col-12 col-md-11 col-lg-10 column no-wrap q-gutter-y-md"
     >
       <page-header
         :title="t('title')"
@@ -15,7 +15,7 @@
       <q-banner
         v-if="readOnly"
         dense
-        class="read-only-banner"
+        class="bg-surface-container-high text-on-surface-variant rounded-lg"
       >
         <template #avatar>
           <q-icon name="lock" />
@@ -23,55 +23,62 @@
         {{ t('readOnly') }}
       </q-banner>
 
-      <q-list
-        bordered
-        separator
-        class="rounded-borders overflow-hidden"
+      <q-card
+        flat
+        class="bg-surface-container-low rounded-xl q-pa-sm"
+      >
+        <q-list class="toggle-list">
+          <q-item
+            v-for="item in hideableItems"
+            :key="item.name"
+            tag="label"
+            class="toggle-row rounded-lg"
+          >
+            <q-item-section avatar>
+              <q-avatar
+                size="40px"
+                font-size="20px"
+                color="secondary-container"
+                text-color="on-secondary-container"
+                :icon="item.icon"
+              />
+            </q-item-section>
+
+            <q-item-section>
+              <q-item-label class="text-weight-medium">
+                {{ t(`${item.name}.label`) }}
+              </q-item-label>
+              <q-item-label caption>
+                {{ t(`${item.name}.description`) }}
+              </q-item-label>
+            </q-item-section>
+
+            <q-item-section side>
+              <q-toggle
+                :model-value="isVisible(item.name)"
+                :disable="isLoading || readOnly"
+                @update:model-value="(value) => setVisible(item.name, value)"
+              />
+            </q-item-section>
+          </q-item>
+        </q-list>
+      </q-card>
+
+      <q-card
+        flat
+        class="bg-surface-container-low rounded-xl q-pa-sm"
       >
         <q-item
-          v-for="item in hideableItems"
-          :key="item.name"
           tag="label"
-          class="q-py-md"
+          class="toggle-row rounded-lg"
         >
           <q-item-section avatar>
-            <q-icon
-              :name="item.icon"
-              color="grey-7"
-            />
-          </q-item-section>
-
-          <q-item-section>
-            <q-item-label class="text-weight-medium">
-              {{ t(`${item.name}.label`) }}
-            </q-item-label>
-            <q-item-label caption>
-              {{ t(`${item.name}.description`) }}
-            </q-item-label>
-          </q-item-section>
-
-          <q-item-section side>
-            <q-toggle
-              :model-value="isVisible(item.name)"
-              :disable="isLoading || readOnly"
-              @update:model-value="(value) => setVisible(item.name, value)"
-            />
-          </q-item-section>
-        </q-item>
-      </q-list>
-
-      <q-list
-        bordered
-        class="rounded-borders overflow-hidden"
-      >
-        <q-item
-          tag="label"
-          class="q-py-md"
-        >
-          <q-item-section avatar>
-            <q-icon
-              name="checklist"
-              color="grey-7"
+            <q-avatar
+              size="40px"
+              font-size="20px"
+              color="secondary-container"
+              text-color="on-secondary-container"
+              icon="checklist"
             />
           </q-item-section>
 
@@ -92,7 +99,7 @@
             />
           </q-item-section>
         </q-item>
-      </q-list>
+      </q-card>
     </div>
   </page-state-handler>
 </template>
@@ -161,10 +168,14 @@ function setVisible(name: string, visible: boolean) {
   max-width: 960px;
 }
 
-.read-only-banner {
-  background-color: var(--md3-surface-container-high);
-  color: var(--md3-on-surface-variant);
-  border-radius: 12px;
+.toggle-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.toggle-row {
+  padding: 0.625rem 0.75rem;
 }
 
 @media (max-width: 599px) {

@@ -8,7 +8,7 @@
     <!-- Everything irreversible about an event's data in one place, out of
          everyday paths (docs/privacy.md, 8). -->
     <div
-      class="data-shell column no-wrap col-12 col-sm-10 col-md-8 q-gutter-md"
+      class="data-shell column no-wrap col-12 col-sm-10 col-md-8 q-gutter-y-md"
     >
       <page-header
         :title="t('title')"
