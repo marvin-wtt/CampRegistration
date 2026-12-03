@@ -16,7 +16,7 @@ const store = z.object({
     organizationId: z.ulid(),
   }),
   body: z.object({
-    email: EmailSchema.max(255),
+    email: EmailSchema,
     role: z.enum(['ADMIN', 'MEMBER']),
   }) satisfies ZodType<OrganizationMemberCreateData>,
 });

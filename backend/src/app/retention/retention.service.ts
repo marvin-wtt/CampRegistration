@@ -5,7 +5,11 @@ import ApiError from '#core/router/ApiError';
 import { AuditService } from '#app/audit/audit.service';
 import { RegistrationService } from '#app/registration/registration.service';
 import { EventService } from '#app/event/event.service';
-import { eventRegistrationStatus } from '#app/event/event.util';
+import {
+  eventPurgeLockKey,
+  eventRegistrationStatus,
+} from '#app/event/event.util';
+import { advisoryLock } from '#core/database/advisory-lock';
 import { PrivacyNoticeService } from '#app/privacyNotice/privacy-notice.service';
 import type { EventWithFreePlaces } from '#app/event/event.types';
 import type {
@@ -319,6 +323,7 @@ export class RetentionService extends BaseService {
     kinds: readonly EventRetentionDeadlineKind[],
   ): Promise<PurgeState> {
     return this.transaction(async (tx) => {
+      await advisoryLock(tx, eventPurgeLockKey(eventId));
       const event = await this.eventService.lockForUpdate(eventId);
       if (eventEndInstant(event) > new Date()) {
         throw new ApiError(

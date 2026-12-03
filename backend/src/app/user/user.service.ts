@@ -138,7 +138,18 @@ export class UserService extends BaseService {
       where,
       take: limit + 1,
       ...(options.cursor ? { cursor: { id: options.cursor }, skip: 1 } : {}),
-      orderBy: [{ [sortBy]: sortType }, { id: sortType }],
+      // Never-set values sort as the smallest, as they did on MySQL.
+      orderBy: [
+        sortBy === 'lastSeen'
+          ? {
+              lastSeen: {
+                sort: sortType,
+                nulls: sortType === 'desc' ? 'last' : 'first',
+              },
+            }
+          : { [sortBy]: sortType },
+        { id: sortType },
+      ],
       select: {
         id: true,
         name: true,

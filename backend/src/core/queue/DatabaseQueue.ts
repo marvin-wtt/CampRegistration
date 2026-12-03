@@ -440,7 +440,7 @@ export class DatabaseQueue<P, R, N extends string> extends Queue<P, R, N> {
           SELECT id, name, payload, attempts
           FROM jobs
           WHERE status = 'PENDING'
-            AND run_at <= statement_timestamp()
+            AND run_at <= ${new Date()}
             AND queue = ${this.queue}
             AND reserved_at IS NULL
           ORDER BY priority, run_at, created_at

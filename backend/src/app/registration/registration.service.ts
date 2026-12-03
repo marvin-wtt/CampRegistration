@@ -1,6 +1,7 @@
 import ApiError from '#core/router/ApiError';
 import httpStatus from 'http-status';
-import { notRetentionPurged } from '#app/event/event.util';
+import { eventPurgeLockKey, notRetentionPurged } from '#app/event/event.util';
+import { advisoryLock } from '#core/database/advisory-lock';
 import { Prisma, type Registration } from '#generated/prisma/client.js';
 import type { EventWithFreePlaces } from '#app/event/event.types';
 import { computeAmountDue } from '@camp-registration/common/utils';
@@ -567,9 +568,9 @@ async function assertNotPurged(
   tx: PrismaTransaction,
   eventId: string,
 ): Promise<void> {
-  // Shared lock: a purge marks the event under its row lock, so it waits for
-  // this registration and then deletes it with the rest.
-  await tx.$queryRaw`SELECT id FROM events WHERE id = ${eventId} FOR SHARE`;
+  // Shared: a purge takes it exclusively, so it waits for this registration
+  // and then deletes it with the rest.
+  await advisoryLock(tx, eventPurgeLockKey(eventId), 'shared');
   const open = await tx.event.count({
     where: { id: eventId, ...notRetentionPurged },
   });

@@ -137,7 +137,8 @@ scripts) before finishing.
 3. **Prisma migrations**: use `prisma migrate dev`; never edit a migration that has already been applied. Hand-written
    backfill SQL added with `--create-only` before the first apply is fine — and is the only option when a `NOT NULL`
    column needs data, since `prisma/data-migrations/runner.ts` runs after _all_ schema migrations of a deploy (skill:
-   `prisma-migration`)
+   `prisma-migration`). The PostgreSQL `init` migration is the baseline; the MySQL history before it is gone, and old
+   installs move over with `db:import-mysql`
 4. **i18n**: add translation keys to all 5 locale files
 5. **Type imports**: use `import type` for type-only imports (ESLint enforced)
 6. **InversifyJS**: every new service needs `@injectable()` and registration in `bindContainers`

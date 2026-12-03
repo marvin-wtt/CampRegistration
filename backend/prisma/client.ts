@@ -1,5 +1,5 @@
 import { PrismaClient } from '#generated/prisma/client.js';
-import { PrismaPg } from '@prisma/adapter-pg';
+import { createPgAdapter } from '#core/database/database.adapter';
 import dotenv from 'dotenv';
 
 dotenv.config({ quiet: true });
@@ -10,11 +10,7 @@ dotenv.config({ quiet: true });
  * omits the soft-delete extension so these tools operate on raw rows.
  */
 const prisma = new PrismaClient({
-  // The adapter's uncached prepared statements stall ~40 ms per statement
-  // inside a transaction (so every `create`); the text protocol does not.
-  adapter: new PrismaPg(process.env.DATABASE_URL ?? '', {
-    useTextProtocol: true,
-  }),
+  adapter: createPgAdapter(process.env.DATABASE_URL ?? ''),
 });
 
 export default prisma;

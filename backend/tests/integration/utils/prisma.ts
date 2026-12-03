@@ -1,8 +1,8 @@
 import { PrismaClient } from '#generated/prisma/client.js';
-import { PrismaPg } from '@prisma/adapter-pg';
+import { createPgAdapter } from '#core/database/database.adapter';
 
 const prisma = new PrismaClient({
-  adapter: new PrismaPg(process.env.DATABASE_URL!),
+  adapter: createPgAdapter(process.env.DATABASE_URL!),
 });
 
 export default prisma;

@@ -143,3 +143,11 @@ export const notRetentionPurged = {
   sensitiveDataPurgedAt: null,
   registrationDataPurgedAt: null,
 } as const satisfies Prisma.EventWhereInput;
+
+/**
+ * Advisory lock key serializing data deletion with registrations: each
+ * registration holds it shared, a purge exclusively. Event edits don't take it.
+ */
+export function eventPurgeLockKey(eventId: string): string {
+  return `event-purge:${eventId}`;
+}

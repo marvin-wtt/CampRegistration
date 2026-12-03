@@ -4,30 +4,7 @@ import { seedE2eOrganizations } from './organization.seeder.js';
 import { seedE2eEvents } from './event.seeder.js';
 import { seedE2eEventManagers } from './event-manager.seeder.js';
 import { seedE2eRegistrations } from './registration.seeder.js';
-
-let tableNames: string[] | undefined;
-
-/**
- * Empties every table in one TRUNCATE: naming all of them at once satisfies
- * the foreign keys. The table list is read once per process.
- */
-async function clearAll(): Promise<void> {
-  tableNames ??= (
-    await prisma.$queryRaw<Array<{ table_name: string }>>`
-      SELECT table_name FROM information_schema.tables
-      WHERE table_schema = 'public'
-        AND table_type = 'BASE TABLE'
-        AND table_name <> '_prisma_migrations'`
-  ).map((row) => row.table_name);
-
-  if (tableNames.length === 0) return;
-
-  const tables = tableNames
-    .map((table) => `public."${table.replace(/"/g, '""')}"`)
-    .join(', ');
-
-  await prisma.$executeRawUnsafe(`TRUNCATE TABLE ${tables} RESTRICT`);
-}
+import { truncateTables } from '../../scripts/truncate.js';
 
 /**
  * Waits for the app's queue to finish the jobs it is running, e.g. a mail
@@ -51,7 +28,7 @@ async function waitForRunningJobs(timeoutMs = 15_000): Promise<void> {
 /** Resets the database to the e2e fixture state. */
 export async function seedE2e(): Promise<void> {
   await waitForRunningJobs();
-  await clearAll();
+  await truncateTables(prisma);
   await seedE2eUsers();
   await seedE2eOrganizations();
   await seedE2eEvents();
