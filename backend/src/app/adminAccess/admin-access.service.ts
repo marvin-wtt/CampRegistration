@@ -87,13 +87,6 @@ export class AdminAccessService extends BaseService {
     });
   }
 
-  async getActiveGrants(userId: string): Promise<AdminAccessGrant[]> {
-    return this.prisma.adminAccessGrant.findMany({
-      where: { userId, endedAt: null, expiresAt: { gt: new Date() } },
-      orderBy: { expiresAt: 'asc' },
-    });
-  }
-
   /** Every administrator's grants, newest first, for peer review. */
   async queryGrants(
     filter: AdminAccessGrantFilter,
@@ -176,12 +169,14 @@ export class AdminAccessService extends BaseService {
     ]);
 
     // Only an event's name is translatable; the others are a single text.
-    return new Map<string, Translatable>([
-      ...events.map((s) => [s.id, s.name] as const),
-      ...[...newsletters, ...organizations].map(
-        (s) => [s.id, untranslated(s.name)] as const,
-      ),
-    ]);
+    const names = new Map<string, Translatable>(
+      events.map((e) => [e.id, e.name]),
+    );
+    for (const { id, name } of [...newsletters, ...organizations]) {
+      names.set(id, untranslated(name));
+    }
+
+    return names;
   }
 
   private async assertSubjectExists(
