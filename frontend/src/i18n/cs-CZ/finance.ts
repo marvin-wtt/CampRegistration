@@ -270,6 +270,7 @@ export default {
   statement: {
     title: 'Výplata {label}',
     showAll: 'Zobrazit všech {count} dokladů',
+    showLess: 'Zobrazit méně',
     expenses: 'Doklady zaplacené: {name}',
     noExpenses: 'Pro tuto osobu nejsou zaznamenány žádné doklady.',
     signHere: 'Podepište zde: {name}',

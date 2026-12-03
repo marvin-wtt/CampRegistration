@@ -272,6 +272,7 @@ export default {
   statement: {
     title: 'Auszahlung {label}',
     showAll: 'Alle {count} Belege anzeigen',
+    showLess: 'Weniger anzeigen',
     expenses: 'Belege, bezahlt von {name}',
     noExpenses: 'Für diese Person sind keine Belege erfasst.',
     signHere: 'Hier unterschreiben, {name}',

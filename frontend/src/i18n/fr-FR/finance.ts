@@ -273,6 +273,7 @@ export default {
   statement: {
     title: 'Versement {label}',
     showAll: 'Afficher les {count} justificatifs',
+    showLess: 'Afficher moins',
     expenses: 'Justificatifs payés par {name}',
     noExpenses: 'Aucun justificatif enregistré pour cette personne.',
     signHere: 'Signez ici, {name}',

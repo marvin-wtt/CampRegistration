@@ -14,7 +14,10 @@
       @cancel="onDialogCancel"
     >
       <div class="column no-wrap q-gutter-y-md">
-        <payout-statement-view :payout />
+        <payout-statement-view
+          :payout
+          :preview="3"
+        />
 
         <q-banner
           v-if="payout.outdated"

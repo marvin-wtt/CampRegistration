@@ -324,6 +324,11 @@ function renderStatementContent(
     `${context.payoutNumberPrefix}${p.number.toString()}`;
   const sign = (p: Pick<StatementPayout, 'direction' | 'amount'>) =>
     `${p.direction === 'OUT' ? '−' : '+'}${money(p.amount)}`;
+  // A status would go stale once it is paid; a date stays true.
+  const alreadyLabel = (p: StatementPayout) =>
+    [t(`already${p.direction}`), label(p), p.paidOn && day(p.paidOn)]
+      .filter(Boolean)
+      .join(' · ');
 
   const eventName = translate(context.eventName, locale) ?? '';
   const settled = statement.after === 0;
@@ -358,11 +363,9 @@ function renderStatementContent(
         ? [{ label: t('refunds'), amount: `−${money(statement.refunds)}` }]
         : []),
       ...statement.earlier.map((p) => ({
-        // A status would go stale once it is paid; a date stays true.
-        label: p.paidOn ? `${label(p)} · ${day(p.paidOn)}` : label(p),
+        label: alreadyLabel(p),
         amount: sign(p),
       })),
-      { label: t('open'), amount: money(statement.before), strong: true },
       {
         // The slip's own number is in its header.
         label: t(payout.direction),
@@ -370,7 +373,7 @@ function renderStatementContent(
         strong: true,
       },
     ],
-    balanceAfter: { label: t('balanceAfter'), amount: money(statement.after) },
+    balanceAfter: { label: t('remaining'), amount: money(statement.after) },
     breakdown: {
       categories: sumByCategory(statement.expenses, context.categories).map(
         ({ category, amount }) => ({
@@ -385,9 +388,7 @@ function renderStatementContent(
         amount: money(statement.paid - statement.refunds + statement.unpaid),
       },
       earlier: statement.earlier.map((p) => ({
-        label: [t(`already${p.direction}`), label(p), p.paidOn && day(p.paidOn)]
-          .filter(Boolean)
-          .join(' · '),
+        label: alreadyLabel(p),
         amount: sign(p),
       })),
       // Settled, the payout is the result; otherwise the gap is spelled out.

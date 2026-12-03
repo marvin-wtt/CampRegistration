@@ -68,7 +68,7 @@ export default {
   },
   statement: {
     receiptPending: 'Justificatif attendu',
-    paid: 'Payé',
+    paid: 'Avancé',
     unpaid: 'Factures pas encore payées',
     notPaidYet: 'Pas encore payé',
     refunds: 'Remboursements reçus',
@@ -80,7 +80,6 @@ export default {
     alreadyOUT: 'Déjà versé',
     alreadyIN: 'Déjà remboursé',
     remaining: 'Reste ouvert ensuite',
-    balanceAfter: 'Solde après',
     declaration:
       'Je confirme que les dépenses figurant sur ce relevé ont réellement été engagées pour « {{event}} », que les montants et justificatifs sont exacts et que je ne les ai pas présentées ailleurs pour remboursement.',
     declarationUnpaid:
