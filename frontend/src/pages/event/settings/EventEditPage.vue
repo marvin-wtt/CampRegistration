@@ -9,7 +9,7 @@
     <q-form
       v-if="event"
       greedy
-      class="event-edit col-12 col-md-11 col-lg-10 column no-wrap q-gutter-y-lg"
+      class="event-edit col-12 col-md-11 col-lg-10 column no-wrap q-gutter-y-md"
       @reset="onReset"
       @submit="onSubmit"
     >
@@ -21,27 +21,13 @@
       <!-- Two-column card grid -->
       <div class="row q-col-gutter-md items-start">
         <!-- Left column -->
-        <div class="col-12 col-md-6 column q-gutter-y-md">
+        <div class="col-12 col-md-6 column no-wrap q-gutter-y-md">
           <!-- General -->
-          <q-card
-            flat
-            bordered
-            class="section-card"
+          <settings-section
+            icon="badge"
+            :title="t('section.general')"
           >
-            <q-card-section class="q-pb-none">
-              <div class="row items-center no-wrap q-gutter-sm">
-                <q-icon
-                  name="badge"
-                  color="primary"
-                  size="20px"
-                />
-                <div class="text-subtitle2 text-weight-bold">
-                  {{ t('section.general') }}
-                </div>
-              </div>
-            </q-card-section>
-
-            <q-card-section class="column q-gutter-y-md">
+            <div class="column no-wrap q-gutter-y-md">
               <!-- Name -->
               <translated-input
                 v-model="event.name"
@@ -122,29 +108,15 @@
                   <q-icon name="map" />
                 </template>
               </translated-input>
-            </q-card-section>
-          </q-card>
+            </div>
+          </settings-section>
 
           <!-- Participants -->
-          <q-card
-            flat
-            bordered
-            class="section-card"
+          <settings-section
+            icon="groups"
+            :title="t('section.participants')"
           >
-            <q-card-section class="q-pb-none">
-              <div class="row items-center no-wrap q-gutter-sm">
-                <q-icon
-                  name="groups"
-                  color="primary"
-                  size="20px"
-                />
-                <div class="text-subtitle2 text-weight-bold">
-                  {{ t('section.participants') }}
-                </div>
-              </div>
-            </q-card-section>
-
-            <q-card-section class="column q-gutter-y-md">
+            <div class="column no-wrap q-gutter-y-md">
               <!-- Max participants -->
               <translated-input
                 v-model.number="event.maxParticipants"
@@ -212,32 +184,18 @@
                   </template>
                 </q-input>
               </div>
-            </q-card-section>
-          </q-card>
+            </div>
+          </settings-section>
         </div>
 
         <!-- Right column -->
-        <div class="col-12 col-md-6 column q-gutter-y-md">
+        <div class="col-12 col-md-6 column no-wrap q-gutter-y-md">
           <!-- Schedule -->
-          <q-card
-            flat
-            bordered
-            class="section-card"
+          <settings-section
+            icon="event"
+            :title="t('section.schedule')"
           >
-            <q-card-section class="q-pb-none">
-              <div class="row items-center no-wrap q-gutter-sm">
-                <q-icon
-                  name="event"
-                  color="primary"
-                  size="20px"
-                />
-                <div class="text-subtitle2 text-weight-bold">
-                  {{ t('section.schedule') }}
-                </div>
-              </div>
-            </q-card-section>
-
-            <q-card-section class="column q-gutter-y-md">
+            <div class="column no-wrap q-gutter-y-md">
               <!-- Dates -->
               <date-range-input
                 v-model:from="event.startAt"
@@ -307,29 +265,15 @@
                   (val?: string) => !!val || t('validation.timezone.empty'),
                 ]"
               />
-            </q-card-section>
-          </q-card>
+            </div>
+          </settings-section>
 
           <!-- Registration -->
-          <q-card
-            flat
-            bordered
-            class="section-card"
+          <settings-section
+            icon="how_to_reg"
+            :title="t('section.registration')"
           >
-            <q-card-section class="q-pb-none">
-              <div class="row items-center no-wrap q-gutter-sm">
-                <q-icon
-                  name="how_to_reg"
-                  color="primary"
-                  size="20px"
-                />
-                <div class="text-subtitle2 text-weight-bold">
-                  {{ t('section.registration') }}
-                </div>
-              </div>
-            </q-card-section>
-
-            <q-card-section class="column q-gutter-y-md">
+            <div class="column no-wrap q-gutter-y-md">
               <div
                 v-if="windowFrozen"
                 class="text-body2 text-on-surface-variant"
@@ -399,29 +343,15 @@
                   <q-icon name="task_alt" />
                 </template>
               </q-select>
-            </q-card-section>
-          </q-card>
+            </div>
+          </settings-section>
 
           <!-- Pricing & visibility -->
-          <q-card
-            flat
-            bordered
-            class="section-card"
+          <settings-section
+            icon="sell"
+            :title="t('section.pricing')"
           >
-            <q-card-section class="q-pb-none">
-              <div class="row items-center no-wrap q-gutter-sm">
-                <q-icon
-                  name="sell"
-                  color="primary"
-                  size="20px"
-                />
-                <div class="text-subtitle2 text-weight-bold">
-                  {{ t('section.pricing') }}
-                </div>
-              </div>
-            </q-card-section>
-
-            <q-card-section class="column q-gutter-y-md">
+            <div class="column no-wrap q-gutter-y-md">
               <!-- Price -->
               <translated-input
                 v-model.number="event.price"
@@ -451,8 +381,8 @@
                 v-model="event.listed"
                 :label="t('field.listed')"
               />
-            </q-card-section>
-          </q-card>
+            </div>
+          </settings-section>
         </div>
       </div>
 
@@ -482,6 +412,7 @@
 
 <script lang="ts" setup>
 import PageHeader from '@/components/common/PageHeader.vue';
+import SettingsSection from '@/components/common/SettingsSection.vue';
 import {
   currencySymbol,
   fromMinorUnits,
@@ -602,10 +533,6 @@ async function onSubmit() {
   .event-edit-page {
     padding-top: 24px;
   }
-}
-
-.section-card {
-  border-radius: 16px;
 }
 
 /* Pin the toolbar to the bottom-centre of the viewport so it always floats
