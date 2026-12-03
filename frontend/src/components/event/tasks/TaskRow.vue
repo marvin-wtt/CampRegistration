@@ -1,6 +1,6 @@
 <template>
   <q-item
-    class="task-row"
+    class="task-row rounded-lg"
     :class="{ 'task-row--mine': mine }"
     clickable
   >
@@ -146,13 +146,13 @@ const dueTextClass = computed<string>(() => {
 
 <style scoped>
 .task-row {
-  padding: 12px 16px;
+  padding: 10px 12px;
 }
 
+/* An inset edge rather than a border, so it follows the rounded corners. */
 .task-row--mine {
-  border-left: 3px solid var(--md3-primary);
-  padding-left: 13px;
-  background: color-mix(in srgb, var(--md3-primary) 5%, transparent);
+  box-shadow: inset 3px 0 0 var(--md3-primary);
+  background: color-mix(in srgb, var(--md3-primary) 8%, transparent);
 }
 
 .task-checkbox {

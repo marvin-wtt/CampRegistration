@@ -1,8 +1,8 @@
 <template>
   <!-- Only the data region is skeletonized; the page header/actions render for
        real since they don't depend on fetched data. Mirrors the filter chips
-       and the separated task list of TasksPage. -->
-  <div class="column q-gutter-y-lg">
+       and the filled task list of TasksPage. -->
+  <div class="column q-gutter-y-md">
     <div class="row items-center filter-row">
       <q-skeleton
         v-for="width in chipWidths"
@@ -13,7 +13,7 @@
       />
     </div>
 
-    <q-list separator>
+    <q-list class="skeleton-list bg-surface-container rounded-xl">
       <q-item
         v-for="row in rowCount"
         :key="`task-${row}`"
@@ -79,6 +79,10 @@ function titleWidth(row: number): string {
 .filter-chip-skeleton {
   height: 32px;
   border-radius: 8px;
+}
+
+.skeleton-list {
+  padding: 8px;
 }
 
 .skeleton-row-title {
