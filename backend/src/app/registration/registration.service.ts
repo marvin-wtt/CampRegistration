@@ -1,7 +1,6 @@
 import ApiError from '#core/router/ApiError';
 import httpStatus from 'http-status';
-import { eventPurgeLockKey, notRetentionPurged } from '#app/event/event.util';
-import { advisoryLock } from '#core/database/advisory-lock';
+import { notRetentionPurged } from '#app/event/event.util';
 import { Prisma, type Registration } from '#generated/prisma/client.js';
 import type { EventWithFreePlaces } from '#app/event/event.types';
 import { computeAmountDue } from '@camp-registration/common/utils';
@@ -172,9 +171,6 @@ export class RegistrationService extends BaseService {
 
     return this.transaction(
       async (transaction) => {
-        // Re-read inside the transaction: a deletion that started after this
-        // request loaded the event must still stop it.
-        await assertNotPurged(transaction, event.id);
         // Concurrent registrations of the event queue on this row lock, so
         // the capacity count below sees every one committed before it.
         const paymentReference = await nextPaymentReference(
@@ -219,6 +215,10 @@ export class RegistrationService extends BaseService {
             ),
           },
         });
+        // After the insert, never before: its foreign key holds the event row
+        // (KEY SHARE), so a deletion (FOR UPDATE) either waits for this commit
+        // and deletes it too, or committed first and this read sees it.
+        await assertNotPurged(transaction, event.id);
 
         // A registration is created by an external party via the public
         // form — always system-attributed, never the logged-in manager who
@@ -568,9 +568,6 @@ async function assertNotPurged(
   tx: PrismaTransaction,
   eventId: string,
 ): Promise<void> {
-  // Shared: a purge takes it exclusively, so it waits for this registration
-  // and then deletes it with the rest.
-  await advisoryLock(tx, eventPurgeLockKey(eventId), 'shared');
   const open = await tx.event.count({
     where: { id: eventId, ...notRetentionPurged },
   });

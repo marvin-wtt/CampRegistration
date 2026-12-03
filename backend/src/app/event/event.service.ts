@@ -112,12 +112,10 @@ export class EventService extends BaseService {
   /**
    * Locks the event row until the caller's transaction ends and reads it
    * afresh. Edits and data deletion take it first, so each sees the other's
-   * write before deciding on the registration status. `NO KEY UPDATE` lets
-   * registrations (whose foreign key takes `KEY SHARE`) insert meanwhile.
+   * write before deciding on the registration status.
    */
   async lockForUpdate(id: string): Promise<Event> {
-    await this.db
-      .$queryRaw`SELECT id FROM events WHERE id = ${id} FOR NO KEY UPDATE`;
+    await this.db.$queryRaw`SELECT id FROM events WHERE id = ${id} FOR UPDATE`;
 
     return this.db.event.findUniqueOrThrow({ where: { id } });
   }
