@@ -2,32 +2,19 @@
   <!-- Open retention deadlines of an organization's events: dates and kinds only, never
        registration data or postponement reasons. Read-only; the event's
        managers act on them from its dashboard. -->
-  <q-card
-    flat
-    bordered
-    class="retention-overview rounded-lg"
+  <settings-section
+    icon="auto_delete"
+    :title="t('title')"
+    :summary
   >
-    <q-card-section class="row items-center no-wrap q-gutter-x-md">
-      <q-icon
-        name="auto_delete"
-        size="22px"
-        class="text-primary"
-      />
-      <div class="col">
-        <div class="text-subtitle1 text-weight-medium">{{ t('title') }}</div>
-        <div class="text-caption text-on-surface-variant">
-          {{ summary }}
-        </div>
-      </div>
-    </q-card-section>
-
     <q-list
       v-if="loading"
-      class="q-pb-sm"
+      class="deadline-list"
     >
       <q-item
         v-for="width in ['70%', '55%']"
         :key="width"
+        class="deadline-row bg-surface-container rounded-lg"
       >
         <q-item-section>
           <q-skeleton
@@ -40,17 +27,19 @@
 
     <q-list
       v-else-if="visible.length > 0"
-      separator
-      class="q-pb-sm"
+      class="deadline-list"
     >
       <q-item
         v-for="entry in visible"
         :key="`${entry.eventId}-${entry.kind}`"
         :to="eventLink ? eventLink(entry) : undefined"
         :clickable="!!eventLink"
+        class="deadline-row bg-surface-container rounded-lg"
       >
         <q-item-section>
-          <q-item-label>{{ to(entry.eventName) }}</q-item-label>
+          <q-item-label class="text-weight-medium">
+            {{ to(entry.eventName) }}
+          </q-item-label>
           <q-item-label caption>{{ t(`kind.${entry.kind}`) }}</q-item-label>
         </q-item-section>
         <q-item-section side>
@@ -66,13 +55,13 @@
       </q-item>
     </q-list>
 
-    <q-card-section
+    <div
       v-else
-      class="q-pt-none text-body2 text-on-surface-variant"
+      class="text-body2 text-on-surface-variant"
     >
       {{ t('empty') }}
-    </q-card-section>
-  </q-card>
+    </div>
+  </settings-section>
 </template>
 
 <script lang="ts" setup>
@@ -83,6 +72,7 @@ import type { RetentionOverviewEntry } from '@camp-registration/common/privacy';
 import { useObjectTranslation } from '@/composables/objectTranslation';
 import RetentionStatusChip from '@/components/retention/RetentionStatusChip.vue';
 import { parseLocalDate } from '@/utils/date';
+import SettingsSection from '@/components/common/SettingsSection.vue';
 
 const props = defineProps<{
   entries: RetentionOverviewEntry[];
@@ -113,7 +103,17 @@ const summary = computed(() => {
 });
 </script>
 
-<style lang="scss" scoped></style>
+<style scoped>
+.deadline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.deadline-row {
+  padding: 0.75rem 1rem;
+}
+</style>
 
 <i18n lang="yaml" locale="en">
 title: 'Retention deadlines'

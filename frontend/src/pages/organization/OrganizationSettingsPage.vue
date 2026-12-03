@@ -7,240 +7,202 @@
   >
     <div
       v-if="organization"
-      class="settings-shell column no-wrap col-12 col-sm-10 col-md-8 q-gutter-md"
+      class="settings-shell column no-wrap col-12 col-md-11 col-lg-10 q-gutter-y-md"
     >
       <page-header
         :title="t('title')"
         :subtitle="t('subtitle')"
       />
 
-      <q-card
+      <div
         v-if="locked"
-        flat
-        class="notice notice--muted row items-center no-wrap q-gutter-sm"
+        class="notice bg-surface-container-high text-on-surface-variant rounded-lg"
       >
         <q-icon
           name="lock"
           size="20px"
         />
         <div class="col text-body2">{{ t('locked') }}</div>
-      </q-card>
+      </div>
 
       <q-form
-        class="column q-gutter-md"
+        class="column no-wrap q-gutter-y-md"
         @submit="save"
         @reset="reset"
       >
-        <q-card
-          flat
-          bordered
-          class="rounded-lg"
+        <settings-section
+          icon="apartment"
+          :title="t('section.identity.title')"
+          :summary="t('section.identity.hint')"
         >
-          <q-card-section class="q-pb-none">
-            <div class="row items-center no-wrap q-gutter-sm">
-              <q-icon
-                name="apartment"
-                color="primary"
-                size="20px"
-              />
-              <div class="text-subtitle2 text-weight-bold">
-                {{ t('section.identity.title') }}
-              </div>
-            </div>
-            <div class="text-body2 text-on-surface-variant q-mt-xs">
-              {{ t('section.identity.hint') }}
-            </div>
-          </q-card-section>
-
-          <q-card-section>
-            <!-- Warning sits inside the section that causes it, so it is clear
+          <!-- Warning sits inside the section that causes it, so it is clear
                  which fields sent the organization back for review. -->
-            <q-card
-              v-if="reverificationRequired"
-              flat
-              class="notice notice--warning row items-center no-wrap q-gutter-sm q-mb-md"
+          <div
+            v-if="reverificationRequired"
+            class="notice bg-warning-container text-on-warning-container rounded-lg q-mb-md"
+          >
+            <q-icon
+              name="gpp_maybe"
+              size="20px"
+            />
+            <div class="col text-body2">{{ t('reverify.notice') }}</div>
+          </div>
+
+          <div class="row q-col-gutter-md">
+            <q-input
+              v-model="form.name"
+              :label="t('field.name')"
+              :rules="[required]"
+              :disable="locked"
+              hide-bottom-space
+              color="primary"
+              rounded
+              outlined
+              class="col-12 col-md-7"
             >
-              <q-icon
-                name="gpp_maybe"
-                size="20px"
-              />
-              <div class="col text-body2">{{ t('reverify.notice') }}</div>
-            </q-card>
+              <template #prepend>
+                <q-icon name="apartment" />
+              </template>
+            </q-input>
+            <q-input
+              v-model="form.registrationNumber"
+              :label="t('field.registrationNumber')"
+              :hint="t('field.registrationNumberHint')"
+              :disable="locked"
+              color="primary"
+              clearable
+              rounded
+              outlined
+              class="col-12 col-md-5"
+            >
+              <template #prepend>
+                <q-icon name="tag" />
+              </template>
+            </q-input>
+            <q-input
+              v-model="form.addressStreet"
+              :label="t('field.addressStreet')"
+              :rules="[required]"
+              :disable="locked"
+              hide-bottom-space
+              color="primary"
+              rounded
+              outlined
+              class="col-12"
+            >
+              <template #prepend>
+                <q-icon name="home" />
+              </template>
+            </q-input>
+            <q-input
+              v-model="form.addressZipCode"
+              :label="t('field.addressZipCode')"
+              :rules="[required]"
+              :disable="locked"
+              hide-bottom-space
+              color="primary"
+              rounded
+              outlined
+              class="col-12 col-sm-4"
+            />
+            <q-input
+              v-model="form.addressCity"
+              :label="t('field.addressCity')"
+              :rules="[required]"
+              :disable="locked"
+              hide-bottom-space
+              color="primary"
+              rounded
+              outlined
+              class="col-12 col-sm-8"
+            />
+            <country-select
+              v-model="form.country"
+              :label="t('field.country')"
+              group="EEA"
+              :rules="[required]"
+              :disable="locked"
+              class="col-12"
+              rounded
+            />
+          </div>
+        </settings-section>
 
-            <div class="row q-col-gutter-md">
-              <q-input
-                v-model="form.name"
-                :label="t('field.name')"
-                :rules="[required]"
-                :disable="locked"
-                hide-bottom-space
-                color="primary"
-                rounded
-                outlined
-                class="col-12 col-md-7"
-              >
-                <template #prepend>
-                  <q-icon name="apartment" />
-                </template>
-              </q-input>
-              <q-input
-                v-model="form.registrationNumber"
-                :label="t('field.registrationNumber')"
-                :hint="t('field.registrationNumberHint')"
-                :disable="locked"
-                color="primary"
-                clearable
-                rounded
-                outlined
-                class="col-12 col-md-5"
-              >
-                <template #prepend>
-                  <q-icon name="tag" />
-                </template>
-              </q-input>
-              <q-input
-                v-model="form.addressStreet"
-                :label="t('field.addressStreet')"
-                :rules="[required]"
-                :disable="locked"
-                hide-bottom-space
-                color="primary"
-                rounded
-                outlined
-                class="col-12"
-              >
-                <template #prepend>
-                  <q-icon name="home" />
-                </template>
-              </q-input>
-              <q-input
-                v-model="form.addressZipCode"
-                :label="t('field.addressZipCode')"
-                :rules="[required]"
-                :disable="locked"
-                hide-bottom-space
-                color="primary"
-                rounded
-                outlined
-                class="col-12 col-sm-4"
-              />
-              <q-input
-                v-model="form.addressCity"
-                :label="t('field.addressCity')"
-                :rules="[required]"
-                :disable="locked"
-                hide-bottom-space
-                color="primary"
-                rounded
-                outlined
-                class="col-12 col-sm-8"
-              />
-              <country-select
-                v-model="form.country"
-                :label="t('field.country')"
-                group="EEA"
-                :rules="[required]"
-                :disable="locked"
-                class="col-12"
-                rounded
-              />
-            </div>
-          </q-card-section>
-        </q-card>
-
-        <q-card
-          flat
-          bordered
-          class="rounded-lg"
+        <settings-section
+          icon="contact_mail"
+          :title="t('section.contact.title')"
+          :summary="t('section.contact.hint')"
         >
-          <q-card-section class="q-pb-none">
-            <div class="row items-center no-wrap q-gutter-sm">
-              <q-icon
-                name="contact_mail"
-                color="primary"
-                size="20px"
-              />
-              <div class="text-subtitle2 text-weight-bold">
-                {{ t('section.contact.title') }}
-              </div>
-            </div>
-            <div class="text-body2 text-on-surface-variant q-mt-xs">
-              {{ t('section.contact.hint') }}
-            </div>
-          </q-card-section>
-
-          <q-card-section>
-            <div class="row q-col-gutter-md">
-              <q-input
-                v-model="form.contactEmail"
-                :label="t('field.contactEmail')"
-                :rules="[required]"
-                type="email"
-                :disable="locked"
-                hide-bottom-space
-                color="primary"
-                rounded
-                outlined
-                class="col-12 col-md-6"
-              >
-                <template #prepend>
-                  <q-icon name="mail" />
-                </template>
-              </q-input>
-              <q-input
-                v-model="form.phone"
-                :label="t('field.phone')"
-                type="tel"
-                :disable="locked"
-                hide-bottom-space
-                color="primary"
-                rounded
-                outlined
-                class="col-12 col-md-6"
-              >
-                <template #prepend>
-                  <q-icon name="call" />
-                </template>
-              </q-input>
-              <q-input
-                v-model="form.website"
-                :label="t('field.website')"
-                :rules="[website]"
-                type="url"
-                inputmode="url"
-                placeholder="https://"
-                :disable="locked"
-                hide-bottom-space
-                color="primary"
-                rounded
-                outlined
-                class="col-12"
-                @blur="form.website = normalizeWebsiteUrl(form.website ?? '')"
-              >
-                <template #prepend>
-                  <q-icon name="language" />
-                </template>
-              </q-input>
-              <q-input
-                v-model="form.verificationNote"
-                :label="t('field.verificationNote')"
-                :hint="t('field.verificationNoteHint')"
-                type="textarea"
-                autogrow
-                maxlength="5000"
-                :disable="locked"
-                color="primary"
-                rounded
-                outlined
-                class="col-12"
-              >
-                <template #prepend>
-                  <q-icon name="rate_review" />
-                </template>
-              </q-input>
-            </div>
-          </q-card-section>
-        </q-card>
+          <div class="row q-col-gutter-md">
+            <q-input
+              v-model="form.contactEmail"
+              :label="t('field.contactEmail')"
+              :rules="[required]"
+              type="email"
+              :disable="locked"
+              hide-bottom-space
+              color="primary"
+              rounded
+              outlined
+              class="col-12 col-md-6"
+            >
+              <template #prepend>
+                <q-icon name="mail" />
+              </template>
+            </q-input>
+            <q-input
+              v-model="form.phone"
+              :label="t('field.phone')"
+              type="tel"
+              :disable="locked"
+              hide-bottom-space
+              color="primary"
+              rounded
+              outlined
+              class="col-12 col-md-6"
+            >
+              <template #prepend>
+                <q-icon name="call" />
+              </template>
+            </q-input>
+            <q-input
+              v-model="form.website"
+              :label="t('field.website')"
+              :rules="[website]"
+              type="url"
+              inputmode="url"
+              placeholder="https://"
+              :disable="locked"
+              hide-bottom-space
+              color="primary"
+              rounded
+              outlined
+              class="col-12"
+              @blur="form.website = normalizeWebsiteUrl(form.website ?? '')"
+            >
+              <template #prepend>
+                <q-icon name="language" />
+              </template>
+            </q-input>
+            <q-input
+              v-model="form.verificationNote"
+              :label="t('field.verificationNote')"
+              :hint="t('field.verificationNoteHint')"
+              type="textarea"
+              autogrow
+              maxlength="5000"
+              :disable="locked"
+              color="primary"
+              rounded
+              outlined
+              class="col-12"
+            >
+              <template #prepend>
+                <q-icon name="rate_review" />
+              </template>
+            </q-input>
+          </div>
+        </settings-section>
 
         <div
           v-if="!locked"
@@ -253,14 +215,14 @@
                 : t('action.save')
             "
             type="submit"
-            color="primary"
+            primary
             :disable="!isModified"
           />
           <m-btn
             :label="t('action.reset')"
             type="reset"
-            flat
-            color="primary"
+            text
+            primary
             :disable="!isModified"
           />
         </div>
@@ -270,7 +232,7 @@
         v-if="canOrg('organization.delete')"
         icon="delete_forever"
       >
-        <div class="text-subtitle2 text-weight-bold">
+        <div class="text-subtitle1 text-weight-medium text-error">
           {{ t('danger.title') }}
         </div>
         <div class="text-body2 text-on-surface-variant q-mt-xs">
@@ -319,6 +281,7 @@
 
 <script lang="ts" setup>
 import PageHeader from '@/components/common/PageHeader.vue';
+import SettingsSection from '@/components/common/SettingsSection.vue';
 import { computed } from 'vue';
 import { useDraft } from '@/composables/draft';
 import { useI18n } from 'vue-i18n';
@@ -508,30 +471,16 @@ function confirmDelete() {
 void store.fetchData();
 </script>
 
-<style lang="scss" scoped>
+<style scoped>
 .settings-shell {
-  max-width: 60rem;
+  max-width: 960px;
 }
 
 .notice {
-  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
   padding: 12px 16px;
-  flex-wrap: nowrap;
-}
-
-.notice--muted {
-  border-left: 4px solid var(--md3-outline);
-  background: var(--md3-surface-container-low);
-  color: var(--md3-on-surface-variant);
-}
-
-.notice--warning {
-  border-left: 4px solid var(--md3-warning);
-  background: color-mix(in srgb, var(--md3-warning) 8%, var(--md3-surface));
-
-  .q-icon {
-    color: var(--md3-warning);
-  }
 }
 </style>
 

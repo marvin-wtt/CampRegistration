@@ -8,7 +8,7 @@
     <!-- Same shell as the other organization pages: a centred column rather
          than the full page width. -->
     <div
-      class="privacy-shell column no-wrap col-12 col-sm-10 col-md-8 q-gutter-md"
+      class="privacy-shell column no-wrap col-12 col-md-11 col-lg-10 q-gutter-y-md"
     >
       <page-header
         :title="t('title')"
@@ -187,7 +187,6 @@
                shows them. -->
           <q-card
             flat
-            bordered
             class="inset-card"
           >
             <q-card-section class="q-pa-sm">
@@ -1262,17 +1261,16 @@ $indent-checkbox: 2.25rem;
 // Form controls are unreadable stretched across a wide page.
 $field-max: 32rem;
 
-// The grid columns are proportional, so on a very wide monitor 8/12 is still
-// far past a readable measure — and the fields inside cap at 32rem anyway.
+// The width shared by the settings pages; the fields inside cap at 32rem.
 .privacy-shell {
-  max-width: 70rem;
+  max-width: 960px;
 }
 
 // A card set into the page rather than sitting on it: used wherever a block is
 // part of the surrounding step instead of a section of its own.
 .inset-card {
-  background-color: var(--md3-surface-container-low);
-  border-radius: 12px;
+  background-color: var(--md3-surface-container);
+  border-radius: 16px;
 }
 
 // Even rows: a Quasar gutter would fight the section's own padding, and it is

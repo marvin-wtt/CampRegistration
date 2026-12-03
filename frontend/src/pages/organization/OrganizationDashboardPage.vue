@@ -5,192 +5,169 @@
     :loading="isLoading"
     class="row justify-center"
   >
-    <!-- Explicit flex gaps throughout: Quasar's `q-gutter-*` works by negative
-         margins, which do not compose with the nested `col-*` grid below. -->
     <div
       v-if="organization"
-      class="dashboard-shell col-12 col-sm-10 col-md-8"
+      class="dashboard-shell column no-wrap col-12 col-md-11 col-lg-10 q-gutter-y-md"
     >
-      <!-- Header -->
-      <header class="dashboard-header">
-        <div class="header-text">
-          <h1 class="text-h6 text-weight-medium q-my-none">
-            {{ organization.name }}
-          </h1>
-          <p class="text-body2 text-on-surface-variant q-my-none">
-            {{ t('subtitle') }}
-          </p>
-        </div>
-        <div class="header-actions">
+      <page-header
+        :title="organization.name"
+        :subtitle="t('subtitle')"
+      >
+        <template #actions>
           <q-chip
             square
+            class="q-ma-none"
             :icon="statusIcon"
+            :color="statusColors.color"
+            :text-color="statusColors.textColor"
             :label="t(`status.${organization.verificationStatus}`)"
-            :class="`status-chip status--${organization.verificationStatus.toLowerCase()}`"
           />
-          <q-btn
+          <m-btn
             v-if="canCreateEvent"
-            :label="quasar.screen.gt.xs ? t('action.create_event') : ''"
+            :label="quasar.screen.gt.xs ? t('action.create_event') : undefined"
             :aria-label="t('action.create_event')"
-            color="primary"
+            :round="quasar.screen.xs"
             icon="add"
-            unelevated
+            primary
             no-caps
-            :round="quasar.screen.lt.sm"
-            :rounded="quasar.screen.gt.xs"
             data-test="organization-create-event"
             @click="createEvent(organization.id)"
           />
-        </div>
-      </header>
+        </template>
+      </page-header>
 
       <!-- The one thing worth interrupting for: nothing this org makes reaches
-           anyone until it is verified. -->
-      <q-card
+           anyone until it is verified. A rejection carries the error role. -->
+      <div
         v-if="organization.verificationStatus !== 'VERIFIED'"
-        flat
-        bordered
-        class="status-note rounded-lg"
-        :class="{ 'status-note--rejected': rejected }"
+        class="note rounded-lg"
+        :class="
+          rejected
+            ? 'bg-error-container text-on-error-container'
+            : 'bg-surface-container-high text-on-surface-variant'
+        "
       >
-        <div class="status-note-body">
-          <q-icon
-            :name="rejected ? 'gpp_bad' : 'gpp_maybe'"
-            size="22px"
-            class="status-note-icon"
-          />
-          <div class="col">
-            <p class="text-body2 q-my-none">
-              {{ t(`note.${organization.verificationStatus}`) }}
-            </p>
-            <!-- Cleared server-side whenever the status leaves REJECTED, so
-                 a note always belongs to the rejection on screen. -->
-            <template v-if="organization.reviewNote">
-              <div class="text-body2 text-weight-medium q-mt-sm">
-                {{ t('note.reviewNote') }}
-              </div>
-              <p class="text-body2 q-my-none">{{ organization.reviewNote }}</p>
-            </template>
-          </div>
-          <div
-            v-if="canOrg('organization.edit')"
-            class="status-note-actions"
-          >
-            <q-btn
-              v-if="draft"
-              flat
-              no-caps
-              dense
-              color="primary"
-              :label="t('privacy.action')"
-              :to="{ name: 'management.organization.privacy' }"
-              data-test="organization-draft-privacy"
-            />
-            <q-btn
-              v-else
-              flat
-              no-caps
-              dense
-              :color="rejected ? undefined : 'primary'"
-              :label="t('note.settings')"
-              :to="{ name: 'management.organization.settings' }"
-            />
-            <q-btn
-              v-if="rejected && !privacyNoticeMissing"
-              flat
-              no-caps
-              dense
-              class="status-note-request"
-              :label="t('note.request')"
-              @click="requestReview"
-            />
-          </div>
+        <q-icon
+          :name="rejected ? 'gpp_bad' : 'gpp_maybe'"
+          size="22px"
+          class="note__icon"
+        />
+        <div class="col">
+          <p class="text-body2 q-my-none">
+            {{ t(`note.${organization.verificationStatus}`) }}
+          </p>
+          <!-- Cleared server-side whenever the status leaves REJECTED, so
+               a note always belongs to the rejection on screen. -->
+          <template v-if="organization.reviewNote">
+            <div class="text-body2 text-weight-medium q-mt-sm">
+              {{ t('note.reviewNote') }}
+            </div>
+            <p class="text-body2 q-my-none">{{ organization.reviewNote }}</p>
+          </template>
         </div>
-      </q-card>
+        <div
+          v-if="canOrg('organization.edit')"
+          class="note__actions"
+        >
+          <m-btn
+            v-if="draft"
+            :label="t('privacy.action')"
+            :to="{ name: 'management.organization.privacy' }"
+            text
+            primary
+            no-caps
+            data-test="organization-draft-privacy"
+          />
+          <m-btn
+            v-else
+            :label="t('note.settings')"
+            :to="{ name: 'management.organization.settings' }"
+            :color="rejected ? 'on-error-container' : 'primary'"
+            allow-color
+            text
+            no-caps
+          />
+          <m-btn
+            v-if="rejected && !privacyNoticeMissing"
+            :label="t('note.request')"
+            error
+            no-caps
+            @click="requestReview"
+          />
+        </div>
+      </div>
 
       <!-- Verification is refused while no privacy notice is published, so the
            overview names the missing step instead of leaving it to a rejection. -->
-      <q-card
+      <div
         v-if="privacyNoticeMissing && !draft"
-        flat
-        bordered
-        class="privacy-note rounded-lg"
+        class="note bg-secondary-container text-on-secondary-container rounded-lg"
       >
-        <div class="privacy-note-body">
-          <q-icon
-            name="privacy_tip"
-            size="22px"
-            class="privacy-note-icon"
-          />
-          <div class="col">
-            <div class="text-body2 text-weight-medium">
-              {{ t('privacy.title') }}
-            </div>
-            <p class="text-body2 q-my-none">{{ t('privacy.message') }}</p>
+        <q-icon
+          name="privacy_tip"
+          size="22px"
+          class="note__icon"
+        />
+        <div class="col">
+          <div class="text-body2 text-weight-medium">
+            {{ t('privacy.title') }}
           </div>
-          <q-btn
-            flat
-            no-caps
-            dense
-            color="primary"
-            class="privacy-note-action"
-            :label="t('privacy.action')"
-            :to="{ name: 'management.organization.privacy' }"
-          />
+          <p class="text-body2 q-my-none">{{ t('privacy.message') }}</p>
         </div>
-      </q-card>
+        <m-btn
+          :label="t('privacy.action')"
+          :to="{ name: 'management.organization.privacy' }"
+          text
+          primary
+          no-caps
+          class="note__actions"
+        />
+      </div>
 
       <!-- Counts -->
       <div class="stat-grid">
-        <q-card
+        <q-item
           v-for="stat in stats"
           :key="stat.key"
-          flat
-          bordered
-          class="stat-card rounded-lg"
-          :class="{ 'stat-card--clickable': stat.to }"
-          @click="openStat(stat)"
+          :clickable="!!stat.to"
+          :to="stat.to ? { name: stat.to } : undefined"
+          class="stat-tile bg-surface-container-low rounded-xl"
         >
-          <div class="stat-body">
+          <q-item-section avatar>
             <q-avatar
               size="44px"
-              class="stat-avatar"
+              font-size="22px"
+              color="secondary-container"
+              text-color="on-secondary-container"
+              :icon="stat.icon"
+            />
+          </q-item-section>
+          <q-item-section>
+            <div class="text-h6 text-weight-bold">{{ stat.value }}</div>
+            <div class="text-body2 text-on-surface-variant">
+              {{ stat.label }}
+            </div>
+            <div
+              v-if="stat.key === 'events' && stat.value === 0 && canCreateEvent"
             >
-              <q-icon
-                :name="stat.icon"
-                size="22px"
-              />
-            </q-avatar>
-            <div class="col">
-              <div class="text-h6 text-weight-bold q-mb-none">
-                {{ stat.value }}
-              </div>
-              <div class="text-body2 text-on-surface-variant">
-                {{ stat.label }}
-              </div>
-              <q-btn
-                v-if="
-                  stat.key === 'events' && stat.value === 0 && canCreateEvent
-                "
+              <m-btn
                 :label="t('action.create_first_event')"
-                color="primary"
-                class="q-mt-xs"
-                flat
-                dense
+                text
+                primary
                 no-caps
-                rounded
+                class="q-mt-xs"
                 data-test="organization-create-first-event"
-                @click.stop="createEvent(organization.id)"
+                @click.stop.prevent="createEvent(organization.id)"
               />
             </div>
-            <q-icon
-              v-if="stat.to"
-              name="chevron_right"
-              size="20px"
-              class="text-on-surface-variant"
-            />
-          </div>
-        </q-card>
+          </q-item-section>
+          <q-item-section
+            v-if="stat.to"
+            side
+          >
+            <q-icon name="chevron_right" />
+          </q-item-section>
+        </q-item>
       </div>
 
       <retention-overview-card
@@ -204,29 +181,6 @@
           })
         "
       />
-
-      <!-- Quick links -->
-      <q-list
-        v-if="links.length > 0"
-        bordered
-        separator
-        class="rounded-lg"
-      >
-        <q-item
-          v-for="link in links"
-          :key="link.to"
-          clickable
-          :to="{ name: link.to }"
-        >
-          <q-item-section avatar>
-            <q-icon :name="link.icon" />
-          </q-item-section>
-          <q-item-section>{{ link.label }}</q-item-section>
-          <q-item-section side>
-            <q-icon name="chevron_right" />
-          </q-item-section>
-        </q-item>
-      </q-list>
     </div>
   </page-state-handler>
 </template>
@@ -235,9 +189,10 @@
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useQuasar } from 'quasar';
-import { useRouter } from 'vue-router';
 import { storeToRefs } from 'pinia';
 import PageStateHandler from '@/components/common/PageStateHandler.vue';
+import PageHeader from '@/components/common/PageHeader.vue';
+import { MBtn } from '@anoyomoose/q2-fresh-paint-md3e/components/Md3eBtn';
 import { useOrganizationDetailsStore } from '@/stores/organization-details-store';
 import { useOrganizationPermissions } from '@/composables/organizationPermissions';
 import { useCreateEventFlow } from '@/composables/createEventFlow';
@@ -245,11 +200,9 @@ import { usePrivacyNoticeService } from '@/services/PrivacyNoticeService';
 import { useRetentionService } from '@/services/RetentionService';
 import RetentionOverviewCard from '@/components/retention/RetentionOverviewCard.vue';
 import type { RetentionOverviewEntry } from '@camp-registration/common/privacy';
-import type { OrganizationPermission } from '@camp-registration/common/permissions';
 
 const { t } = useI18n();
 const quasar = useQuasar();
-const router = useRouter();
 const store = useOrganizationDetailsStore();
 const { data: organization, isLoading, error } = storeToRefs(store);
 const { canOrg, eventCreationOrganizationIds } = useOrganizationPermissions();
@@ -352,6 +305,20 @@ const statusIcon = computed(() => {
   return 'schedule';
 });
 
+const statusColors = computed<{ color: string; textColor: string }>(() => {
+  const status = organization.value?.verificationStatus;
+  if (status === 'VERIFIED') {
+    return { color: 'primary-container', textColor: 'on-primary-container' };
+  }
+  if (status === 'REJECTED') {
+    return { color: 'error-container', textColor: 'on-error-container' };
+  }
+  return {
+    color: 'surface-container-highest',
+    textColor: 'on-surface-variant',
+  };
+});
+
 interface Stat {
   key: string;
   icon: string;
@@ -387,171 +354,29 @@ const stats = computed<Stat[]>(() => {
     },
   ];
 });
-
-function openStat(stat: Stat) {
-  if (stat.to) {
-    void router.push({ name: stat.to });
-  }
-}
-
-interface QuickLink {
-  to: string;
-  icon: string;
-  label: string;
-  permission: OrganizationPermission;
-}
-
-const links = computed<QuickLink[]>(() =>
-  (
-    [
-      {
-        to: 'management.organization.members',
-        icon: 'group',
-        label: t('link.members'),
-        permission: 'organization.members.view',
-      },
-      {
-        to: 'management.organization.privacy',
-        icon: 'privacy_tip',
-        label: t('link.privacy'),
-        permission: 'organization.view',
-      },
-      {
-        to: 'management.organization.settings',
-        icon: 'settings',
-        label: t('link.settings'),
-        permission: 'organization.edit',
-      },
-    ] satisfies QuickLink[]
-  ).filter((link) => canOrg(link.permission)),
-);
 </script>
 
-<style lang="scss" scoped>
+<style scoped>
 .dashboard-shell {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  padding-bottom: 24px;
+  max-width: 960px;
 }
 
-/* Chip aligned to the title's line rather than the block's middle, so it does
-   not drift downward as the subtitle wraps. */
-.dashboard-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.header-actions {
-  flex: none;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.header-text {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.status-chip {
-  flex: none;
-  height: 28px;
-  margin: 0;
-  padding: 0 10px;
-  border-radius: 8px;
-  font-size: 12px;
-  font-weight: 500;
-}
-
-.status-chip :deep(.q-icon) {
-  font-size: 16px;
-}
-
-.status--verified {
-  background: var(--md3-primary-container);
-  color: var(--md3-on-primary-container);
-}
-
-.status--pending,
-.status--draft {
-  background: var(--md3-surface-container-highest);
-  color: var(--md3-on-surface-variant);
-}
-
-.status--rejected {
-  background: var(--md3-error-container);
-  color: var(--md3-on-error-container);
-}
-
-.status-note {
-  border-left: 4px solid var(--md3-outline);
-  background: var(--md3-surface-container-low);
-  color: var(--md3-on-surface-variant);
-}
-
-.status-note-body {
+.note {
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 14px 16px;
 }
 
-.status-note-icon {
+.note__icon,
+.note__actions {
   flex: none;
-  color: var(--md3-on-surface-variant);
 }
 
-.status-note-actions {
-  flex: none;
+.note__actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 4px;
-}
-
-/* A rejection is the one state the owner has to act on, so it carries the
-   error role rather than the neutral surface a pending review gets. */
-.status-note--rejected {
-  border-left-color: var(--md3-error);
-  background: var(--md3-error-container);
-  color: var(--md3-on-error-container);
-}
-
-.status-note--rejected .status-note-icon,
-.status-note--rejected .status-note-actions .q-btn {
-  color: var(--md3-on-error-container);
-}
-
-/* Only the request carries weight: on an error-container ground both buttons
-   inherit the same color, so nothing else separates the action from the link. */
-.status-note-request {
-  font-weight: 700;
-}
-
-/* Same shape as the status note, primary-accented: it names an action the
-   owner still has to take rather than a state they are waiting on. */
-.privacy-note {
-  border-left: 4px solid var(--md3-primary);
-  background: var(--md3-surface-container-low);
-}
-
-.privacy-note-body {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 16px;
-}
-
-.privacy-note-icon {
-  flex: none;
-  color: var(--md3-primary);
-}
-
-.privacy-note-action {
-  flex: none;
 }
 
 .stat-grid {
@@ -560,44 +385,19 @@ const links = computed<QuickLink[]>(() =>
   gap: 16px;
 }
 
-.stat-card {
-  transition:
-    background-color 120ms ease,
-    border-color 120ms ease;
-}
-
-.stat-card--clickable {
-  cursor: pointer;
-}
-
-.stat-card--clickable:hover {
-  border-color: var(--md3-outline);
-  background: var(--md3-surface-container-low);
-}
-
-.stat-body {
-  display: flex;
-  align-items: center;
-  gap: 16px;
+.stat-tile {
   padding: 16px;
 }
 
-.stat-avatar {
-  flex: none;
-  background: var(--md3-surface-container-high);
-  color: var(--md3-on-surface-variant);
-}
-
-/* The banner's action drops under the text before the column gets cramped. */
+/* On phones the actions drop under the text. */
 @media (max-width: 599px) {
-  .status-note-body,
-  .privacy-note-body {
+  .note {
     flex-wrap: wrap;
   }
 
-  .status-note-actions,
-  .privacy-note-action {
-    margin-left: 34px;
+  .note__actions {
+    flex: 0 0 100%;
+    justify-content: flex-end;
   }
 }
 </style>
@@ -630,10 +430,6 @@ action:
 stat:
   events: 'Events'
   newsletters: 'Newsletters'
-link:
-  members: 'Members'
-  privacy: 'Privacy'
-  settings: 'Settings'
 </i18n>
 
 <i18n lang="yaml" locale="de">
@@ -664,10 +460,6 @@ action:
 stat:
   events: 'Veranstaltungen'
   newsletters: 'Newsletter'
-link:
-  members: 'Mitglieder'
-  privacy: 'Datenschutz'
-  settings: 'Einstellungen'
 </i18n>
 
 <i18n lang="yaml" locale="fr">
@@ -698,10 +490,6 @@ action:
 stat:
   events: 'Événements'
   newsletters: 'Newsletters'
-link:
-  members: 'Membres'
-  privacy: 'Confidentialité'
-  settings: 'Paramètres'
 </i18n>
 
 <i18n lang="yaml" locale="pl">
@@ -732,10 +520,6 @@ action:
 stat:
   events: 'Wydarzenia'
   newsletters: 'Newslettery'
-link:
-  members: 'Członkowie'
-  privacy: 'Prywatność'
-  settings: 'Ustawienia'
 </i18n>
 
 <i18n lang="yaml" locale="cs">
@@ -766,8 +550,4 @@ action:
 stat:
   events: 'Akce'
   newsletters: 'Newslettery'
-link:
-  members: 'Členové'
-  privacy: 'Soukromí'
-  settings: 'Nastavení'
 </i18n>

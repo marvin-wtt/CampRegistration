@@ -53,58 +53,17 @@
         </template>
 
         <q-list class="member-list">
-          <q-item
+          <member-row
             v-for="manager in section.managers"
             :key="manager.id"
-            class="member-row bg-surface-container rounded-lg"
+            :name="manager.name"
+            :email="manager.email"
+            :color="ROLE_COLORS[manager.role].color"
+            :text-color="ROLE_COLORS[manager.role].textColor"
+            :icon="section.key === 'invitations' ? 'mail_outline' : undefined"
+            :self-label="userEmail === manager.email ? t('you') : undefined"
           >
-            <q-item-section avatar>
-              <q-avatar
-                size="40px"
-                font-size="14px"
-                class="text-weight-medium"
-                :color="ROLE_COLORS[manager.role].color"
-                :text-color="ROLE_COLORS[manager.role].textColor"
-              >
-                <q-icon
-                  v-if="section.key === 'invitations'"
-                  name="mail_outline"
-                  size="20px"
-                />
-                <template v-else>
-                  {{ initials(manager) }}
-                </template>
-              </q-avatar>
-            </q-item-section>
-
-            <q-item-section>
-              <q-item-label class="member-name text-weight-medium">
-                <span class="ellipsis">
-                  {{ manager.name ?? manager.email }}
-                </span>
-                <q-chip
-                  v-if="userEmail === manager.email"
-                  dense
-                  square
-                  color="surface-container-highest"
-                  text-color="on-surface-variant"
-                  class="q-ma-none"
-                  :label="t('you')"
-                />
-              </q-item-label>
-              <q-item-label
-                v-if="manager.name"
-                caption
-                class="ellipsis"
-              >
-                {{ manager.email }}
-              </q-item-label>
-            </q-item-section>
-
-            <q-item-section
-              side
-              class="member-meta"
-            >
+            <template #meta>
               <q-chip
                 v-if="isExpired(manager)"
                 dense
@@ -137,11 +96,11 @@
                 :text-color="ROLE_COLORS[manager.role].textColor"
                 :label="t('role.' + manager.role.toLowerCase())"
               />
-            </q-item-section>
+            </template>
 
-            <q-item-section
+            <template
               v-if="canManage(manager) || canLeave(manager)"
-              side
+              #actions
             >
               <m-btn
                 :aria-label="t('action.menu')"
@@ -207,8 +166,8 @@
                   </q-list>
                 </q-menu>
               </m-btn>
-            </q-item-section>
-          </q-item>
+            </template>
+          </member-row>
         </q-list>
       </settings-section>
 
@@ -266,9 +225,9 @@
 </template>
 
 <script lang="ts" setup>
-import { initials as nameInitials } from '@/utils/initials';
 import PageHeader from '@/components/common/PageHeader.vue';
 import SettingsSection from '@/components/common/SettingsSection.vue';
+import MemberRow from '@/components/common/MemberRow.vue';
 import { useI18n } from 'vue-i18n';
 import { useEventManagerStore } from '@/stores/event-manager-store';
 import { computed } from 'vue';
@@ -397,10 +356,6 @@ const ROLE_COLORS: Record<
   },
 };
 
-function initials(manager: EventManager): string {
-  return nameInitials(manager.name ?? manager.email);
-}
-
 function isExpired(manager: EventManager): boolean {
   return manager.expiresAt != null && new Date(manager.expiresAt) < new Date();
 }
@@ -523,45 +478,11 @@ async function leaveEvent(manager: EventManager) {
   gap: 0.5rem;
 }
 
-.member-row {
-  padding: 0.75rem 1rem;
-}
-
-.member-name {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-width: 0;
-}
-
-.member-meta {
-  flex-direction: row;
-  align-items: center;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
 .member-expiry {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
   white-space: nowrap;
-}
-
-/* On phones the chips drop to a second line, aligned with the text column. */
-@media (max-width: 599px) {
-  .member-row {
-    flex-wrap: wrap;
-  }
-
-  .member-meta {
-    order: 5;
-    flex: 0 0 100%;
-    flex-direction: row-reverse;
-    padding-top: 0.5rem;
-    padding-left: 56px;
-  }
 }
 </style>
 
