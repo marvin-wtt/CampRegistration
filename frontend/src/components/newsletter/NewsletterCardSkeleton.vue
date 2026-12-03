@@ -3,8 +3,7 @@
        caption, description and the menu button. -->
   <q-card
     flat
-    bordered
-    class="full-height"
+    class="bg-surface-container-low full-height rounded-lg"
   >
     <q-card-section class="q-pa-md">
       <div class="row items-start no-wrap">

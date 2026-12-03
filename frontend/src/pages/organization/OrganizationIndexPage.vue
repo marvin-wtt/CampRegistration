@@ -50,8 +50,7 @@
         >
           <q-card
             flat
-            bordered
-            class="organization-card cursor-pointer full-height rounded-lg"
+            class="organization-card bg-surface-container-low cursor-pointer full-height rounded-lg"
             @click="
               router.push({
                 name: 'management.organization',
@@ -68,10 +67,13 @@
               </div>
               <q-chip
                 :icon="statusIcon(organization.verificationStatus)"
-                :class="`status--${organization.verificationStatus.toLowerCase()}`"
+                :color="STATUS_COLORS[organization.verificationStatus].color"
+                :text-color="
+                  STATUS_COLORS[organization.verificationStatus].textColor
+                "
                 dense
                 square
-                class="q-mt-sm"
+                class="q-ma-none q-mt-sm"
               >
                 {{ t(`status.${organization.verificationStatus}`) }}
               </q-chip>
@@ -130,6 +132,19 @@ import type {
 } from '@camp-registration/common/entities';
 
 const { t, locale } = useI18n();
+
+const STATUS_COLORS: Record<
+  OrganizationVerificationStatus,
+  { color: string; textColor: string }
+> = {
+  VERIFIED: { color: 'positive-container', textColor: 'on-positive-container' },
+  PENDING: { color: 'warning-container', textColor: 'on-warning-container' },
+  DRAFT: {
+    color: 'surface-container-highest',
+    textColor: 'on-surface-variant',
+  },
+  REJECTED: { color: 'error-container', textColor: 'on-error-container' },
+};
 const router = useRouter();
 const quasar = useQuasar();
 const store = useOrganizationsStore();
@@ -162,32 +177,15 @@ function showCreateDialog() {
 </script>
 
 <style lang="scss" scoped>
+/* Same surface and hover as the event overview cards. */
 .organization-card {
-  transition: box-shadow 0.2s ease;
+  transition: box-shadow 0.2s cubic-bezier(0.2, 0, 0, 1);
 
   &:hover {
-    box-shadow: 0 0 0.5rem rgba(var(--md3-on-surface-rgb), 0.15);
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.3),
+      0 4px 8px 3px rgba(0, 0, 0, 0.15);
   }
-}
-
-.status--verified {
-  background: var(--md3-positive-container, var(--md3-primary-container));
-  color: var(--md3-on-primary-container);
-}
-
-.status--pending {
-  background: var(--md3-warning-container, var(--md3-secondary-container));
-  color: var(--md3-on-secondary-container);
-}
-
-.status--draft {
-  background: var(--md3-surface-container-highest);
-  color: var(--md3-on-surface-variant);
-}
-
-.status--rejected {
-  background: var(--md3-error-container);
-  color: var(--md3-on-error-container);
 }
 </style>
 

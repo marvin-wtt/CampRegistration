@@ -3,8 +3,7 @@
        and verification-status chip. -->
   <q-card
     flat
-    bordered
-    class="full-height rounded-lg"
+    class="bg-surface-container-low full-height rounded-lg"
   >
     <q-card-section class="q-pa-md">
       <q-skeleton
