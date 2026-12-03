@@ -143,7 +143,7 @@
         <payout-statement-view
           :payout
           :declaration="false"
-          :preview="5"
+          :preview="3"
         />
       </div>
 
