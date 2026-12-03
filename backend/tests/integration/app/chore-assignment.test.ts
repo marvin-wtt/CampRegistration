@@ -40,7 +40,9 @@ describe('/api/v1/events/:eventId/chore-assignments', () => {
   };
 
   const createSlot = async (choreId: string, name = 'Lunch') => {
-    return prisma.choreSlot.create({ data: { choreId, name } });
+    return prisma.choreSlot.create({
+      data: { choreId, name: { default: name } },
+    });
   };
 
   const createRegistration = async (
@@ -605,7 +607,7 @@ describe('/api/v1/events/:eventId/chore-assignments', () => {
         supervisorCount: 1,
       });
       const slot = await prisma.choreSlot.create({
-        data: { choreId: chore.id, name: 'Dinner', headcount: 2 },
+        data: { choreId: chore.id, name: { default: 'Dinner' }, headcount: 2 },
       });
       const busy = await createRegistration(event, { role: 'participant' });
       const fresh = await createRegistration(event, { role: 'participant' });

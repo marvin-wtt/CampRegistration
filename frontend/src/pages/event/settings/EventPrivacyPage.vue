@@ -914,7 +914,11 @@ import {
   replaceEntry,
   usePrivacyEntryEditor,
 } from '@/composables/privacyEntryEditor';
-import { localeText, useLocaleTextModel } from '@/composables/localeText';
+import {
+  hasOwnLocaleText,
+  localeText,
+  useLocaleTextModel,
+} from '@/composables/localeText';
 import {
   eventDataTagPrivacyCategory,
   extractEventDataTypes,
@@ -1588,6 +1592,7 @@ const additionalForLocale = useLocaleTextModel(
     set: (value) => (content.value.additional = value),
   },
   additionalLocale,
+  () => additionalLocales.value,
 );
 
 /**
@@ -1609,7 +1614,7 @@ const additionalLocales = computed(() => {
     (loc) =>
       own.includes(loc) ||
       loc === pinnedAdditionalLocale.value ||
-      localeText(content.value.additional, loc).trim() !== '',
+      hasOwnLocaleText(content.value.additional, loc),
   );
 });
 

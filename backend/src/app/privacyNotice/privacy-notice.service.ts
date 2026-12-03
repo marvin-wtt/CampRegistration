@@ -36,6 +36,7 @@ import {
   type PublishedPrivacyNotice,
 } from '@camp-registration/common/privacy';
 import type { Translatable } from '@camp-registration/common/entities';
+import { mapTranslatable } from '@camp-registration/common/utils';
 import { LegalService } from '#app/legal/legal.service';
 import { Prisma, type PrivacyNoticeVersion } from '#generated/prisma/client.js';
 import type { PrivacyNoticeScope } from '#generated/prisma/enums';
@@ -642,31 +643,14 @@ export class PrivacyNoticeService extends BaseService {
   private sanitizeTranslatable(
     value: Translatable | null | undefined,
   ): Translatable | null {
-    return this.mapTranslatable(value, sanitizeHtmlContent);
+    return value ? mapTranslatable(value, sanitizeHtmlContent) : null;
   }
 
   /** The sections written in a plain text field and rendered as text. */
   private sanitizePlainTranslatable(
     value: Translatable | null | undefined,
   ): Translatable | null {
-    return this.mapTranslatable(value, sanitizePlainText);
-  }
-
-  private mapTranslatable(
-    value: Translatable | null | undefined,
-    sanitize: (text: string) => string,
-  ): Translatable | null {
-    if (value === null || value === undefined) {
-      return null;
-    }
-
-    if (typeof value === 'string') {
-      return sanitize(value);
-    }
-
-    return Object.fromEntries(
-      Object.entries(value).map(([locale, text]) => [locale, sanitize(text)]),
-    );
+    return value ? mapTranslatable(value, sanitizePlainText) : null;
   }
 }
 

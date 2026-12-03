@@ -10,7 +10,7 @@
     >
       <!-- Locale switcher and the "shared" toggle share one row. In shared mode
            the tabs are hidden because a single value is stored for every
-           language (a plain string rather than a per-locale record). -->
+           language (untranslated text rather than per-locale text). -->
       <div class="legal-document-editor__header q-px-md">
         <!-- One locale at a time: legal documents are long, so all five side by
              side (as a translated input would show them) is unworkable. -->
@@ -81,9 +81,10 @@ import RichTextEditor from '@/components/common/inputs/RichTextEditor.vue';
 import { useLegalService } from '@/services/LegalService';
 import { useAction } from '@/composables/action';
 import { isDeepEqual } from '@/utils/deepEqual';
-import type {
-  LegalDocumentType,
-  Translatable,
+import {
+  DEFAULT_LOCALE_KEY,
+  type LegalDocumentType,
+  type Translatable,
 } from '@camp-registration/common/entities';
 
 const { type, content: initialContent } = defineProps<{
@@ -99,51 +100,45 @@ const { run } = useAction();
 // unlike event fields whose locales follow the event's target countries.
 const locales = APP_LOCALES;
 
-// The editor works with a per-locale record; a plain string (a value shared
-// across every language) is kept separately in `shared` under "shared" mode.
+// The editor works with a per-locale record; the untranslated text (one value
+// for every language) is kept separately in `shared` under "shared" mode. Next
+// to translations it fills the locales without their own, so saving keeps it.
 function toRecord(value: Translatable | null): Record<string, string> {
+  const untranslated = value?.[DEFAULT_LOCALE_KEY] ?? '';
   const record: Record<string, string> = {};
   for (const loc of locales) {
-    record[loc] = '';
-  }
-
-  if (value && typeof value !== 'string') {
-    for (const [loc, text] of Object.entries(value)) {
-      record[loc] = text;
-    }
+    record[loc] = value?.[loc] || untranslated;
   }
 
   return record;
 }
 
-// Reduce editor state to what is actually stored: a plain string when a single
-// value is shared across languages, a compacted per-locale record otherwise,
-// or `null` when everything is empty. Drops empty locales so blank tabs never
-// count as a change.
+// Shared once the document holds untranslated text and no translation.
+function isShared(value: Translatable | null): boolean {
+  return (
+    !!value &&
+    DEFAULT_LOCALE_KEY in value &&
+    Object.keys(value).every((key) => key === DEFAULT_LOCALE_KEY)
+  );
+}
+
+// Reduce editor state to what is actually stored, or `null` when everything is
+// empty. Drops empty locales so blank tabs never count as a change.
 function normalize(value: Translatable | null): Translatable | null {
-  if (typeof value === 'string') {
-    return value.trim().length > 0 ? value : null;
-  }
+  const entries = Object.entries(value ?? {}).filter(
+    ([, text]) => text.trim().length > 0,
+  );
 
-  if (value) {
-    const entries = Object.entries(value).filter(
-      ([, text]) => text.trim().length > 0,
-    );
-    return entries.length > 0 ? Object.fromEntries(entries) : null;
-  }
-
-  return null;
+  return entries.length > 0 ? Object.fromEntries(entries) : null;
 }
 
 const saving = ref<boolean>(false);
 const activeLocale = ref<string>(locales[0] ?? 'en');
 
-// A plain-string document is one value shared across every language; a record
-// is per-locale. The mode follows the loaded content and can be toggled.
-const sharedMode = ref<boolean>(typeof initialContent === 'string');
-const shared = ref<string>(
-  typeof initialContent === 'string' ? initialContent : '',
-);
+// Untranslated text is one value shared across every language; otherwise the
+// document is per-locale. The mode follows the loaded content and can be toggled.
+const sharedMode = ref<boolean>(isShared(initialContent));
+const shared = ref<string>(initialContent?.[DEFAULT_LOCALE_KEY] ?? '');
 const translations = reactive<Record<string, string>>(toRecord(initialContent));
 
 // The revert target for Reset and the baseline for `isModified`. Distinct from
@@ -155,8 +150,8 @@ const baseline = ref<Translatable | null>(initialContent);
 // Reset all editor state (mode, shared value, per-locale record) from a stored
 // document and record it as the new revert/comparison baseline.
 function applyContent(value: Translatable | null): void {
-  sharedMode.value = typeof value === 'string';
-  shared.value = typeof value === 'string' ? value : '';
+  sharedMode.value = isShared(value);
+  shared.value = value?.[DEFAULT_LOCALE_KEY] ?? '';
   Object.assign(translations, toRecord(value));
   baseline.value = value;
 }
@@ -211,17 +206,20 @@ const filledLocales = computed<string[]>(() =>
   locales.filter((loc) => (translations[loc] ?? '').trim().length > 0),
 );
 
-// The document as it would be stored: a plain string in shared mode, the
-// per-locale record otherwise.
+// The document as it would be stored: the untranslated text in shared mode,
+// the per-locale record otherwise.
 const currentContent = computed<Translatable | null>(() =>
-  sharedMode.value ? shared.value : translations,
+  sharedMode.value ? { [DEFAULT_LOCALE_KEY]: shared.value } : translations,
 );
 
 const isModified = computed<boolean>(() => {
-  return !isDeepEqual(
-    normalize(currentContent.value),
-    normalize(baseline.value),
-  );
+  // As the editor holds it, so an untranslated text it spread over the locales
+  // doesn't count as a change until one is edited.
+  const saved = isShared(baseline.value)
+    ? baseline.value
+    : toRecord(baseline.value);
+
+  return !isDeepEqual(normalize(currentContent.value), normalize(saved));
 });
 
 async function onSave() {

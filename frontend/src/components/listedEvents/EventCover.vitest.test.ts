@@ -21,7 +21,7 @@ const mountCover = (
     props: {
       event: {
         id: '01J0000000000000000000000A',
-        name: 'Sommerlager',
+        name: { default: 'Sommerlager' },
         logo: null,
         banner: null,
         ...overrides,

@@ -24,7 +24,7 @@ import { useEventDetailsStore } from '@/stores/event-details-store';
 import { useRegistrationsStore } from '@/stores/registration-store';
 import ResultTableInteractive from '@/components/event/table/ResultTableInteractive.vue';
 import { useTemplateStore } from '@/stores/template-store';
-import { useObjectTranslation } from '@/composables/objectTranslation';
+import { untranslated } from '@camp-registration/common/utils';
 import { useRouteQueryParams } from '@/composables/useRouteQueryParams';
 import type { TableColumnTemplate } from '@camp-registration/common/entities';
 import PageStateHandler from '@/components/common/PageStateHandler.vue';
@@ -52,7 +52,6 @@ const route = useRoute();
 const { getStringQueryParam } = useRouteQueryParams();
 const quasar = useQuasar();
 const { locale } = useI18n({ useScope: 'global' });
-const { to } = useObjectTranslation();
 
 // Started during setup, not awaited: the stores flag themselves loading before
 // the first render, so the page renders its skeletons instead of an idle frame.
@@ -123,7 +122,7 @@ const columns = computed<TableColumnTemplate[]>(() => {
   return extractFormFields(event.value.form).map<TableColumnTemplate>(
     ({ label, value }) => ({
       name: value,
-      label: to(label),
+      label: untranslated(label),
       field: value,
       align: 'left',
       sortable: true,

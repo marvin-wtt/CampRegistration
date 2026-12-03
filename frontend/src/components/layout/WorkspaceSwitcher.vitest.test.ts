@@ -28,7 +28,7 @@ vi.mock('vue-i18n', () => ({
 
 vi.mock('@/stores/event-details-store', () => ({
   useEventDetailsStore: () => ({
-    data: { name: EVENT_NAME },
+    data: { name: { default: EVENT_NAME } },
     isLoading: false,
   }),
 }));

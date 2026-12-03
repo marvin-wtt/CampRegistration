@@ -33,14 +33,14 @@ function makePagination(overrides: Partial<Pagination> = {}): Pagination {
 
 const nameColumn: CTableColumnTemplate = {
   name: 'name',
-  label: 'Name',
+  label: { default: 'Name' },
   field: (row) => (row as Registration & { name: string }).name,
   fieldName: 'name',
 };
 
 const ageColumn: CTableColumnTemplate = {
   name: 'age',
-  label: 'Age',
+  label: { default: 'Age' },
   field: (row) => (row as Registration & { age: number }).age,
   fieldName: 'age',
 };
@@ -130,8 +130,14 @@ describe('sortRows', () => {
 
 describe('useResultTableModel template selection', () => {
   const storedTemplates = [
-    { id: 'a', title: 'A', columns: [], order: 1 },
-    { id: 'b', title: 'B', columns: [], order: 2, sortBy: 'name' },
+    { id: 'a', title: { default: 'A' }, columns: [], order: 1 },
+    {
+      id: 'b',
+      title: { default: 'B' },
+      columns: [],
+      order: 2,
+      sortBy: 'name',
+    },
   ] as unknown as TableTemplate[];
 
   // The model is only ever created with its data loaded (the table mounts
@@ -173,7 +179,7 @@ describe('useResultTableModel template selection', () => {
     const { input, model } = setup();
 
     input.templates.value = [
-      { id: 'c', title: 'C', columns: [], order: 0 },
+      { id: 'c', title: { default: 'C' }, columns: [], order: 0 },
       ...storedTemplates,
     ];
     await nextTick();
@@ -186,11 +192,11 @@ describe('useResultTableModel template selection', () => {
     select(model, 'b');
 
     input.templates.value = storedTemplates.map((t) =>
-      t.id === 'b' ? { ...t, title: 'B (renamed)' } : t,
+      t.id === 'b' ? { ...t, title: { default: 'B (renamed)' } } : t,
     );
     await nextTick();
 
-    expect(model.template.value.title).toBe('B (renamed)');
+    expect(model.template.value.title).toEqual({ default: 'B (renamed)' });
   });
 
   it('falls back to the default when the selected template is deleted', async () => {
@@ -240,8 +246,17 @@ describe('useResultTableModel template selection', () => {
 
 describe('useResultTableModel group column', () => {
   const columns = [
-    { name: 'last_name', field: 'computedData.lastName', label: 'Name' },
-    { name: 'group', field: 'group', source: 'meta', label: 'Group' },
+    {
+      name: 'last_name',
+      field: 'computedData.lastName',
+      label: { default: 'Name' },
+    },
+    {
+      name: 'group',
+      field: 'group',
+      source: 'meta',
+      label: { default: 'Group' },
+    },
   ] as TableColumnTemplate[];
 
   function columnNames(countries: string[]) {
@@ -341,11 +356,16 @@ describe('useResultTableModel phases', () => {
 
 describe('useResultTableModel purged columns', () => {
   const columns = [
-    { name: 'name', field: 'data.name', label: 'Name', sortable: true },
+    {
+      name: 'name',
+      field: 'data.name',
+      label: { default: 'Name' },
+      sortable: true,
+    },
     {
       name: 'allergies',
       field: 'data.allergies',
-      label: 'Allergies',
+      label: { default: 'Allergies' },
       sortable: true,
       renderAs: 'text',
       hideIf: '{data.allergies} empty',

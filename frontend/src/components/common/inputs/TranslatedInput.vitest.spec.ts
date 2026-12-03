@@ -63,16 +63,17 @@ describe('TranslatedInput', () => {
     expect(inputs.length).toBe(1);
 
     await inputs[0]!.setValue('Test Value 1');
-    expect(wrapper.props().modelValue).toBe('Test Value 1');
+    expect(wrapper.props().modelValue).toEqual({ default: 'Test Value 1' });
   });
 
-  it('should set a single number', async () => {
+  it('should set a single number for every group', async () => {
     const wrapper = mount(TranslatedInput, {
       props: {
         modelValue: undefined,
         modelModifiers: {
           number: true,
         },
+        perGroup: true,
         'onUpdate:modelValue': (e) => wrapper.setProps({ modelValue: e }),
       },
     });
@@ -141,7 +142,76 @@ describe('TranslatedInput', () => {
 
     await wrapper.find('button[aria-label="action.disable"]').trigger('click');
 
-    expect(wrapper.props().modelValue).toBe('Test Value de');
+    expect(wrapper.props().modelValue).toEqual({ default: 'Test Value de' });
+  });
+
+  it('should edit untranslated text in the single input', () => {
+    const wrapper = mount(TranslatedInput, {
+      props: { modelValue: { default: 'Camp' }, locales: ['de', 'fr'] },
+    });
+
+    const inputs = wrapper.findAll('input');
+    expect(inputs.length).toBe(1);
+    expect(inputs[0]!.element.value).toBe('Camp');
+  });
+
+  it('should drop the untranslated text when translations are enabled', async () => {
+    const wrapper = mount(TranslatedInput, {
+      props: {
+        modelValue: { default: 'Camp' },
+        locales: ['de', 'fr'],
+        'onUpdate:modelValue': (e) => wrapper.setProps({ modelValue: e }),
+      },
+    });
+
+    await wrapper.find('button[aria-label="action.enable"]').trigger('click');
+    // Enabling auto-translates the empty locales, locking them meanwhile.
+    await flushPromises();
+    const inputs = wrapper.findAll('input');
+    expect(inputs.length).toBe(2);
+
+    await inputs[1]!.setValue('Camp FR');
+    expect(wrapper.props().modelValue).toMatchObject({ fr: 'Camp FR' });
+    expect(wrapper.props().modelValue).not.toHaveProperty('default');
+  });
+
+  it('should store only the locales with text', async () => {
+    const wrapper = mount(TranslatedInput, {
+      props: {
+        modelValue: { de: 'Lager', fr: 'Camp' },
+        locales: ['de', 'fr'],
+        'onUpdate:modelValue': (e) => wrapper.setProps({ modelValue: e }),
+      },
+    });
+
+    const inputs = wrapper.findAll('input');
+    await inputs[1]!.setValue('');
+    expect(wrapper.props().modelValue).toEqual({ de: 'Lager' });
+
+    await inputs[0]!.setValue(' ');
+    expect(wrapper.props().modelValue).toBeNull();
+  });
+
+  it('should fill the locales without text from untranslated text next to translations', async () => {
+    const wrapper = mount(TranslatedInput, {
+      props: {
+        modelValue: { default: 'Camp', fr: 'Camp FR' },
+        locales: ['de', 'fr'],
+        'onUpdate:modelValue': (e) => wrapper.setProps({ modelValue: e }),
+      },
+    });
+
+    const inputs = wrapper.findAll('input');
+    expect(inputs.map((input) => input.element.value)).toEqual([
+      'Camp',
+      'Camp FR',
+    ]);
+
+    await inputs[1]!.setValue('Camp FR 2');
+    expect(wrapper.props().modelValue).toEqual({
+      de: 'Camp',
+      fr: 'Camp FR 2',
+    });
   });
 
   // Mirrors how the event edit/create forms use this component for
@@ -175,7 +245,7 @@ describe('TranslatedInput', () => {
         },
         type: 'number' as const,
         countries: ['de', 'fr'],
-        noTranslation: true,
+        perGroup: true,
         'onUpdate:modelValue': (e) => wrapper.setProps({ modelValue: e }),
       },
     });

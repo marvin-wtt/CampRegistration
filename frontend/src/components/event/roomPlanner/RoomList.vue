@@ -102,6 +102,7 @@
 </template>
 
 <script lang="ts" setup>
+import type { Translatable } from '@camp-registration/common/entities';
 import RoomListItem from '@/components/event/roomPlanner/RoomListItem.vue';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -122,7 +123,7 @@ const {
   skipRoleFilter = false,
 } = defineProps<{
   room: RoomWithRoommates;
-  name: string | Record<string, string>;
+  name: Translatable;
   people: Roommate[];
   editable?: boolean;
   deletable?: boolean;

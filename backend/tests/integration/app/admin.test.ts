@@ -189,7 +189,7 @@ describe('/api/v1/admin/overview', () => {
     it('should report how many legal documents are configured', async () => {
       const { accessToken } = await createAdminWithToken();
       await prisma.legalDocument.create({
-        data: { type: 'IMPRINT', content: 'Imprint content' },
+        data: { type: 'IMPRINT', content: { default: 'Imprint content' } },
       });
 
       const { body } = await request()

@@ -52,10 +52,15 @@ const sumParticipants = (value: number | Record<string, number>): number =>
 // The unchecked variant: these assertions describe a request body and the row
 // it produces, both of which carry a scalar `organizationId` rather than the
 // nested `organization` relation of `EventCreateInput`.
+// Texts as sent: a bare text is still accepted.
 type EventCreateData = PartialBy<
-  Prisma.EventUncheckedCreateInput,
+  Omit<Prisma.EventUncheckedCreateInput, 'name' | 'location'>,
   'id' | 'form' | 'themes' | 'organizationId'
->;
+> & { name: unknown; location?: unknown };
+
+// The API still takes a bare text, and stores it as untranslated text.
+const stored = (value: unknown) =>
+  typeof value === 'string' ? { default: value } : value;
 
 const assertEventModel = async (id: string, data: EventCreateData) => {
   const event = (await prisma.event.findFirst({
@@ -77,7 +82,7 @@ const assertEventModel = async (id: string, data: EventCreateData) => {
       : null,
     confirmationMode: data.confirmationMode,
     countries: data.countries,
-    name: data.name,
+    name: stored(data.name),
     organizer: data.organizer,
     contactEmail: data.contactEmail,
     maxParticipants: data.maxParticipants,
@@ -88,7 +93,7 @@ const assertEventModel = async (id: string, data: EventCreateData) => {
     timezone: data.timezone ?? 'Europe/Berlin',
     price: data.price,
     currency: data.currency ?? 'EUR',
-    location: data.location,
+    location: stored(data.location),
     form: data.form ?? expect.anything(),
     themes: data.themes ?? expect.anything(),
     // Written only by the retention workflow, never on create or update.
@@ -121,7 +126,7 @@ const assertEventResponseBody = (
     confirmationMode: data.confirmationMode,
     countries: data.countries,
     locales: data.locales,
-    name: data.name,
+    name: stored(data.name),
     organizer: data.organizer,
     contactEmail: data.contactEmail,
     maxParticipants: data.maxParticipants,
@@ -132,7 +137,7 @@ const assertEventResponseBody = (
     timezone: data.timezone ?? 'Europe/Berlin',
     price: data.price,
     currency: data.currency ?? 'EUR',
-    location: data.location,
+    location: stored(data.location),
     freePlaces: data.maxParticipants,
     freePlacesTotal: sumParticipants(data.maxParticipants),
     sensitiveDataPurgedAt: null,
@@ -478,7 +483,7 @@ describe('/api/v1/events', () => {
       it('should filter by name', async () => {
         const plainMatch = await EventFactory.create({
           ...eventListed,
-          name: 'TestEvent',
+          name: { default: 'TestEvent' },
         });
         const translatedMatch = await EventFactory.create({
           ...eventListed,
@@ -489,7 +494,7 @@ describe('/api/v1/events', () => {
         });
         const plainNonMatch = await EventFactory.create({
           ...eventListed,
-          name: 'OtherEvent',
+          name: { default: 'OtherEvent' },
         });
         const translatedNonMatch = await EventFactory.create({
           ...eventListed,
@@ -522,11 +527,11 @@ describe('/api/v1/events', () => {
       it('should treat name query wildcard characters literally', async () => {
         const literalMatch = await EventFactory.create({
           ...eventListed,
-          name: 'Wild_100% Event',
+          name: { default: 'Wild_100% Event' },
         });
         const wildcardNonMatch = await EventFactory.create({
           ...eventListed,
-          name: 'WildA1000 Event',
+          name: { default: 'WildA1000 Event' },
         });
 
         const { body } = await request()
@@ -548,11 +553,11 @@ describe('/api/v1/events', () => {
       it('should ignore one-character name queries', async () => {
         await EventFactory.create({
           ...eventListed,
-          name: 'Alpha Event',
+          name: { default: 'Alpha Event' },
         });
         await EventFactory.create({
           ...eventListed,
-          name: 'Beta Event',
+          name: { default: 'Beta Event' },
         });
 
         const { body } = await request()
@@ -1302,7 +1307,10 @@ describe('/api/v1/events', () => {
 
         expect(categories.filter((c) => c.kind === 'EXPENSE')).toHaveLength(6);
         expect(categories.filter((c) => c.kind === 'INCOME')).toHaveLength(4);
-        expect(categories.every((c) => typeof c.name === 'string')).toBe(true);
+        // A single language is stored under its locale, like any translation.
+        expect(categories.map((c) => Object.keys(c.name))).toEqual(
+          categories.map(() => ['de']),
+        );
       });
 
       describe('message templates', () => {
@@ -1420,20 +1428,24 @@ describe('/api/v1/events', () => {
         const { event: referenceEvent, accessToken } =
           await createEventWithManagerAndToken();
         const group = await prisma.financeCategory.create({
-          data: { eventId: referenceEvent.id, name: 'Eligible', position: 0 },
-        });
-        await prisma.financeCategory.create({
           data: {
             eventId: referenceEvent.id,
-            parentId: group.id,
-            name: 'Food',
+            name: { default: 'Eligible' },
             position: 0,
           },
         });
         await prisma.financeCategory.create({
           data: {
             eventId: referenceEvent.id,
-            name: 'Snacks',
+            parentId: group.id,
+            name: { default: 'Food' },
+            position: 0,
+          },
+        });
+        await prisma.financeCategory.create({
+          data: {
+            eventId: referenceEvent.id,
+            name: { default: 'Snacks' },
             position: 1,
             archivedAt: new Date(),
           },
@@ -1448,16 +1460,18 @@ describe('/api/v1/events', () => {
         const categories = await prisma.financeCategory.findMany({
           where: { eventId: body.data.id },
         });
-        const copiedGroup = categories.find((c) => c.name === 'Eligible');
+        const copiedGroup = categories.find(
+          (c) => c.name.default === 'Eligible',
+        );
 
-        expect(categories.map((c) => c.name).sort()).toEqual([
+        expect(categories.map((c) => c.name.default).sort()).toEqual([
           'Eligible',
           'Food',
         ]);
         expect(copiedGroup?.id).not.toBe(group.id);
-        expect(categories.find((c) => c.name === 'Food')?.parentId).toBe(
-          copiedGroup?.id,
-        );
+        expect(
+          categories.find((c) => c.name.default === 'Food')?.parentId,
+        ).toBe(copiedGroup?.id);
       });
 
       it('should copy the number prefixes but start the counters anew', async () => {

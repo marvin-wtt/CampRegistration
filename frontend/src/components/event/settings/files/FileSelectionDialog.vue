@@ -58,7 +58,7 @@
               </q-item-section>
               <q-item-section>
                 <q-item-label>
-                  {{ to(file.name) }}
+                  {{ file.name }}
                 </q-item-label>
                 <q-item-label caption>
                   {{ versionLabel(file) }}
@@ -120,14 +120,12 @@ import {
 import { storeToRefs } from 'pinia';
 import { computed, ref } from 'vue';
 import type { ServiceFile } from '@camp-registration/common/entities';
-import { useObjectTranslation } from '@/composables/objectTranslation';
 import FileUploadDialog from '@/components/event/settings/files/FileUploadDialog.vue';
 
 const quasar = useQuasar();
 const eventFileStore = useEventFilesStore();
 
 const { t } = useI18n();
-const { to } = useObjectTranslation();
 const { data, isLoading } = storeToRefs(eventFileStore);
 
 void eventFileStore.fetchData();

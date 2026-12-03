@@ -1,3 +1,4 @@
+import { untranslated } from '@camp-registration/common/utils';
 import TableComponentRegistry from '@/components/event/table/ComponentRegistry';
 import { computed, type Ref, ref, watch } from 'vue';
 import { ExpressionEvaluator } from '@/lib/surveyJs/ExpressionEvaluator';
@@ -193,7 +194,7 @@ export function useResultTableModel(
     // Default template to show all information
     mapped.push({
       id: PLAIN_TEMPLATE_ID,
-      title: 'Original (Plain)',
+      title: untranslated('Original (Plain)'),
       columns: input.questions.value.map((column) =>
         markPurged({
           ...column,
@@ -364,7 +365,7 @@ export function useResultTableModel(
         name: '_index',
         field: '',
         fieldName: '',
-        label: '',
+        label: {},
         align: 'center',
         renderAs: 'index',
         shrink: true,
@@ -376,7 +377,7 @@ export function useResultTableModel(
       cols.push({
         name: '_action',
         align: 'center',
-        label: '',
+        label: {},
         field: '',
         fieldName: '',
         renderAs: 'action',

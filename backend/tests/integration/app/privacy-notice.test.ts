@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import type { Translatable } from '@camp-registration/common/entities';
 import { NoOpMailer } from '#core/mail/drivers/noop.mailer';
 import {
   EventFactory,
@@ -230,11 +231,11 @@ describe('privacy notices', () => {
 
       const categories = body.data.content.dataCategories as {
         key: string;
-        legalReference?: string;
+        legalReference?: Translatable;
       }[];
-      expect(categories.find((c) => c.key === 'health')?.legalReference).toBe(
-        '§ 1 Example Act',
-      );
+      expect(
+        categories.find((c) => c.key === 'health')?.legalReference,
+      ).toEqual({ default: '§ 1 Example Act' });
       expect(categories.find((c) => c.key === 'allergies')).not.toHaveProperty(
         'legalReference',
       );

@@ -270,6 +270,7 @@ import {
 } from 'quasar';
 import { useI18n } from 'vue-i18n';
 import { useObjectTranslation } from '@/composables/objectTranslation';
+import { translate, untranslated } from '@camp-registration/common/utils';
 import {
   EVENT_PHASES,
   type TableTemplate,
@@ -426,7 +427,7 @@ function swapSortDirection(): void {
 
 function addColumn(): void {
   const column: PartialBy<TableColumnTemplate, 'name'> = {
-    label: 'label ' + template.columns.length,
+    label: untranslated('label ' + template.columns.length),
     source: 'form',
     field: '',
     align: 'left',
@@ -453,8 +454,7 @@ function createColumnName(
   label: TableColumnTemplate['label'],
   exclude?: string,
 ): string {
-  const labelString =
-    typeof label === 'string' ? label : (Object.values(label)[0] ?? '');
+  const labelString = translate(label, 'en') ?? '';
   const name = labelString.toLowerCase().replaceAll(' ', '_');
   const names = template.columns
     .map((column) => column.name)

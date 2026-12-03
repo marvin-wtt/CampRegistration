@@ -6,7 +6,6 @@ import { permissionRegistry } from '#core/permission/permission.registry';
 import type {
   EventScopedPermission,
   NewsletterPermission,
-  OrganizationPermission,
   ScopeGrant,
   OrganizationRole,
 } from '@camp-registration/common/permissions';
@@ -77,16 +76,6 @@ export class OrganizationMemberService extends BaseService {
     return new Set(
       permissionRegistry.for('organization').getPermissions(member.role),
     );
-  }
-
-  async hasPermission(
-    organizationId: string,
-    userId: string,
-    permission: OrganizationPermission,
-  ): Promise<boolean> {
-    const permissions = await this.getMemberPermissions(organizationId, userId);
-
-    return permissions?.has(permission) ?? false;
   }
 
   /**

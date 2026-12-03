@@ -13,7 +13,7 @@ import ApiError from '#core/router/ApiError';
 import httpStatus from 'http-status';
 import { ulid } from '#utils/ulid';
 
-type Translatable = string | Record<string, string>;
+import type { Translatable } from '@camp-registration/common/entities';
 
 export type FinanceCategoryWithCount = FinanceCategory & {
   _count: { expenses: number; incomes: number };

@@ -1,18 +1,18 @@
 import { z, type ZodType } from 'zod';
-import { translatedValue } from '#core/validation/helper';
+import { translatable } from '#core/validation/helper';
 import {
   EVENT_PHASES,
   type TableTemplateCreateData,
 } from '@camp-registration/common/entities';
 
 const TableTemplateBodySchema = z.object({
-  title: translatedValue(z.string()),
+  title: translatable(z.string()),
   columns: z.array(
     z.object({
       name: z.string(),
       source: z.enum(['form', 'custom', 'computed', 'meta']).optional(),
       field: z.string(),
-      label: translatedValue(z.string()),
+      label: translatable(z.string()),
       required: z.boolean().optional(),
       align: z.enum(['left', 'right', 'center']).optional(),
       sortable: z.boolean().optional(),

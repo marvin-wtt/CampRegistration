@@ -13,7 +13,7 @@ function makeColumn(
 ): CTableColumnTemplate {
   return {
     name: 'field',
-    label: 'Field',
+    label: { default: 'Field' },
     field: 'field',
     fieldName: 'field',
     ...overrides,

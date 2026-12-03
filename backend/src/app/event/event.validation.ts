@@ -1,7 +1,12 @@
 import { z, type ZodType } from 'zod';
-import { CurrencySchema, translatedValue } from '#core/validation/helper';
+import {
+  CurrencySchema,
+  perGroupValue,
+  translatable,
+} from '#core/validation/helper';
 import type { Event } from '#generated/prisma/client.js';
 import {
+  DEFAULT_LOCALE_KEY,
   EVENT_PRESET_NAMES,
   type EventQuery,
   type EventOrganizationUpdateData,
@@ -88,6 +93,17 @@ function validateRecordKeys(
   return recordKeys.every((key) => allowedKeys.includes(key));
 }
 
+// Untranslated text alone, or a translation for every locale.
+function validateTextKeys(
+  record: Record<string, unknown>,
+  locales: readonly string[],
+) {
+  return (
+    validateRecordKeys(record, [DEFAULT_LOCALE_KEY]) ||
+    validateRecordKeys(record, locales)
+  );
+}
+
 // Text is keyed by the languages the event's countries write in (`en`, `cs`);
 // per-group values by the groups, the countries themselves (`gb`, `cz`).
 const LOCALE_KEYED = ['name', 'location'] as const;
@@ -101,27 +117,40 @@ const GROUP_KEYED = [
 type KeyedField = (typeof LOCALE_KEYED)[number] | (typeof GROUP_KEYED)[number];
 
 /**
- * Reports every keyed field whose record doesn't hold exactly the keys the
- * event's countries call for. A plain value applies everywhere and passes.
+ * Reports every keyed field whose record doesn't hold the keys the event's
+ * countries call for. A plain per-group value applies everywhere and passes.
  */
 function checkRecordKeys(
   ctx: z.RefinementCtx,
   val: Partial<Record<KeyedField, unknown>>,
   countries: readonly string[],
 ) {
+  const locales = localesForCountries(countries);
   const fields = [
     ...LOCALE_KEYED.map(
-      (key) => [key, localesForCountries(countries)] as const,
+      (key) =>
+        [
+          key,
+          (record: Record<string, unknown>) =>
+            validateTextKeys(record, locales),
+        ] as const,
     ),
-    ...GROUP_KEYED.map((key) => [key, countries] as const),
+    ...GROUP_KEYED.map(
+      (key) =>
+        [
+          key,
+          (record: Record<string, unknown>) =>
+            validateRecordKeys(record, countries),
+        ] as const,
+    ),
   ];
 
-  for (const [key, allowedKeys] of fields) {
+  for (const [key, isValid] of fields) {
     const value = val[key];
     if (
       value &&
       typeof value === 'object' &&
-      !validateRecordKeys(value as Record<string, unknown>, allowedKeys)
+      !isValid(value as Record<string, unknown>)
     ) {
       ctx.addIssue({
         code: 'custom',
@@ -178,19 +207,19 @@ const store = z.object({
         .nullable()
         .optional(),
       countries: z.array(z.string().length(2)).min(1),
-      name: translatedValue(z.string()),
-      organizer: translatedValue(z.string()),
-      contactEmail: translatedValue(z.email()),
-      maxParticipants: translatedValue(z.number().int().nonnegative()),
+      name: translatable(z.string()),
+      organizer: perGroupValue(z.string()),
+      contactEmail: perGroupValue(z.email()),
+      maxParticipants: perGroupValue(z.number().int().nonnegative()),
       confirmationMode: z.enum(['AUTOMATIC', 'MANUAL']).optional(),
       startAt: naiveDateTime,
       endAt: naiveDateTime,
       timezone,
       minAge: z.number().int().nonnegative(),
       maxAge: z.number().int().max(99),
-      location: translatedValue(z.string()),
+      location: translatable(z.string()),
       // Minor units.
-      price: translatedValue(z.number().int().nonnegative()),
+      price: perGroupValue(z.number().int().nonnegative()),
       currency: CurrencySchema.optional(),
       form: FormJsonSchema.optional(),
       themes: z.record(z.string(), z.unknown()).optional(),
@@ -255,18 +284,18 @@ const update = (event: Event) =>
           .transform((val) => new Date(val))
           .nullable()
           .optional(),
-        name: translatedValue(z.string()),
-        organizer: translatedValue(z.string()),
-        contactEmail: translatedValue(z.email()),
-        maxParticipants: translatedValue(z.number().int().nonnegative()),
+        name: translatable(z.string()),
+        organizer: perGroupValue(z.string()),
+        contactEmail: perGroupValue(z.email()),
+        maxParticipants: perGroupValue(z.number().int().nonnegative()),
         confirmationMode: z.enum(['AUTOMATIC', 'MANUAL']),
         startAt: naiveDateTime,
         endAt: naiveDateTime,
         timezone,
         minAge: z.number().int().nonnegative(),
         maxAge: z.number().int().max(99),
-        location: translatedValue(z.string()),
-        price: translatedValue(z.number().int().nonnegative()),
+        location: translatable(z.string()),
+        price: perGroupValue(z.number().int().nonnegative()),
         currency: CurrencySchema,
         form: FormJsonSchema,
         themes: z.record(z.string(), z.unknown()),

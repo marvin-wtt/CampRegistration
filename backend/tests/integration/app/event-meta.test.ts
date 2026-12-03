@@ -44,9 +44,9 @@ const createEvent = async (
 ) =>
   EventFactory.create({
     listed: true,
-    name: 'Sommerlager',
+    name: { default: 'Sommerlager' },
     organizer: 'Beispiel e.V.',
-    location: 'Berlin',
+    location: { default: 'Berlin' },
     organization: {
       create: OrganizationFactory.build({ verificationStatus }),
     },
@@ -88,7 +88,9 @@ describe('GET /events/:eventId (link preview)', () => {
   });
 
   it('should escape event content', async () => {
-    const event = await createEvent({ name: '<script>alert("x")</script>' });
+    const event = await createEvent({
+      name: { default: '<script>alert("x")</script>' },
+    });
 
     const { text } = await request().get(`/events/${event.id}`).expect(200);
 

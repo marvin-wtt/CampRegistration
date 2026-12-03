@@ -1,4 +1,5 @@
 import type { Translatable } from '../entities/Translatable.js';
+import { untranslated } from '../utils/translatable.js';
 import type { LegalBasisKey, SpecialCategoryBasisKey } from './catalogue.js';
 import type { DataProtectionFramework } from './content.js';
 
@@ -122,8 +123,10 @@ export const GDPR_RECORD: FrameworkRecord = {
 };
 
 // Church citations are German in every locale: the laws exist only in it.
-const kdg = (provision: string): Translatable => `${provision} KDG`;
-const dsgEkd = (provision: string): Translatable => `${provision} DSG-EKD`;
+const kdg = (provision: string): Translatable =>
+  untranslated(`${provision} KDG`);
+const dsgEkd = (provision: string): Translatable =>
+  untranslated(`${provision} DSG-EKD`);
 
 /** Both laws limit (d) to a church body, its members and regular contacts. */
 const CHURCH_BODY_LABEL: Translatable = {
@@ -144,7 +147,7 @@ const CHURCH_BODY_LABEL: Translatable = {
 export const KDG_RECORD: FrameworkRecord = {
   framework: 'kdg',
   version: 'kdg-2025-11-24',
-  name: 'KDG – Gesetz über den Kirchlichen Datenschutz',
+  name: untranslated('KDG – Gesetz über den Kirchlichen Datenschutz'),
   baseline: {
     en: 'model law of the Association of German Dioceses, as amended on 24.11.2025',
     de: 'Mustergesetz des Verbands der Diözesen Deutschlands in der Fassung vom 24.11.2025',
@@ -230,7 +233,9 @@ export const KDG_RECORD: FrameworkRecord = {
 export const DSG_EKD_RECORD: FrameworkRecord = {
   framework: 'dsg_ekd',
   version: 'dsg-ekd-2025-01-15',
-  name: 'DSG-EKD – Datenschutzgesetz der Evangelischen Kirche in Deutschland',
+  name: untranslated(
+    'DSG-EKD – Datenschutzgesetz der Evangelischen Kirche in Deutschland',
+  ),
   baseline: {
     en: 'version of 15.01.2025, in force since 01.05.2025',
     de: 'Fassung vom 15.01.2025, gültig seit 01.05.2025',

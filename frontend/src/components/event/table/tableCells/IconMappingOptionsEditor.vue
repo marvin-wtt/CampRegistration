@@ -126,6 +126,7 @@ import IconPicker from '@/components/common/inputs/IconPicker.vue';
 import SemanticColorSelect from '@/components/common/inputs/SemanticColorSelect.vue';
 import { FormSelectCache } from '@/components/event/table/tableCells/FormSelectCache';
 import { useObjectTranslation } from '@/composables/objectTranslation';
+import { fromSurveyText } from '@camp-registration/common/utils';
 import type {
   IconMappingOptions,
   IconMapping,
@@ -154,7 +155,7 @@ const valueOptions = computed<QSelectOption[] | undefined>(() => {
 
   return Object.entries(options).map(([value, label]) => ({
     value,
-    label: to(label) || value,
+    label: to(fromSurveyText(label)) || value,
   }));
 });
 
