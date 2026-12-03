@@ -2,8 +2,7 @@
   <!-- One person's balance, how it came about, and their payouts. -->
   <q-card
     flat
-    bordered
-    class="rounded-xl column no-wrap"
+    class="bg-surface-container rounded-xl column no-wrap"
     data-test="balance-card"
   >
     <q-card-section class="row items-center no-wrap q-gutter-x-md">

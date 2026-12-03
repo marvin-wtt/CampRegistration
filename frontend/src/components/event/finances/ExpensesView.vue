@@ -306,12 +306,13 @@ const stats = computed(() => {
 
 .expense-list {
   overflow: hidden;
-  border: 1px solid var(--md3-outline-variant);
-  background: var(--md3-surface-container-low);
+  background: var(--md3-surface-container);
 }
 
+/* Still waiting for a receipt: a warning outline, as on the dashboard. */
 .expense-list--pending {
-  border-color: color-mix(in srgb, var(--md3-warning) 40%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--md3-warning) 40%, transparent);
+  outline-offset: -1px;
 }
 </style>
 
