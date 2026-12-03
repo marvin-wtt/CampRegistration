@@ -257,8 +257,7 @@
               <q-card
                 v-if="dayAssignments.length > 0"
                 flat
-                bordered
-                class="rounded-xl overflow-hidden"
+                class="bg-surface-container rounded-xl overflow-hidden"
               >
                 <q-list separator>
                   <chore-assignment-card
@@ -402,8 +401,7 @@
               </div>
               <q-card
                 flat
-                bordered
-                class="rounded-xl overflow-hidden"
+                class="bg-surface-container rounded-xl overflow-hidden"
               >
                 <q-list separator>
                   <chore-assignment-card
