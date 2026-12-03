@@ -73,12 +73,13 @@
 </template>
 
 <script lang="ts" setup>
+import type { Translatable } from '@camp-registration/common/entities';
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { MBtn } from '@anoyomoose/q2-fresh-paint-md3e/components/Md3eBtn';
 import TranslatedInput from '@/components/common/inputs/TranslatedInput.vue';
 
-type Name = string | Record<string, string>;
+type Name = Translatable;
 
 const {
   label,
@@ -100,35 +101,29 @@ const emit = defineEmits<{ cancel: []; saved: [] }>();
 
 const { t } = useI18n();
 
-const name = ref<Name | undefined>(
-  typeof initial === 'object' ? { ...initial } : initial,
-);
+const name = ref<Name | undefined>(initial && { ...initial });
 const caption = ref<Name | undefined>(
-  typeof initialCaption === 'object' && initialCaption
-    ? { ...initialCaption }
-    : (initialCaption ?? undefined),
+  initialCaption ? { ...initialCaption } : undefined,
 );
 const showCaption = ref(!!initialCaption);
 const saving = ref(false);
 
 // Trimmed, with empty translations dropped; nothing left clears it.
-function cleanCaption(value: Name | undefined): Name | null {
-  if (typeof value === 'string' || value === undefined) {
-    return value?.trim() || null;
-  }
-  const entries = Object.entries(value)
+function clean(value: Name | undefined): Name | null {
+  const entries = Object.entries(value ?? {})
     .map(([locale, text]) => [locale, text.trim()] as const)
     .filter(([, text]) => text);
   return entries.length > 0 ? Object.fromEntries(entries) : null;
 }
 
 async function submit() {
-  if (!name.value) {
+  const cleanName = clean(name.value);
+  if (!cleanName) {
     return;
   }
   saving.value = true;
   try {
-    await save(name.value, cleanCaption(caption.value));
+    await save(cleanName, clean(caption.value));
     emit('saved');
   } catch {
     // Reported by the store.

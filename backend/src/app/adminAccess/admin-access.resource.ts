@@ -3,7 +3,7 @@ import type {
   AdminAccessGrantReview,
   Translatable,
 } from '@camp-registration/common/entities';
-import type { AdminAccessGrant, Prisma, User } from '#generated/prisma/client';
+import type { AdminAccessGrant, User } from '#generated/prisma/client';
 import { JsonResource } from '#core/resource/JsonResource';
 
 export class AdminAccessGrantResource extends JsonResource<
@@ -25,7 +25,7 @@ export class AdminAccessGrantResource extends JsonResource<
 
 type ReviewInput = AdminAccessGrant & {
   user: Pick<User, 'id' | 'name' | 'email'>;
-  subjectName: Prisma.JsonValue;
+  subjectName: Translatable | null;
 };
 
 export class AdminAccessGrantReviewResource extends JsonResource<
@@ -36,7 +36,7 @@ export class AdminAccessGrantReviewResource extends JsonResource<
     return {
       ...new AdminAccessGrantResource(this.data).transform(),
       user: this.data.user,
-      subjectName: this.data.subjectName as Translatable | null,
+      subjectName: this.data.subjectName,
     };
   }
 }

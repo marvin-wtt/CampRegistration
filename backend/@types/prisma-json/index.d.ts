@@ -1,9 +1,13 @@
+// A module, so `declare global` augments the global scope.
+export {};
+
 declare global {
   namespace PrismaJson {
-    type Translatable<T> = Record<string, T> | T;
-    type StringOrTranslation = Translatable<string>;
-    type NumberOrTranslation = Translatable<number>;
     type GenericObject = Record<string, unknown>;
+
+    // Mirror `Translatable` and `PerGroup` in common/entities.
+    type Translatable = Record<string, string>;
+    type PerGroup<T> = T | Record<string, T>;
 
     type RegistrationEventData = Record<string, unknown[]>;
 

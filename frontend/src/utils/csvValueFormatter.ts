@@ -1,13 +1,13 @@
 import { isoToLocalDate } from '@/utils/date';
+import type { Translatable } from '@camp-registration/common/entities';
+import { fromSurveyText } from '@camp-registration/common/utils';
 import {
   formSelectLabels,
   type SelectOptions,
 } from '@/utils/formatters/formSelectLabels';
 
 export interface CsvFormatContext {
-  translate: (
-    value: string | Record<string, string> | null | undefined,
-  ) => string;
+  translate: (value: Translatable | null | undefined) => string;
   translateCountry: (country: string) => string;
   getFormSelectOptions: (fieldName: string) => SelectOptions | undefined;
   /** Exported for a deleted answer, so it never reads as an empty one. */
@@ -35,12 +35,8 @@ export function stringifyCsvValue(value: unknown): string {
   return String(value);
 }
 
-export function isTranslatableCsvValue(
-  value: unknown,
-): value is string | Record<string, string> {
-  return (
-    typeof value === 'string' || (typeof value === 'object' && value !== null)
-  );
+export function isTranslatableCsvValue(value: unknown): value is Translatable {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
 // Shared by the `date`, `age`, and `time_ago` cell renderers: CSV output is
@@ -68,6 +64,6 @@ export function formatFormSelectCsvValue(
   const labels = formSelectLabels(value, options);
 
   return labels
-    ? labels.map(ctx.translate).join('; ')
+    ? labels.map((label) => ctx.translate(fromSurveyText(label))).join('; ')
     : stringifyCsvValue(value);
 }

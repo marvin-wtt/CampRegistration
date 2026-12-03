@@ -84,10 +84,10 @@ describe('income', () => {
   it('files income only under an income category', async () => {
     const { event, token } = await setup();
     const expenseCategory = await prisma.financeCategory.create({
-      data: { eventId: event.id, kind: 'EXPENSE', name: 'Food' },
+      data: { eventId: event.id, kind: 'EXPENSE', name: { default: 'Food' } },
     });
     const grants = await prisma.financeCategory.create({
-      data: { eventId: event.id, kind: 'INCOME', name: 'Grants' },
+      data: { eventId: event.id, kind: 'INCOME', name: { default: 'Grants' } },
     });
 
     await request()

@@ -745,9 +745,7 @@ describe('privacyNoticeCompleteness — sensitive data retention', () => {
 });
 
 describe('privacyNoticeCompleteness — translations', () => {
-  const withExplanation = (
-    legitimateInterest: string | Record<string, string>,
-  ) => {
+  const withExplanation = (legitimateInterest: Record<string, string>) => {
     const content = completeContent();
     content.purposes = [
       {
@@ -790,7 +788,7 @@ describe('privacyNoticeCompleteness — translations', () => {
 
   it('lets an untranslated text serve every locale', () => {
     expect(
-      privacyNoticeCompleteness(withExplanation('Memories'), {
+      privacyNoticeCompleteness(withExplanation({ default: 'Memories' }), {
         locales: ['de', 'fr'],
       }).complete,
     ).toBe(true);
@@ -848,7 +846,8 @@ describe('Art. 9(2)(g)', () => {
       {
         key: 'health' as const,
         specialCategoryBasis: 'public_interest' as const,
-        legalReference,
+        legalReference:
+          legalReference == null ? legalReference : { default: legalReference },
       },
     ],
   });

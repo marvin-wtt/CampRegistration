@@ -94,8 +94,8 @@ describe('church framework citations', () => {
     ],
     ['transferDerogation', '§ 41 KDG', '§ 10 Abs. 2 DSG-EKD'],
   ] as const)('%s', (key, kdg, dsgEkd) => {
-    expect(KDG_RECORD.citations[key]).toBe(kdg);
-    expect(DSG_EKD_RECORD.citations[key]).toBe(dsgEkd);
+    expect(KDG_RECORD.citations[key]).toEqual({ default: kdg });
+    expect(DSG_EKD_RECORD.citations[key]).toEqual({ default: dsgEkd });
   });
 
   it('cites a version each, so published notices keep their citations', () => {

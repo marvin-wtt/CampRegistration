@@ -199,7 +199,7 @@ const props = defineProps<{
 defineEmits([...useDialogPluginComponent.emits]);
 
 const data = reactive<Partial<ProgramItemCreateData>>({
-  title: props.title ?? '',
+  title: props.title ?? {},
   date: props.date ?? null,
   time: props.time ?? null,
   duration: props.duration ?? null,

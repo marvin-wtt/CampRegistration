@@ -24,7 +24,7 @@ export const eventCreateNational = {
   listed: false,
   confirmationMode: 'AUTOMATIC' as const,
   countries: ['de'],
-  name: 'Test Event',
+  name: { default: 'Test Event' },
   organizer: 'Test Org',
   contactEmail: 'test@example.com',
   maxParticipants: 10,
@@ -38,7 +38,7 @@ export const eventCreateNational = {
   ),
   timezone: 'Europe/Berlin',
   price: 10000,
-  location: 'Somewhere',
+  location: { default: 'Somewhere' },
 } satisfies EventCreateData;
 
 export const eventInputNational: Partial<Prisma.EventCreateInput> = {
@@ -46,7 +46,7 @@ export const eventInputNational: Partial<Prisma.EventCreateInput> = {
   listed: false,
   confirmationMode: 'AUTOMATIC' as const,
   countries: ['de'],
-  name: 'Test Event',
+  name: { default: 'Test Event' },
   organizer: 'Test Org',
   contactEmail: 'test@example.com',
   maxParticipants: 10,
@@ -55,7 +55,7 @@ export const eventInputNational: Partial<Prisma.EventCreateInput> = {
   startAt: moment().add(20, 'days').startOf('hour').toDate().toISOString(),
   endAt: moment().add(22, 'days').startOf('hour').toDate().toISOString(),
   price: 10000,
-  location: 'Somewhere',
+  location: { default: 'Somewhere' },
 };
 
 export const eventCreateInternational = {
@@ -240,6 +240,31 @@ export const eventCreatedBody: CreateBodyData[] = [
       name: {
         fr: 'Exemple de event',
       },
+    },
+    expected: 400,
+  },
+  {
+    name: 'Name untranslated',
+    data: {
+      ...eventCreateInternational,
+      name: { default: 'Example event' },
+    },
+    expected: 201,
+  },
+  {
+    // Untranslated text next to translations would be text no locale shows.
+    name: 'Name untranslated with some translations',
+    data: {
+      ...eventCreateInternational,
+      name: { default: 'Example event', fr: 'Exemple de event' },
+    },
+    expected: 400,
+  },
+  {
+    name: 'Name untranslated with a country key',
+    data: {
+      ...eventCreateInternational,
+      name: { default: 'Example event', gb: 'Example event' },
     },
     expected: 400,
   },

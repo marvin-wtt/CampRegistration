@@ -1,3 +1,4 @@
+import type { Translatable } from '@camp-registration/common/entities';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { initI18n } from '#core/i18n/i18n.client';
 import {
@@ -34,10 +35,14 @@ describe('receiptFileNames', () => {
 });
 
 describe('receiptGroupFolder', () => {
-  const categories = [
+  const categories: {
+    id: string;
+    parentId: string | null;
+    name: Translatable;
+  }[] = [
     { id: 'g', parentId: null, name: { en: 'Eligible', de: 'Förder/fähig' } },
-    { id: 'food', parentId: 'g', name: 'Food' },
-    { id: 'travel', parentId: null, name: 'Travel' },
+    { id: 'food', parentId: 'g', name: { default: 'Food' } },
+    { id: 'travel', parentId: null, name: { default: 'Travel' } },
   ];
 
   it('files receipts under their group, the rest in the root', () => {
@@ -111,7 +116,12 @@ describe('buildFinanceSheets', () => {
   });
 
   const category = (id: string, kind: string, name: string, parentId = null) =>
-    ({ id, kind, name, parentId }) as FinanceExportData['categories'][number];
+    ({
+      id,
+      kind,
+      name: { default: name },
+      parentId,
+    }) as unknown as FinanceExportData['categories'][number];
   const expense = (overrides: object) =>
     ({
       receiptNumber: 1,

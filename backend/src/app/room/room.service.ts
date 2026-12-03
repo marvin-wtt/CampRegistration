@@ -3,7 +3,10 @@ import { injectable } from 'inversify';
 import httpStatus from 'http-status';
 import ApiError from '#core/router/ApiError';
 import type { PrismaTransaction } from '#core/database/transaction';
-import type { RoomUpdateData } from '@camp-registration/common/entities';
+import type {
+  RoomUpdateData,
+  Translatable,
+} from '@camp-registration/common/entities';
 import { ulid } from '#utils/ulid';
 
 // Bed positions in the planner follow this order. Beds get monotonic ULIDs,
@@ -26,11 +29,7 @@ export class RoomService extends BaseService {
     });
   }
 
-  async createRoom(
-    eventId: string,
-    name: string | Record<string, string>,
-    capacity: number,
-  ) {
+  async createRoom(eventId: string, name: Translatable, capacity: number) {
     return this.prisma.room.create({
       data: {
         name,
@@ -112,7 +111,7 @@ export class RoomService extends BaseService {
     eventId: string,
     rooms: {
       id: string;
-      name?: string | Record<string, string>;
+      name?: Translatable;
       sortOrder?: number;
     }[],
   ) {

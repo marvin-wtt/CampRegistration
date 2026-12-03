@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { defaultFinanceCategoriesForCountries } from '#app/financeCategory/finance-category.defaults';
 
 describe('defaultFinanceCategoriesForCountries', () => {
-  it('stores a single language as a plain string', () => {
+  it('keys a single language by its locale', () => {
     const categories = defaultFinanceCategoriesForCountries(['de']);
 
-    expect(categories[0]).toEqual({ name: 'Fahrtkosten', position: 0 });
+    expect(categories[0]).toEqual({ name: { de: 'Fahrtkosten' }, position: 0 });
   });
 
   it('carries exactly the event languages', () => {
@@ -24,7 +24,7 @@ describe('defaultFinanceCategoriesForCountries', () => {
 
   it('has a list of its own for income', () => {
     const names = defaultFinanceCategoriesForCountries(['de'], 'INCOME').map(
-      (c) => c.name,
+      (c) => c.name.de,
     );
 
     expect(names).toEqual(['Zuschüsse', 'Spenden', 'Eigenmittel', 'Sonstiges']);

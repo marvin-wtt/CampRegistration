@@ -44,7 +44,7 @@ describe('/api/v1/legal/', () => {
 
     it('should include stored content for configured documents', async () => {
       await prisma.legalDocument.create({
-        data: { type: 'IMPRINT', content: 'Imprint content' },
+        data: { type: 'IMPRINT', content: { default: 'Imprint content' } },
       });
 
       const { body } = await request().get(`/api/v1/legal/`).send().expect(200);
@@ -52,7 +52,7 @@ describe('/api/v1/legal/', () => {
       const imprint = body.data.find(
         (document: { type: string }) => document.type === 'IMPRINT',
       );
-      expect(imprint.content).toBe('Imprint content');
+      expect(imprint.content).toEqual({ default: 'Imprint content' });
     });
   });
 
@@ -98,18 +98,18 @@ describe('/api/v1/legal/', () => {
         .auth(accessToken, { type: 'bearer' })
         .expect(200);
 
-      expect(body.data.content).toBe('Updated imprint');
+      expect(body.data.content).toEqual({ default: 'Updated imprint' });
 
       const stored = await prisma.legalDocument.findUnique({
         where: { type: 'IMPRINT' },
       });
-      expect(stored?.content).toBe('Updated imprint');
+      expect(stored?.content).toEqual({ default: 'Updated imprint' });
     });
 
     it('should clear the content when sent `null`', async () => {
       const { accessToken } = await createAdminWithToken();
       await prisma.legalDocument.create({
-        data: { type: 'IMPRINT', content: 'Existing content' },
+        data: { type: 'IMPRINT', content: { default: 'Existing content' } },
       });
 
       const { body } = await request()

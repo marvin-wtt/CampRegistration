@@ -1,5 +1,6 @@
 export * from './naiveDateTime.js';
 export * from './calendarDate.js';
+export * from './perGroup.js';
 export * from './translatable.js';
 export * from './countries.js';
 export * from './money.js';

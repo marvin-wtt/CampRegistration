@@ -15,7 +15,7 @@ const buildDocument = (
 ): LegalDocument => ({
   id: 'legal-document-1',
   type: 'IMPRINT',
-  content: 'Some imprint content',
+  content: { default: 'Some imprint content' },
   updatedAt: new Date('2024-01-01'),
   ...overrides,
 });

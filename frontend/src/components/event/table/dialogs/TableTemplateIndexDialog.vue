@@ -66,6 +66,7 @@
 import { useDialogPluginComponent, useQuasar } from 'quasar';
 import { useI18n } from 'vue-i18n';
 import { useObjectTranslation } from '@/composables/objectTranslation';
+import { untranslated } from '@camp-registration/common/utils';
 import type {
   EventDetails,
   Registration,
@@ -127,7 +128,7 @@ function propTemplates(): TableTemplate[] {
 function addTemplate() {
   const template: TableTemplate = {
     id: 'filled-by-server',
-    title: t('default.title'),
+    title: untranslated(t('default.title')),
     order: modifiedTemplates.value.length,
     indexed: true,
     actions: true,

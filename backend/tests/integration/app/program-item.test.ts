@@ -222,7 +222,9 @@ describe('/api/v1/events/:eventId/program-items', () => {
         .expect(201);
 
       expect(body).toHaveProperty('data.id');
-      expect(body).toHaveProperty('data.title', validPayload.title);
+      expect(body).toHaveProperty('data.title', {
+        default: validPayload.title,
+      });
       expect(body).toHaveProperty('data.date', validPayload.date);
       expect(body).toHaveProperty('data.time', validPayload.time);
       expect(body).toHaveProperty('data.duration', validPayload.duration);
@@ -267,8 +269,8 @@ describe('/api/v1/events/:eventId/program-items', () => {
         .auth(accessToken, { type: 'bearer' })
         .expect(201);
 
-      expect(body).toHaveProperty('data.details', data.details);
-      expect(body).toHaveProperty('data.location', data.location);
+      expect(body).toHaveProperty('data.details', { default: data.details });
+      expect(body).toHaveProperty('data.location', { default: data.location });
       expect(body).toHaveProperty('data.plan', 'a');
     });
 
@@ -385,9 +387,11 @@ describe('/api/v1/events/:eventId/program-items', () => {
         .expect(200);
 
       expect(body).toHaveProperty('data.id', programItem.id);
-      expect(body).toHaveProperty('data.title', update.title);
-      expect(body).toHaveProperty('data.details', update.details);
-      expect(body).toHaveProperty('data.location', update.location);
+      expect(body).toHaveProperty('data.title', { default: update.title });
+      expect(body).toHaveProperty('data.details', { default: update.details });
+      expect(body).toHaveProperty('data.location', {
+        default: update.location,
+      });
       expect(body).toHaveProperty('data.date', update.date);
       expect(body).toHaveProperty('data.time', update.time);
       expect(body).toHaveProperty('data.duration', update.duration);
@@ -398,7 +402,7 @@ describe('/api/v1/events/:eventId/program-items', () => {
     it('should update only the provided fields', async () => {
       const { event, accessToken } = await createEventWithManagerAndToken();
       const programItem = await createProgramItemForEvent(event, {
-        title: 'Original Title',
+        title: { default: 'Original Title' },
         plan: 'a',
       });
 

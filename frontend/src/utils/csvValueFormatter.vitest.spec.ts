@@ -30,12 +30,13 @@ describe('stringifyCsvValue', () => {
 });
 
 describe('isTranslatableCsvValue', () => {
-  it('accepts strings and non-null objects', () => {
-    expect(isTranslatableCsvValue('Room A')).toBe(true);
+  it('accepts locale records', () => {
     expect(isTranslatableCsvValue({ en: 'Room A' })).toBe(true);
+    expect(isTranslatableCsvValue({ default: 'Room A' })).toBe(true);
   });
 
-  it('rejects null, numbers, and other primitives', () => {
+  it('rejects null, strings, numbers, and other primitives', () => {
+    expect(isTranslatableCsvValue('Room A')).toBe(false);
     expect(isTranslatableCsvValue(null)).toBe(false);
     expect(isTranslatableCsvValue(42)).toBe(false);
     expect(isTranslatableCsvValue(undefined)).toBe(false);

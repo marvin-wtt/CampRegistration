@@ -1,4 +1,4 @@
-import type { Prisma } from '#generated/prisma/client.js';
+import type { Translatable } from '@camp-registration/common/entities';
 import { MailBase } from '#core/mail/mail.base';
 import { translate } from '@camp-registration/common/utils';
 import { generateUrl } from '#utils/url';
@@ -12,7 +12,7 @@ export interface TaskDueReminderPayload {
     dueDate: string;
     /** Relative to the event's local date when the reminder was queued. */
     due: 'today' | 'tomorrow';
-    event: { id: string; name: Prisma.JsonValue };
+    event: { id: string; name: Translatable };
   }[];
 }
 
@@ -95,11 +95,7 @@ export class TaskDueReminderMessage extends MailBase<TaskDueReminderPayload> {
       return {
         title: task.title,
         eventId: task.event.id,
-        eventName:
-          translate(
-            task.event.name as string | Record<string, string>,
-            locale,
-          ) ?? '',
+        eventName: translate(task.event.name, locale) ?? '',
         due: task.due,
         // "tomorrow (22.11.2026)" inside a sentence, "Due tomorrow · …" in a list.
         when: t(`when.${task.due}`, { date }),

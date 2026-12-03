@@ -10,13 +10,13 @@ installQuasarPlugin();
 const eventWith = (data: Partial<EventDetails> = {}) =>
   ({
     id: '01J0000000000000000000000A',
-    name: 'Summer Camp',
+    name: { default: 'Summer Camp' },
     countries: ['de', 'fr'],
     freePlaces: { de: 3, fr: 0 },
     maxParticipants: { de: 10, fr: 10 },
     startAt: '2027-01-26T09:00:00',
     endAt: '2027-02-02T17:00:00',
-    location: 'Sometown',
+    location: { default: 'Sometown' },
     logo: null,
     banner: null,
     ...data,

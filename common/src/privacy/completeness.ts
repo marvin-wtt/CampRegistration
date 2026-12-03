@@ -1,4 +1,7 @@
-import type { Translatable } from '../entities/Translatable.js';
+import {
+  DEFAULT_LOCALE_KEY,
+  type Translatable,
+} from '../entities/Translatable.js';
 import { COUNTRY_LOCALES } from '../locales.js';
 import {
   isCustomKey,
@@ -297,13 +300,14 @@ function isBlankIn(
   if (value === null || value === undefined) {
     return true;
   }
-  if (typeof value === 'string') {
-    return value.trim().length === 0;
-  }
   const filled = (text: string | undefined) =>
     typeof text === 'string' && text.trim().length > 0;
-  // An event's texts are keyed by country (`gb`), so a locale counts as
-  // written where it or a country writing it holds text.
+  // The untranslated text is written in every locale. An event's texts are
+  // keyed by country (`gb`), so a locale counts as written where it or a
+  // country writing it holds text.
+  if (filled(value[DEFAULT_LOCALE_KEY])) {
+    return false;
+  }
   if (locales?.length) {
     const entries = Object.entries(value);
     return !locales.every((locale) =>

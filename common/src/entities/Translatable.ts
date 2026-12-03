@@ -1,13 +1,12 @@
 /**
- * Text (or a value) per language, keyed by locale (`en`, `cs`) — or a single
- * value for every language.
+ * The key of a translatable's untranslated text: what every locale without
+ * its own entry reads. Never a locale code, so it can't collide with one.
  */
-export type Translatable<T = string> = T | Record<string, T>;
+export const DEFAULT_LOCALE_KEY = 'default';
 
 /**
- * A value per group, keyed by the group's country code as in `event.countries`
- * (`gb`, `cz`) — or a single value for every group. Not a translation: `gb`
- * and `us` share a language and may still differ. Resolve it with `forGroup`,
- * never by locale.
+ * Text (or a value) per language, keyed by locale (`en`, `cs`), with
+ * `default` for text that isn't translated. Always a record, never a bare
+ * value — the same shape as SurveyJS' localizable strings.
  */
-export type PerGroup<T> = T | Record<string, T>;
+export type Translatable<T = string> = Record<string, T>;

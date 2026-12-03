@@ -1,3 +1,4 @@
+import type { Translatable } from '../entities/Translatable.js';
 /**
  * The retention workflow (docs/privacy.md, 8): one deadline per kind of an
  * event's registration data, reminded about and shown, never acted on
@@ -102,7 +103,7 @@ export interface EventRetention {
 /** A row of the organization overview: no personal data. */
 export interface RetentionOverviewEntry {
   eventId: string;
-  eventName: string | Record<string, string>;
+  eventName: Translatable;
   kind: EventRetentionDeadlineKind;
   effectiveAt: string;
   status: EventRetentionDeadlineStatus;

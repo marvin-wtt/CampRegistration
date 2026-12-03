@@ -863,6 +863,7 @@ const additionalForLocale = useLocaleTextModel(
     set: (value) => (content.value.additional = value),
   },
   additionalLocale,
+  () => locales,
 );
 const freeTextForLocale = useLocaleTextModel(
   {
@@ -870,6 +871,7 @@ const freeTextForLocale = useLocaleTextModel(
     set: (value) => (content.value.freeText = value),
   },
   freeTextLocale,
+  () => locales,
 );
 
 const hasUnpublishedChanges = computed(
@@ -1192,11 +1194,21 @@ const filledAdditionalLocales = computed(() =>
 );
 
 function clearFreeText(loc: string) {
-  content.value.freeText = withLocaleText(content.value.freeText, loc, '');
+  content.value.freeText = withLocaleText(
+    content.value.freeText,
+    loc,
+    '',
+    locales,
+  );
 }
 
 function clearAdditional(loc: string) {
-  content.value.additional = withLocaleText(content.value.additional, loc, '');
+  content.value.additional = withLocaleText(
+    content.value.additional,
+    loc,
+    '',
+    locales,
+  );
 }
 
 async function publish() {

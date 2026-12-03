@@ -5,7 +5,16 @@ import {
   EventFactory,
 } from '../../../prisma/factories/index.js';
 import prisma from '../utils/prisma.js';
-import { up } from '../../../prisma/migrations/20260927120000_chore_planner_rework/migration.js';
+import type { Prisma } from '#generated/prisma/client.js';
+
+// Released, and frozen: it writes slot names as bare strings, which the
+// narrowed column types reject. A non-literal specifier keeps it out of the
+// type check (see tsconfig.test.json) while the test still runs it.
+const MIGRATION =
+  '../../../prisma/migrations/20260927120000_chore_planner_rework/migration.js';
+const { up } = (await import(MIGRATION)) as {
+  up: (tx: Prisma.TransactionClient) => Promise<void>;
+};
 
 describe('data migration: chore_planner_rework', () => {
   it('turns free-text slots into chore slots and links the assignments', async () => {

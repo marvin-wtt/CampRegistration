@@ -25,7 +25,7 @@ function event(
 ): ProgramItem {
   return {
     id,
-    title: id,
+    title: { default: id },
     details: null,
     location: null,
     date: '2026-08-23',
