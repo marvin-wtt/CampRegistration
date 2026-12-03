@@ -49,7 +49,7 @@
                 v-model.number="translations[locale]"
                 v-bind="inputProps"
                 :autofocus="props.autofocus && index === 0"
-                :lang="languageOf(locale) ?? undefined"
+                :lang="languageOf(locale)"
                 :aria-label="fieldAriaLabel(locale)"
                 :disable="Boolean(props.disable) || isAutoTranslating(locale)"
                 :loading="Boolean(props.loading) || isAutoTranslating(locale)"
@@ -139,9 +139,7 @@
                 v-model="translations[locale]"
                 v-bind="inputProps"
                 :autofocus="props.autofocus && index === 0"
-                @focus="focusedKey = locale"
-                @blur="focusedKey = null"
-                :lang="languageOf(locale) ?? undefined"
+                :lang="languageOf(locale)"
                 :aria-label="fieldAriaLabel(locale)"
                 :disable="Boolean(props.disable) || isAutoTranslating(locale)"
                 :loading="Boolean(props.loading) || isAutoTranslating(locale)"
@@ -154,16 +152,8 @@
                     name="prepend"
                   />
                   <div class="locale-marker row items-center no-wrap">
-                    <q-icon
-                      v-if="isDefaultKey(locale)"
-                      name="language"
-                      size="sm"
-                    />
-                    <country-icon
-                      v-else
-                      v-bind="flagProps(locale)"
-                    />
-                    <span class="locale-code">{{ localeCode(locale) }}</span>
+                    <country-icon v-bind="flagProps(locale)" />
+                    <span class="locale-code">{{ locale.toUpperCase() }}</span>
                     <q-tooltip>{{ localeName(locale) }}</q-tooltip>
                   </div>
                 </template>
@@ -345,22 +335,9 @@ const inputProps = usePassthroughProps(props, [
 
 const keys = computed<string[]>(() => props.countries ?? props.locales);
 
-// The language a key's text is written in, as the translation API expects;
-// unknown for the untranslated text.
-function languageOf(key: string): string | undefined {
-  if (isDefaultKey(key)) {
-    return undefined;
-  }
-
+// The language a key's text is written in, as the translation API expects.
+function languageOf(key: string): string {
   return props.countries ? (COUNTRY_LOCALES[key] ?? key) : key;
-}
-
-function isDefaultKey(key: string): boolean {
-  return !props.perGroup && key === DEFAULT_LOCALE_KEY;
-}
-
-function localeCode(key: string): string {
-  return isDefaultKey(key) ? t('defaultCode') : key.toUpperCase();
 }
 
 function flagProps(key: string) {
@@ -383,25 +360,9 @@ const addedLocales = useAddedLocales(keys, () =>
   keys.value.filter((key) => hasContent(translations.value[key])),
 );
 
-// The untranslated text stays the catch-all for every locale without its own,
-// so it is shown first while it has content.
-function defaultHasText(): boolean {
-  return !props.perGroup && hasContent(translations.value[DEFAULT_LOCALE_KEY]);
-}
-
-// Stays while it is being edited, so clearing it doesn't move the focus onto
-// the next locale's field.
-const focusedKey = ref<string | null>(null);
-const hasDefault = computed<boolean>(
-  () =>
-    !props.perGroup &&
-    (defaultHasText() || focusedKey.value === DEFAULT_LOCALE_KEY),
+const shownKeys = computed<string[]>(() =>
+  addsLocales.value ? addedLocales.shownLocales.value : keys.value,
 );
-
-const shownKeys = computed<string[]>(() => [
-  ...(hasDefault.value ? [DEFAULT_LOCALE_KEY] : []),
-  ...(addsLocales.value ? addedLocales.shownLocales.value : keys.value),
-]);
 
 const missingKeys = computed<string[]>(() =>
   addsLocales.value ? addedLocales.missingLocales.value : [],
@@ -435,10 +396,6 @@ const translatedSlots = computed<Partial<ForwardedFieldSlots>>(() => {
 // the uppercased code when the name is unknown.
 const languageName = useLanguageName();
 function localeName(value: string): string {
-  if (isDefaultKey(value)) {
-    return t('defaultName');
-  }
-
   if (props.countries) {
     const key = `country.${value.toLowerCase()}`;
     return te(key) ? tGlobal(key) : value.toUpperCase();
@@ -469,7 +426,10 @@ function isTranslated(value: ModelValueType): value is Translations {
     return false;
   }
 
-  return props.perGroup || Object.keys(value).some((key) => !isDefaultKey(key));
+  return (
+    props.perGroup ||
+    Object.keys(value).some((key) => key !== DEFAULT_LOCALE_KEY)
+  );
 }
 
 function defaultValue(): string | number {
@@ -496,8 +456,26 @@ function defaultValue(): string | number {
 
 function defaultTranslations(): Translations {
   return typeof model.value === 'object' && model.value
-    ? { ...model.value }
+    ? toTranslations(model.value)
     : {};
+}
+
+// Only what the fields show: untranslated text next to translations fills the
+// locales without their own and is dropped, never stored unseen.
+function toTranslations(value: Translations): Translations {
+  if (props.perGroup) {
+    return { ...value };
+  }
+
+  const { [DEFAULT_LOCALE_KEY]: untranslated, ...result } = value;
+  if (untranslated !== undefined && hasContent(untranslated)) {
+    for (const key of keys.value) {
+      if (!hasContent(result[key])) {
+        result[key] = untranslated;
+      }
+    }
+  }
+  return result;
 }
 
 // What the single input stores: a translatable keeps even a lone text in a
@@ -528,14 +506,17 @@ watch(
   { deep: true },
 );
 
-// A cleared untranslated text is dropped rather than kept empty: an empty
-// catch-all would let the other locales pass as written.
-function translatedModelValue(): Translations {
-  const result = { ...translations.value };
-  if (!props.perGroup && !hasContent(result[DEFAULT_LOCALE_KEY])) {
-    delete result[DEFAULT_LOCALE_KEY];
+// What the per-locale inputs store: only the locales with text, and none at
+// all without any — an empty entry would read as written.
+function translatedModelValue(): ModelValueType {
+  if (props.perGroup) {
+    return { ...translations.value };
   }
-  return result;
+
+  const entries = Object.entries(translations.value).filter(([, text]) =>
+    hasContent(text),
+  );
+  return entries.length > 0 ? Object.fromEntries(entries) : null;
 }
 
 function sameValue(a: ModelValueType, b: ModelValueType): boolean {
@@ -565,7 +546,7 @@ const autoTranslating = computed<boolean>(
 const userLocale = computed<string>(() => locale.value.split('-')[0]!);
 
 function hasContent(value: string | number | undefined): boolean {
-  return value != null && value !== '';
+  return value != null && String(value).trim() !== '';
 }
 
 // True while this locale's field is being filled by an in-flight request — it
@@ -576,16 +557,13 @@ function isAutoTranslating(locale: string): boolean {
 
 // The field an empty locale pulls its text from: the user's own locale when it
 // carries content, otherwise the first filled locale in prop order.
-// The untranslated text is the last resort, its language unknown.
 function translationSource(targetLocale: string): string | undefined {
   const candidates = keys.value.filter(
     (l) => l !== targetLocale && hasContent(translations.value[l]),
   );
 
   return (
-    candidates.find((l) => languageOf(l) === userLocale.value) ??
-    candidates[0] ??
-    (defaultHasText() ? DEFAULT_LOCALE_KEY : undefined)
+    candidates.find((l) => languageOf(l) === userLocale.value) ?? candidates[0]
   );
 }
 
@@ -593,7 +571,6 @@ function translationSource(targetLocale: string): string | undefined {
 // has some other locale to translate from.
 function canAutoTranslate(locale: string): boolean {
   return (
-    !isDefaultKey(locale) &&
     translationAvailable.value &&
     !hasContent(translations.value[locale]) &&
     translationSource(locale) !== undefined
@@ -607,8 +584,7 @@ async function autoTranslateInto(targetLocale: string) {
   }
 
   // Two countries sharing a language (`gb`, `us`) need no provider round-trip.
-  const sourceLanguage = languageOf(sourceLocale);
-  if (sourceLanguage && sourceLanguage === languageOf(targetLocale)) {
+  if (languageOf(sourceLocale) === languageOf(targetLocale)) {
     translations.value[targetLocale] = translations.value[sourceLocale]!;
     return;
   }
@@ -632,13 +608,7 @@ async function fillTranslations(
   try {
     const results = await translationStore.translate(
       text,
-      [
-        ...new Set(
-          targetLocales
-            .map(languageOf)
-            .filter((language) => language !== undefined),
-        ),
-      ],
+      [...new Set(targetLocales.map(languageOf))],
       sourceLocale && languageOf(sourceLocale),
     );
 
@@ -650,8 +620,7 @@ async function fillTranslations(
     // leave its field untouched. A failed request has been reported and
     // rejected before this point.
     targetLocales.forEach((targetLocale) => {
-      const language = languageOf(targetLocale);
-      const translated = language ? results[language] : undefined;
+      const translated = results[languageOf(targetLocale)];
       if (translated == null) {
         return;
       }
@@ -699,12 +668,6 @@ watch(
         return;
       }
 
-      // A translatable keeps the text as the catch-all for every locale left
-      // without its own.
-      if (!props.perGroup) {
-        translations.value[DEFAULT_LOCALE_KEY] = value.value;
-      }
-
       // Park the typed text in the user's own locale first, so it stays
       // visible if translation is unavailable or the request fails.
       const seedLocale = matchedLocale ?? keys.value[0];
@@ -738,9 +701,8 @@ watch(
 
     // Turning translations off: without this, the group's data would be
     // silently discarded in favor of the (likely still empty) single value.
-    const sourceLocale = defaultHasText()
-      ? DEFAULT_LOCALE_KEY
-      : matchedLocale && matchedLocale in translations.value
+    const sourceLocale =
+      matchedLocale && matchedLocale in translations.value
         ? matchedLocale
         : keys.value.find((l) => l in translations.value);
 
@@ -762,7 +724,7 @@ watch(
       value.value = '';
       translations.value = {};
     } else if (isTranslated(newValue)) {
-      translations.value = { ...newValue };
+      translations.value = toTranslations(newValue);
       useTranslations.value = true;
     } else {
       value.value = defaultValue();
@@ -775,36 +737,26 @@ watch(
 <i18n lang="yaml" locale="en">
 autoTranslate: 'Translate from another language'
 removeLocale: 'Remove {language}'
-defaultCode: 'ALL'
-defaultName: 'All languages'
 </i18n>
 
 <i18n lang="yaml" locale="de">
 autoTranslate: 'Aus einer anderen Sprache übersetzen'
 removeLocale: '{language} entfernen'
-defaultCode: 'ALLE'
-defaultName: 'Alle Sprachen'
 </i18n>
 
 <i18n lang="yaml" locale="fr">
 autoTranslate: 'Traduire depuis une autre langue'
 removeLocale: 'Retirer : {language}'
-defaultCode: 'TOUS'
-defaultName: 'Toutes les langues'
 </i18n>
 
 <i18n lang="yaml" locale="pl">
 autoTranslate: 'Przetłumacz z innego języka'
 removeLocale: 'Usuń: {language}'
-defaultCode: 'WSZ.'
-defaultName: 'Wszystkie języki'
 </i18n>
 
 <i18n lang="yaml" locale="cs">
 autoTranslate: 'Přeložit z jiného jazyka'
 removeLocale: 'Odebrat: {language}'
-defaultCode: 'VŠE'
-defaultName: 'Všechny jazyky'
 </i18n>
 
 <style scoped>

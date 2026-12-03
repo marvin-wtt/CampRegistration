@@ -93,17 +93,14 @@ function validateRecordKeys(
   return recordKeys.every((key) => allowedKeys.includes(key));
 }
 
-// Untranslated text covers every locale left without its own.
+// Untranslated text alone, or a translation for every locale.
 function validateTextKeys(
   record: Record<string, unknown>,
   locales: readonly string[],
 ) {
-  if (!(DEFAULT_LOCALE_KEY in record)) {
-    return validateRecordKeys(record, locales);
-  }
-
-  return Object.keys(record).every(
-    (key) => key === DEFAULT_LOCALE_KEY || locales.includes(key),
+  return (
+    validateRecordKeys(record, [DEFAULT_LOCALE_KEY]) ||
+    validateRecordKeys(record, locales)
   );
 }
 

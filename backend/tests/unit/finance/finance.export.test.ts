@@ -116,7 +116,12 @@ describe('buildFinanceSheets', () => {
   });
 
   const category = (id: string, kind: string, name: string, parentId = null) =>
-    ({ id, kind, name, parentId }) as FinanceExportData['categories'][number];
+    ({
+      id,
+      kind,
+      name: { default: name },
+      parentId,
+    }) as unknown as FinanceExportData['categories'][number];
   const expense = (overrides: object) =>
     ({
       receiptNumber: 1,

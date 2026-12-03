@@ -38,33 +38,50 @@ const TRANSLATABLE_KEYS: ReadonlySet<string> = new Set([
   ...Object.keys(COUNTRY_LOCALES),
 ]);
 
+// A bare text, as older clients send it, is untranslated text. Keys are
+// matched case-insensitively when read, so they are stored in lower case.
+function toTextRecord(value: unknown): unknown {
+  const record = typeof value === 'string' ? untranslated(value) : value;
+  if (typeof record !== 'object' || record === null || Array.isArray(record)) {
+    return record;
+  }
+
+  return Object.fromEntries(
+    Object.entries(record).map(([key, text]) => [key.toLowerCase(), text]),
+  );
+}
+
+// Text, and either untranslated text alone or translations alone: a `default`
+// next to translations would be text no locale field shows.
+const textRecord = <T extends ZodType<string>>(valueSchema: T) =>
+  z.record(z.string(), valueSchema).superRefine((record, ctx) => {
+    const keys = Object.keys(record);
+    const issue = (message: string) => {
+      ctx.addIssue({ code: 'custom', message });
+    };
+
+    if (keys.length === 0) {
+      issue('Text is required');
+    } else if (Object.values(record).some((text) => !text.trim())) {
+      issue('Text must not be empty');
+    } else if (keys.some((key) => !TRANSLATABLE_KEYS.has(key))) {
+      issue('Unknown locale');
+    } else if (keys.length > 1 && keys.includes(DEFAULT_LOCALE_KEY)) {
+      issue('Untranslated text cannot be combined with translations');
+    }
+  });
+
 /**
  * A `Translatable`: per locale, or per country for texts an event's groups
- * write, with `default` for untranslated text. A bare value is still taken,
- * as untranslated text, so older clients keep working.
+ * write, or `{ default }` for untranslated text. Every entry holds text.
  */
-export const translatable = <T extends ZodType>(valueSchema: T) => {
-  return z.union([
-    z
-      .record(z.string(), valueSchema)
-      // Keys are matched case-insensitively when read, so stored ones may
-      // differ in case.
-      .transform((record) =>
-        Object.fromEntries(
-          Object.entries(record).map(([key, value]) => [
-            key.toLowerCase(),
-            value,
-          ]),
-        ),
-      )
-      .refine(
-        (record) =>
-          Object.keys(record).every((key) => TRANSLATABLE_KEYS.has(key)),
-        { message: 'Unknown locale' },
-      ),
-    valueSchema.transform((value) => untranslated(value)),
-  ]);
-};
+export const translatable = <T extends ZodType<string>>(valueSchema: T) =>
+  z.preprocess(toTextRecord, textRecord(valueSchema));
+
+/** A `Translatable`, or null for none. */
+export const nullableTranslatable = <T extends ZodType<string>>(
+  valueSchema: T,
+) => translatable(valueSchema).nullable();
 
 /** A `PerGroup` value: one for every group, or one per country code. */
 export const perGroupValue = <T extends ZodType>(valueSchema: T) => {

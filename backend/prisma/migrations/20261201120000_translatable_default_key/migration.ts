@@ -5,9 +5,26 @@ const DEFAULT_KEY = 'default';
 
 type Json = Prisma.JsonValue;
 
-/** A bare text becomes untranslated text; a record stays as it is. */
-function wrap(value: Json | undefined): Json | undefined {
-  return typeof value === 'string' ? { [DEFAULT_KEY]: value } : value;
+function isBlank(text: Json | undefined): boolean {
+  return typeof text === 'string' && text.trim() === '';
+}
+
+/**
+ * A bare text becomes untranslated text, and blank entries are dropped: a
+ * text is stored with text only. Left without any, an optional text becomes
+ * null; a required one keeps its entries, for its editor to ask for text.
+ */
+function wrap(value: Json | undefined, optional: boolean): Json | undefined {
+  const record = typeof value === 'string' ? { [DEFAULT_KEY]: value } : value;
+  if (!isObject(record)) {
+    return record;
+  }
+
+  const entries = Object.entries(record).filter(([, text]) => !isBlank(text));
+  if (entries.length > 0) {
+    return Object.fromEntries(entries);
+  }
+  return optional ? null : record;
 }
 
 function isObject(value: Json | undefined): value is Prisma.JsonObject {
@@ -15,7 +32,11 @@ function isObject(value: Json | undefined): value is Prisma.JsonObject {
 }
 
 /** `value` with the named keys wrapped, where it is an object holding them. */
-function wrapKeys(value: Json | undefined, keys: string[]): Json | undefined {
+function wrapKeys(
+  value: Json | undefined,
+  keys: string[],
+  optional: boolean,
+): Json | undefined {
   if (!isObject(value)) {
     return value;
   }
@@ -23,34 +44,42 @@ function wrapKeys(value: Json | undefined, keys: string[]): Json | undefined {
   const result: Prisma.JsonObject = { ...value };
   for (const key of keys) {
     if (key in result) {
-      result[key] = wrap(result[key]) ?? null;
+      result[key] = wrap(result[key], optional) ?? null;
     }
   }
   return result;
 }
 
-function wrapEach(value: Json | undefined, keys: string[]): Json | undefined {
+function wrapEach(
+  value: Json | undefined,
+  keys: string[],
+  optional: boolean,
+): Json | undefined {
   return Array.isArray(value)
-    ? value.map((entry) => wrapKeys(entry, keys) ?? null)
+    ? value.map((entry) => wrapKeys(entry, keys, optional) ?? null)
     : value;
 }
 
 function tableTemplate(data: Json): Json {
-  const template = wrapKeys(data, ['title']);
+  const template = wrapKeys(data, ['title'], false);
   if (!isObject(template)) {
     return data;
   }
 
-  return { ...template, columns: wrapEach(template.columns, ['label']) ?? [] };
+  return {
+    ...template,
+    columns: wrapEach(template.columns, ['label'], false) ?? [],
+  };
 }
 
 // An organization's notice and an event's addendum share these fields.
 function privacyContent(content: Json): Json {
-  const result = wrapKeys(content, [
-    'automatedDecisionMakingDetails',
-    'additional',
-    'freeText',
-  ]);
+  // Every privacy text is optional.
+  const result = wrapKeys(
+    content,
+    ['automatedDecisionMakingDetails', 'additional', 'freeText'],
+    true,
+  );
   if (!isObject(result)) {
     return content;
   }
@@ -61,22 +90,26 @@ function privacyContent(content: Json): Json {
     }
   };
 
-  set('purposes', wrapEach(result.purposes, ['legitimateInterest', 'label']));
+  set(
+    'purposes',
+    wrapEach(result.purposes, ['legitimateInterest', 'label'], true),
+  );
   set(
     'dataCategories',
-    wrapEach(result.dataCategories, ['legalReference', 'label']),
+    wrapEach(result.dataCategories, ['legalReference', 'label'], true),
   );
-  set('recipients', wrapEach(result.recipients, ['label']));
+  set('recipients', wrapEach(result.recipients, ['label'], true));
   set(
     'thirdCountryTransfers',
-    wrapKeys(result.thirdCountryTransfers, ['note']),
+    wrapKeys(result.thirdCountryTransfers, ['note'], true),
   );
 
   const retention = result.retention;
   if (isObject(retention)) {
     set('retention', {
       ...retention,
-      exceptions: wrapEach(retention.exceptions, ['label', 'reason']) ?? [],
+      exceptions:
+        wrapEach(retention.exceptions, ['label', 'reason'], true) ?? [],
     });
   }
 
@@ -92,17 +125,18 @@ const json = (value: Json): never =>
   (value === null ? Prisma.DbNull : value) as never;
 
 /**
- * A translatable text was either a bare string or a locale record. Store it
- * as a record throughout: untranslated text under `default`, like SurveyJS'
- * localizable strings. Rerunning it changes nothing.
+ * A translatable text was either a bare string or a locale record, possibly
+ * with blank entries. Store it as a record of text throughout: untranslated
+ * text under `default`, like SurveyJS' localizable strings. Rerunning it
+ * changes nothing.
  */
 export async function up(tx: Prisma.TransactionClient): Promise<void> {
   const events = await tx.event.findMany({
     select: { id: true, name: true, location: true },
   });
   for (const event of events) {
-    const name = wrap(event.name as Json) as Json;
-    const location = wrap(event.location as Json) as Json;
+    const name = wrap(event.name as Json, false) as Json;
+    const location = wrap(event.location as Json, true) as Json;
     if (changed(event.name, name) || changed(event.location, location)) {
       await tx.event.update({
         where: { id: event.id },
@@ -113,7 +147,7 @@ export async function up(tx: Prisma.TransactionClient): Promise<void> {
 
   const rooms = await tx.room.findMany({ select: { id: true, name: true } });
   for (const room of rooms) {
-    const name = wrap(room.name as Json) as Json;
+    const name = wrap(room.name as Json, false) as Json;
     if (changed(room.name, name)) {
       await tx.room.update({
         where: { id: room.id },
@@ -124,7 +158,7 @@ export async function up(tx: Prisma.TransactionClient): Promise<void> {
 
   const chores = await tx.chore.findMany({ select: { id: true, name: true } });
   for (const chore of chores) {
-    const name = wrap(chore.name as Json) as Json;
+    const name = wrap(chore.name as Json, false) as Json;
     if (changed(chore.name, name)) {
       await tx.chore.update({
         where: { id: chore.id },
@@ -137,7 +171,7 @@ export async function up(tx: Prisma.TransactionClient): Promise<void> {
     select: { id: true, name: true },
   });
   for (const slot of slots) {
-    const name = wrap(slot.name as Json) as Json;
+    const name = wrap(slot.name as Json, false) as Json;
     if (changed(slot.name, name)) {
       await tx.choreSlot.update({
         where: { id: slot.id },
@@ -150,9 +184,9 @@ export async function up(tx: Prisma.TransactionClient): Promise<void> {
     select: { id: true, title: true, details: true, location: true },
   });
   for (const item of items) {
-    const title = wrap(item.title as Json) as Json;
-    const details = wrap(item.details as Json) as Json;
-    const location = wrap(item.location as Json) as Json;
+    const title = wrap(item.title as Json, false) as Json;
+    const details = wrap(item.details as Json, true) as Json;
+    const location = wrap(item.location as Json, true) as Json;
     if (
       changed(item.title, title) ||
       changed(item.details, details) ||
@@ -173,8 +207,8 @@ export async function up(tx: Prisma.TransactionClient): Promise<void> {
     select: { id: true, name: true, caption: true },
   });
   for (const category of categories) {
-    const name = wrap(category.name as Json) as Json;
-    const caption = wrap(category.caption as Json) as Json;
+    const name = wrap(category.name as Json, false) as Json;
+    const caption = wrap(category.caption as Json, true) as Json;
     if (changed(category.name, name) || changed(category.caption, caption)) {
       await tx.financeCategory.update({
         where: { id: category.id },
@@ -187,7 +221,7 @@ export async function up(tx: Prisma.TransactionClient): Promise<void> {
     select: { id: true, content: true },
   });
   for (const document of documents) {
-    const content = wrap(document.content as Json) as Json;
+    const content = wrap(document.content as Json, true) as Json;
     if (changed(document.content, content)) {
       await tx.legalDocument.update({
         where: { id: document.id },

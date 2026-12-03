@@ -252,13 +252,13 @@ export const eventCreatedBody: CreateBodyData[] = [
     expected: 201,
   },
   {
-    // The untranslated text covers the locales left without their own.
+    // Untranslated text next to translations would be text no locale shows.
     name: 'Name untranslated with some translations',
     data: {
       ...eventCreateInternational,
       name: { default: 'Example event', fr: 'Exemple de event' },
     },
-    expected: 201,
+    expected: 400,
   },
   {
     name: 'Name untranslated with a country key',

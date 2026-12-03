@@ -102,6 +102,29 @@ describe('data migration: translatable_default_key', () => {
     });
   });
 
+  it('drops blank entries, leaving an optional text without any null', async () => {
+    const event = await EventFactory.create({
+      name: { de: 'Sommercamp', fr: '' },
+      location: { de: ' ', fr: '' },
+    });
+    const room = await prisma.room.create({
+      data: { eventId: event.id, name: { de: '' } },
+    });
+
+    await run();
+
+    expect(
+      await prisma.event.findUniqueOrThrow({
+        where: { id: event.id },
+        select: { name: true, location: true },
+      }),
+    ).toEqual({ name: { de: 'Sommercamp' }, location: null });
+    // A required text keeps its entries, for its editor to ask for text.
+    expect(
+      (await prisma.room.findUniqueOrThrow({ where: { id: room.id } })).name,
+    ).toEqual({ de: '' });
+  });
+
   it('changes nothing when run again', async () => {
     const event = await EventFactory.create({ name: bare('Sommercamp') });
 

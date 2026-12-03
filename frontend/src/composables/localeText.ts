@@ -35,14 +35,15 @@ export function withLocaleText(
 ): Translatable | null {
   const current = { ...value };
   const untranslated = current[DEFAULT_LOCALE_KEY];
-  if (untranslated !== undefined && locales.length > 0) {
+  if (untranslated !== undefined) {
     for (const other of locales) {
       current[other] ||= untranslated;
     }
     delete current[DEFAULT_LOCALE_KEY];
   }
 
-  if (text) {
+  // Blank text is no text: the server takes an entry only with text.
+  if (text.trim()) {
     current[locale] = text;
   } else {
     delete current[locale];

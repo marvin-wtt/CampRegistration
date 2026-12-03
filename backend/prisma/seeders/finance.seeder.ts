@@ -7,7 +7,10 @@ import { seedReceiptFile } from './file.seeder';
 import { initI18n } from '#core/i18n/i18n.client.js';
 import { freezeStatement } from '#app/payout/payout.statement.js';
 import type { Prisma } from '#generated/prisma/client.js';
-import type { PerGroup } from '@camp-registration/common/entities';
+import type {
+  PerGroup,
+  Translatable,
+} from '@camp-registration/common/entities';
 
 type Payer = keyof typeof USER_IDS | { name: string } | null;
 

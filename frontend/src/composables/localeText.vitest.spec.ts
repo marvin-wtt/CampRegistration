@@ -41,6 +41,7 @@ describe('withLocaleText', () => {
   it('is null once no locale has text', () => {
     expect(withLocaleText({ en: 'Hi' }, 'en', '', locales)).toBeNull();
     expect(withLocaleText(null, 'en', '', locales)).toBeNull();
+    expect(withLocaleText({ en: 'Hi' }, 'en', '  ', locales)).toBeNull();
   });
 
   it('spreads untranslated text over the locales before editing one', () => {

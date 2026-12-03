@@ -1,5 +1,10 @@
 import { z, type ZodType } from 'zod';
-import { translatable, DateSchema, TimeSchema } from '#core/validation/helper';
+import {
+  translatable,
+  nullableTranslatable,
+  DateSchema,
+  TimeSchema,
+} from '#core/validation/helper';
 import type {
   ProgramItemCreateData,
   ProgramItemUpdateData,
@@ -27,8 +32,8 @@ const store = z.object({
   }),
   body: z.object({
     title: translatable(z.string()),
-    details: translatable(z.string()).optional().nullable(),
-    location: translatable(z.string()).optional().nullable(),
+    details: nullableTranslatable(z.string()).optional(),
+    location: nullableTranslatable(z.string()).optional(),
     date: DateSchema.optional().nullable(),
     time: TimeSchema.optional().nullable(),
     duration: z.number().min(1).optional().nullable(),
@@ -45,8 +50,8 @@ const update = z.object({
   body: z
     .object({
       title: translatable(z.string()),
-      details: translatable(z.string()).nullable(),
-      location: translatable(z.string()).nullable(),
+      details: nullableTranslatable(z.string()),
+      location: nullableTranslatable(z.string()),
       date: DateSchema.nullable(),
       time: TimeSchema.nullable(),
       duration: z.number().min(1).nullable(),

@@ -155,7 +155,7 @@ describe('TranslatedInput', () => {
     expect(inputs[0]!.element.value).toBe('Camp');
   });
 
-  it('should keep the untranslated text as the catch-all next to translations', async () => {
+  it('should drop the untranslated text when translations are enabled', async () => {
     const wrapper = mount(TranslatedInput, {
       props: {
         modelValue: { default: 'Camp' },
@@ -165,15 +165,52 @@ describe('TranslatedInput', () => {
     });
 
     await wrapper.find('button[aria-label="action.enable"]').trigger('click');
+    // Enabling auto-translates the empty locales, locking them meanwhile.
+    await flushPromises();
     const inputs = wrapper.findAll('input');
-    // The untranslated text first, then one field per locale.
-    expect(inputs.length).toBe(3);
-    expect(inputs[0]!.element.value).toBe('Camp');
+    expect(inputs.length).toBe(2);
 
-    await inputs[2]!.setValue('Camp FR');
-    expect(wrapper.props().modelValue).toMatchObject({
-      default: 'Camp',
-      fr: 'Camp FR',
+    await inputs[1]!.setValue('Camp FR');
+    expect(wrapper.props().modelValue).toMatchObject({ fr: 'Camp FR' });
+    expect(wrapper.props().modelValue).not.toHaveProperty('default');
+  });
+
+  it('should store only the locales with text', async () => {
+    const wrapper = mount(TranslatedInput, {
+      props: {
+        modelValue: { de: 'Lager', fr: 'Camp' },
+        locales: ['de', 'fr'],
+        'onUpdate:modelValue': (e) => wrapper.setProps({ modelValue: e }),
+      },
+    });
+
+    const inputs = wrapper.findAll('input');
+    await inputs[1]!.setValue('');
+    expect(wrapper.props().modelValue).toEqual({ de: 'Lager' });
+
+    await inputs[0]!.setValue(' ');
+    expect(wrapper.props().modelValue).toBeNull();
+  });
+
+  it('should fill the locales without text from untranslated text next to translations', async () => {
+    const wrapper = mount(TranslatedInput, {
+      props: {
+        modelValue: { default: 'Camp', fr: 'Camp FR' },
+        locales: ['de', 'fr'],
+        'onUpdate:modelValue': (e) => wrapper.setProps({ modelValue: e }),
+      },
+    });
+
+    const inputs = wrapper.findAll('input');
+    expect(inputs.map((input) => input.element.value)).toEqual([
+      'Camp',
+      'Camp FR',
+    ]);
+
+    await inputs[1]!.setValue('Camp FR 2');
+    expect(wrapper.props().modelValue).toEqual({
+      de: 'Camp',
+      fr: 'Camp FR 2',
     });
   });
 

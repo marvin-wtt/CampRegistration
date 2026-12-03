@@ -1,5 +1,5 @@
 import { z, type ZodType } from 'zod';
-import { translatable } from '#core/validation/helper';
+import { nullableTranslatable } from '#core/validation/helper';
 import type { LegalDocumentUpdateData } from '@camp-registration/common/entities';
 
 const LegalDocumentTypeSchema = z.enum(['IMPRINT', 'PRIVACY_POLICY']);
@@ -15,7 +15,7 @@ const update = z.object({
     type: LegalDocumentTypeSchema,
   }),
   body: z.object({
-    content: translatable(z.string()).nullable(),
+    content: nullableTranslatable(z.string()),
   }) satisfies ZodType<LegalDocumentUpdateData>,
 });
 
