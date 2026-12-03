@@ -18,10 +18,11 @@
         :subtitle="t('subtitle')"
       />
 
-      <!-- Two-column card grid -->
-      <div class="row q-col-gutter-md items-start">
+      <!-- Two-column card grid. A CSS gap rather than q-col-gutter, whose
+           negative margins pulled the cards into the header. -->
+      <div class="edit-grid">
         <!-- Left column -->
-        <div class="col-12 col-md-6 column no-wrap q-gutter-y-md">
+        <div class="column no-wrap q-gutter-y-md">
           <!-- General -->
           <settings-section
             icon="badge"
@@ -189,7 +190,7 @@
         </div>
 
         <!-- Right column -->
-        <div class="col-12 col-md-6 column no-wrap q-gutter-y-md">
+        <div class="column no-wrap q-gutter-y-md">
           <!-- Schedule -->
           <settings-section
             icon="event"
@@ -532,6 +533,20 @@ async function onSubmit() {
 @media (max-width: 599px) {
   .event-edit-page {
     padding-top: 24px;
+  }
+}
+
+.edit-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+}
+
+/* Quasar's md breakpoint, where the cards used to split into two columns. */
+@media (min-width: 1024px) {
+  .edit-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
