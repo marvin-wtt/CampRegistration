@@ -773,7 +773,7 @@ const compact = computed<boolean>(() => quasar.screen.lt.sm);
 
 const newsletterId = computed(() => route.params.newsletterId as string);
 
-const notFound = ref(false);
+const noAccess = ref(false);
 
 // Re-evaluates the resend cooldowns without a reload.
 const now = ref(Date.now());
@@ -807,9 +807,9 @@ async function loadNewsletter() {
   if (!newsletter.value) {
     await newsletterStore.fetchById(newsletterId.value);
   }
-  // `fetchById` swallows its failure, so an unknown or forbidden id only shows
-  // as a newsletter that never arrived.
-  notFound.value = !newsletter.value && !newsletterStore.error;
+  // The layout shows a missing newsletter, so one that never arrived is
+  // forbidden.
+  noAccess.value = !newsletter.value && !newsletterStore.error;
 }
 
 const userEmail = computed<string | undefined>(() => {
@@ -856,7 +856,7 @@ const canSend = computed<boolean>(
  * permission set.
  */
 const error = computed<string | null>(
-  () => newsletterStore.error ?? (notFound.value ? t('notFound') : null),
+  () => newsletterStore.error ?? (noAccess.value ? t('noAccess') : null),
 );
 
 const sanitizedBodies = computed<Record<string, string>>(() =>
@@ -1062,7 +1062,7 @@ function confirmSend() {
 </script>
 
 <i18n lang="yaml" locale="en">
-notFound: 'This newsletter does not exist or you do not have access to it.'
+noAccess: "You don't have access to this newsletter."
 tab:
   compose: 'Compose'
   history: 'History'
@@ -1136,7 +1136,7 @@ managers:
 </i18n>
 
 <i18n lang="yaml" locale="de">
-notFound: 'Diesen Newsletter gibt es nicht oder du hast keinen Zugriff darauf.'
+noAccess: 'Du hast keinen Zugriff auf diesen Newsletter.'
 tab:
   compose: 'Verfassen'
   history: 'Verlauf'
@@ -1210,7 +1210,7 @@ managers:
 </i18n>
 
 <i18n lang="yaml" locale="fr">
-notFound: "Cette newsletter n'existe pas ou tu n'y as pas accès."
+noAccess: "Tu n'as pas accès à cette newsletter."
 tab:
   compose: 'Rédiger'
   history: 'Historique'
@@ -1284,7 +1284,7 @@ managers:
 </i18n>
 
 <i18n lang="yaml" locale="pl">
-notFound: 'Ten newsletter nie istnieje lub nie masz do niego dostępu.'
+noAccess: 'Nie masz dostępu do tego newslettera.'
 tab:
   compose: 'Utwórz'
   history: 'Historia'
@@ -1358,7 +1358,7 @@ managers:
 </i18n>
 
 <i18n lang="yaml" locale="cs">
-notFound: 'Tento newsletter neexistuje nebo k němu nemáš přístup.'
+noAccess: 'K tomuto newsletteru nemáš přístup.'
 tab:
   compose: 'Napsat'
   history: 'Historie'

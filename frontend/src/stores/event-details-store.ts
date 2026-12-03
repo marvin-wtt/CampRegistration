@@ -131,6 +131,7 @@ export const useEventDetailsStore = defineStore('eventDetails', () => {
     registrationsPurged,
     isLoading: details.isLoading,
     error: details.error,
+    notFound: details.notFound,
     reset: details.reset,
     reload: details.reload,
     fetchData,

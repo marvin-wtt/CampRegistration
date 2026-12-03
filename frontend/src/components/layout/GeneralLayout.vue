@@ -178,8 +178,22 @@
     <q-page-container
       :class="{ 'q-page-container--floating-controls': showFloatingControls }"
     >
+      <not-found-state
+        v-if="notFound"
+        :scope="notFound"
+      />
+      <!-- Held while the subject is looked up, so a missing one never offers access. -->
+      <q-page
+        v-else-if="adminAccess && accessRequired && subjectLoading"
+        class="flex flex-center"
+      >
+        <q-spinner
+          color="primary"
+          size="48px"
+        />
+      </q-page>
       <admin-access-required
-        v-if="adminAccess && accessRequired"
+        v-else-if="adminAccess && accessRequired"
         :subject="adminAccess"
       />
       <router-view
@@ -217,6 +231,8 @@ import NavigationItemSkeleton from '@/components/NavigationItemSkeleton.vue';
 import LayoutFloatingControls from '@/components/layout/LayoutFloatingControls.vue';
 import AdminAccessButton from '@/components/administration/access/AdminAccessButton.vue';
 import AdminAccessRequired from '@/components/administration/access/AdminAccessRequired.vue';
+import NotFoundState from '@/components/common/NotFoundState.vue';
+import type { PermissionScope } from '@camp-registration/common/permissions';
 import {
   type AdminAccessSubject,
   useAdminAccess,
@@ -234,10 +250,16 @@ const {
   loading = false,
   title = '',
   adminAccess,
+  notFound,
+  subjectLoading = false,
 } = defineProps<{
   navigationItems?: NavigationItemProps[];
   /** The event, newsletter or organization an administrator may request access to. */
   adminAccess?: AdminAccessSubject | undefined;
+  /** Set when the route names an event, newsletter or organization that doesn't exist. */
+  notFound?: PermissionScope | undefined;
+  /** Whether that subject is still being looked up. */
+  subjectLoading?: boolean;
   backTo?: RouteLocationRaw | undefined;
   title?: string | undefined;
   loading?: boolean;

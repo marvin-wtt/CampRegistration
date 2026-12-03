@@ -4,6 +4,8 @@
     :navigation-items="navigationItems"
     :loading="isLoading"
     :admin-access="adminAccessSubject"
+    :not-found="organizationMissing ? 'organization' : undefined"
+    :subject-loading="isLoading"
   >
     <template #toolbar>
       <workspace-switcher />
@@ -43,7 +45,11 @@ const { t } = useI18n();
 const authStore = useAuthStore();
 const route = useRoute();
 const organizationStore = useOrganizationDetailsStore();
-const { data: organization, isLoading } = storeToRefs(organizationStore);
+const {
+  data: organization,
+  isLoading,
+  notFound,
+} = storeToRefs(organizationStore);
 const { canAccessOrg } = useOrganizationPermissions();
 
 const organizationId = computed(
@@ -57,6 +63,10 @@ const adminAccessSubject = computed<AdminAccessSubject | undefined>(() =>
 );
 const { required: adminAccessRequired, grant: adminGrant } =
   useAdminAccess(adminAccessSubject);
+
+const organizationMissing = computed<boolean>(
+  () => !!organizationId.value && notFound.value,
+);
 
 watch(
   () => adminGrant.value?.id,
@@ -80,7 +90,11 @@ interface OrganizationNavigationItem {
 }
 
 const navigationItems = computed<NavigationItemProps<'organization'>[]>(() => {
-  if (!organizationId.value || adminAccessRequired.value) {
+  if (
+    !organizationId.value ||
+    adminAccessRequired.value ||
+    organizationMissing.value
+  ) {
     return [];
   }
 

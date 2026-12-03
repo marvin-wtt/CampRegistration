@@ -77,3 +77,6 @@ export const isAPIServiceError = <T = any, D = any>(
 ): error is AxiosError<T, D> => {
   return axios.isAxiosError(error);
 };
+
+export const isNotFoundError = (error: unknown): boolean =>
+  isAPIServiceError(error) && error.response?.status === 404;
