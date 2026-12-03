@@ -562,11 +562,19 @@ async function onAddButton() {
   }
 }
 
-/* Form style. The control must not clip: the outlined label floats above it. */
+/* Form style. The control must not clip: the outlined label floats above it.
+   It fills what the error line leaves, so the error stays inside the field. */
 .email-editor__multiline {
+  .q-field__inner {
+    display: flex;
+    flex-direction: column;
+  }
+
   .q-field__control {
     display: flex;
-    height: 100%;
+    height: auto;
+    min-height: 0;
+    flex: 1 1 auto;
   }
 }
 
