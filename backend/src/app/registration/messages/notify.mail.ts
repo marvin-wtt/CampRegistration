@@ -2,7 +2,7 @@ import type { Event, Registration } from '#generated/prisma/client.js';
 import { eventContactFor, translateEventContext } from '#app/event/event.util';
 import { MailBase } from '#core/mail/mail.base';
 import type { AddressLike, Content } from '#core/mail/mail.types';
-import { generateUrl } from '#utils/url';
+import { generateWebUrl } from '#utils/url';
 import { uniqueLowerCase } from '#utils/string';
 import { resolveActionCardText } from '#core/mail/actionCardText';
 import type {
@@ -52,8 +52,9 @@ export class RegistrationNotifyMessage extends MailBase<{
     const registration = this.payload.registration;
     const eventContext = this.createEventContext();
 
-    const url = generateUrl(
-      ['management', 'events', event.id, 'participants'],
+    const url = generateWebUrl(
+      'management.event.participants',
+      { eventId: event.id },
       {
         registrationId: registration.id,
       },

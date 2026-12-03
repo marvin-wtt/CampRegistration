@@ -1,3 +1,4 @@
+import { webRoutes } from '@camp-registration/common/routes';
 import { createRouter } from '#core/router/router';
 import type { AppRouter } from '#core/base/AppModule';
 import { metaRoute } from '#core/seo/metaRoute';
@@ -34,7 +35,7 @@ export function createEventMetaRouter(indexPath?: string): AppRouter {
   const router = createRouter();
 
   router.get(
-    '/:eventId',
+    webRoutes.event,
     metaRoute(async (req) => {
       // A link to an event that does not exist is ordinary — every unknown
       // path serves the shell — so it is a decline, not a 404.

@@ -6,7 +6,7 @@ import type {
 import { MailBase } from '#core/mail/mail.base';
 import type { AddressLike, Content } from '#core/mail/mail.types';
 import { eventContactFor, translateEventContext } from '#app/event/event.util';
-import { generateUrl } from '#utils/url';
+import { generateWebUrl } from '#utils/url';
 import { resolveActionCardText } from '#core/mail/actionCardText';
 import type { MessageBouncedProps, LocalContext } from '#views/emails/types';
 
@@ -51,8 +51,9 @@ export class MessageBouncedNotification extends MailBase<MessageBouncedNotificat
     const { delivery, registration, event } = this.payload;
     const eventContext = this.createEventContext();
 
-    const url = generateUrl(
-      ['management', 'events', event.id, 'participants'],
+    const url = generateWebUrl(
+      'management.event.participants',
+      { eventId: event.id },
       { registrationId: registration.id },
     );
 

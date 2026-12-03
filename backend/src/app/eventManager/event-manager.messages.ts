@@ -7,7 +7,7 @@ import type {
 import { translate } from '@camp-registration/common/utils';
 import { localeForCountry } from '@camp-registration/common/locales';
 import { MailBase } from '#core/mail/mail.base';
-import { generateUrl } from '#utils/url';
+import { generateWebUrl } from '#utils/url';
 import { resolveActionCardText } from '#core/mail/actionCardText';
 import type { ActionCardProps, LocalContext } from '#views/emails/types';
 
@@ -79,7 +79,7 @@ export class EventManagerInvitationMessage extends EventManagerMessage<{
     const t = this.getT();
     const event = this.payload.event;
     const eventName = translate(event.name, this.getLocale()) ?? '';
-    const url = generateUrl(['management', 'events', event.id]);
+    const url = generateWebUrl('management.event', { eventId: event.id });
     const vars = { event: { name: eventName } };
 
     return {

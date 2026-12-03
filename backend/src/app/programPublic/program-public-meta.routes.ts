@@ -1,3 +1,4 @@
+import { webRoutes } from '@camp-registration/common/routes';
 import { createRouter } from '#core/router/router';
 import type { AppRouter } from '#core/base/AppModule';
 import { metaRoute } from '#core/seo/metaRoute';
@@ -18,7 +19,7 @@ export function createProgramPublicMetaRouter(indexPath?: string): AppRouter {
   const router = createRouter();
 
   router.get(
-    '/:eventId/program',
+    webRoutes['event.program'],
     metaRoute(async (req) => {
       const event = req.model('event');
       if (event === undefined) {

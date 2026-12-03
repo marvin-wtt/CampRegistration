@@ -36,6 +36,6 @@ export class ProgramPublicModule implements AppModule {
   }
 
   registerWebRoutes(router: AppRouter): void {
-    router.use('/events', createProgramPublicMetaRouter());
+    router.use(createProgramPublicMetaRouter());
   }
 }
