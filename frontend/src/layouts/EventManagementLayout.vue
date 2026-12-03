@@ -4,6 +4,8 @@
     :title="title"
     :loading="permissionsLoading"
     :admin-access="adminAccessSubject"
+    :not-found="eventMissing ? 'event' : undefined"
+    :subject-loading="eventDetailStore.isLoading"
   >
     <template #toolbar>
       <workspace-switcher />
@@ -96,11 +98,20 @@ watch(
   },
 );
 
+// The store keeps the last event after leaving it, so only an event route
+// can be missing one.
+const eventMissing = computed<boolean>(
+  () => route.params.eventId !== undefined && eventDetailStore.notFound,
+);
+
 // A direct link to, or lost access on, a page the event doesn't grant. The
-// workspace switcher never lands here. Until the profile loads the page decides.
+// workspace switcher never lands here. Until the profile and the event load
+// the page decides; a missing event shows as such instead.
 const routeAllowed = computed<boolean>(
   () =>
     profileStore.user === undefined ||
+    eventDetailStore.isLoading ||
+    eventMissing.value ||
     canAccess(route.meta.eventPermission) ||
     adminAccessRequired.value,
 );
@@ -166,7 +177,11 @@ const permissionsLoading = computed<boolean>(() => {
 // falls back to the floating switcher rather than showing links that could not
 // resolve without a eventId.
 const navigationItems = computed<NavigationItemProps<'event'>[]>(() => {
-  if (!route.params.eventId || adminAccessRequired.value) {
+  if (
+    !route.params.eventId ||
+    adminAccessRequired.value ||
+    eventMissing.value
+  ) {
     return [];
   }
 

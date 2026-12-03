@@ -2,6 +2,8 @@
   <general-layout
     :title="title"
     :admin-access="adminAccessSubject"
+    :not-found="newsletterMissing ? 'newsletter' : undefined"
+    :subject-loading="lookingUp"
   >
     <template #toolbar>
       <workspace-switcher />
@@ -14,7 +16,7 @@
 </template>
 
 <script lang="ts" setup>
-import { computed } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import GeneralLayout from '@/components/layout/GeneralLayout.vue';
 import WorkspaceSwitcher from '@/components/layout/WorkspaceSwitcher.vue';
@@ -51,12 +53,32 @@ const title = computed<string>(() => {
   );
 });
 
+const newsletterMissing = ref<boolean>(false);
+const lookingUp = ref<boolean>(false);
+
 void initialize();
 
 async function initialize() {
   await authStore.init();
   await newsletterStore.fetchData();
 }
+
+watch(
+  newsletterId,
+  async (id) => {
+    newsletterMissing.value = false;
+    lookingUp.value = !!id;
+    if (!id) {
+      return;
+    }
+    const exists = await newsletterStore.fetchById(id);
+    if (id === newsletterId.value) {
+      newsletterMissing.value = !exists;
+      lookingUp.value = false;
+    }
+  },
+  { immediate: true },
+);
 </script>
 
 <i18n lang="yaml" locale="en">

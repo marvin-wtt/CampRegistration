@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia';
-import { useAPIService } from '@/services/APIService';
+import { isNotFoundError, useAPIService } from '@/services/APIService';
 import { useCollection } from '@/composables/resource';
 import { removeById, replaceById, upsertById } from '@/utils/collection';
 import type {
@@ -20,16 +20,19 @@ export const useNewsletterStore = defineStore('newsletter', () => {
     return newsletters.load();
   }
 
-  // Adds a newsletter the list doesn't hold (e.g. opened by link). Its own
-  // page reports failures through the manager/subscriber/message stores.
-  async function fetchById(id: string): Promise<void> {
+  // Adds a newsletter the list doesn't hold (e.g. opened by link). Resolves
+  // `false` only when none has this id; its page reports other failures
+  // through the manager/subscriber/message stores.
+  async function fetchById(id: string): Promise<boolean> {
     await newsletters.load();
     if (newsletters.data.value?.some((n) => n.id === id)) {
-      return;
+      return true;
     }
-    const newsletter = await api.fetchNewsletter(id).catch(() => undefined);
-    if (!newsletter) {
-      return;
+    let newsletter: Newsletter;
+    try {
+      newsletter = await api.fetchNewsletter(id);
+    } catch (err: unknown) {
+      return !isNotFoundError(err);
     }
     if (newsletters.data.value) {
       newsletters.update((list) => upsertById(list, newsletter));
@@ -38,6 +41,7 @@ export const useNewsletterStore = defineStore('newsletter', () => {
       newsletters.seed([newsletter]);
       newsletters.invalidate();
     }
+    return true;
   }
 
   async function createData(createData: NewsletterCreateData): Promise<void> {
