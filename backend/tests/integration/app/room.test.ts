@@ -505,7 +505,7 @@ describe('/api/v1/events/:eventId/rooms/', () => {
       const data = {
         name: {
           de: 'German name',
-          em: 'English name',
+          en: 'English name',
         },
       };
 

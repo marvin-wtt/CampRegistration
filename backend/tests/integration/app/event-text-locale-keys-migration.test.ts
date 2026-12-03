@@ -69,7 +69,7 @@ describe('data migration: event_text_locale_keys', () => {
     await run();
 
     expect(await reload(event.id)).toMatchObject({
-      name: 'Lager',
+      name: { default: 'Lager' },
       location: null,
     });
   });

@@ -1307,7 +1307,10 @@ describe('/api/v1/events', () => {
 
         expect(categories.filter((c) => c.kind === 'EXPENSE')).toHaveLength(6);
         expect(categories.filter((c) => c.kind === 'INCOME')).toHaveLength(4);
-        expect(categories.every((c) => typeof c.name === 'string')).toBe(true);
+        // A single language is stored under its locale, like any translation.
+        expect(categories.map((c) => Object.keys(c.name))).toEqual(
+          categories.map(() => ['de']),
+        );
       });
 
       describe('message templates', () => {

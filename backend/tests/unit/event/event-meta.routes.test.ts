@@ -30,7 +30,7 @@ const buildEvent = (
     registrationClosesAt: null,
     confirmationMode: 'AUTOMATIC',
     countries: ['de'],
-    name: 'Sommerlager',
+    name: { default: 'Sommerlager' },
     organizer: 'Beispiel e.V.',
     contactEmail: 'info@example.org',
     maxParticipants: 30,
