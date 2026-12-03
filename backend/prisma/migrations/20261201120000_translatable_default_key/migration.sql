@@ -1,3 +1,0 @@
--- This is an empty migration.
--- It hosts the data migration in `migration.ts`, which stores every
--- untranslated text as `{ "default": text }` instead of a bare string.

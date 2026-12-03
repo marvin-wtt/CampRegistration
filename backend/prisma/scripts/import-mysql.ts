@@ -4,7 +4,7 @@ import prisma from '../client.js';
 import type { Prisma } from '#generated/prisma/client.js';
 
 /**
- * Copies every row of a MySQL / MariaDB database of release v1.3.0 into the
+ * Copies every row of a MySQL / MariaDB database of release v1.4.0 into the
  * Postgres database in DATABASE_URL, once, when moving an install over.
  *
  *   MYSQL_URL=mysql://user:password@host:3306/database \
@@ -16,10 +16,10 @@ import type { Prisma } from '#generated/prisma/client.js';
  * only read, from one consistent snapshot. Steps: see docs/postgres-migration.md.
  */
 
-/** The last schema migration of v1.3.0, the release this importer reads. */
-const SOURCE_SCHEMA_MIGRATION = '20261130120000_add_finance_category_caption';
+/** The last schema migration of v1.4.0, the release this importer reads. */
+const SOURCE_SCHEMA_MIGRATION = '20261201120000_translatable_default_key';
 
-/** v1.3.0's data migrations: the source must have run each. */
+/** v1.4.0's data migrations: the source must have run each. */
 const SOURCE_DATA_MIGRATIONS = [
   '20260121175357_update_message_templates_add_country_column',
   '20260124022616_update_registrations_replace_waitinglist_with_status',
@@ -35,6 +35,7 @@ const SOURCE_DATA_MIGRATIONS = [
   '20261120120000_newsletter_consent_purpose',
   '20261123120000_organization_draft_status',
   '20261125120000_add_incomes',
+  '20261201120000_translatable_default_key',
 ];
 
 /** Migration bookkeeping: each database keeps its own. */
@@ -137,7 +138,7 @@ async function assertSourceIsV130(source: mariadb.Connection): Promise<void> {
   const last = applied.at(-1);
   if (last !== SOURCE_SCHEMA_MIGRATION) {
     throw new Error(
-      `The source must be at release v1.3.0 (last migration ` +
+      `The source must be at release v1.4.0 (last migration ` +
         `${SOURCE_SCHEMA_MIGRATION}), but its last one is ${last ?? 'none'}.`,
     );
   }
@@ -150,7 +151,7 @@ async function assertSourceIsV130(source: mariadb.Connection): Promise<void> {
   if (missing.length > 0) {
     throw new Error(
       `The source has not run these data migrations: ${missing.join(', ')}. ` +
-        'Run `npm run data:migrate` on v1.3.0 first.',
+        'Run `npm run data:migrate` on v1.4.0 first.',
     );
   }
 }
