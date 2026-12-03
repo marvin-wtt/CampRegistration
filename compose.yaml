@@ -3,7 +3,7 @@
 # Coolify-managed resources, pointed at via env settings.
 name: camp-registration
 
-x-image: &image ghcr.io/marvin-wtt/campregistration:${TAG:-latest}
+x-image: &image ghcr.io/marvin-wtt/inscriva:${TAG:-latest}
 
 services:
   # One-shot: applies schema + data migrations, then exits.

@@ -18,7 +18,8 @@ concurrency:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: ${{ github.repository }}
+  # Fixed, not github.repository: a repo rename would silently move the image.
+  IMAGE_NAME: marvin-wtt/inscriva
 
 jobs:
   build:
