@@ -1,7 +1,6 @@
 <template>
   <q-card
     flat
-    bordered
     class="program-card"
   >
     <q-card-section>
@@ -424,7 +423,8 @@ const nextRow = computed(() => {
 
 <style scoped>
 .program-card {
-  border-radius: 16px;
+  border-radius: 28px;
+  background: var(--md3-surface-container);
 }
 
 .today-section {

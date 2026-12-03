@@ -1,7 +1,6 @@
 <template>
   <q-card
     flat
-    bordered
     class="attention-card"
     :class="{
       'attention-card--active': !loading && items.length > 0,
@@ -284,11 +283,14 @@ function goToItem(item: AttentionItem) {
 
 <style scoped>
 .attention-card {
-  border-radius: 16px;
+  border-radius: 28px;
+  background: var(--md3-surface-container);
 }
 
+/* Needs attention: a warning outline, like the settings cards' danger one. */
 .attention-card--active {
-  border-color: color-mix(in srgb, var(--md3-warning) 45%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--md3-warning) 45%, transparent);
+  outline-offset: -1px;
 }
 
 .attention-section {
@@ -311,19 +313,20 @@ function goToItem(item: AttentionItem) {
   font: inherit;
   text-align: left;
   cursor: pointer;
-  background: color-mix(in srgb, var(--md3-warning) 6%, var(--md3-surface));
-  border: 1px solid var(--md3-outline-variant);
+  background: color-mix(in srgb, var(--md3-warning) 8%, var(--md3-surface));
+  border: none;
   border-radius: 12px;
-  transition:
-    border-color 0.18s ease,
-    background 0.18s ease;
+  transition: background 0.18s ease;
 }
 
-.attention-item:hover,
+.attention-item:hover {
+  background: var(--md3-surface-container-high);
+}
+
 .attention-item:focus-visible {
   background: var(--md3-surface-container-high);
-  border-color: var(--md3-warning);
-  outline: none;
+  outline: 2px solid var(--md3-warning);
+  outline-offset: -2px;
 }
 
 .attention-item__icon {

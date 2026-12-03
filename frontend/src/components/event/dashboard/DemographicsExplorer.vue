@@ -1,7 +1,6 @@
 <template>
   <q-card
     flat
-    bordered
     class="demographics-card"
   >
     <q-card-section class="demographics-header">
@@ -789,7 +788,8 @@ const chartOptions = computed<ApexOptions>(() => {
 <style scoped>
 .demographics-card {
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: 28px;
+  background: var(--md3-surface-container);
 }
 
 .demographics-header {
