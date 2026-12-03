@@ -175,7 +175,7 @@
       <q-card
         v-if="rows.length === 0"
         flat
-        class="bg-surface-container-low rounded-xl"
+        class="bg-surface-container rounded-xl"
       >
         <q-card-section class="column items-center text-center q-pa-xl">
           <q-avatar

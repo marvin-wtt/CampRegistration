@@ -1,7 +1,7 @@
 <template>
   <!-- A person with access: avatar, name and email, then chips and actions.
        On phones the chips drop to their own line under the name. -->
-  <q-item class="member-row bg-surface-container rounded-lg">
+  <q-item class="member-row bg-surface rounded-lg">
     <q-item-section avatar>
       <q-avatar
         size="40px"

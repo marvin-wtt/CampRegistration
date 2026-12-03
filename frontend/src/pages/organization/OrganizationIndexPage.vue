@@ -50,7 +50,7 @@
         >
           <q-card
             flat
-            class="organization-card bg-surface-container-low cursor-pointer full-height rounded-lg"
+            class="organization-card bg-surface-container cursor-pointer full-height rounded-lg"
             @click="
               router.push({
                 name: 'management.organization',

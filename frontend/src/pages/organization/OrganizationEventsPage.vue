@@ -30,7 +30,7 @@
       <q-card
         v-if="events.length > 0"
         flat
-        class="bg-surface-container-low rounded-xl q-pa-sm"
+        class="bg-surface-container rounded-xl q-pa-sm"
       >
         <q-list class="item-list">
           <q-item
@@ -92,7 +92,7 @@
       <q-card
         v-else-if="!isLoading"
         flat
-        class="bg-surface-container-low rounded-xl"
+        class="bg-surface-container rounded-xl"
       >
         <q-card-section class="column items-center text-center q-pa-xl">
           <q-avatar

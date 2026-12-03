@@ -48,7 +48,7 @@
             v-for="doc in missingDocuments"
             :key="doc.id"
             clickable
-            class="file-row bg-surface-container rounded-lg"
+            class="file-row bg-surface rounded-lg"
             @click="uploadForSlot(doc.field, doc.locale, doc.group)"
           >
             <q-item-section avatar>
@@ -209,7 +209,7 @@
           <q-item
             v-for="file in files"
             :key="file.id"
-            class="file-row bg-surface-container rounded-lg"
+            class="file-row bg-surface rounded-lg"
           >
             <q-item-section avatar>
               <q-avatar
@@ -392,7 +392,7 @@
       <q-card
         v-if="files.length === 0 && missingDocuments.length === 0"
         flat
-        class="bg-surface-container-low rounded-xl"
+        class="bg-surface-container rounded-xl"
       >
         <q-card-section class="column items-center text-center q-pa-xl">
           <q-avatar
@@ -716,7 +716,7 @@ function copyLink(url: string) {
 .banner-preview__frame {
   padding-bottom: 24px;
   border: 1px solid var(--md3-outline-variant);
-  background: var(--md3-surface-container-low);
+  background: var(--md3-surface);
   overflow: hidden;
 }
 

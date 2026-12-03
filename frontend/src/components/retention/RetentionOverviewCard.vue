@@ -14,7 +14,7 @@
       <q-item
         v-for="width in ['70%', '55%']"
         :key="width"
-        class="deadline-row bg-surface-container rounded-lg"
+        class="deadline-row bg-surface rounded-lg"
       >
         <q-item-section>
           <q-skeleton
@@ -34,7 +34,7 @@
         :key="`${entry.eventId}-${entry.kind}`"
         :to="eventLink ? eventLink(entry) : undefined"
         :clickable="!!eventLink"
-        class="deadline-row bg-surface-container rounded-lg"
+        class="deadline-row bg-surface rounded-lg"
       >
         <q-item-section>
           <q-item-label class="text-weight-medium">

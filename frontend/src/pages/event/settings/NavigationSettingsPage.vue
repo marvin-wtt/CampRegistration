@@ -25,7 +25,7 @@
 
       <q-card
         flat
-        class="bg-surface-container-low rounded-xl q-pa-sm"
+        class="bg-surface-container rounded-xl q-pa-sm"
       >
         <q-list class="toggle-list">
           <q-item
@@ -66,7 +66,7 @@
 
       <q-card
         flat
-        class="bg-surface-container-low rounded-xl q-pa-sm"
+        class="bg-surface-container rounded-xl q-pa-sm"
       >
         <q-item
           tag="label"

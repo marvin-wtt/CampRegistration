@@ -49,7 +49,7 @@
         >
           <q-card
             flat
-            class="newsletter-card bg-surface-container-low cursor-pointer full-height rounded-lg"
+            class="newsletter-card bg-surface-container cursor-pointer full-height rounded-lg"
             @click="
               router.push({
                 name: 'management.newsletter',

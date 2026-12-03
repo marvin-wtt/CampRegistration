@@ -62,7 +62,7 @@ defineProps<{
   background-color: color-mix(
     in srgb,
     var(--md3-error) 6%,
-    var(--md3-surface-container-low)
+    var(--md3-surface-container)
   );
   outline: 1px solid color-mix(in srgb, var(--md3-error) 45%, transparent);
   outline-offset: -1px;

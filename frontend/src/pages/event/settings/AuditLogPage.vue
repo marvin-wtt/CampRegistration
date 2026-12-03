@@ -147,7 +147,7 @@
       <!-- Empty state -->
       <div
         v-else-if="items.length === 0"
-        class="empty-state bg-surface-container-low rounded-xl column items-center justify-center"
+        class="empty-state bg-surface-container rounded-xl column items-center justify-center"
       >
         <q-avatar
           size="56px"
@@ -636,7 +636,7 @@ const dateRangeLabel = computed<string | null>(() => {
    inset keeps the rounded hover inside it, as in the other settings lists. */
 .audit-row {
   padding-inline: 8px;
-  background-color: var(--md3-surface-container-low);
+  background-color: var(--md3-surface-container);
 }
 
 .audit-row--first {

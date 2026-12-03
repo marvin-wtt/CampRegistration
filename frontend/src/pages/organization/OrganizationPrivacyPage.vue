@@ -41,7 +41,7 @@
            counsel-drafted wording. -->
       <q-card
         flat
-        class="rounded-xl bg-surface-container-low"
+        class="rounded-xl bg-surface-container"
       >
         <q-card-section>
           <div class="text-subtitle2 text-weight-bold">
@@ -119,7 +119,7 @@
       <q-card
         v-if="content.mode === 'free_text'"
         flat
-        class="rounded-xl bg-surface-container-low"
+        class="rounded-xl bg-surface-container"
       >
         <q-card-section>
           <div class="text-subtitle2 text-weight-bold">
@@ -167,7 +167,7 @@
         header-nav
         color="primary"
         keep-alive
-        class="privacy-stepper rounded-xl bg-surface-container-low"
+        class="privacy-stepper rounded-xl bg-surface-container"
       >
         <!-- 1 -->
         <q-step
@@ -1269,7 +1269,7 @@ $field-max: 32rem;
 // A card set into the page rather than sitting on it: used wherever a block is
 // part of the surrounding step instead of a section of its own.
 .inset-card {
-  background-color: var(--md3-surface-container);
+  background-color: var(--md3-surface);
   border-radius: 16px;
 }
 

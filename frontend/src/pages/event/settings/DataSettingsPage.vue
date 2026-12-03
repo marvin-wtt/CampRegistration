@@ -500,7 +500,7 @@ function deleteEvent() {
 
 .data-row {
   padding: 0.875rem 1rem;
-  background-color: var(--md3-surface-container);
+  background-color: var(--md3-surface);
 }
 
 .data-row--purged {
@@ -553,7 +553,7 @@ function deleteEvent() {
   align-items: center;
   gap: 0.75rem;
   padding: 0.625rem 0.875rem;
-  background-color: var(--md3-surface-container);
+  background-color: var(--md3-surface);
 }
 </style>
 

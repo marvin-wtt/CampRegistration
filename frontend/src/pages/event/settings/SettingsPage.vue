@@ -34,7 +34,7 @@
         <q-item
           v-for="width in ['45%', '60%', '35%', '55%', '40%', '50%']"
           :key="width"
-          class="settings-tile bg-surface-container-low rounded-lg q-py-md"
+          class="settings-tile bg-surface-container rounded-lg q-py-md"
         >
           <q-item-section avatar>
             <q-skeleton type="QAvatar" />
@@ -71,7 +71,7 @@
               :to="{ name: item.routeName }"
               v-ripple
               clickable
-              class="settings-tile bg-surface-container-low rounded-lg q-py-md"
+              class="settings-tile bg-surface-container rounded-lg q-py-md"
             >
               <q-item-section avatar>
                 <q-avatar

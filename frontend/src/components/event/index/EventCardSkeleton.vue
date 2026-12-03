@@ -63,7 +63,7 @@
   padding: 16px;
   border-radius: 16px;
 
-  background: var(--md3-surface-container-low);
+  background: var(--md3-surface-container);
   box-shadow: none;
 }
 

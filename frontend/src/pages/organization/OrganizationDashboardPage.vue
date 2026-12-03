@@ -131,7 +131,7 @@
           :key="stat.key"
           :clickable="!!stat.to"
           :to="stat.to ? { name: stat.to } : undefined"
-          class="stat-tile bg-surface-container-low rounded-xl"
+          class="stat-tile bg-surface-container rounded-xl"
         >
           <q-item-section avatar>
             <q-avatar
