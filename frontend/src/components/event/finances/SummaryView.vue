@@ -107,8 +107,7 @@
 
     <q-card
       flat
-      bordered
-      class="rounded-xl"
+      class="bg-surface-container rounded-xl"
       data-test="finance-summary-todo"
     >
       <q-card-section class="text-subtitle1 text-weight-medium q-pb-xs">

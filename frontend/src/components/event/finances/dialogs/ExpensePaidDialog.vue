@@ -82,7 +82,7 @@ async function save() {
   if (!paidOn.value) {
     return;
   }
-  // Now on its payer's balance: their current statement may change.
+  // Older statements list paid receipts only: one may now change.
   if (
     !(await confirmStatementChange(expense, {
       ...expense,

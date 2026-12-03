@@ -1,7 +1,6 @@
 <template>
   <q-card
     flat
-    bordered
     class="overview-card"
   >
     <q-card-section class="q-pb-none">
@@ -263,7 +262,8 @@ function groupLabel(value: string): string {
 
 <style scoped>
 .overview-card {
-  border-radius: 16px;
+  border-radius: 28px;
+  background: var(--md3-surface-container);
 }
 
 .overview-section {
@@ -279,7 +279,7 @@ function groupLabel(value: string): string {
 .tile {
   min-width: 0;
   padding: 12px 14px;
-  background: var(--md3-surface-container-low);
+  background: var(--md3-surface);
   border-radius: 12px;
 }
 

@@ -81,7 +81,7 @@ export class FinanceController extends BaseController {
     res.json({ data: result });
   }
 
-  /** XLSX with a sheet each for expenses, payouts and categories; CSV of the expenses. */
+  /** XLSX with a sheet each for expenses, payouts, income and categories; CSV of the expenses. */
   async exportData(req: Request, res: Response) {
     const { query } = await req.validate(validator.exportData);
     const event = req.modelOrFail('event');

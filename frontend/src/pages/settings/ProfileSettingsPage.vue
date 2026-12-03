@@ -6,7 +6,7 @@
     class="row justify-center"
   >
     <div
-      class="settings-shell column no-wrap col-12 col-sm-10 col-md-8 q-gutter-md"
+      class="settings-shell column no-wrap col-12 col-md-11 col-lg-10 q-gutter-y-md"
     >
       <page-header
         :title="t('title')"
@@ -14,59 +14,27 @@
       />
 
       <template v-if="user">
-        <q-card
-          flat
-          bordered
-          class="rounded-lg"
+        <settings-section
+          icon="badge"
+          :title="t('section.details.title')"
+          :summary="t('section.details.hint')"
         >
-          <q-card-section class="q-pb-none">
-            <div class="row items-center no-wrap q-gutter-sm">
-              <q-icon
-                name="badge"
-                color="primary"
-                size="20px"
-              />
-              <div class="text-subtitle2 text-weight-bold">
-                {{ t('section.details.title') }}
-              </div>
-            </div>
-            <div class="text-body2 text-on-surface-variant q-mt-xs">
-              {{ t('section.details.hint') }}
-            </div>
-          </q-card-section>
-
           <profile-settings-card
             :profile="user"
             @save="updateProfile"
           />
-        </q-card>
+        </settings-section>
 
-        <q-card
-          flat
-          bordered
-          class="rounded-lg"
+        <settings-section
+          icon="email"
+          :title="t('section.email.title')"
+          :summary="t('section.email.hint')"
         >
-          <q-card-section class="q-pb-none">
-            <div class="row items-center no-wrap q-gutter-sm">
-              <q-icon
-                name="email"
-                color="primary"
-                size="20px"
-              />
-              <div class="text-subtitle2 text-weight-bold">
-                {{ t('section.email.title') }}
-              </div>
-            </div>
-            <div class="text-body2 text-on-surface-variant q-mt-xs">
-              {{ t('section.email.hint') }}
-            </div>
-          </q-card-section>
-
           <email-settings-card
             :profile="user"
             @save="updateProfile"
           />
-        </q-card>
+        </settings-section>
       </template>
     </div>
   </page-state-handler>
@@ -74,6 +42,7 @@
 
 <script lang="ts" setup>
 import PageHeader from '@/components/common/PageHeader.vue';
+import SettingsSection from '@/components/common/SettingsSection.vue';
 import type { ProfileUpdateData } from '@camp-registration/common/entities';
 import { useProfileStore } from '@/stores/profile-store';
 import { storeToRefs } from 'pinia';
@@ -94,7 +63,7 @@ function updateProfile(data: ProfileUpdateData) {
 
 <style lang="scss" scoped>
 .settings-shell {
-  max-width: 60rem;
+  max-width: 960px;
 }
 </style>
 

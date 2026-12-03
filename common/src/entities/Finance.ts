@@ -21,6 +21,11 @@ export interface FinanceBalance {
    * status go by this, so an agreed payout isn't offered twice.
    */
   open: number;
+  /**
+   * Their invoices still to pay, net of refunds still to receive. Part of
+   * `balance` and `open`; a payout may leave it out until they are paid.
+   */
+  unpaid: number;
 }
 
 export interface FinanceCategoryTotal {
@@ -133,7 +138,13 @@ export interface FinancePartyLinkResult {
 
 /** Who can be picked as payer or recipient: managers first, then names typed before. */
 export interface FinanceParties {
-  managers: { userId: string; name: string; role: EventManagerRole }[];
+  managers: {
+    userId: string;
+    name: string;
+    role: EventManagerRole;
+    /** Their access has expired; still pickable, as money owed doesn't expire. */
+    expired: boolean;
+  }[];
   /** Free-text names already used in the event's expenses and payouts. */
   names: string[];
   /** The requester's own user id: the default payer. */

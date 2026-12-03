@@ -41,9 +41,30 @@
           tone: 'warning',
           shown: toComeBack > 0,
         },
+        {
+          key: 'unpaid',
+          label: t('headline.unpaid'),
+          value: money(unpaid),
+          tone: 'info',
+          shown: unpaid !== 0,
+          to: { query: { tab: 'expenses', unpaid: 'true' } },
+        },
       ]"
       data-test="balance-totals"
     />
+
+    <!-- Records under a typed name of theirs aren't on their own card. -->
+    <q-banner
+      v-if="!viewsAll && ownTypedName"
+      rounded
+      class="bg-secondary-container text-on-secondary-container"
+      data-test="balance-own-typed-name"
+    >
+      <template #avatar>
+        <q-icon name="person_search" />
+      </template>
+      {{ t('ownTypedName', { name: ownTypedName }) }}
+    </q-banner>
 
     <div
       v-if="balances.length === 0"
@@ -98,7 +119,11 @@ import type {
   Payout,
   PayoutDirection,
 } from '@camp-registration/common/entities';
-import { partyKey, recipientKey } from '@camp-registration/common/utils';
+import {
+  partyKey,
+  partyNameKey,
+  recipientKey,
+} from '@camp-registration/common/utils';
 import BalanceCard from '@/components/event/finances/BalanceCard.vue';
 import FinanceHeadline from '@/components/event/finances/FinanceHeadline.vue';
 import FinanceTabLayout from '@/components/event/finances/FinanceTabLayout.vue';
@@ -140,6 +165,7 @@ const agreedUnpaid = computed(() =>
 const toComeBack = computed(() =>
   balances.reduce((sum, b) => sum + Math.max(-b.balance, 0), 0),
 );
+const unpaid = computed(() => balances.reduce((sum, b) => sum + b.unpaid, 0));
 const settled = computed(() => balances.filter((b) => b.balance === 0).length);
 // Arranged but not paid yet: neither settled nor still to arrange.
 const agreedPeople = computed(
@@ -151,6 +177,18 @@ const openPeople = computed(
 const allSettled = computed(
   () => settled.value === balances.length && agreedUnpaid.value === 0,
 );
+
+// A name typed for the viewer before they joined, likely them. Shown without
+// its amounts: only the treasurer can tell and link it.
+const ownTypedName = computed(() => {
+  const parties = financeStore.parties;
+  const self = parties?.managers.find((m) => m.userId === parties.selfUserId);
+  if (!self) {
+    return undefined;
+  }
+  const key = partyNameKey(self.name);
+  return parties?.names.find((name) => partyNameKey(name) === key);
+});
 
 // --- Links: `?tab=balances&payout=<id>` opens a payout, e.g. to sign it ----
 
@@ -218,6 +256,8 @@ headline:
   people: '{n} person not settled | {n} people not settled'
   agreed: 'Agreed, not transferred'
   toComeBack: 'To come back'
+  unpaid: 'Invoices not paid yet'
+ownTypedName: "Some records are filed under the name “{name}”, not your account, so they're not in your balance. If they're yours, ask the treasurer to link them."
 </i18n>
 
 <i18n lang="yaml" locale="de">
@@ -227,6 +267,8 @@ headline:
   people: '{n} Person nicht ausgeglichen | {n} Personen nicht ausgeglichen'
   agreed: 'Vereinbart, nicht überwiesen'
   toComeBack: 'Zurückzubekommen'
+  unpaid: 'Rechnungen noch offen'
+ownTypedName: 'Einige Einträge laufen unter dem Namen „{name}“ statt unter deinem Konto und fehlen deshalb in deinem Saldo. Wenn sie dir gehören, bitte die Kassenleitung, sie zu verknüpfen.'
 </i18n>
 
 <i18n lang="yaml" locale="fr">
@@ -236,6 +278,8 @@ headline:
   people: '{n} personne non réglée | {n} personnes non réglées'
   agreed: 'Convenu, pas encore viré'
   toComeBack: 'À récupérer'
+  unpaid: 'Factures pas encore payées'
+ownTypedName: 'Des écritures sont enregistrées sous le nom « {name} » et non sur ton compte : elles ne sont pas dans ton solde. Si elles sont à toi, demande au trésorier de les rattacher.'
 </i18n>
 
 <i18n lang="yaml" locale="pl">
@@ -245,6 +289,8 @@ headline:
   people: 'Nierozliczone osoby: {n}'
   agreed: 'Uzgodniono, nie przelano'
   toComeBack: 'Do odzyskania'
+  unpaid: 'Faktury jeszcze niezapłacone'
+ownTypedName: 'Część wpisów jest zapisana pod nazwą „{name}”, a nie na twoim koncie, więc nie ma ich w twoim saldzie. Jeśli należą do ciebie, poproś skarbnika o ich połączenie.'
 </i18n>
 
 <i18n lang="yaml" locale="cs">
@@ -254,4 +300,6 @@ headline:
   people: 'Nevyrovnané osoby: {n}'
   agreed: 'Dohodnuto, nepřevedeno'
   toComeBack: 'K vrácení'
+  unpaid: 'Faktury zatím nezaplacené'
+ownTypedName: 'Některé záznamy jsou vedené pod jménem „{name}“, ne pod tvým účtem, takže nejsou v tvém zůstatku. Pokud jsou tvoje, požádej pokladníka, ať je propojí.'
 </i18n>

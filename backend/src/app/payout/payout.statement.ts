@@ -24,6 +24,7 @@ export interface StatementExpense {
   /** `null` for an invoice still to pay: nobody has laid out the money yet. */
   paidOn: string | null;
   description: string;
+  categoryId: string | null;
   paidByUserId: string | null;
   paidByName: string | null;
 }
@@ -46,6 +47,11 @@ export interface StatementPayout {
 interface PayoutStatementBasis {
   /** The event's last receipt number at creation: later ones aren't listed. */
   receiptsUpTo: number;
+  /**
+   * Lists invoices still to pay too, so paying one later changes nothing.
+   * Missing on statements frozen before, which list paid receipts only.
+   */
+  includesUnpaid?: boolean | undefined;
   expenses: {
     id: string;
     receiptNumber: number;
@@ -84,10 +90,21 @@ const FrozenStatementSchema = z.object({
     ),
     totals: z.array(line),
     balanceAfter: line,
+    breakdown: z
+      .object({
+        categories: z.array(line),
+        receipts: line,
+        earlier: z.array(line),
+        open: line.nullable(),
+        payout: line,
+        remaining: line.nullable(),
+      })
+      .optional(),
     declaration: z.string(),
   }),
   basis: z.object({
     receiptsUpTo: z.number().int(),
+    includesUnpaid: z.boolean().optional(),
     expenses: z.array(
       z.object({
         id: z.string(),
@@ -113,11 +130,17 @@ export function readStatement(json: unknown): FrozenStatement {
 
 interface Statement {
   receiptsUpTo: number;
+  includesUnpaid: boolean;
   expenses: StatementExpense[];
   earlier: StatementPayout[];
   paid: number;
   refunds: number;
-  /** Balance before this payout: paid − refunds − earlier out + earlier in. */
+  /** Invoices still to pay, net of refunds still to receive. */
+  unpaid: number;
+  /**
+   * Balance before this payout: paid − refunds + unpaid − earlier out +
+   * earlier in.
+   */
   before: number;
   after: number;
 }
@@ -136,34 +159,43 @@ export function buildPayoutStatement(
   expenses: readonly StatementExpense[],
   payouts: readonly StatementPayout[],
   receiptsUpTo: number,
+  includesUnpaid = true,
 ): Statement {
   const recipient = recipientKey(payout);
   const own = expenses
     .filter(
       (e) =>
         e.receiptNumber <= receiptsUpTo &&
-        e.paidOn !== null &&
+        (includesUnpaid || e.paidOn !== null) &&
         payerKey(e) === recipient,
     )
     .sort((a, b) => a.receiptNumber - b.receiptNumber);
+  const settledOwn = own.filter((e) => e.paidOn !== null);
   const earlier = payouts
     .filter((p) => p.number < payout.number && recipientKey(p) === recipient)
     .sort((a, b) => a.number - b.number);
 
   const paid = sum(
-    own.filter((e) => e.type === 'EXPENSE').map((e) => e.amount),
+    settledOwn.filter((e) => e.type === 'EXPENSE').map((e) => e.amount),
   );
   const refunds = sum(
-    own.filter((e) => e.type === 'REFUND').map((e) => e.amount),
+    settledOwn.filter((e) => e.type === 'REFUND').map((e) => e.amount),
   );
-  const before = paid - refunds + moved(earlier);
+  const unpaid = sum(
+    own
+      .filter((e) => e.paidOn === null)
+      .map((e) => (e.type === 'REFUND' ? -e.amount : e.amount)),
+  );
+  const before = paid - refunds + unpaid + moved(earlier);
 
   return {
     receiptsUpTo,
+    includesUnpaid,
     expenses: own,
     earlier,
     paid,
     refunds,
+    unpaid,
     before,
     after: before + moved([payout]),
   };
@@ -172,6 +204,7 @@ export function buildPayoutStatement(
 function statementBasis(statement: Statement): PayoutStatementBasis {
   return {
     receiptsUpTo: statement.receiptsUpTo,
+    ...(statement.includesUnpaid && { includesUnpaid: true }),
     expenses: statement.expenses.map((e) => ({
       id: e.id,
       receiptNumber: e.receiptNumber,
@@ -213,6 +246,13 @@ function sameBasis(a: PayoutStatementBasis, b: PayoutStatementBasis): boolean {
   );
 }
 
+export interface StatementCategory {
+  id: string;
+  parentId: string | null;
+  name: Translatable;
+  position: number;
+}
+
 export interface StatementContext {
   locale: string;
   currency: string;
@@ -220,6 +260,45 @@ export interface StatementContext {
   payoutNumberPrefix: string;
   eventName: Translatable;
   organizer: PerGroup<string>;
+  /** The event's expense categories, to sum the receipts by top level. */
+  categories: readonly StatementCategory[];
+}
+
+/**
+ * Net receipts per top-level category, in the categories' order, those
+ * without one last. Empty when no receipt has a category: one line would
+ * only repeat the total.
+ */
+function sumByCategory(
+  expenses: readonly StatementExpense[],
+  categories: readonly StatementCategory[],
+): { category: StatementCategory | null; amount: number }[] {
+  const byId = new Map(categories.map((c) => [c.id, c]));
+  const topLevel = (id: string | null) => {
+    const category = id ? byId.get(id) : undefined;
+    return category?.parentId
+      ? (byId.get(category.parentId) ?? category)
+      : (category ?? null);
+  };
+
+  const sums = new Map<StatementCategory | null, number>();
+  for (const e of expenses) {
+    const key = topLevel(e.categoryId);
+    const amount = e.type === 'REFUND' ? -e.amount : e.amount;
+    sums.set(key, (sums.get(key) ?? 0) + amount);
+  }
+  if (sums.size === 1 && sums.has(null)) {
+    return [];
+  }
+
+  return [...sums]
+    .map(([category, amount]) => ({ category, amount }))
+    .sort((a, b) => {
+      if (!a.category || !b.category) {
+        return a.category ? -1 : 1;
+      }
+      return a.category.position - b.category.position;
+    });
 }
 
 /** The slip's text, formatted once; it is printed as is from then on. */
@@ -247,6 +326,7 @@ function renderStatementContent(
     `${p.direction === 'OUT' ? '−' : '+'}${money(p.amount)}`;
 
   const eventName = translate(context.eventName, locale) ?? '';
+  const settled = statement.after === 0;
 
   return {
     locale,
@@ -259,12 +339,21 @@ function renderStatementContent(
     }).format(payout.createdAt),
     expenses: statement.expenses.map((e) => ({
       number: `#${e.receiptNumber.toString()}`,
-      date: e.date ? day(e.date) : t('receiptPending'),
+      // Marked, so the slip shows what the recipient still has to pay.
+      date: [
+        e.date ? day(e.date) : t('receiptPending'),
+        e.paidOn === null && t('notPaidYet'),
+      ]
+        .filter(Boolean)
+        .join(' · '),
       description: e.description,
       amount: money(e.type === 'REFUND' ? -e.amount : e.amount),
     })),
     totals: [
       { label: t('paid'), amount: money(statement.paid) },
+      ...(statement.unpaid !== 0
+        ? [{ label: t('unpaid'), amount: money(statement.unpaid) }]
+        : []),
       ...(statement.refunds > 0
         ? [{ label: t('refunds'), amount: `−${money(statement.refunds)}` }]
         : []),
@@ -275,15 +364,57 @@ function renderStatementContent(
       })),
       { label: t('open'), amount: money(statement.before), strong: true },
       {
-        label: `${label(payout)} · ${t(payout.direction)}`,
+        // The slip's own number is in its header.
+        label: t(payout.direction),
         amount: sign(payout),
         strong: true,
       },
     ],
     balanceAfter: { label: t('balanceAfter'), amount: money(statement.after) },
-    declaration: t('declaration', {
-      event: eventName,
-    }),
+    breakdown: {
+      categories: sumByCategory(statement.expenses, context.categories).map(
+        ({ category, amount }) => ({
+          label: category
+            ? (translate(category.name, locale) ?? '')
+            : t('uncategorized'),
+          amount: money(amount),
+        }),
+      ),
+      receipts: {
+        label: t('receiptsTotal'),
+        amount: money(statement.paid - statement.refunds + statement.unpaid),
+      },
+      earlier: statement.earlier.map((p) => ({
+        label: [t(`already${p.direction}`), label(p), p.paidOn && day(p.paidOn)]
+          .filter(Boolean)
+          .join(' · '),
+        amount: sign(p),
+      })),
+      // Settled, the payout is the result; otherwise the gap is spelled out.
+      ...(settled
+        ? {
+            open: null,
+            payout: {
+              label: t(payout.direction),
+              amount: money(payout.amount),
+            },
+            remaining: null,
+          }
+        : {
+            open: { label: t('open'), amount: money(statement.before) },
+            payout: { label: t(payout.direction), amount: sign(payout) },
+            remaining: {
+              label: t('remaining'),
+              amount: money(statement.after),
+            },
+          }),
+    },
+    declaration: [
+      t('declaration', { event: eventName }),
+      statement.unpaid !== 0 && t('declarationUnpaid'),
+    ]
+      .filter(Boolean)
+      .join(' '),
   };
 }
 
@@ -316,7 +447,13 @@ export function isStatementOutdated(
 ): boolean {
   const frozen = readStatement(payout.statement);
   const current = statementBasis(
-    buildPayoutStatement(payout, expenses, payouts, frozen.basis.receiptsUpTo),
+    buildPayoutStatement(
+      payout,
+      expenses,
+      payouts,
+      frozen.basis.receiptsUpTo,
+      frozen.basis.includesUnpaid ?? false,
+    ),
   );
 
   return !sameBasis(frozen.basis, current);

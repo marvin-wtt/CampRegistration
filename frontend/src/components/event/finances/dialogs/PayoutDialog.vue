@@ -52,11 +52,47 @@
             data-test="payout-amount"
           />
           <div
-            v-if="balance"
+            v-if="balance && !fills"
             class="text-caption text-on-surface-variant q-px-sm"
           >
             {{ t('finance.payout.prefillHint') }}
           </div>
+          <!-- Shortcuts only: the amount decides, so a custom one never
+               contradicts them. -->
+          <template v-if="balance && fills">
+            <div class="row q-gutter-xs">
+              <q-chip
+                v-for="fill in fills"
+                :key="fill.key"
+                clickable
+                :icon="amount === fill.value ? 'check' : undefined"
+                :color="
+                  amount === fill.value
+                    ? 'secondary-container'
+                    : 'surface-container'
+                "
+                :text-color="
+                  amount === fill.value
+                    ? 'on-secondary-container'
+                    : 'on-surface-variant'
+                "
+                :data-test="`payout-fill-${fill.key}`"
+                @click="amount = fill.value"
+              >
+                {{ fill.label }}
+              </q-chip>
+            </div>
+            <div
+              class="text-caption text-on-surface-variant q-px-sm"
+              data-test="payout-unpaid-coverage"
+            >
+              {{
+                coversUnpaid
+                  ? t('coversUnpaid', { name: balance.name })
+                  : t('leavesUnpaid', { amount: money(balance.unpaid) })
+              }}
+            </div>
+          </template>
         </div>
 
         <q-input
@@ -91,12 +127,12 @@
         <div
           v-if="after !== null"
           class="after-row rounded-md row items-center justify-between q-pa-md"
-          :class="after === 0 ? 'after-row--settled' : ''"
+          :class="settledAfter ? 'after-row--settled' : ''"
         >
           <span>{{ t('finance.payout.balanceAfter') }}</span>
           <strong>
             {{ money(after) }}
-            <template v-if="after === 0"
+            <template v-if="settledAfter"
               >· {{ t('finance.balance.settled') }}</template
             >
           </strong>
@@ -179,12 +215,39 @@ const recipient = computed(() =>
         name: props.balance?.name ?? null,
       },
 );
-// Settling prefills what is open, net of payouts already agreed.
+// Settling prefills what is open net of agreed payouts, leaving out the
+// invoices not paid yet: usually paid out once they are paid.
+const paidPart = computed(() =>
+  props.balance ? props.balance.open - props.balance.unpaid : 0,
+);
+// An open amount as this payout's amount: none when it points the other way.
+const toward = (open: number) =>
+  Math.max(direction.value === 'OUT' ? open : -open, 0);
 const amount = ref<number | null>(
-  props.payout?.amount ??
-    (props.balance && Math.abs(props.balance.open) > 0
-      ? Math.abs(props.balance.open)
-      : null),
+  props.payout?.amount ?? (toward(paidPart.value) || null),
+);
+
+const fills = computed(() => {
+  const balance = props.balance;
+  if (!balance || balance.unpaid === 0 || props.payout) {
+    return undefined;
+  }
+  return [
+    { key: 'paid', label: t('fillPaid'), value: toward(paidPart.value) },
+    { key: 'all', label: t('fillAll'), value: toward(balance.open) },
+  ]
+    .filter((fill) => fill.value > 0)
+    .map((fill) => ({
+      ...fill,
+      label: `${fill.label} · ${money(fill.value)}`,
+    }));
+});
+// Paying out more than the paid receipts covers unpaid invoices.
+const coversUnpaid = computed(
+  () =>
+    direction.value === 'OUT' &&
+    (props.balance?.unpaid ?? 0) > 0 &&
+    (amount.value ?? 0) > paidPart.value,
 );
 // A payout is usually agreed and signed first and transferred later; money
 // handed back is there right away.
@@ -237,6 +300,8 @@ const after = computed<number | null>(() => {
     ? props.balance.open - amount.value
     : props.balance.open + amount.value;
 });
+
+const settledAfter = computed(() => after.value === 0);
 
 async function submit() {
   if (!isBankAccountValid(bankAccount.value)) {
@@ -297,3 +362,38 @@ async function save(write: () => Promise<Payout>) {
   color: var(--md3-on-positive-container);
 }
 </style>
+
+<i18n lang="yaml" locale="en">
+fillPaid: 'Paid receipts'
+fillAll: 'Including unpaid'
+coversUnpaid: 'Covers invoices not paid yet. The statement marks them, and {name} confirms paying them.'
+leavesUnpaid: 'Leaves out {amount} in invoices not paid yet: paid out once they are paid.'
+</i18n>
+
+<i18n lang="yaml" locale="de">
+fillPaid: 'Bezahlte Belege'
+fillAll: 'Mit offenen Rechnungen'
+coversUnpaid: 'Deckt noch nicht bezahlte Rechnungen ab. Die Abrechnung markiert sie, und {name} bestätigt, sie zu bezahlen.'
+leavesUnpaid: 'Lässt {amount} aus noch nicht bezahlten Rechnungen aus: werden ausgezahlt, sobald sie bezahlt sind.'
+</i18n>
+
+<i18n lang="yaml" locale="fr">
+fillPaid: 'Justificatifs payés'
+fillAll: 'Avec les factures à payer'
+coversUnpaid: 'Couvre des factures pas encore payées. Le décompte les signale et {name} s’engage à les payer.'
+leavesUnpaid: 'Laisse de côté {amount} de factures pas encore payées : remboursées une fois payées.'
+</i18n>
+
+<i18n lang="yaml" locale="pl">
+fillPaid: 'Zapłacone dowody'
+fillAll: 'Z niezapłaconymi fakturami'
+coversUnpaid: 'Obejmuje jeszcze niezapłacone faktury. Rozliczenie je oznacza, a {name} potwierdza, że je opłaci.'
+leavesUnpaid: 'Pomija {amount} z jeszcze niezapłaconych faktur: wypłacone po ich opłaceniu.'
+</i18n>
+
+<i18n lang="yaml" locale="cs">
+fillPaid: 'Zaplacené doklady'
+fillAll: 'Včetně nezaplacených faktur'
+coversUnpaid: 'Pokrývá zatím nezaplacené faktury. Vyúčtování je označí a {name} potvrdí, že je zaplatí.'
+leavesUnpaid: 'Vynechává {amount} ze zatím nezaplacených faktur: vyplatí se po zaplacení.'
+</i18n>

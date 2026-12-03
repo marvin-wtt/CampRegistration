@@ -1,7 +1,7 @@
 <template>
   <q-card
     flat
-    bordered
+    class="bg-surface-container rounded-xl"
   >
     <q-card-section class="row items-center no-wrap q-gutter-x-md">
       <q-skeleton

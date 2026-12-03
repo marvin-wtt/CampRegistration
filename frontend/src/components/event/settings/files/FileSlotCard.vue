@@ -1,23 +1,10 @@
 <template>
-  <q-card
-    flat
-    bordered
-    class="section-card"
+  <settings-section
+    :icon
+    :title
+    :summary="description"
   >
-    <q-card-section class="q-pb-none">
-      <div class="row items-center no-wrap q-gutter-sm">
-        <q-icon
-          :name="icon"
-          color="primary"
-          size="20px"
-        />
-        <div class="text-subtitle2 text-weight-bold">
-          {{ title }}
-        </div>
-      </div>
-    </q-card-section>
-
-    <q-card-section class="file-slot-body">
+    <div class="file-slot-body">
       <div class="file-slot-main">
         <!-- At the image's own shape, so a wide banner isn't cropped square. -->
         <q-avatar
@@ -39,56 +26,51 @@
             size="24px"
           />
         </q-avatar>
-
         <div class="file-slot-info">
-          <div class="text-body2">
-            {{ description }}
-          </div>
           <div
             v-if="!file"
-            class="text-caption text-grey-6 q-mt-xs"
+            class="text-body2 text-on-surface-variant"
           >
             {{ emptyText }}
           </div>
           <div
             v-else-if="file.accessLevel !== 'public'"
-            class="text-caption text-negative q-mt-xs"
+            class="text-body2 text-error"
           >
             {{ notPublicText }}
           </div>
         </div>
       </div>
-
       <div class="file-slot-actions">
-        <q-btn
+        <m-btn
           v-if="file && canDelete"
           :aria-label="t('action.delete')"
           icon="delete"
-          color="negative"
-          flat
+          error
+          text
           round
           @click="emit('delete')"
         />
-
         <m-btn
           v-if="canUpload"
           :label="file ? changeLabel : addLabel"
           :loading="uploadLoading"
-          color="primary"
-          outline
           icon="add_photo_alternate"
+          tonal
+          primary
+          no-caps
           @click="emit('upload')"
         />
       </div>
-    </q-card-section>
+    </div>
     <!-- A preview of how the file is used, where a thumbnail can't show it. -->
-    <q-card-section
+    <div
       v-if="$slots.default"
-      class="q-pt-none"
+      class="q-pt-md"
     >
       <slot />
-    </q-card-section>
-  </q-card>
+    </div>
+  </settings-section>
 </template>
 
 <script lang="ts" setup>
@@ -96,6 +78,7 @@ import { useI18n } from 'vue-i18n';
 import type { ServiceFile } from '@camp-registration/common/entities';
 import { fileIcon, fileTileClass } from '@/utils/fileTypeIcon';
 import { MBtn } from '@anoyomoose/q2-fresh-paint-md3e/components/Md3eBtn';
+import SettingsSection from '@/components/common/SettingsSection.vue';
 
 const { t } = useI18n();
 
@@ -123,10 +106,6 @@ const emit = defineEmits<{
 </script>
 
 <style scoped>
-.section-card {
-  border-radius: 16px;
-}
-
 .file-tile {
   flex-shrink: 0;
   border-radius: 12px;

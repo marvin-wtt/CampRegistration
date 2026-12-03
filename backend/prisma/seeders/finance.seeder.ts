@@ -509,6 +509,14 @@ class FinanceSeeder extends BaseSeeder {
           payoutNumberPrefix: finance.payoutNumberPrefix,
           eventName: event.name as Translatable,
           organizer: event.organizer as Translatable,
+          categories: categories
+            .filter((c) => c.kind === 'EXPENSE')
+            .map((c) => ({
+              id: c.id,
+              parentId: c.parentId,
+              name: c.name as Translatable,
+              position: c.position,
+            })),
         },
       );
       await prisma.payout.create({

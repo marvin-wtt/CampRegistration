@@ -31,9 +31,11 @@ export interface BalancePayout {
 }
 
 /**
- * balance = paid − refunds received − paid out + paid back. Expenses paid
- * from event funds, and invoices still to pay, move nobody's balance. Records come oldest first, so the
- * latest name snapshot wins for an account.
+ * balance = paid − refunds received + unpaid − paid out + paid back. Invoices
+ * still to pay count, so the balance matches the person's receipts; whether a
+ * payout covers them is decided when it is made. Expenses paid from event
+ * funds move nobody's balance. Records come oldest first, so the latest name
+ * snapshot wins for an account.
  */
 export function computeBalances(
   expenses: readonly BalanceExpense[],
@@ -62,6 +64,7 @@ export function computeBalances(
       toPay: 0,
       toReceive: 0,
       open: 0,
+      unpaid: 0,
     };
     balances.set(key, created);
     return created;
@@ -69,14 +72,13 @@ export function computeBalances(
 
   for (const expense of expenses) {
     const balance = entry(expense.paidByUserId, expense.paidByName ?? '');
-    if (
-      !balance ||
-      expense.paidOn === null ||
-      (!expense.paidByUserId && !expense.paidByName)
-    ) {
+    if (!balance || (!expense.paidByUserId && !expense.paidByName)) {
       continue;
     }
-    if (expense.type === 'REFUND') {
+    if (expense.paidOn === null) {
+      balance.unpaid +=
+        expense.type === 'REFUND' ? -expense.amount : expense.amount;
+    } else if (expense.type === 'REFUND') {
       balance.refunds += expense.amount;
     } else {
       balance.paid += expense.amount;
@@ -103,7 +105,7 @@ export function computeBalances(
 
   return [...balances.values()]
     .map((b) => {
-      const balance = b.paid - b.refunds - b.paidOut + b.paidBack;
+      const balance = b.paid - b.refunds + b.unpaid - b.paidOut + b.paidBack;
       return { ...b, balance, open: balance - b.toPay + b.toReceive };
     })
     .sort((a, b) => a.name.localeCompare(b.name));

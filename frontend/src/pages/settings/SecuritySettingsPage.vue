@@ -4,71 +4,45 @@
     class="row justify-center"
   >
     <div
-      class="settings-shell column no-wrap col-12 col-sm-10 col-md-8 q-gutter-md"
+      class="settings-shell column no-wrap col-12 col-md-11 col-lg-10 q-gutter-y-md"
     >
       <page-header
         :title="t('title')"
         :subtitle="t('subtitle')"
       />
 
-      <q-card
-        flat
-        bordered
-        class="rounded-lg"
+      <settings-section
+        icon="password"
+        :title="t('section.password.title')"
+        :summary="t('section.password.hint')"
       >
-        <q-card-section class="q-pb-none">
-          <div class="row items-center no-wrap q-gutter-sm">
-            <q-icon
-              name="password"
-              color="primary"
-              size="20px"
-            />
-            <div class="text-subtitle2 text-weight-bold">
-              {{ t('section.password.title') }}
-            </div>
-          </div>
-          <div class="text-body2 text-on-surface-variant q-mt-xs">
-            {{ t('section.password.hint') }}
-          </div>
-        </q-card-section>
-
         <password-settings-card @save="updateProfile" />
-      </q-card>
+      </settings-section>
 
-      <q-card
-        flat
-        bordered
-        class="rounded-lg"
+      <settings-section
+        icon="shield"
+        :title="t('section.twoFactor.title')"
+        :summary="t('section.twoFactor.hint')"
       >
-        <q-card-section class="q-pb-none">
-          <div class="row items-center no-wrap q-gutter-sm">
-            <q-icon
-              name="shield"
-              color="primary"
-              size="20px"
-            />
-            <div class="text-subtitle2 text-weight-bold">
-              {{ t('section.twoFactor.title') }}
-            </div>
-            <q-space />
-            <q-chip
-              dense
-              square
-              :icon="enabled ? 'check_circle' : 'remove_circle_outline'"
-              class="status-chip"
-              :class="enabled ? 'status-chip--on' : 'status-chip--off'"
-            >
-              {{
-                enabled
-                  ? t('section.twoFactor.statusOn')
-                  : t('section.twoFactor.statusOff')
-              }}
-            </q-chip>
-          </div>
-          <div class="text-body2 text-on-surface-variant q-mt-xs">
-            {{ t('section.twoFactor.hint') }}
-          </div>
-        </q-card-section>
+        <template #aside>
+          <q-chip
+            dense
+            square
+            class="q-ma-none"
+            :icon="enabled ? 'check_circle' : 'remove_circle_outline'"
+            :color="
+              enabled ? 'positive-container' : 'surface-container-highest'
+            "
+            :text-color="
+              enabled ? 'on-positive-container' : 'on-surface-variant'
+            "
+            :label="
+              enabled
+                ? t('section.twoFactor.statusOn')
+                : t('section.twoFactor.statusOff')
+            "
+          />
+        </template>
 
         <template v-if="enabled">
           <two-factor-disable-card
@@ -77,7 +51,7 @@
             @disable="disableTotp"
           />
 
-          <q-separator />
+          <q-separator class="q-my-md" />
 
           <two-factor-recovery-codes-card
             :codes="recoveryCodes"
@@ -102,13 +76,14 @@
           :loading
           @setup="onSetup"
         />
-      </q-card>
+      </settings-section>
     </div>
   </page-state-handler>
 </template>
 
 <script lang="ts" setup>
 import PageHeader from '@/components/common/PageHeader.vue';
+import SettingsSection from '@/components/common/SettingsSection.vue';
 import PageStateHandler from '@/components/common/PageStateHandler.vue';
 import PasswordSettingsCard from '@/components/settings/PasswordSettingsCard.vue';
 import { useProfileStore } from '@/stores/profile-store';
@@ -162,24 +137,9 @@ function clearRecoveryCodes() {
 }
 </script>
 
-<style lang="scss" scoped>
+<style scoped>
 .settings-shell {
-  max-width: 60rem;
-}
-
-.status-chip {
-  font-size: 12px;
-  font-weight: 600;
-
-  &--on {
-    background: var(--md3-primary-container);
-    color: var(--md3-on-primary-container);
-  }
-
-  &--off {
-    background: var(--md3-surface-container-high);
-    color: var(--md3-on-surface-variant);
-  }
+  max-width: 960px;
 }
 </style>
 

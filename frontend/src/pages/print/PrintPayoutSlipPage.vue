@@ -16,63 +16,154 @@
       v-else-if="data"
       class="print-sheet slip"
     >
-      <!-- Header and who it is for: never split across pages. -->
-      <div class="slip-opening">
-        <!-- Header: what this is, and for which event -->
+      <!-- Page 1 is everything to check, pay and sign; the receipts follow. -->
+      <div class="slip-overview">
+        <!-- Laid out like an invoice: issuer and title left, reference data right. -->
         <header class="slip-header">
-          <div class="slip-heading">
-            <div class="slip-eyebrow">
-              {{ data.organizer }} · {{ data.eventName }}
-            </div>
+          <div>
+            <div class="slip-label slip-organizer">{{ data.organizer }}</div>
             <h1 class="slip-title">
               {{ data.direction === 'OUT' ? t('titleOut') : t('titleIn') }}
             </h1>
+            <div class="slip-event">{{ data.eventName }}</div>
           </div>
-          <div class="slip-number-box">
-            <span class="slip-number-label">{{ t('number') }}</span>
-            <span class="slip-number">{{ data.label }}</span>
-            <!-- Usually signed before the transfer, so "open" would only go stale. -->
-            <span
-              v-if="data.paidOn"
-              class="slip-status"
-            >
-              {{ t('paidOn', { date: data.paidOn }) }}
-            </span>
-          </div>
+          <dl class="slip-meta">
+            <dt>{{ t('number') }}</dt>
+            <dd class="slip-meta-number mono">{{ data.label }}</dd>
+            <dt>{{ t('date') }}</dt>
+            <dd>{{ data.createdOn }}</dd>
+            <template v-if="data.createdByName">
+              <dt>{{ t('createdBy') }}</dt>
+              <dd>{{ data.createdByName }}</dd>
+            </template>
+          </dl>
         </header>
 
-        <!-- Who, by whom, and what for -->
-        <section class="slip-meta">
-          <div class="slip-meta-item">
-            <span class="slip-meta-label">{{ t('person') }}</span>
-            <span class="slip-meta-value">{{ data.recipientName }}</span>
+        <!-- What goes into online banking: who, where, what for, how much. -->
+        <section
+          class="slip-payment"
+          :class="{ 'slip-payment--done': data.paidOn }"
+        >
+          <div class="slip-party">
+            <div class="slip-label">
+              {{ data.direction === 'OUT' ? t('payee') : t('person') }}
+            </div>
+            <div class="slip-party-name">{{ data.recipientName }}</div>
+            <!-- Blank lines are filled in by hand when not recorded. -->
+            <dl class="slip-fields">
+              <template v-if="data.direction === 'OUT'">
+                <dt>{{ t('bankHolder') }}</dt>
+                <dd :class="{ 'slip-blank': !data.bankAccount }">
+                  {{ data.bankAccount?.holder }}
+                </dd>
+                <dt>{{ t('iban') }}</dt>
+                <dd
+                  class="mono"
+                  :class="{ 'slip-blank': !data.bankAccount }"
+                >
+                  {{ data.bankAccount?.iban }}
+                </dd>
+                <template v-if="!data.bankAccount || data.bankAccount.bic">
+                  <dt>{{ t('bic') }}</dt>
+                  <dd
+                    class="mono"
+                    :class="{ 'slip-blank': !data.bankAccount }"
+                  >
+                    {{ data.bankAccount?.bic }}
+                  </dd>
+                </template>
+              </template>
+              <dt>{{ t('reference') }}</dt>
+              <dd>{{ reference }}</dd>
+            </dl>
           </div>
-          <div class="slip-meta-item">
-            <span class="slip-meta-label">{{ t('createdBy') }}</span>
-            <span class="slip-meta-value">
-              {{
-                data.createdByName
-                  ? t('createdByValue', {
-                      name: data.createdByName,
-                      date: data.createdOn,
-                    })
-                  : data.createdOn
-              }}
-            </span>
+          <!-- Once paid it turns grey, so nobody pays it a second time. -->
+          <div class="slip-due">
+            <div class="slip-label slip-due-label">{{ transferLabel }}</div>
+            <div class="slip-due-amount num">{{ transferAmount }}</div>
           </div>
-          <div
-            v-if="data.note"
-            class="slip-meta-item"
-          >
-            <span class="slip-meta-label">{{ t('note') }}</span>
-            <span class="slip-meta-value">{{ data.note }}</span>
+        </section>
+
+        <p
+          v-if="data.note"
+          class="slip-note"
+        >
+          <span class="slip-label">{{ t('note') }}</span>
+          {{ data.note }}
+        </p>
+
+        <!-- One right edge for every amount, as on a bank statement. -->
+        <section v-if="calculation.length > 0">
+          <h2 class="slip-section-title">{{ t('calculation') }}</h2>
+          <table class="slip-calc">
+            <tbody>
+              <tr
+                v-for="line in calculation"
+                :key="line.label"
+                :class="`slip-calc--${line.kind}`"
+              >
+                <td>{{ line.label }}</td>
+                <td class="num">{{ line.amount }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <p class="slip-hint">
+          {{
+            data.expenses.length > 0 ? t('receiptsOnNextPage') : t('noExpenses')
+          }}
+        </p>
+
+        <section class="slip-confirmation">
+          <h2 class="slip-section-title">{{ t('declaration') }}</h2>
+          <p class="slip-declaration">{{ data.declaration }}</p>
+
+          <!-- Date and signature side by side, as on any form. -->
+          <div class="slip-sign-row">
+            <div class="slip-sign-field">
+              <div class="slip-sign-value">{{ data.signedAt }}</div>
+              <div class="slip-sign-caption">{{ t('date') }}</div>
+            </div>
+            <div class="slip-sign-field">
+              <svg
+                v-if="data.signature"
+                :viewBox="`0 0 ${SIGNATURE_VIEWBOX.width} ${SIGNATURE_VIEWBOX.height}`"
+                class="slip-sign-value slip-signature-image"
+                role="img"
+                :aria-label="t('signature', { name: data.recipientName })"
+              >
+                <path :d="data.signature" />
+              </svg>
+              <div
+                v-else
+                class="slip-sign-value"
+              />
+              <div class="slip-sign-caption">
+                {{ t('signature', { name: data.recipientName }) }}
+              </div>
+            </div>
           </div>
         </section>
       </div>
 
-      <!-- The receipts the person paid -->
-      <section>
-        <h2 class="slip-section-title">{{ t('receipts') }}</h2>
+      <!-- Starts a new page; repeats who and which slip, should it get separated. -->
+      <section
+        v-if="data.expenses.length > 0"
+        class="slip-receipts"
+      >
+        <header class="slip-receipts-header">
+          <div class="slip-label">
+            {{ data.organizer }} · {{ data.eventName }}
+          </div>
+          <div class="slip-receipts-heading">
+            <h2 class="slip-receipts-title">{{ t('receipts') }}</h2>
+            <span class="slip-receipts-ref">
+              {{ t('number') }} <span class="mono">{{ data.label }}</span> ·
+              {{ data.recipientName }}
+            </span>
+          </div>
+        </header>
         <table class="slip-table">
           <thead>
             <tr>
@@ -92,98 +183,140 @@
               <td>{{ expense.description }}</td>
               <td class="num">{{ expense.amount }}</td>
             </tr>
-            <tr v-if="data.expenses.length === 0">
-              <td
-                colspan="4"
-                class="slip-empty"
-              >
-                {{ t('noExpenses') }}
-              </td>
-            </tr>
           </tbody>
+          <!-- Statements frozen before the breakdown have no sum. -->
+          <tfoot v-if="data.breakdown">
+            <tr>
+              <td colspan="3">{{ data.breakdown.receipts.label }}</td>
+              <td class="num">{{ data.breakdown.receipts.amount }}</td>
+            </tr>
+          </tfoot>
         </table>
       </section>
-
-      <!-- The amounts, what the person confirms and their signature: one
-           block, so the signature is always on the page with the amount. -->
-      <div class="slip-closing">
-        <div class="slip-totals">
-          <div
-            v-for="total in data.totals"
-            :key="total.label"
-            class="slip-total"
-            :class="{ 'slip-total--strong': total.strong }"
-          >
-            <span>{{ total.label }}</span>
-            <span class="num">{{ total.amount }}</span>
-          </div>
-        </div>
-        <div class="slip-balance-note">
-          <span>{{ data.balanceAfter.label }}</span>
-          <span class="num">{{ data.balanceAfter.amount }}</span>
-        </div>
-        <section class="slip-confirmation">
-          <h2 class="slip-section-title">{{ t('declaration') }}</h2>
-          <p class="slip-declaration">{{ data.declaration }}</p>
-
-          <!-- Optional: filled in by hand when not recorded. -->
-          <dl
-            v-if="data.direction === 'OUT'"
-            class="slip-bank"
-          >
-            <dt>{{ t('bankHolder') }}</dt>
-            <dd>{{ data.bankAccount?.holder }}</dd>
-            <dt>{{ t('iban') }}</dt>
-            <dd class="mono">{{ data.bankAccount?.iban }}</dd>
-            <template v-if="!data.bankAccount || data.bankAccount.bic">
-              <dt>{{ t('bic') }}</dt>
-              <dd class="mono">{{ data.bankAccount?.bic }}</dd>
-            </template>
-          </dl>
-
-          <div class="slip-signature">
-            <svg
-              v-if="data.signature"
-              :viewBox="`0 0 ${SIGNATURE_VIEWBOX.width} ${SIGNATURE_VIEWBOX.height}`"
-              class="slip-signature-image"
-              role="img"
-              :aria-label="t('signature', { name: data.recipientName })"
-            >
-              <path :d="data.signature" />
-            </svg>
-            <div
-              v-else
-              class="slip-signature-space"
-            />
-            <div class="slip-signature-line" />
-            <div class="slip-signature-caption">
-              {{
-                data.signedAt
-                  ? t('signedOn', {
-                      name: data.recipientName,
-                      date: data.signedAt,
-                    })
-                  : t('signRecipient', { name: data.recipientName })
-              }}
-            </div>
-          </div>
-        </section>
-      </div>
     </article>
   </q-page>
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { SIGNATURE_VIEWBOX } from '@camp-registration/common/entities';
+import {
+  SIGNATURE_VIEWBOX,
+  type PayoutStatementLine,
+} from '@camp-registration/common/entities';
 import { usePrintPage, waitForStableLayout } from '@/composables/printPage';
 import type { PrintPayoutSlipPayload } from '@/components/event/finances/printPayoutSlip';
+import {
+  cssString,
+  PAGE_COUNTER,
+  pageRule,
+  usePageStyle,
+} from '@/utils/printMarginBoxes';
+
+interface CalculationLine extends PayoutStatementLine {
+  kind: 'item' | 'sum' | 'total' | 'remaining' | 'after';
+}
 
 const i18n = useI18n();
 
 const { payload: data, error } = usePrintPage<PrintPayoutSlipPayload>({
   messagePrefix: 'PRINT_PAYOUT',
   prepare: () => waitForStableLayout(),
+});
+
+// Every page names its slip, should the sheets get separated.
+usePageStyle(
+  computed<string>(() =>
+    pageRule({
+      'bottom-left': data.value
+        ? cssString(`${data.value.label} · ${data.value.recipientName}`)
+        : '""',
+      'bottom-right': PAGE_COUNTER,
+    }),
+  ),
+);
+
+// The amount itself, without the statement's sign for the direction.
+const transferAmount = computed(
+  () => data.value?.totals.at(-1)?.amount.replace(/^[−+]/, '') ?? '',
+);
+
+const transferLabel = computed(() => {
+  if (!data.value) {
+    return '';
+  }
+  const { direction, paidOn } = data.value;
+  if (paidOn) {
+    return t(direction === 'OUT' ? 'paidOutOn' : 'repaidOn', { date: paidOn });
+  }
+  return t(direction === 'OUT' ? 'toTransfer' : 'toRepay');
+});
+
+// SEPA allows 140 characters; the event name gives way first.
+const REFERENCE_MAX = 140;
+
+/**
+ * What the recipient later reads on their bank statement: what the money is,
+ * the slip to look it up by, and the event.
+ */
+const reference = computed(() => {
+  if (!data.value) {
+    return '';
+  }
+  const { direction, label, eventName } = data.value;
+  const prefix = `${t(direction === 'OUT' ? 'titleOut' : 'lineIn')} ${label}`;
+  const room = REFERENCE_MAX - prefix.length - 2;
+  if (!eventName || room < 1) {
+    return prefix;
+  }
+  // Cut plainly: banks may reject characters outside the SEPA set, like "…".
+  return `${prefix}, ${eventName.slice(0, room).trimEnd()}`;
+});
+
+/**
+ * Only the lines that say something: a subtotal only when something follows
+ * it, and nothing at all when it would just repeat the amount due.
+ */
+const calculation = computed<CalculationLine[]>(() => {
+  if (!data.value) {
+    return [];
+  }
+  const { breakdown, totals, balanceAfter, direction } = data.value;
+
+  // Statements frozen before the breakdown existed.
+  if (!breakdown) {
+    return [
+      ...totals.slice(0, -1).map((line) => ({
+        ...line,
+        kind: line.strong ? ('sum' as const) : ('item' as const),
+      })),
+      {
+        label: t(direction === 'OUT' ? 'lineOut' : 'lineIn'),
+        amount: totals.at(-1)?.amount ?? '',
+        kind: 'total',
+      },
+      { ...balanceAfter, kind: 'after' },
+    ];
+  }
+
+  const { categories, receipts, earlier, open, payout, remaining } = breakdown;
+  const between = earlier.length > 0 || open !== null;
+  if (categories.length === 0 && !between) {
+    return [];
+  }
+
+  return [
+    ...categories.map((line) => ({ ...line, kind: 'item' as const })),
+    ...(categories.length === 0
+      ? [{ ...receipts, kind: 'item' as const }]
+      : between
+        ? [{ ...receipts, kind: 'sum' as const }]
+        : []),
+    ...earlier.map((line) => ({ ...line, kind: 'item' as const })),
+    ...(open ? [{ ...open, kind: 'sum' as const }] : []),
+    { ...payout, kind: remaining ? ('item' as const) : ('total' as const) },
+    ...(remaining ? [{ ...remaining, kind: 'remaining' as const }] : []),
+  ];
 });
 
 // The whole sheet speaks the frozen statement's language, not the reader's.
@@ -195,127 +328,312 @@ function t(key: string, named: Record<string, unknown> = {}): string {
 </script>
 
 <style scoped>
-/* Paper is white: the light theme's tokens, so it stays on brand in print. */
+/* Paper is white: the light theme's tokens. Colour stays sparse, since every
+   organization prints this sheet. */
 .slip {
   --slip-accent: var(--md3-primary--light);
-  --slip-accent-soft: var(--md3-primary-container--light);
-  --slip-on-accent-soft: var(--md3-on-primary-container--light);
   --slip-text: var(--md3-on-surface--light);
   --slip-muted: var(--md3-on-surface-variant--light);
   --slip-line: var(--md3-outline-variant--light);
-  --slip-tint: var(--md3-surface-container--light);
+  --slip-tint: var(--md3-surface-container-low--light);
+  --slip-warning-soft: var(--md3-warning-container--light);
+  --slip-on-warning-soft: var(--md3-on-warning-container--light);
 
   color: var(--slip-text);
   font-size: 10pt;
+  line-height: 1.45;
   print-color-adjust: exact;
   -webkit-print-color-adjust: exact;
 }
 
-.slip > * + * {
-  margin-top: 8mm;
-}
-
-.slip-opening,
-.slip-closing {
+.slip-overview {
+  display: flex;
+  flex-direction: column;
+  gap: 8mm;
   break-inside: avoid;
   page-break-inside: avoid;
 }
 
-.slip-confirmation {
-  margin-top: 8mm;
-}
-
-.slip-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 8mm;
-  padding-bottom: 5mm;
-  border-bottom: 2px solid var(--slip-accent);
-}
-
-.slip-eyebrow {
-  font-size: 9pt;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--slip-muted);
-}
-
-.slip-title {
-  margin: 2mm 0 0;
-  font-size: 22pt;
+.slip-label {
+  font-size: 7.5pt;
   font-weight: 500;
-  line-height: 1.15;
-  color: var(--slip-accent);
-}
-
-.slip-number-box {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 1.5mm;
-  min-width: 38mm;
-}
-
-.slip-number-label {
-  font-size: 8pt;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--slip-muted);
 }
 
-.slip-number {
-  font-family: 'Roboto Mono', ui-monospace, monospace;
-  font-size: 24pt;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.slip-status {
-  padding: 1mm 3mm;
-  border-radius: 999px;
-  font-size: 8.5pt;
-  font-weight: 500;
-  background: var(--slip-accent-soft);
-  color: var(--slip-on-accent-soft);
-}
-
-.slip-meta {
-  margin-top: 8mm;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 4mm;
-  padding: 4mm 5mm;
-  border-radius: 3mm;
-  background: var(--slip-tint);
-}
-
-.slip-meta-item {
+.slip-header {
   display: flex;
-  flex-direction: column;
-  gap: 1mm;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 10mm;
+  padding-bottom: 5mm;
+  border-bottom: 1px solid var(--slip-line);
 }
 
-.slip-meta-label {
-  font-size: 8pt;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+.slip-organizer {
+  color: var(--slip-accent);
+}
+
+.slip-title {
+  margin: 1.5mm 0 0;
+  font-size: 22pt;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.slip-event {
+  margin-top: 1mm;
+  font-size: 10.5pt;
   color: var(--slip-muted);
 }
 
-.slip-meta-value {
-  font-size: 10.5pt;
+.slip-meta {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  gap: 1mm 5mm;
+  align-items: baseline;
+  margin: 0;
+  font-size: 9pt;
+}
+
+.slip-meta dt {
+  color: var(--slip-muted);
+}
+
+.slip-meta dd {
+  margin: 0;
+  text-align: right;
+}
+
+.slip-meta .slip-meta-number {
+  font-size: 12pt;
+  font-weight: 700;
+}
+
+/* Two panes in one frame: the party left, what is due right. */
+.slip-payment {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 70mm;
+  border: 1px solid var(--slip-line);
+  border-radius: 3mm;
+  overflow: hidden;
+}
+
+.slip-party {
+  padding: 5mm 6mm;
+}
+
+.slip-party-name {
+  margin-top: 1mm;
+  font-size: 13pt;
   font-weight: 500;
+}
+
+.slip-fields {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 1.5mm 5mm;
+  /* Blank lines have no baseline; their labels sit on the line instead. */
+  align-items: end;
+  margin: 4mm 0 0;
+  font-size: 9.5pt;
+}
+
+.slip-fields dt {
+  color: var(--slip-muted);
+  font-size: 8.5pt;
+}
+
+.slip-fields dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Room to write by hand. */
+.slip-fields .slip-blank {
+  min-height: 6mm;
+  border-bottom: 1px solid var(--slip-muted);
+}
+
+.slip-due {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 1mm;
+  padding: 5mm 6mm;
+  background: var(--slip-tint);
+  border-left: 1px solid var(--slip-line);
+  text-align: right;
+}
+
+.slip-due-label {
+  color: var(--slip-accent);
+}
+
+.slip-due-amount {
+  font-size: 24pt;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+/* Paid: still readable, but nothing invites a second transfer. */
+.slip-payment--done .slip-due-label,
+.slip-payment--done .slip-due-amount {
+  color: var(--slip-muted);
+}
+
+.slip-note {
+  margin: 0;
+  font-size: 9.5pt;
+}
+
+.slip-note .slip-label {
+  margin-right: 2mm;
 }
 
 /* A heading never ends a page. */
 .slip-section-title {
   break-after: avoid;
   page-break-after: avoid;
-  margin: 0 0 2.5mm;
-  font-size: 11pt;
-  font-weight: 500;
+  margin: 0 0 1.5mm;
+  font-size: 7.5pt;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--slip-accent);
+}
+
+.slip-calc {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.slip-calc td {
+  padding: 1.8mm 0;
+  border-bottom: 1px solid var(--slip-line);
+}
+
+.slip-calc--sum td {
+  border-top: 1px solid var(--slip-muted);
+  font-weight: 500;
+}
+
+.slip-calc--total td {
+  padding-top: 2.2mm;
+  border-top: 1.5px solid var(--slip-text);
+  border-bottom: none;
+  font-size: 11pt;
+  font-weight: 700;
+}
+
+/* The exception that must not be missed; the shadows bleed the background
+   past the text, so the amount keeps the shared right edge. */
+.slip-calc--remaining td {
+  border-bottom: none;
+  font-weight: 700;
+  background: var(--slip-warning-soft);
+  color: var(--slip-on-warning-soft);
+}
+
+.slip-calc--remaining td:first-child {
+  box-shadow: -3mm 0 0 var(--slip-warning-soft);
+}
+
+.slip-calc--remaining td:last-child {
+  box-shadow: 3mm 0 0 var(--slip-warning-soft);
+}
+
+.slip-calc--after td {
+  border-bottom: none;
+  color: var(--slip-muted);
+}
+
+.slip-hint {
+  margin: -4mm 0 0;
+  font-size: 8.5pt;
+  color: var(--slip-muted);
+}
+
+.slip-confirmation {
+  margin-top: 4mm;
+}
+
+.slip-declaration {
+  margin: 0;
+  font-size: 9.5pt;
+  line-height: 1.55;
+}
+
+.slip-sign-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 12mm;
+  margin-top: 6mm;
+}
+
+/* Both fields share one height, so their lines run level. */
+.slip-sign-value {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  height: 22mm;
+  padding-bottom: 1.5mm;
+  box-sizing: border-box;
+}
+
+.slip-signature-image {
+  display: block;
+  padding-bottom: 0;
+}
+
+.slip-signature-image path {
+  fill: none;
+  stroke: var(--slip-text);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.slip-sign-caption {
+  padding-top: 1.5mm;
+  border-top: 1px solid var(--slip-text);
+  font-size: 8.5pt;
+  color: var(--slip-muted);
+}
+
+/* Page 2 onwards: the receipts. */
+.slip-receipts {
+  break-before: page;
+  page-break-before: always;
+}
+
+.slip-receipts-header {
+  margin-bottom: 5mm;
+  padding-bottom: 4mm;
+  border-bottom: 1px solid var(--slip-line);
+}
+
+.slip-receipts-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8mm;
+  margin-top: 1.5mm;
+}
+
+.slip-receipts-title {
+  margin: 0;
+  font-size: 16pt;
+  font-weight: 500;
+}
+
+.slip-receipts-ref {
+  color: var(--slip-muted);
+  white-space: nowrap;
 }
 
 .slip-table {
@@ -324,31 +642,25 @@ function t(key: string, named: Record<string, unknown> = {}): string {
 }
 
 .slip-table th {
-  padding: 2mm 3mm;
+  padding: 0 0 2mm;
   text-align: left;
-  font-size: 8.5pt;
+  font-size: 7.5pt;
   font-weight: 500;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--slip-on-accent-soft);
-  background: var(--slip-accent-soft);
-}
-
-.slip-table th:first-child {
-  border-radius: 2mm 0 0 2mm;
-}
-
-.slip-table th:last-child {
-  border-radius: 0 2mm 2mm 0;
+  color: var(--slip-muted);
+  border-bottom: 1px solid var(--slip-muted);
 }
 
 .slip-table td {
-  padding: 2mm 3mm;
+  padding: 1.8mm 0;
   border-bottom: 1px solid var(--slip-line);
+  vertical-align: top;
 }
 
-.slip-table tbody tr:nth-child(even) td {
-  background: var(--slip-tint);
+.slip-table td + td,
+.slip-table th + th {
+  padding-left: 4mm;
 }
 
 /* Rows never split; the column headings repeat on each page. */
@@ -361,118 +673,24 @@ function t(key: string, named: Record<string, unknown> = {}): string {
   page-break-inside: avoid;
 }
 
+.slip-table tfoot td {
+  padding-top: 2.2mm;
+  border-top: 1.5px solid var(--slip-text);
+  border-bottom: none;
+  font-weight: 700;
+}
+
+/* The sum shows once, under the last row. */
+.slip-table tfoot {
+  display: table-row-group;
+}
+
 .col-number {
-  width: 18mm;
+  width: 16mm;
 }
 
 .col-date {
-  width: 28mm;
-}
-
-.slip-empty {
-  color: var(--slip-muted);
-  font-style: italic;
-}
-
-.slip-totals {
-  margin: 4mm 0 0 auto;
-  width: 82mm;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5mm;
-}
-
-.slip-total {
-  display: flex;
-  justify-content: space-between;
-  gap: 4mm;
-  color: var(--slip-muted);
-}
-
-.slip-total--strong {
-  color: var(--slip-text);
-  font-weight: 700;
-}
-
-.slip-total:last-child {
-  margin-top: 1mm;
-  padding: 2mm 3mm;
-  border-radius: 2mm;
-  color: var(--slip-on-accent-soft);
-  background: var(--slip-accent-soft);
-  font-weight: 700;
-}
-
-.slip-balance-note {
-  display: flex;
-  justify-content: space-between;
-  gap: 4mm;
-  margin: 1.5mm 0 0 auto;
-  width: 82mm;
-  padding: 0 3mm;
-  box-sizing: border-box;
-  color: var(--slip-muted);
-  font-size: 0.9em;
-}
-
-.slip-declaration {
-  margin: 0;
-  padding: 4mm 5mm;
-  border-radius: 3mm;
-  background: var(--slip-tint);
-  font-size: 10.5pt;
-  line-height: 1.55;
-}
-
-.slip-bank {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 2.5mm 4mm;
-  align-items: end;
-  width: 120mm;
-  margin: 6mm 0 0;
-  font-size: 10pt;
-}
-
-.slip-bank dt {
-  color: var(--slip-muted);
-  font-size: 8.5pt;
-}
-
-.slip-bank dd {
-  margin: 0;
-  min-height: 5mm;
-  border-bottom: 1px solid var(--slip-muted);
-}
-
-.slip-signature {
-  width: 90mm;
-  margin-top: 8mm;
-}
-
-.slip-signature-image,
-.slip-signature-space {
-  display: block;
-  width: 100%;
-  height: 26mm;
-}
-
-.slip-signature-image path {
-  fill: none;
-  stroke: var(--slip-text);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.slip-signature-line {
-  border-bottom: 1px solid var(--slip-text);
-}
-
-.slip-signature-caption {
-  margin-top: 1.5mm;
-  font-size: 8.5pt;
-  color: var(--slip-muted);
+  width: 26mm;
 }
 
 .num {
@@ -490,21 +708,27 @@ function t(key: string, named: Record<string, unknown> = {}): string {
 titleOut: 'Reimbursement statement'
 titleIn: 'Receipt for money returned'
 number: 'No.'
-paidOn: 'Paid on {date}'
+payee: 'Payee'
 person: 'Person'
 createdBy: 'Created by'
-createdByValue: '{name}, {date}'
 note: 'Note'
 receipts: 'Receipts'
 receipt: 'Receipt'
 date: 'Date'
 description: 'Description'
 amount: 'Amount'
+receiptsOnNextPage: 'The individual receipts are listed from page 2 onwards.'
+calculation: 'Calculation'
+lineOut: 'Payout'
+lineIn: 'Repayment'
+toTransfer: 'To transfer'
+toRepay: 'To be repaid'
+paidOutOn: 'Paid out on {date}'
+repaidOn: 'Repaid on {date}'
+reference: 'Reference'
 noExpenses: 'No receipts recorded for this person.'
 declaration: 'Declaration'
 signature: 'Signature of {name}'
-signedOn: '{name} · signed {date}'
-signRecipient: 'Date, signature of {name}'
 bankHolder: 'Account holder'
 iban: 'IBAN'
 bic: 'BIC'
@@ -514,21 +738,27 @@ bic: 'BIC'
 titleOut: 'Auslagenerstattung'
 titleIn: 'Quittung über zurückgezahltes Geld'
 number: 'Nr.'
-paidOn: 'Bezahlt am {date}'
+payee: 'Zahlungsempfänger'
 person: 'Person'
 createdBy: 'Erstellt von'
-createdByValue: '{name}, {date}'
 note: 'Notiz'
 receipts: 'Belege'
 receipt: 'Beleg'
 date: 'Datum'
 description: 'Beschreibung'
 amount: 'Betrag'
+receiptsOnNextPage: 'Die einzelnen Belege sind ab Seite 2 aufgeführt.'
+calculation: 'Berechnung'
+lineOut: 'Auszahlung'
+lineIn: 'Rückzahlung'
+toTransfer: 'Zu überweisen'
+toRepay: 'Zurückzuzahlen'
+paidOutOn: 'Ausgezahlt am {date}'
+repaidOn: 'Zurückgezahlt am {date}'
+reference: 'Verwendungszweck'
 noExpenses: 'Für diese Person sind keine Belege erfasst.'
 declaration: 'Erklärung'
 signature: 'Unterschrift von {name}'
-signedOn: '{name} · unterschrieben am {date}'
-signRecipient: 'Datum, Unterschrift von {name}'
 bankHolder: 'Kontoinhaber'
 iban: 'IBAN'
 bic: 'BIC'
@@ -538,21 +768,27 @@ bic: 'BIC'
 titleOut: 'Note de remboursement'
 titleIn: "Reçu d'argent restitué"
 number: 'N°'
-paidOn: 'Payé le {date}'
+payee: 'Bénéficiaire'
 person: 'Personne'
 createdBy: 'Établi par'
-createdByValue: '{name}, {date}'
 note: 'Note'
 receipts: 'Justificatifs'
 receipt: 'Justificatif'
 date: 'Date'
 description: 'Description'
 amount: 'Montant'
+receiptsOnNextPage: 'Le détail des justificatifs figure à partir de la page 2.'
+calculation: 'Calcul'
+lineOut: 'Versement'
+lineIn: 'Remboursement'
+toTransfer: 'À virer'
+toRepay: 'À rembourser'
+paidOutOn: 'Versé le {date}'
+repaidOn: 'Remboursé le {date}'
+reference: 'Référence'
 noExpenses: 'Aucun justificatif enregistré pour cette personne.'
 declaration: 'Déclaration'
 signature: 'Signature de {name}'
-signedOn: '{name} · signé le {date}'
-signRecipient: 'Date, signature de {name}'
 bankHolder: 'Titulaire du compte'
 iban: 'IBAN'
 bic: 'BIC'
@@ -562,21 +798,27 @@ bic: 'BIC'
 titleOut: 'Rozliczenie wydatków'
 titleIn: 'Pokwitowanie zwrotu pieniędzy'
 number: 'Nr'
-paidOn: 'Zapłacono {date}'
+payee: 'Odbiorca'
 person: 'Osoba'
 createdBy: 'Utworzył(a)'
-createdByValue: '{name}, {date}'
 note: 'Notatka'
 receipts: 'Paragony'
 receipt: 'Paragon'
 date: 'Data'
 description: 'Opis'
 amount: 'Kwota'
+receiptsOnNextPage: 'Poszczególne paragony wymieniono od strony 2.'
+calculation: 'Wyliczenie'
+lineOut: 'Wypłata'
+lineIn: 'Zwrot'
+toTransfer: 'Do przelewu'
+toRepay: 'Do zwrotu'
+paidOutOn: 'Wypłacono {date}'
+repaidOn: 'Zwrócono {date}'
+reference: 'Tytuł przelewu'
 noExpenses: 'Brak paragonów zapisanych dla tej osoby.'
 declaration: 'Oświadczenie'
 signature: 'Podpis: {name}'
-signedOn: '{name} · podpisano {date}'
-signRecipient: 'Data, podpis: {name}'
 bankHolder: 'Właściciel rachunku'
 iban: 'IBAN'
 bic: 'BIC'
@@ -586,21 +828,27 @@ bic: 'BIC'
 titleOut: 'Vyúčtování výdajů'
 titleIn: 'Potvrzení o vrácených penězích'
 number: 'Č.'
-paidOn: 'Zaplaceno {date}'
+payee: 'Příjemce'
 person: 'Osoba'
 createdBy: 'Vytvořil(a)'
-createdByValue: '{name}, {date}'
 note: 'Poznámka'
 receipts: 'Doklady'
 receipt: 'Doklad'
 date: 'Datum'
 description: 'Popis'
 amount: 'Částka'
+receiptsOnNextPage: 'Jednotlivé doklady jsou uvedeny od strany 2.'
+calculation: 'Výpočet'
+lineOut: 'Výplata'
+lineIn: 'Vrácení'
+toTransfer: 'K převodu'
+toRepay: 'K vrácení'
+paidOutOn: 'Vyplaceno {date}'
+repaidOn: 'Vráceno {date}'
+reference: 'Zpráva pro příjemce'
 noExpenses: 'Pro tuto osobu nejsou zaznamenány žádné doklady.'
 declaration: 'Prohlášení'
 signature: 'Podpis: {name}'
-signedOn: '{name} · podepsáno {date}'
-signRecipient: 'Datum, podpis: {name}'
 bankHolder: 'Majitel účtu'
 iban: 'IBAN'
 bic: 'BIC'

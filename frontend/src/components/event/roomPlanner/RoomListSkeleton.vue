@@ -39,10 +39,9 @@ const { capacity } = defineProps<{
 
 <style scoped>
 .room-card-skeleton {
-  border: 1px solid var(--md3-outline-variant);
   border-radius: 16px;
 
-  background: var(--md3-surface);
+  background: var(--md3-surface-container);
 }
 
 .room-card-skeleton__header {

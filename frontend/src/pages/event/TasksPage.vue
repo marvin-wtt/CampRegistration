@@ -5,7 +5,7 @@
     class="row justify-center"
   >
     <div
-      class="tasks-content col-12 col-md-11 col-lg-10 column no-wrap q-gutter-y-lg"
+      class="tasks-content col-12 col-md-11 col-lg-10 column no-wrap q-gutter-y-md"
     >
       <page-header
         :title="t('title')"
@@ -29,17 +29,18 @@
       <!-- Empty state -->
       <div
         v-else-if="tasks.length === 0"
-        class="empty-state col column items-center justify-center"
+        class="empty-state bg-surface-container rounded-xl column items-center justify-center"
       >
-        <q-icon
-          name="task_alt"
-          size="64px"
-          class="empty-icon"
+        <q-avatar
+          size="56px"
+          color="secondary-container"
+          text-color="on-secondary-container"
+          icon="task_alt"
         />
-        <div class="text-h6 q-mt-md">
+        <div class="text-subtitle1 text-weight-medium q-mt-md">
           {{ t('empty.title') }}
         </div>
-        <div class="text-body2 text-grey-6 q-mt-xs text-center">
+        <div class="text-body2 text-on-surface-variant q-mt-xs text-center">
           {{ t('empty.message') }}
         </div>
         <m-btn
@@ -68,8 +69,7 @@
 
         <q-list
           v-if="openTasks.length > 0"
-          separator
-          class="task-list"
+          class="task-list bg-surface-container rounded-xl"
         >
           <transition-group name="task-row">
             <task-row
@@ -88,7 +88,7 @@
         </q-list>
         <div
           v-else
-          class="row items-center q-gutter-x-sm text-body2 text-grey-6"
+          class="row items-center q-gutter-x-sm text-body2 text-on-surface-variant"
         >
           <q-icon
             :name="emptyHint.icon"
@@ -116,8 +116,7 @@
           <q-slide-transition>
             <q-list
               v-show="showCompleted"
-              separator
-              class="task-list q-mt-sm"
+              class="task-list bg-surface-container rounded-xl q-mt-sm"
             >
               <transition-group name="task-row">
                 <task-row
@@ -299,8 +298,13 @@ function assigneeLabel(task: Task): string {
   padding-bottom: 24px;
 }
 
+/* A filled card of rounded rows, as in the other lists. */
 .task-list {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px;
 }
 
 .task-row-move,
@@ -334,11 +338,6 @@ function assigneeLabel(task: Task): string {
 
 .empty-state {
   padding: 48px 16px;
-}
-
-.empty-icon {
-  color: var(--md3-on-surface-variant);
-  opacity: 0.6;
 }
 
 .filter-row {
