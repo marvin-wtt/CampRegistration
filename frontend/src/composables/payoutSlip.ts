@@ -33,7 +33,7 @@ export function usePayoutSlip() {
         },
         signature: payout.signature,
         signedAt: payout.signedAt
-          ? d(new Date(payout.signedAt), 'dateTime', locale)
+          ? d(new Date(payout.signedAt), 'date', locale)
           : null,
       },
       (message) => quasar.notify({ type: 'negative', message }),

@@ -187,8 +187,7 @@ const bar = computed(() => {
       color-mix(in srgb, var(--accent) 12%, transparent),
       transparent 55%
     ),
-    var(--md3-surface-container-low);
-  border: 1px solid color-mix(in srgb, var(--accent) 14%, transparent);
+    var(--md3-surface-container);
 }
 
 .finance-headline.finance-headline--compact {

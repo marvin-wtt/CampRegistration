@@ -154,8 +154,8 @@ export class FinanceService extends BaseService {
   }
 
   /**
-   * Current managers with an account, and the names typed before — suggested
-   * so balances, which group by exact name, don't split on a typo.
+   * Managers with an account, expired ones last, and the names typed before —
+   * suggested so balances, which group by exact name, don't split on a typo.
    */
   async getParties(
     eventId: string,
@@ -164,7 +164,10 @@ export class FinanceService extends BaseService {
     const { managers, names } = await this.partyService.listKnown(eventId);
 
     return {
-      managers: managers.sort((a, b) => a.name.localeCompare(b.name)),
+      managers: managers.sort(
+        (a, b) =>
+          Number(a.expired) - Number(b.expired) || a.name.localeCompare(b.name),
+      ),
       names: names.sort((a, b) => a.localeCompare(b)),
       selfUserId,
     };

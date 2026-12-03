@@ -8,7 +8,7 @@
     <!-- Everything irreversible about an event's data in one place, out of
          everyday paths (docs/privacy.md, 8). -->
     <div
-      class="data-shell column no-wrap col-12 col-sm-10 col-md-8 q-gutter-md"
+      class="data-shell column no-wrap col-12 col-sm-10 col-md-8 q-gutter-y-md"
     >
       <page-header
         :title="t('title')"
@@ -16,7 +16,7 @@
       />
 
       <!-- Periods: where the deadlines come from. -->
-      <privacy-section
+      <settings-section
         icon="schedule"
         :title="t('periods.title')"
         :summary="t('periods.summary')"
@@ -67,10 +67,10 @@
             }"
           />
         </template>
-      </privacy-section>
+      </settings-section>
 
       <!-- Deleting registration data: always possible, deadline or not. -->
-      <privacy-section
+      <settings-section
         icon="auto_delete"
         :title="t('delete.title')"
         :summary="t('delete.summary')"
@@ -217,10 +217,10 @@
         <p class="text-caption text-on-surface-variant q-mt-md q-mb-none">
           {{ t('delete.noAutomaticDeletion') }}
         </p>
-      </privacy-section>
+      </settings-section>
 
       <!-- Deleting the event itself. -->
-      <privacy-section
+      <settings-section
         v-if="can('event.delete')"
         icon="delete"
         :title="t('event.title')"
@@ -282,7 +282,7 @@
             @click="deleteEvent"
           />
         </div>
-      </privacy-section>
+      </settings-section>
     </div>
   </page-state-handler>
 </template>
@@ -304,7 +304,7 @@ import { zonedInstant } from '@camp-registration/common/utils';
 import { parseLocalDate } from '@/utils/date';
 import PageHeader from '@/components/common/PageHeader.vue';
 import PageStateHandler from '@/components/common/PageStateHandler.vue';
-import PrivacySection from '@/components/privacy/PrivacySection.vue';
+import SettingsSection from '@/components/common/SettingsSection.vue';
 import RetentionDateLine from '@/components/retention/RetentionDateLine.vue';
 import RetentionStatusChip from '@/components/retention/RetentionStatusChip.vue';
 import RetentionPostponeDialog from '@/components/retention/RetentionPostponeDialog.vue';
@@ -488,6 +488,8 @@ function deleteEvent() {
 </script>
 
 <style lang="scss" scoped>
+/* Narrower than the other settings pages: it is mostly warnings and
+   explanations, which need a readable line length. */
 .data-shell {
   max-width: 48rem;
 }
@@ -498,7 +500,7 @@ function deleteEvent() {
 
 .data-row {
   padding: 0.875rem 1rem;
-  background-color: var(--md3-surface-container);
+  background-color: var(--md3-surface);
 }
 
 .data-row--purged {
@@ -551,7 +553,7 @@ function deleteEvent() {
   align-items: center;
   gap: 0.75rem;
   padding: 0.625rem 0.875rem;
-  background-color: var(--md3-surface-container);
+  background-color: var(--md3-surface);
 }
 </style>
 

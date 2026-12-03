@@ -853,7 +853,8 @@ void initialize();
   display: flex;
   width: 100%;
   min-height: 0;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   background: var(--md3-surface);
   flex: 1 1 0;
   flex-direction: column;
@@ -886,15 +887,17 @@ void initialize();
   min-width: 160px;
 }
 
+/* The floor sits on the box, not the editor: an editor taller than its box
+   spills over the actions on short screens. The composer scrolls instead. */
 .composer-message {
   display: flex;
-  min-height: 0;
+  box-sizing: content-box;
+  min-height: 160px;
   padding: 16px 20px;
   flex: 1 1 auto;
 }
 
 .message-editor {
-  min-height: 160px;
   flex: 1 1 auto;
 }
 

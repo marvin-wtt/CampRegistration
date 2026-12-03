@@ -10,7 +10,11 @@ dotenv.config({ quiet: true });
  * omits the soft-delete extension so these tools operate on raw rows.
  */
 const prisma = new PrismaClient({
-  adapter: new PrismaPg(process.env.DATABASE_URL ?? ''),
+  // The adapter's uncached prepared statements stall ~40 ms per statement
+  // inside a transaction (so every `create`); the text protocol does not.
+  adapter: new PrismaPg(process.env.DATABASE_URL ?? '', {
+    useTextProtocol: true,
+  }),
 });
 
 export default prisma;

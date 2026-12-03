@@ -6,7 +6,7 @@
     class="row justify-center"
   >
     <div
-      class="privacy-shell column no-wrap col-12 col-sm-10 col-md-8 q-gutter-md"
+      class="privacy-shell column no-wrap col-12 col-md-11 col-lg-10 q-gutter-y-md"
     >
       <page-header
         :title="t('title')"
@@ -30,7 +30,7 @@
       <!-- What the organization already says: one line and a link to the full
            text. Its entries appear in the sections below, marked as inherited,
            so they are not listed twice. -->
-      <privacy-section
+      <settings-section
         icon="corporate_fare"
         :title="t('baseline.title')"
         :summary="t('baseline.hint')"
@@ -110,7 +110,7 @@
             }"
           />
         </template>
-      </privacy-section>
+      </settings-section>
 
       <!-- A free-text organization notice has no structure for entries to
            join, so only the event's own text reaches registrants. -->
@@ -137,7 +137,7 @@
       <template v-if="!organizationFreeText">
         <!-- Purposes. Excluding one also drops the retention exception scoped
              to it. -->
-        <privacy-section
+        <settings-section
           icon="checklist"
           :title="t('addendum.purposes')"
           :summary="
@@ -279,10 +279,10 @@
               />
             </div>
           </template>
-        </privacy-section>
+        </settings-section>
 
         <!-- Data categories. The form's own tags decide what must be here. -->
-        <privacy-section
+        <settings-section
           icon="inventory_2"
           :title="t('addendum.dataCategories')"
           :summary="
@@ -543,10 +543,10 @@
               />
             </div>
           </template>
-        </privacy-section>
+        </settings-section>
 
         <!-- Recipients. -->
-        <privacy-section
+        <settings-section
           icon="share"
           :title="t('addendum.recipients')"
           :summary="
@@ -713,11 +713,11 @@
               />
             </div>
           </template>
-        </privacy-section>
+        </settings-section>
 
         <!-- Transfers outside the EEA, only when the organization declares
              any: an event can drop countries, not add its own here. -->
-        <privacy-section
+        <settings-section
           v-if="inheritedTransferCountries.length"
           icon="public"
           :title="t('addendum.transfers')"
@@ -751,10 +751,10 @@
               </template>
             </privacy-entry-row>
           </privacy-entry-list>
-        </privacy-section>
+        </settings-section>
       </template>
 
-      <privacy-section
+      <settings-section
         icon="notes"
         :title="t('addendum.additional')"
         :summary="t('addendum.additionalHint')"
@@ -769,7 +769,7 @@
           :placeholder="t('field.additionalPlaceholder')"
           class="q-mt-sm"
         />
-      </privacy-section>
+      </settings-section>
 
       <privacy-publish-card
         :published-version="publishedVersion"
@@ -896,7 +896,7 @@ import PrivacyCategoryNotes from '@/components/privacy/PrivacyCategoryNotes.vue'
 import PrivacyCustomEntryCard from '@/components/privacy/PrivacyCustomEntryCard.vue';
 import PrivacyEntryList from '@/components/privacy/PrivacyEntryList.vue';
 import PrivacyEntryRow from '@/components/privacy/PrivacyEntryRow.vue';
-import PrivacySection from '@/components/privacy/PrivacySection.vue';
+import SettingsSection from '@/components/common/SettingsSection.vue';
 import PrivacyPreviewDialog from '@/components/privacy/PrivacyPreviewDialog.vue';
 import PrivacyPublishCard from '@/components/privacy/PrivacyPublishCard.vue';
 import SpecialCategoryBasisField from '@/components/privacy/SpecialCategoryBasisField.vue';
@@ -1668,10 +1668,9 @@ async function publish() {
 $indent-checkbox: 2.25rem;
 $field-max: 32rem;
 
-// The grid columns are proportional, so on a very wide monitor 8/12 is still
-// far past a readable measure.
+// The width shared by the event settings pages.
 .privacy-shell {
-  max-width: 70rem;
+  max-width: 960px;
 }
 
 .entry {

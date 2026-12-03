@@ -1,12 +1,12 @@
 <template>
   <q-form @submit="onSave">
-    <q-card-section>
+    <div>
       <div class="text-body2 text-on-surface-variant">
         {{ t('description') }}
       </div>
-    </q-card-section>
+    </div>
 
-    <q-card-actions class="items-center q-gutter-sm">
+    <div class="row items-center q-gutter-x-sm q-mt-md">
       <m-btn
         :label="t('action.export')"
         type="submit"
@@ -17,7 +17,7 @@
       <div class="text-body2 text-on-surface-variant">
         {{ t('comingSoon') }}
       </div>
-    </q-card-actions>
+    </div>
   </q-form>
 </template>
 

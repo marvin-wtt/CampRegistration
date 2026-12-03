@@ -1,7 +1,6 @@
 <template>
   <q-card
     flat
-    bordered
     class="retention-card"
   >
     <q-card-section>
@@ -127,9 +126,14 @@ const caption = computed(() => {
 </script>
 
 <style lang="scss" scoped>
+.retention-card {
+  border-radius: 28px;
+  background: var(--md3-surface-container);
+}
+
 .deadline {
   padding: 0.75rem 1rem;
-  background-color: var(--md3-surface-container);
+  background-color: var(--md3-surface);
 }
 </style>
 

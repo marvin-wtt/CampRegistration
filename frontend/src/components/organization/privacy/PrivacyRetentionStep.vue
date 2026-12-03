@@ -76,7 +76,6 @@
         v-for="(exception, index) in exceptions"
         :key="index"
         flat
-        bordered
         class="inset-card retention-exception q-mb-sm"
       >
         <q-card-section class="q-pa-sm column q-gutter-y-xs">
@@ -759,7 +758,7 @@ $indent-toggle: 2.75rem;
 }
 
 .inset-card {
-  background-color: var(--md3-surface-container-low);
-  border-radius: 12px;
+  background-color: var(--md3-surface);
+  border-radius: 16px;
 }
 </style>

@@ -5,101 +5,119 @@
     :loading="isLoading"
     class="row justify-center"
   >
-    <div class="column col-sm-10 col-md-8 col-12">
-      <div class="row justify-between items-center q-mb-md">
-        <div class="text-h6">{{ t('title') }}</div>
-        <div class="row q-gutter-sm">
-          <q-btn
-            flat
-            round
-            icon="help_outline"
+    <div
+      class="members-shell column no-wrap col-12 col-md-11 col-lg-10 q-gutter-y-md"
+    >
+      <page-header
+        :title="t('title')"
+        :subtitle="t('subtitle')"
+      >
+        <template #actions>
+          <m-btn
+            :label="quasar.screen.gt.xs ? t('action.roleHelp') : undefined"
+            :aria-label="t('action.roleHelp')"
+            :round="quasar.screen.xs"
+            icon="info_outline"
+            text
+            primary
+            no-caps
             @click="showRoleHelp"
-          >
-            <q-tooltip>{{ t('action.roleHelp') }}</q-tooltip>
-          </q-btn>
-          <q-btn
+          />
+          <m-btn
             v-if="canOrg('organization.members.create')"
-            color="primary"
-            icon="person_add"
             :label="t('action.add')"
-            rounded
-            unelevated
+            icon="person_add"
+            primary
             no-caps
             data-test="organization-member-add"
             @click="showAddDialog"
           />
-        </div>
-      </div>
+        </template>
+      </page-header>
 
-      <q-list
-        bordered
-        separator
-        class="rounded-lg"
+      <!-- Members / pending invitations -->
+      <settings-section
+        v-for="section in sections"
+        :key="section.key"
+        :icon="section.icon"
+        :title="t(`section.${section.key}`)"
       >
-        <q-item
-          v-for="member in sortedMembers"
-          :key="member.id"
-        >
-          <q-item-section>
-            <q-item-label>
-              {{ member.name ?? member.email }}
-              <q-chip
-                v-if="member.email === ownEmail"
-                dense
-                square
-                size="sm"
-              >
-                {{ t('you') }}
-              </q-chip>
-            </q-item-label>
-            <q-item-label caption>{{ member.email }}</q-item-label>
-          </q-item-section>
+        <template #aside>
+          <q-chip
+            dense
+            square
+            color="surface-container-highest"
+            text-color="on-surface-variant"
+            class="q-ma-none"
+            :label="section.members.length"
+          />
+        </template>
 
-          <q-item-section side>
-            <div class="row items-center q-gutter-xs">
+        <q-list class="member-list">
+          <member-row
+            v-for="member in section.members"
+            :key="member.id"
+            :name="member.name"
+            :email="member.email"
+            :color="roleColors(member.role).color"
+            :text-color="roleColors(member.role).textColor"
+            :icon="section.key === 'invitations' ? 'mail_outline' : undefined"
+            :self-label="member.email === ownEmail ? t('you') : undefined"
+          >
+            <template #meta>
               <q-chip
-                v-if="member.status === 'PENDING'"
                 dense
                 square
-                size="sm"
-                icon="schedule"
-              >
-                {{ t('status.pending') }}
-              </q-chip>
-              <q-chip
-                dense
-                square
-                size="sm"
-                :class="`role--${member.role.toLowerCase()}`"
-              >
-                {{ t(`role.${member.role}`) }}
-              </q-chip>
-              <q-btn
-                v-if="canManage(member)"
-                flat
-                round
-                dense
+                class="q-ma-none"
+                :color="roleColors(member.role).color"
+                :text-color="roleColors(member.role).textColor"
+                :label="t(`role.${member.role}`)"
+              />
+            </template>
+
+            <template
+              v-if="canManage(member)"
+              #actions
+            >
+              <m-btn
+                :aria-label="t('action.menu')"
                 icon="more_vert"
+                text
+                round
+                size="sm"
+                color="on-surface-variant"
+                allow-color
               >
-                <q-menu
-                  anchor="bottom right"
-                  self="top right"
-                >
-                  <q-list style="min-width: 150px">
+                <q-menu>
+                  <q-list style="min-width: 180px">
                     <q-item
                       v-if="canOrg('organization.members.edit')"
                       v-close-popup
                       clickable
                       @click="showEditDialog(member)"
                     >
+                      <q-item-section avatar>
+                        <q-icon
+                          name="edit"
+                          size="sm"
+                        />
+                      </q-item-section>
                       <q-item-section>{{ t('action.edit') }}</q-item-section>
                     </q-item>
                     <q-item
                       v-close-popup
                       clickable
-                      class="text-negative"
+                      class="text-error"
                       @click="confirmRemove(member)"
                     >
+                      <q-item-section avatar>
+                        <q-icon
+                          :name="
+                            member.email === ownEmail ? 'logout' : 'delete'
+                          "
+                          size="sm"
+                        />
+                      </q-item-section>
                       <q-item-section>
                         {{
                           member.email === ownEmail
@@ -110,11 +128,11 @@
                     </q-item>
                   </q-list>
                 </q-menu>
-              </q-btn>
-            </div>
-          </q-item-section>
-        </q-item>
-      </q-list>
+              </m-btn>
+            </template>
+          </member-row>
+        </q-list>
+      </settings-section>
     </div>
   </page-state-handler>
 </template>
@@ -125,6 +143,10 @@ import { useI18n } from 'vue-i18n';
 import { useQuasar } from 'quasar';
 import { storeToRefs } from 'pinia';
 import PageStateHandler from '@/components/common/PageStateHandler.vue';
+import PageHeader from '@/components/common/PageHeader.vue';
+import SettingsSection from '@/components/common/SettingsSection.vue';
+import MemberRow from '@/components/common/MemberRow.vue';
+import { MBtn } from '@anoyomoose/q2-fresh-paint-md3e/components/Md3eBtn';
 import OrganizationMemberDialog from '@/components/organization/OrganizationMemberDialog.vue';
 import OrganizationRolePermissionsDialog from '@/components/organization/OrganizationRolePermissionsDialog.vue';
 import { useOrganizationMemberStore } from '@/stores/organization-member-store';
@@ -154,6 +176,35 @@ const sortedMembers = computed<OrganizationMember[]>(() =>
       (a.name ?? a.email).localeCompare(b.name ?? b.email),
   ),
 );
+
+interface MemberSection {
+  key: 'members' | 'invitations';
+  icon: string;
+  members: OrganizationMember[];
+}
+
+const sections = computed<MemberSection[]>(() =>
+  (
+    [
+      {
+        key: 'members',
+        icon: 'group',
+        members: sortedMembers.value.filter((m) => m.status !== 'PENDING'),
+      },
+      {
+        key: 'invitations',
+        icon: 'forward_to_inbox',
+        members: sortedMembers.value.filter((m) => m.status === 'PENDING'),
+      },
+    ] as const satisfies MemberSection[]
+  ).filter((section) => section.members.length > 0),
+);
+
+function roleColors(role: string): { color: string; textColor: string } {
+  return role === 'ADMIN'
+    ? { color: 'primary-container', textColor: 'on-primary-container' }
+    : { color: 'surface-container-highest', textColor: 'on-surface-variant' };
+}
 
 /** Anyone may leave; changing others needs the delete permission. */
 function canManage(member: OrganizationMember): boolean {
@@ -200,7 +251,7 @@ function confirmRemove(member: OrganizationMember) {
       },
       ok: {
         label: leaving ? t('action.leave') : t('action.remove'),
-        color: 'negative',
+        color: 'error',
       },
       persistent: true,
     })
@@ -212,23 +263,25 @@ function confirmRemove(member: OrganizationMember) {
 void store.fetchData();
 </script>
 
-<style lang="scss" scoped>
-.role--admin {
-  background: var(--md3-primary-container);
-  color: var(--md3-on-primary-container);
+<style scoped>
+.members-shell {
+  max-width: 960px;
 }
 
-.role--member {
-  background: var(--md3-surface-container-high);
-  color: var(--md3-on-surface-variant);
+.member-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 </style>
 
 <i18n lang="yaml" locale="en">
 title: 'Members'
+subtitle: 'Who manages this organization with you, and with which role.'
+section:
+  members: 'Members'
+  invitations: 'Pending invitations'
 you: 'You'
-status:
-  pending: 'Invited'
 role:
   ADMIN: 'Admin'
   MEMBER: 'Member'
@@ -238,6 +291,7 @@ action:
   remove: 'Remove'
   leave: 'Leave organization'
   roleHelp: 'What can each role do?'
+  menu: 'Actions'
 confirm:
   remove:
     title: 'Remove member'
@@ -249,9 +303,11 @@ confirm:
 
 <i18n lang="yaml" locale="de">
 title: 'Mitglieder'
+subtitle: 'Wer diese Organisation mit dir verwaltet und mit welcher Rolle.'
+section:
+  members: 'Mitglieder'
+  invitations: 'Ausstehende Einladungen'
 you: 'Du'
-status:
-  pending: 'Eingeladen'
 role:
   ADMIN: 'Admin'
   MEMBER: 'Mitglied'
@@ -261,6 +317,7 @@ action:
   remove: 'Entfernen'
   leave: 'Organisation verlassen'
   roleHelp: 'Was darf welche Rolle?'
+  menu: 'Aktionen'
 confirm:
   remove:
     title: 'Mitglied entfernen'
@@ -272,9 +329,11 @@ confirm:
 
 <i18n lang="yaml" locale="fr">
 title: 'Membres'
+subtitle: 'Qui gère cette organisation avec toi, et avec quel rôle.'
+section:
+  members: 'Membres'
+  invitations: 'Invitations en attente'
 you: 'Toi'
-status:
-  pending: 'Invité'
 role:
   ADMIN: 'Admin'
   MEMBER: 'Membre'
@@ -284,6 +343,7 @@ action:
   remove: 'Retirer'
   leave: "Quitter l'organisation"
   roleHelp: 'Que peut faire chaque rôle ?'
+  menu: 'Actions'
 confirm:
   remove:
     title: 'Retirer le membre'
@@ -295,9 +355,11 @@ confirm:
 
 <i18n lang="yaml" locale="pl">
 title: 'Członkowie'
+subtitle: 'Kto zarządza z Tobą tą organizacją i w jakiej roli.'
+section:
+  members: 'Członkowie'
+  invitations: 'Oczekujące zaproszenia'
 you: 'Ty'
-status:
-  pending: 'Zaproszony'
 role:
   ADMIN: 'Administrator'
   MEMBER: 'Członek'
@@ -307,6 +369,7 @@ action:
   remove: 'Usuń'
   leave: 'Opuść organizację'
   roleHelp: 'Co może każda rola?'
+  menu: 'Akcje'
 confirm:
   remove:
     title: 'Usuń członka'
@@ -318,9 +381,11 @@ confirm:
 
 <i18n lang="yaml" locale="cs">
 title: 'Členové'
+subtitle: 'Kdo s tebou spravuje tuto organizaci a v jaké roli.'
+section:
+  members: 'Členové'
+  invitations: 'Čekající pozvánky'
 you: 'Ty'
-status:
-  pending: 'Pozván'
 role:
   ADMIN: 'Správce'
   MEMBER: 'Člen'
@@ -330,6 +395,7 @@ action:
   remove: 'Odebrat'
   leave: 'Opustit organizaci'
   roleHelp: 'Co může která role?'
+  menu: 'Akce'
 confirm:
   remove:
     title: 'Odebrat člena'

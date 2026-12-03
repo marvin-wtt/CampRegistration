@@ -2,26 +2,16 @@
   <page-state-handler :error>
     <div class="newsletter-page">
       <div class="newsletter-page__inner">
-        <!-- Header -->
-        <div class="newsletter-header">
-          <div class="newsletter-header__main">
-            <div
-              class="text-overline text-grey-6 text-uppercase letter-spacing-1"
-            >
-              {{ t('header.label') }}
-            </div>
-            <div class="newsletter-header__title text-weight-medium">
-              {{ newsletter?.name }}
-            </div>
-            <div
-              v-if="newsletter?.description"
-              class="newsletter-header__description text-body2 text-grey-6 q-mt-xs"
-            >
-              {{ newsletter.description }}
-            </div>
+        <page-header
+          :title="newsletter?.name ?? ''"
+          :subtitle="newsletter?.description ?? undefined"
+          class="newsletter-header"
+        >
+          <div
+            class="row items-center q-gutter-x-md q-gutter-y-xs q-mt-sm text-body2 text-on-surface-variant"
+          >
             <owning-organization-chip
               v-if="newsletter"
-              class="q-mt-xs"
               subject="newsletter"
               :organization-id="newsletter.organizationId"
               :organization-name="newsletter.organizationName"
@@ -29,7 +19,7 @@
             />
             <div
               v-if="newsletter?.replyTo"
-              class="row items-center q-gutter-x-xs q-mt-xs text-body2 text-grey-6"
+              class="row items-center q-gutter-x-xs"
             >
               <q-icon
                 name="reply"
@@ -38,45 +28,46 @@
               <span>{{ newsletter.replyTo }}</span>
             </div>
             <div
-              class="row items-center q-gutter-x-md q-mt-sm text-body2 text-grey-6"
+              v-if="visibleTabs.includes('subscribers')"
+              class="row items-center q-gutter-x-xs"
             >
-              <div
-                v-if="visibleTabs.includes('subscribers')"
-                class="row items-center q-gutter-x-xs"
-              >
-                <q-icon
-                  name="people"
-                  size="xs"
-                />
-                <span>
-                  {{
-                    t('header.subscribers', {
-                      count: confirmedSubscribers.length,
-                    })
-                  }}
-                </span>
-              </div>
-              <div class="row items-center q-gutter-x-xs">
-                <q-icon
-                  name="send"
-                  size="xs"
-                />
-                <span>{{ t('header.sent', { count: messages.length }) }}</span>
-              </div>
+              <q-icon
+                name="people"
+                size="xs"
+              />
+              <span>
+                {{
+                  t('header.subscribers', {
+                    count: confirmedSubscribers.length,
+                  })
+                }}
+              </span>
+            </div>
+            <div class="row items-center q-gutter-x-xs">
+              <q-icon
+                name="send"
+                size="xs"
+              />
+              <span>{{ t('header.sent', { count: messages.length }) }}</span>
             </div>
           </div>
-          <q-btn
+
+          <template
             v-if="canNewsletter('newsletter.edit')"
-            flat
-            round
-            icon="edit"
-            color="grey-7"
-            class="q-mt-sm"
-            @click="showEditDialog"
+            #actions
           >
-            <q-tooltip>{{ t('header.edit') }}</q-tooltip>
-          </q-btn>
-        </div>
+            <m-btn
+              :label="quasar.screen.gt.xs ? t('header.edit') : undefined"
+              :aria-label="t('header.edit')"
+              :round="quasar.screen.xs"
+              icon="edit"
+              tonal
+              primary
+              no-caps
+              @click="showEditDialog"
+            />
+          </template>
+        </page-header>
 
         <!-- Tabs -->
         <div class="newsletter-tabs">
@@ -251,20 +242,18 @@
 
               <q-list
                 v-else
-                bordered
-                separator
-                class="rounded-borders"
+                class="panel-list bg-surface-container rounded-xl"
               >
                 <q-expansion-item
                   v-for="message in messages"
                   :key="message.id"
-                  expand-separator
+                  class="rounded-lg overflow-hidden"
                 >
                   <template #header>
                     <q-item-section avatar>
                       <q-avatar
-                        color="primary"
-                        text-color="white"
+                        color="secondary-container"
+                        text-color="on-secondary-container"
                         size="36px"
                         icon="email"
                       />
@@ -468,20 +457,18 @@
               <!-- Subscriber list -->
               <q-list
                 v-else
-                bordered
-                separator
-                class="rounded-borders list-scroll"
+                class="panel-list list-scroll bg-surface-container rounded-xl"
               >
                 <q-item
                   v-for="subscriber in filteredSubscribers"
                   :key="subscriber.id"
                   dense
-                  class="subscriber-item"
+                  class="subscriber-item rounded-lg"
                 >
                   <q-item-section avatar>
                     <q-avatar
-                      color="primary"
-                      text-color="white"
+                      color="secondary-container"
+                      text-color="on-secondary-container"
                       size="24px"
                       class="text-caption"
                     >
@@ -633,19 +620,16 @@
                 />
               </div>
 
-              <q-list
-                bordered
-                separator
-                class="rounded-borders"
-              >
+              <q-list class="panel-list bg-surface-container rounded-xl">
                 <q-item
                   v-for="manager in managers"
                   :key="manager.id"
+                  class="rounded-lg"
                 >
                   <q-item-section avatar>
                     <q-avatar
-                      color="primary"
-                      text-color="white"
+                      color="secondary-container"
+                      text-color="on-secondary-container"
                       size="36px"
                     >
                       {{
@@ -710,6 +694,8 @@ import { useNewsletterManagerStore } from '@/stores/newsletter-manager-store';
 import { useNewsletterSubscriberStore } from '@/stores/newsletter-subscriber-store';
 import { useNewsletterMessageStore } from '@/stores/newsletter-message-store';
 import PageStateHandler from '@/components/common/PageStateHandler.vue';
+import PageHeader from '@/components/common/PageHeader.vue';
+import { MBtn } from '@anoyomoose/q2-fresh-paint-md3e/components/Md3eBtn';
 import OwningOrganizationChip from '@/components/common/OwningOrganizationChip.vue';
 import EmailEditor from '@/components/event/contact/EmailEditor.vue';
 import FileInput, {
@@ -1084,7 +1070,6 @@ tab:
   managers: 'Managers'
 
 header:
-  label: 'Newsletter'
   subscribers: '{count} subscribers'
   sent: '{count} sent'
   edit: 'Edit newsletter'
@@ -1159,7 +1144,6 @@ tab:
   managers: 'Verwalter'
 
 header:
-  label: 'Newsletter'
   subscribers: '{count} Abonnenten'
   sent: '{count} gesendet'
   edit: 'Newsletter bearbeiten'
@@ -1234,7 +1218,6 @@ tab:
   managers: 'Gestionnaires'
 
 header:
-  label: 'Newsletter'
   subscribers: '{count} abonnés'
   sent: '{count} envoyés'
   edit: 'Modifier la newsletter'
@@ -1309,7 +1292,6 @@ tab:
   managers: 'Zarządzający'
 
 header:
-  label: 'Newsletter'
   subscribers: '{count} subskrybentów'
   sent: '{count} wysłanych'
   edit: 'Edytuj newsletter'
@@ -1384,7 +1366,6 @@ tab:
   managers: 'Správci'
 
 header:
-  label: 'Newsletter'
   subscribers: '{count} odběratelů'
   sent: '{count} odesláno'
   edit: 'Upravit newsletter'
@@ -1473,29 +1454,15 @@ managers:
 }
 
 .newsletter-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
   margin-bottom: 24px;
-  gap: 8px;
 }
 
-.newsletter-header__main {
-  min-width: 0;
-  flex: 1 1 auto;
-}
-
-.newsletter-header__title {
-  font-size: 1.5rem;
-  line-height: 1.3;
-  overflow-wrap: anywhere;
-}
-
-.newsletter-header__description {
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+/* A filled card of rounded rows, as in the other lists. */
+.panel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px;
 }
 
 .newsletter-tabs {
@@ -1615,10 +1582,6 @@ managers:
 
   .newsletter-header {
     margin-bottom: 12px;
-  }
-
-  .newsletter-header__title {
-    font-size: 1.25rem;
   }
 
   .newsletter-panel {

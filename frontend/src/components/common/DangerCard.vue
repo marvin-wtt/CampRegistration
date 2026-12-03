@@ -1,5 +1,5 @@
 <template>
-  <!-- Danger treatment: an error accent and a faint error tint, rather than a
+  <!-- Danger treatment: an error outline and a faint error tint, rather than a
        fully red card. Shared by every destructive or blocked-state section. -->
   <q-card
     flat
@@ -55,10 +55,17 @@ defineProps<{
 </script>
 
 <style lang="scss" scoped>
+// Same treatment as SettingsSection's danger variant: a faint error tint and
+// an error outline.
 .danger-card {
-  border-radius: 16px;
-  border-left: 4px solid var(--md3-error);
-  background: color-mix(in srgb, var(--md3-error) 6%, var(--md3-surface));
+  border-radius: 28px;
+  background-color: color-mix(
+    in srgb,
+    var(--md3-error) 6%,
+    var(--md3-surface-container)
+  );
+  outline: 1px solid color-mix(in srgb, var(--md3-error) 45%, transparent);
+  outline-offset: -1px;
 }
 
 .danger-card--strip {
@@ -68,5 +75,6 @@ defineProps<{
   gap: 8px;
   min-height: 44px;
   padding: 10px 12px;
+  border-radius: 16px;
 }
 </style>

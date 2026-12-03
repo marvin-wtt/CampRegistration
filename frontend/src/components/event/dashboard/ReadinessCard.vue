@@ -1,7 +1,6 @@
 <template>
   <q-card
     flat
-    bordered
     class="readiness-card"
   >
     <q-card-section class="q-pb-sm">
@@ -157,7 +156,8 @@ const rows = computed(() => {
 
 <style scoped>
 .readiness-card {
-  border-radius: 16px;
+  border-radius: 28px;
+  background: var(--md3-surface-container);
 }
 
 .readiness-list {

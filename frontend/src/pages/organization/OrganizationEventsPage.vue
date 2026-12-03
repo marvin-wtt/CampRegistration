@@ -5,104 +5,117 @@
     :loading="isLoading"
     class="row justify-center"
   >
-    <div class="column col-sm-10 col-md-8 col-12 q-gutter-md">
-      <div class="row items-center justify-between no-wrap">
-        <div class="text-h6">{{ t('title') }}</div>
-        <q-btn
-          v-if="canCreateEvent"
-          :label="quasar.screen.gt.xs ? t('action.create') : ''"
-          :aria-label="t('action.create')"
-          color="primary"
-          icon="add"
-          unelevated
-          no-caps
-          :round="quasar.screen.lt.sm"
-          :rounded="quasar.screen.gt.xs"
-          data-test="organization-events-create"
-          @click="onCreateEvent"
-        />
-      </div>
-
-      <q-banner
-        dense
-        class="scope-note rounded-md"
+    <div
+      class="list-shell column no-wrap col-12 col-md-11 col-lg-10 q-gutter-y-md"
+    >
+      <page-header
+        :title="t('title')"
+        :subtitle="t('scope')"
       >
-        <template #avatar>
-          <q-icon name="info" />
+        <template #actions>
+          <m-btn
+            v-if="canCreateEvent"
+            :label="quasar.screen.gt.xs ? t('action.create') : undefined"
+            :aria-label="t('action.create')"
+            :round="quasar.screen.xs"
+            icon="add"
+            primary
+            no-caps
+            data-test="organization-events-create"
+            @click="onCreateEvent"
+          />
         </template>
-        {{ t('scope') }}
-      </q-banner>
+      </page-header>
 
-      <q-list
+      <q-card
         v-if="events.length > 0"
-        bordered
-        separator
-        class="rounded-lg"
+        flat
+        class="bg-surface-container rounded-xl q-pa-sm"
       >
-        <q-item
-          v-for="event in events"
-          :key="event.id"
-          clickable
-          :to="{
-            name: 'management.event.settings',
-            params: { eventId: event.id },
-          }"
-        >
-          <q-item-section>
-            <q-item-label>{{ to(event.name) }}</q-item-label>
-            <q-item-label caption>
-              {{ d(new Date(event.startAt), 'short') }} –
-              {{ d(new Date(event.endAt), 'short') }}
-            </q-item-label>
-          </q-item-section>
+        <q-list class="item-list">
+          <q-item
+            v-for="event in events"
+            :key="event.id"
+            clickable
+            :to="{
+              name: 'management.event.settings',
+              params: { eventId: event.id },
+            }"
+            class="item-row rounded-lg"
+          >
+            <q-item-section avatar>
+              <q-avatar
+                size="40px"
+                font-size="20px"
+                color="secondary-container"
+                text-color="on-secondary-container"
+                icon="cabin"
+              />
+            </q-item-section>
 
-          <q-item-section side>
-            <div class="row items-center q-gutter-xs">
-              <q-chip
-                v-if="!event.listed"
-                dense
-                square
-                size="sm"
-                icon="lock"
-              >
-                {{ t('listed') }}
-              </q-chip>
-              <q-chip
-                :color="statusColor(event.registrationStatus)"
-                text-color="white"
-                dense
-                square
-                size="sm"
-              >
-                {{ t(`status.${event.registrationStatus}`) }}
-              </q-chip>
-            </div>
-          </q-item-section>
-        </q-item>
-      </q-list>
+            <q-item-section>
+              <q-item-label class="text-weight-medium">
+                {{ to(event.name) }}
+              </q-item-label>
+              <q-item-label caption>
+                {{ d(new Date(event.startAt), 'short') }} –
+                {{ d(new Date(event.endAt), 'short') }}
+              </q-item-label>
+            </q-item-section>
 
-      <div
+            <q-item-section side>
+              <div class="row items-center q-gutter-xs">
+                <q-chip
+                  v-if="!event.listed"
+                  dense
+                  square
+                  icon="lock"
+                  color="surface-container-highest"
+                  text-color="on-surface-variant"
+                  :label="t('listed')"
+                />
+                <q-chip
+                  dense
+                  square
+                  :color="STATUS_COLORS[event.registrationStatus].color"
+                  :text-color="
+                    STATUS_COLORS[event.registrationStatus].textColor
+                  "
+                  :label="t(`status.${event.registrationStatus}`)"
+                />
+              </div>
+            </q-item-section>
+          </q-item>
+        </q-list>
+      </q-card>
+
+      <q-card
         v-else-if="!isLoading"
-        class="column items-center q-pa-xl text-on-surface-variant"
+        flat
+        class="bg-surface-container rounded-xl"
       >
-        <q-icon
-          name="cabin"
-          size="3rem"
-        />
-        <div class="text-subtitle1 q-mt-md">{{ t('empty') }}</div>
-        <q-btn
-          v-if="canCreateEvent"
-          class="q-mt-lg"
-          :label="t('action.create')"
-          color="primary"
-          icon="add"
-          unelevated
-          no-caps
-          rounded
-          data-test="organization-events-create-empty"
-          @click="onCreateEvent"
-        />
-      </div>
+        <q-card-section class="column items-center text-center q-pa-xl">
+          <q-avatar
+            size="56px"
+            color="secondary-container"
+            text-color="on-secondary-container"
+            icon="cabin"
+          />
+          <div class="text-subtitle1 text-weight-medium q-mt-md">
+            {{ t('empty') }}
+          </div>
+          <m-btn
+            v-if="canCreateEvent"
+            :label="t('action.create')"
+            icon="add"
+            primary
+            no-caps
+            class="q-mt-md"
+            data-test="organization-events-create-empty"
+            @click="onCreateEvent"
+          />
+        </q-card-section>
+      </q-card>
     </div>
   </page-state-handler>
 </template>
@@ -114,6 +127,8 @@ import { useQuasar } from 'quasar';
 import { useRoute } from 'vue-router';
 import { storeToRefs } from 'pinia';
 import PageStateHandler from '@/components/common/PageStateHandler.vue';
+import PageHeader from '@/components/common/PageHeader.vue';
+import { MBtn } from '@anoyomoose/q2-fresh-paint-md3e/components/Md3eBtn';
 import { useOrganizationEventsStore } from '@/stores/organization-events-store';
 import { useObjectTranslation } from '@/composables/objectTranslation';
 import { useOrganizationPermissions } from '@/composables/organizationPermissions';
@@ -145,19 +160,34 @@ function onCreateEvent() {
 
 const events = computed<Event[]>(() => data.value ?? []);
 
-function statusColor(status: EventRegistrationStatus): string {
-  if (status === 'open') return 'positive';
-  if (status === 'upcoming') return 'info';
-  return 'grey-7';
-}
+const STATUS_COLORS: Record<
+  EventRegistrationStatus,
+  { color: string; textColor: string }
+> = {
+  open: { color: 'positive-container', textColor: 'on-positive-container' },
+  upcoming: { color: 'info-container', textColor: 'on-info-container' },
+  closed: {
+    color: 'surface-container-highest',
+    textColor: 'on-surface-variant',
+  },
+};
 
 void store.fetchData();
 </script>
 
-<style lang="scss" scoped>
-.scope-note {
-  background: var(--md3-surface-container-high);
-  color: var(--md3-on-surface-variant);
+<style scoped>
+.list-shell {
+  max-width: 960px;
+}
+
+.item-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.item-row {
+  padding: 0.625rem 0.75rem;
 }
 </style>
 

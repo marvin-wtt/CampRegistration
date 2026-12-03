@@ -67,9 +67,12 @@ export default {
     missingFile: 'Chybí soubor dokladu ({count})',
     missingCategory: 'Bez kategorie ({count})',
     noMatch: 'Těmto filtrům neodpovídá žádný výdaj.',
+    open: 'Nevyřízené ({count})',
+    openSelected: 'Nevyřízené: {count} vybrané',
   },
   party: {
     me: 'Já ({name})',
+    expired: '{role} · přístup vypršel',
     fundsCaption: 'Pokladna nebo účet spolku',
     typeName: 'Napiš jméno a přidej někoho dalšího',
     enterToAdd: 'Stiskni Enter a přidej „{name}“',
@@ -117,6 +120,8 @@ export default {
     receiptNumber: 'Číslo dokladu',
     writeNumber: 'Napiš toto číslo na papírový doklad.',
     noFile: 'Zatím bez souboru — můžeš ho přidat později.',
+    fileWithoutDate:
+      'Soubor dokladu je přiložen, ale chybí datum. Zadej datum dokladu, jinak se doklad bere jako teprve očekávaný.',
     restored:
       'Tvůj neuložený výdaj zůstal zachován. Ulož ho znovu, nebo ho zahoď.',
     uploadFailed: 'Soubor se nepodařilo nahrát. Zkus to znovu.',
@@ -156,7 +161,7 @@ export default {
     emptyTitle: 'Nikomu se nic nedluží',
     emptyMessage: 'Zůstatky se objeví, jakmile někdo za akci zaplatí.',
     formula:
-      'Zůstatek = zaplaceno − přijaté vratky − vyplaceno + vráceno. Výdaje ze společné pokladny zůstatek nemění.',
+      'Zůstatek = zaplaceno + zatím nezaplaceno − přijaté vratky − vyplaceno + vráceno. Nezaplacené faktury se počítají; výplata je může vynechat, dokud nejsou zaplacené. Výdaje ze společné pokladny zůstatek nemění.',
     ownOnly:
       'Tohle je tvůj vlastní zůstatek. O výplatu požádej pokladnu nebo vedení.',
   },

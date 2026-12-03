@@ -68,9 +68,12 @@ export default {
     missingFile: 'Brak pliku paragonu ({count})',
     missingCategory: 'Bez kategorii ({count})',
     noMatch: 'Żaden wydatek nie pasuje do tych filtrów.',
+    open: 'Do uzupełnienia ({count})',
+    openSelected: 'Do uzupełnienia: {count} wybrane',
   },
   party: {
     me: 'Ja ({name})',
+    expired: '{role} · dostęp wygasł',
     fundsCaption: 'Kasa lub konto stowarzyszenia',
     typeName: 'Wpisz imię, aby dodać kogoś innego',
     enterToAdd: 'Naciśnij Enter, aby dodać „{name}”',
@@ -118,6 +121,8 @@ export default {
     receiptNumber: 'Numer paragonu',
     writeNumber: 'Zapisz ten numer na papierowym paragonie.',
     noFile: 'Brak pliku — możesz dodać go później.',
+    fileWithoutDate:
+      'Dołączono plik paragonu, ale brakuje daty. Wpisz datę paragonu, inaczej będzie uznany za oczekiwany.',
     restored:
       'Niezapisany wydatek został zachowany. Zapisz go ponownie lub odrzuć.',
     uploadFailed: 'Nie udało się przesłać pliku. Spróbuj ponownie.',
@@ -157,7 +162,7 @@ export default {
     emptyTitle: 'Nikomu nic nie należy',
     emptyMessage: 'Salda pojawią się, gdy ktoś zapłaci za wydarzenie.',
     formula:
-      'Saldo = zapłacone − otrzymane zwroty − wypłacone + zwrócone. Wydatki ze wspólnej kasy nie zmieniają żadnego salda.',
+      'Saldo = zapłacone + jeszcze niezapłacone − otrzymane zwroty − wypłacone + zwrócone. Niezapłacone faktury się liczą; wypłata może je pominąć do czasu ich opłacenia. Wydatki ze wspólnej kasy nie zmieniają żadnego salda.',
     ownOnly:
       'To Twoje własne saldo. O wypłatę poproś skarbnika lub kierownictwo.',
   },

@@ -1,5 +1,8 @@
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { initI18n } from '#core/i18n/i18n.client';
 import {
+  buildFinanceSheets,
+  type FinanceExportData,
   receiptFileNames,
   receiptGroupFolder,
 } from '#app/finance/finance.export';
@@ -99,5 +102,88 @@ describe('toCsv', () => {
     });
 
     expect(csv.split('\r\n')[1]).toBe('2026-07-27');
+  });
+});
+
+describe('buildFinanceSheets', () => {
+  beforeAll(async () => {
+    await initI18n();
+  });
+
+  const category = (id: string, kind: string, name: string, parentId = null) =>
+    ({ id, kind, name, parentId }) as FinanceExportData['categories'][number];
+  const expense = (overrides: object) =>
+    ({
+      receiptNumber: 1,
+      date: '2026-07-20',
+      paidOn: null,
+      type: 'EXPENSE',
+      amount: 1000,
+      categoryId: null,
+      files: [],
+      originalAmount: null,
+      ...overrides,
+    }) as unknown as FinanceExportData['expenses'][number];
+  const income = (overrides: object) =>
+    ({
+      number: 1,
+      receivedOn: '2026-07-01',
+      amount: 50000,
+      categoryId: 'grant',
+      files: [],
+      originalAmount: null,
+      ...overrides,
+    }) as unknown as FinanceExportData['incomes'][number];
+
+  const sheets = () =>
+    buildFinanceSheets(
+      {
+        currency: 'EUR',
+        payoutNumberPrefix: 'A',
+        incomeNumberPrefix: 'E',
+        categories: [
+          category('food', 'EXPENSE', 'Food'),
+          category('grant', 'INCOME', 'Grant'),
+        ],
+        expenses: [
+          expense({ categoryId: 'food', amount: 3000 }),
+          expense({ categoryId: 'food', type: 'REFUND', amount: 500 }),
+        ],
+        payouts: [],
+        incomes: [income({}), income({ number: 2, receivedOn: null })],
+      },
+      'en-US',
+    );
+
+  it('lists income next to expenses, each in its own columns', () => {
+    const categories = sheets().find((sheet) => sheet.name === 'Categories');
+
+    expect(categories?.columns.map((column) => column.header)).toEqual([
+      'Expense / income',
+      'Group',
+      'Category',
+      'Expenses',
+      'Refunds',
+      'Expenses after refunds',
+      'Received',
+      'Promised',
+      'Entries',
+    ]);
+    expect(categories?.rows).toEqual([
+      ['Expense', '', 'Food', 30, 5, 25, null, null, 2],
+      ['Income', '', 'Grant', null, null, null, 500, 500, 2],
+    ]);
+    expect(categories?.footer).toEqual([
+      ['Total', null, null, 30, 5, 25, 500, 500, 4],
+    ]);
+  });
+
+  it('exports every income entry on the income sheet', () => {
+    const income = sheets().find((sheet) => sheet.name === 'Income');
+
+    expect(income?.rows.map((row) => [row[0], row[2], row[7]])).toEqual([
+      ['E1', 'Received', 500],
+      ['E2', 'Promised', 500],
+    ]);
   });
 });

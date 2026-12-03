@@ -2,7 +2,6 @@
   <q-card
     ref="card"
     flat
-    bordered
     class="custom-entry q-mb-sm"
   >
     <q-card-section class="q-pa-sm column q-gutter-y-sm">
@@ -216,8 +215,8 @@ function setSpecial(special: boolean) {
 
 <style lang="scss" scoped>
 .custom-entry {
-  background-color: var(--md3-surface-container-low);
-  border-radius: 12px;
+  background-color: var(--md3-surface);
+  border-radius: 16px;
 
   // Lines hints and the basis up with the checkbox label.
   &__inset {

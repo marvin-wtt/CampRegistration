@@ -228,7 +228,7 @@ function closePicker() {
 
 .bed-row--occupied.bed-row--assignable:hover,
 .bed-row--occupied.bed-row--assignable:focus-visible {
-  background: var(--md3-surface-container);
+  background: var(--md3-surface-container-high);
 }
 
 .bed-row--empty {

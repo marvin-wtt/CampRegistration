@@ -49,8 +49,7 @@
         >
           <q-card
             flat
-            bordered
-            class="newsletter-card cursor-pointer full-height"
+            class="newsletter-card bg-surface-container cursor-pointer full-height rounded-lg"
             @click="
               router.push({
                 name: 'management.newsletter',
@@ -65,7 +64,7 @@
                     {{ newsletter.name }}
                   </div>
                   <div
-                    class="row items-center q-gutter-x-xs text-caption text-grey-6 no-wrap"
+                    class="row items-center q-gutter-x-xs text-caption text-on-surface-variant no-wrap"
                   >
                     <q-icon
                       name="apartment"
@@ -77,7 +76,7 @@
                   </div>
                   <div
                     v-if="newsletter.description"
-                    class="text-body2 text-grey-6 q-mt-xs description-clamp"
+                    class="text-body2 text-on-surface-variant q-mt-xs description-clamp"
                   >
                     {{ newsletter.description }}
                   </div>
@@ -86,7 +85,7 @@
                   flat
                   round
                   icon="more_vert"
-                  color="grey-6"
+                  color="on-surface-variant"
                   size="sm"
                   class="q-ml-xs"
                   @click.stop
@@ -119,11 +118,11 @@
                         <q-item-section avatar>
                           <q-icon
                             name="delete_outline"
-                            color="negative"
+                            color="error"
                             size="xs"
                           />
                         </q-item-section>
-                        <q-item-section class="text-negative">
+                        <q-item-section class="text-error">
                           {{ t('action.delete') }}
                         </q-item-section>
                       </q-item>
@@ -350,15 +349,15 @@ dialog:
 </i18n>
 
 <style scoped>
+/* Same surface and hover as the event overview cards. */
 .newsletter-card {
-  transition:
-    box-shadow 0.15s ease,
-    transform 0.15s ease;
+  transition: box-shadow 0.2s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .newsletter-card:hover {
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1) !important;
-  transform: translateY(-2px);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.3),
+    0 4px 8px 3px rgba(0, 0, 0, 0.15);
 }
 
 .description-clamp {

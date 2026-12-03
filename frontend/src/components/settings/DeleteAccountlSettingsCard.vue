@@ -1,6 +1,8 @@
 <template>
   <danger-card icon="delete_forever">
-    <div class="text-subtitle2 text-weight-bold">{{ t('title') }}</div>
+    <div class="text-subtitle1 text-weight-medium text-error">
+      {{ t('title') }}
+    </div>
     <div class="text-body2 text-on-surface-variant q-mt-xs">
       {{ t('disclaimer.description') }}
     </div>

@@ -56,6 +56,7 @@ describe('computeBalances', () => {
         toPay: 0,
         toReceive: 0,
         open: 53345,
+        unpaid: 0,
       },
     ]);
   });
@@ -148,7 +149,7 @@ describe('computeBalances', () => {
     expect(computeBalances([expense({ amount: 50000 })], [])).toEqual([]);
   });
 
-  it('moves no balance for an invoice still to pay', () => {
+  it('counts an invoice still to pay, and says how much of it is unpaid', () => {
     const balances = computeBalances(
       [
         expense({ amount: 5000, paidByUserId: 'lena', paidByName: 'Lena' }),
@@ -158,13 +159,63 @@ describe('computeBalances', () => {
           paidByUserId: 'lena',
           paidByName: 'Lena',
         }),
+        expense({
+          type: 'REFUND',
+          amount: 1500,
+          paidOn: null,
+          paidByUserId: 'lena',
+          paidByName: 'Lena',
+        }),
       ],
       [],
     );
 
     expect(balances).toEqual([
-      expect.objectContaining({ userId: 'lena', paid: 5000, balance: 5000 }),
+      expect.objectContaining({
+        userId: 'lena',
+        paid: 5000,
+        balance: 12500,
+        open: 12500,
+        unpaid: 7500,
+      }),
     ]);
+  });
+
+  it('shows a person with only unpaid invoices', () => {
+    const balances = computeBalances(
+      [expense({ amount: 9000, paidOn: null, paidByName: 'Ben' })],
+      [],
+    );
+
+    expect(balances).toEqual([
+      expect.objectContaining({ name: 'Ben', balance: 9000, unpaid: 9000 }),
+    ]);
+  });
+
+  // The balance card and the expense list filtered to a person agree.
+  it('adds up to the net of everything filed under the person', () => {
+    const expenses = [
+      expense({ amount: 4000, paidByName: 'Lena' }),
+      expense({ amount: 2500, paidOn: null, paidByName: 'Lena' }),
+      expense({ type: 'REFUND', amount: 700, paidByName: 'Lena' }),
+      expense({
+        type: 'REFUND',
+        amount: 300,
+        paidOn: null,
+        paidByName: 'Lena',
+      }),
+      expense({ amount: 9999 }),
+    ];
+    const [lena] = computeBalances(expenses, []);
+    const net = expenses
+      .filter((e) => e.paidByName === 'Lena')
+      .reduce(
+        (sum, e) => sum + (e.type === 'REFUND' ? -e.amount : e.amount),
+        0,
+      );
+
+    expect(lena?.balance).toBe(net);
+    expect(lena && lena.paid - lena.refunds + lena.unpaid).toBe(net);
   });
 
   it('groups by account first and by exact name otherwise', () => {

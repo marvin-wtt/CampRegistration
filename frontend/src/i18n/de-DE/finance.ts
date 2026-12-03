@@ -68,9 +68,12 @@ export default {
     missingFile: 'Belegdatei fehlt ({count})',
     missingCategory: 'Ohne Kategorie ({count})',
     noMatch: 'Keine Ausgaben passen zu diesen Filtern.',
+    open: 'Offen ({count})',
+    openSelected: 'Offen: {count} gewählt',
   },
   party: {
     me: 'Ich ({name})',
+    expired: '{role} · Zugang abgelaufen',
     fundsCaption: 'Kasse oder Vereinskonto',
     typeName: 'Tippe einen Namen, um jemand anderen hinzuzufügen',
     enterToAdd: 'Drücke Enter, um „{name}“ hinzuzufügen',
@@ -118,6 +121,8 @@ export default {
     receiptNumber: 'Belegnummer',
     writeNumber: 'Schreib diese Nummer auf den Papierbeleg.',
     noFile: 'Noch keine Belegdatei — du kannst sie später hinzufügen.',
+    fileWithoutDate:
+      'Ein Beleg ist angehängt, aber das Datum fehlt. Trag das Belegdatum ein, sonst gilt der Beleg als ausstehend.',
     restored:
       'Deine nicht gespeicherte Ausgabe wurde aufbewahrt. Speichere sie erneut oder verwirf sie.',
     uploadFailed:
@@ -159,7 +164,7 @@ export default {
     emptyMessage:
       'Salden erscheinen, sobald jemand für die Veranstaltung bezahlt.',
     formula:
-      'Saldo = bezahlt − erhaltene Erstattungen − ausgezahlt + zurückgezahlt. Ausgaben aus der gemeinsamen Kasse verändern keinen Saldo.',
+      'Saldo = bezahlt + noch nicht bezahlt − erhaltene Erstattungen − ausgezahlt + zurückgezahlt. Noch nicht bezahlte Rechnungen zählen mit; eine Auszahlung kann sie auslassen, bis sie bezahlt sind. Ausgaben aus der gemeinsamen Kasse verändern keinen Saldo.',
     ownOnly:
       'Das ist dein eigener Saldo. Frag die Kasse oder Leitung nach einer Auszahlung.',
   },

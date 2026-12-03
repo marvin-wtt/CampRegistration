@@ -1,6 +1,6 @@
 <template>
   <q-form @submit="onSetup">
-    <q-card-section>
+    <div>
       <div class="text-body2 text-on-surface-variant q-mb-md">
         {{ t('description') }}
       </div>
@@ -37,16 +37,16 @@
         </template>
         {{ error }}
       </q-banner>
-    </q-card-section>
+    </div>
 
-    <q-card-actions>
+    <div class="row items-center q-gutter-x-sm q-mt-md">
       <m-btn
         :label="t('action.generate')"
         type="submit"
         color="primary"
         :loading
       />
-    </q-card-actions>
+    </div>
   </q-form>
 </template>
 
