@@ -96,7 +96,7 @@
       <!-- Rail header: back to the app (desktop only — mobile uses the top bar) -->
       <div
         v-if="quasar.screen.gt.xs"
-        class="rail-header row justify-center q-py-sm"
+        class="rail-header row justify-center"
       >
         <slot name="navigation">
           <m-btn
@@ -118,12 +118,15 @@
 
       <q-separator
         v-if="quasar.screen.gt.xs"
+        class="col-auto"
         inset
       />
 
+      <!-- Only the destinations scroll, so the switcher and the profile stay
+           put however many items an event shows. -->
       <q-list
         v-if="navigationItems"
-        class="q-list--rail"
+        class="q-list--rail rail-list"
       >
         <template v-if="loading">
           <navigation-item-skeleton
@@ -149,7 +152,7 @@
       <!-- Rail footer: profile (desktop only — mobile uses the top bar) -->
       <div
         v-if="quasar.screen.gt.xs"
-        class="rail-footer column items-center q-py-sm q-gutter-y-sm"
+        class="rail-footer column items-center q-gutter-y-sm"
       >
         <admin-access-button
           v-if="adminAccess"
@@ -419,6 +422,71 @@ back: 'Zpět'
 
 .q-drawer__content .q-separator {
   background: var(--md3-outline-variant);
+}
+
+.drawer-header,
+.rail-header,
+.rail-footer {
+  flex: 0 0 auto;
+}
+
+.rail-header,
+.rail-footer {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+/* A scrollbar would take its width from the fixed 96px rail and squeeze the
+   items, so it stays hidden; a cut-off item already signals there is more. */
+.rail-list {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.rail-list::-webkit-scrollbar {
+  display: none;
+}
+
+/* Rail items shrink from 56px towards 48px when the destinations would not
+   fit otherwise; past that the list scrolls. The pill, icon and label are
+   placed from the item's center rather than its edges, so they stay aligned
+   at any height: a 28px pill, a 2px gap and a 16px label form a 46px group
+   centered in the item. */
+.q-drawer--mini .q-list.q-list--rail.rail-list .q-item {
+  flex: 0 1 56px;
+  min-height: 48px;
+}
+
+.q-drawer--mini .q-list.q-list--rail.rail-list .q-separator {
+  flex-shrink: 0;
+}
+
+.q-drawer--mini .q-list.q-list--rail.rail-list .q-item--active::before,
+.q-drawer--mini
+  .q-list.q-list--rail.rail-list
+  .q-item.q-router-link--active::before,
+.q-drawer--mini .q-list.q-list--rail.rail-list .q-item > .q-focus-helper,
+.q-drawer--mini .q-list.q-list--rail.rail-list .q-item .q-ripple {
+  top: calc(50% - 23px);
+  height: 28px;
+}
+
+.q-drawer-container:not(.q-drawer--mini-animate)
+  .q-drawer--mini
+  .q-list.q-list--rail.rail-list
+  .q-item:not(:has(.q-btn)):not(:has(.q-fab))
+  .q-item__section--avatar {
+  transform: translateY(-9px);
+}
+
+.q-drawer-container:not(.q-drawer--mini-animate)
+  .q-drawer--mini
+  .q-list.q-list--rail.rail-list
+  .q-item__section--main {
+  bottom: calc(50% - 23px);
 }
 
 .drawer-header__title {
