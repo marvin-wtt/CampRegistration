@@ -1,7 +1,9 @@
 <template>
   <q-list>
-    <!-- Items of the host, e.g. the details dialog's history -->
+    <!-- Items of the host, e.g. the details dialog's form data -->
     <slot />
+
+    <q-separator v-if="hasHostItems && hasViewItems" />
 
     <q-item
       v-if="!hideDetails"
@@ -14,9 +16,8 @@
       </q-item-section>
     </q-item>
 
-    <!-- Pending registrations can't be written to: the server refuses them. -->
     <q-item
-      v-if="can('event.messages.create') && registration.status !== 'PENDING'"
+      v-if="canMessage"
       v-close-popup
       :disable="!hasEmail"
       clickable
@@ -30,8 +31,8 @@
       </q-tooltip>
     </q-item>
 
-    <template v-if="!readonly && can('event.registrations.edit')">
-      <q-separator />
+    <template v-if="canEdit">
+      <q-separator v-if="hasHostItems || hasViewItems" />
 
       <q-item
         v-close-popup
@@ -66,7 +67,7 @@
     </template>
 
     <template v-if="!readonly && can('event.registrations.delete')">
-      <q-separator />
+      <q-separator v-if="hasHostItems || hasViewItems || canEdit" />
 
       <q-item
         v-close-popup
@@ -89,7 +90,7 @@ import RegistrationEditor from '@/components/event/table/dialogs/RegistrationEdi
 
 import { useEventDetailsStore } from '@/stores/event-details-store';
 import { storeToRefs } from 'pinia';
-import { computed } from 'vue';
+import { computed, useSlots } from 'vue';
 import type {
   MessageTemplate,
   Registration,
@@ -125,6 +126,18 @@ const registrationStore = useRegistrationsStore();
 const messageTemplateService = useMessageTemplateService();
 const { data: eventData } = storeToRefs(eventDetailStore);
 const { can } = usePermissions();
+const slots = useSlots();
+
+// Separators go only between groups that render, never doubled or trailing.
+const hasHostItems = computed<boolean>(() => !!slots.default);
+// Pending registrations can't be written to: the server refuses them.
+const canMessage = computed<boolean>(
+  () => can('event.messages.create') && registration.status !== 'PENDING',
+);
+const hasViewItems = computed<boolean>(() => !hideDetails || canMessage.value);
+const canEdit = computed<boolean>(
+  () => !readonly && can('event.registrations.edit'),
+);
 
 const accepted = computed<boolean>(() => {
   return registration.status === 'ACCEPTED';
