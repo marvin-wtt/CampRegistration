@@ -353,6 +353,11 @@ function statusIcon(item: OnboardingItem): string {
   min-height: 56px;
 }
 
+/* Centres the 40px touch target on the 24px status icons of the other rows. */
+.onboarding-item .q-checkbox {
+  margin: -8px;
+}
+
 .item-label {
   font-weight: 500;
 }
