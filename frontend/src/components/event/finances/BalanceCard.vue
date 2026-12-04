@@ -136,11 +136,9 @@
              touch where a tooltip never opens. -->
         <q-item
           v-for="{ payout, status: payoutState } in rows"
-          :id="`payout-${payout.id}`"
           :key="payout.id"
           clickable
           class="q-px-none rounded-sm"
-          :class="{ 'payout-linked': linkedPayoutId === payout.id }"
           data-test="payout-item"
           @click="emit('open', payout)"
         >
@@ -227,16 +225,10 @@ import { usePermissions } from '@/composables/permissions';
 import { useFinanceStore } from '@/stores/finance-store';
 import { partyKey, partyNameKey } from '@inscriva/common/utils';
 
-const {
-  balance,
-  payouts,
-  linkedPayoutId = null,
-} = defineProps<{
+const { balance, payouts } = defineProps<{
   balance: FinanceBalance;
   /** This person's payouts, by number. */
   payouts: readonly Payout[];
-  /** Highlighted: the payout a link pointed at. */
-  linkedPayoutId?: string | null;
 }>();
 
 // Handled by the list, so a card per person needn't set up the dialogs.
@@ -344,11 +336,6 @@ const status = computed(() => {
 <style scoped>
 .status-badge {
   padding: 4px 10px;
-}
-
-.payout-linked {
-  background: var(--md3-secondary-container);
-  color: var(--md3-on-secondary-container);
 }
 
 .breakdown {

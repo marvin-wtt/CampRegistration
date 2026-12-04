@@ -90,7 +90,6 @@
         :key="balance.userId ?? balance.name"
         :balance
         :payouts="payoutsOf(balance)"
-        :linked-payout-id="linkedPayoutId"
         @open="dialogs.payoutDetails"
         @pay="(direction) => pay(balance, direction)"
         @link="(suggested) => dialogs.linkParty(balance.name, suggested)"
@@ -110,7 +109,7 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, nextTick, onMounted, ref, watch } from 'vue';
+import { computed, onMounted, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 import { useQuasar } from 'quasar';
@@ -137,7 +136,7 @@ const { balances, payouts } = defineProps<{
 const { t } = useI18n();
 const { can } = usePermissions();
 const { money } = useFinanceFormat();
-const { create, sign, awaitsSignature } = usePayoutActions();
+const { create } = usePayoutActions();
 const dialogs = useFinanceDialogs();
 const financeStore = useFinanceStore();
 const route = useRoute();
@@ -188,22 +187,14 @@ const ownTypedName = computed(() => {
 
 // --- Links: `?tab=balances&payout=<id>` opens a payout, e.g. to sign it ----
 
-const linkedPayoutId = ref<string | null>(null);
-
+// Its details lead with signing when that is the next step.
 function openLinkedPayout(id: string) {
   const payout = payouts.find((p) => p.id === id);
   if (!payout) {
     quasar.notify({ type: 'warning', message: t('finance.payout.notFound') });
     return;
   }
-
-  linkedPayoutId.value = id;
-  document
-    .getElementById(`payout-${id}`)
-    ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  if (awaitsSignature(payout)) {
-    sign(payout);
-  }
+  dialogs.payoutDetails(payout);
 }
 
 // Payouts and parties load beside the expenses this view waits for, so the
@@ -219,12 +210,11 @@ onMounted(() => {
   watch(
     () =>
       financeStore.payouts !== undefined && financeStore.parties !== undefined,
-    async (ready) => {
+    (ready) => {
       if (!ready || handled) {
         return;
       }
       handled = true;
-      await nextTick();
       openLinkedPayout(id);
     },
     { immediate: true },
