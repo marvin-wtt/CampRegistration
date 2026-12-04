@@ -1,7 +1,7 @@
 import { MailBase } from '#core/mail/mail.base';
 import type { JobOptions } from '#core/queue/Queue';
 import type { MailAttachment, MailPriority } from '#core/mail/mail.types';
-import { generateApiUrl, generateUrl } from '#utils/url';
+import { generateApiUrl, generateWebUrl } from '#utils/url';
 import { resolve } from '#core/ioc/container';
 import { FileService } from '#app/file/file.service';
 import type { StorageFile } from '#core/storage/storage';
@@ -51,9 +51,9 @@ export class NewsletterMessageMail extends MailBase<NewsletterMailPayload> {
   }
 
   private getUnsubscribeUrl(): string {
-    return generateUrl(
-      `newsletters/unsubscribe/${this.payload.unsubscribeToken}`,
-    );
+    return generateWebUrl('newsletter.unsubscribe', {
+      token: this.payload.unsubscribeToken,
+    });
   }
 
   private getOneClickUnsubscribeUrl(): string {

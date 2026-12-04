@@ -15,7 +15,7 @@ import type {
   MailAttachment,
   MailPriority,
 } from '#core/mail/mail.types';
-import { generateUrl } from '#utils/url';
+import { generateWebUrl } from '#utils/url';
 import { ulid } from '#utils/ulid';
 import { describeError } from '#utils/errors';
 import logger from '#core/logger';
@@ -413,7 +413,9 @@ export class RegistrationTemplateMessage extends RegistrationMessage<Registratio
         // Art. 13 information has to stay reachable after submission, and the
         // message body is manager-authored — so the link belongs in the footer
         // we control, not in a template they may delete.
-        privacyUrl: generateUrl(['events', this.payload.event.id, 'privacy']),
+        privacyUrl: generateWebUrl('event.privacy', {
+          eventId: this.payload.event.id,
+        }),
         privacyLabel: this.getTg()('registration:email.privacyLink'),
       } satisfies LocalContext<RegistrationMessageProps>,
     };

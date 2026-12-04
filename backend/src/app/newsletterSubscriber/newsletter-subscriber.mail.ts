@@ -1,6 +1,6 @@
 import { MailBase } from '#core/mail/mail.base';
 import type { Content } from '#core/mail/mail.types';
-import { generateUrl } from '#utils/url';
+import { generateWebUrl } from '#utils/url';
 import { resolveActionCardText } from '#core/mail/actionCardText';
 import type { ActionCardProps, LocalContext } from '#views/emails/types';
 
@@ -51,9 +51,9 @@ export class NewsletterConfirmationMail extends MailBase<NewsletterConfirmationM
 
   protected content(): Content {
     const t = this.getT();
-    const url = generateUrl(
-      `newsletters/confirm/${this.payload.confirmationToken}`,
-    );
+    const url = generateWebUrl('newsletter.confirm', {
+      token: this.payload.confirmationToken,
+    });
 
     return {
       template: 'action-card',

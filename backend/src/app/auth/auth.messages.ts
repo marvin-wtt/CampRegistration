@@ -1,7 +1,7 @@
 import type { User } from '#generated/prisma/client';
 import { MailBase } from '#core/mail/mail.base';
 import type { Content } from '#core/mail/mail.types';
-import { generateUrl } from '#utils/url';
+import { generateWebUrl } from '#utils/url';
 import { resolveActionCardText } from '#core/mail/actionCardText';
 import type {
   VerifyEmailProps,
@@ -43,10 +43,14 @@ export class VerifyEmailMessage extends UserMessage<{
 
   protected content(): Content {
     const t = this.getT();
-    const url = generateUrl('login', {
-      email: this.payload.user.email,
-      token: this.payload.token,
-    });
+    const url = generateWebUrl(
+      'login',
+      {},
+      {
+        email: this.payload.user.email,
+        token: this.payload.token,
+      },
+    );
 
     return {
       template: 'verify-email',
@@ -80,10 +84,14 @@ export class ResetPasswordMessage extends UserMessage<{
 
   protected content(): Content {
     const t = this.getT();
-    const url = generateUrl('reset-password', {
-      email: this.payload.user.email,
-      token: this.payload.token,
-    });
+    const url = generateWebUrl(
+      'reset-password',
+      {},
+      {
+        email: this.payload.user.email,
+        token: this.payload.token,
+      },
+    );
 
     return {
       template: 'reset-password',
