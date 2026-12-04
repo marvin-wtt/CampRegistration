@@ -58,6 +58,16 @@ describe('metaRoute', () => {
     expect(text).toContain('<div id=q-app></div>');
   });
 
+  it('names the shell after the site, as every shell is', async () => {
+    const { text } = await serve(() => meta)
+      .get('/page')
+      .expect(200);
+
+    expect(text).toContain(
+      '<meta name="application-name" content="Camp Registrations">',
+    );
+  });
+
   it('awaits an asynchronous resolver', async () => {
     const { text } = await serve(() => Promise.resolve(meta))
       .get('/page')

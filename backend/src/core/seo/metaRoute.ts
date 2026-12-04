@@ -1,6 +1,6 @@
 import type { Request, RequestHandler } from 'express';
-import fs from 'node:fs/promises';
 import { injectPageMeta, type PageMeta } from '#core/seo/pageMeta';
+import { injectAppName, loadShell } from '#core/seo/shell';
 import { spaIndexPath } from '#utils/paths';
 import logger from '#core/logger';
 
@@ -15,36 +15,6 @@ type MaybePromise<T> = T | Promise<T>;
  * resource alone, and return `null` when it may not be shown anonymously.
  */
 export type PageMetaResolver = (req: Request) => MaybePromise<PageMeta | null>;
-
-const cache = new Map<string, { mtimeMs: number; html: string }>();
-
-/**
- * The built HTML document, re-read whenever it changes on disk.
- *
- * The `stat` is what makes a dev rebuild of the frontend show up without
- * restarting the API; in a container the file cannot change at all, so the read
- * happens once. A reverse proxy cannot stand in for this — it caches responses,
- * not our own build artefact.
- */
-async function loadDocument(indexPath: string): Promise<string | null> {
-  try {
-    // eslint-disable-next-line security/detect-non-literal-fs-filename
-    const { mtimeMs } = await fs.stat(indexPath);
-    const cached = cache.get(indexPath);
-    if (cached?.mtimeMs === mtimeMs) {
-      return cached.html;
-    }
-
-    // eslint-disable-next-line security/detect-non-literal-fs-filename
-    const html = await fs.readFile(indexPath, 'utf8');
-    cache.set(indexPath, { mtimeMs, html });
-
-    return html;
-  } catch {
-    // No build to rewrite (dev server, or a broken deploy): fall through.
-    return null;
-  }
-}
 
 /**
  * Serves the SPA shell with its `<head>` rewritten for one page, so a link
@@ -68,13 +38,15 @@ export function metaRoute(
         return;
       }
 
-      const document = await loadDocument(indexPath);
+      const document = await loadShell(indexPath);
       if (document === null) {
         next();
         return;
       }
 
-      const html = injectPageMeta(document, meta);
+      // Every resolver names the site after `config.appName`, so the page's own
+      // `siteName` is what the SPA must read back as its name too.
+      const html = injectPageMeta(injectAppName(document, meta.siteName), meta);
       if (html === null) {
         next();
         return;

@@ -5,6 +5,7 @@ import { Quasar } from 'quasar';
 import { messages, datetimeFormats, numberFormats } from '@/i18n';
 import { setApiLocale } from '@/services/api';
 import { appLocaleFor } from '@/utils/appLocale';
+import { appName } from '@/utils/appName';
 import { watch } from 'vue';
 
 export default defineBoot(({ app }) => {
@@ -19,6 +20,13 @@ export default defineBoot(({ app }) => {
     fallbackWarn: true,
     missingWarn: true,
   });
+
+  // `app_name` is the deployment's, not a translation: every locale gets the
+  // one the server named, which `t('app_name')` and `@:app_name` then pick up.
+  const name = appName();
+  for (const locale of i18n.global.availableLocales) {
+    i18n.global.mergeLocaleMessage(locale, { app_name: name });
+  }
 
   // Set i18n instance on app
   app.use(i18n);

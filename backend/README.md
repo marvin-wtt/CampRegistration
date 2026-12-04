@@ -62,7 +62,9 @@ running is the Docker Compose setup documented in the
 The application is configured through environment variables. Key variables
 include:
 
-- `APP_PORT`, `APP_URL`, `APP_NAME` — application host configuration
+- `APP_PORT`, `APP_URL` — application host configuration
+- `APP_NAME` — the product name in emails, the TOTP issuer, link previews and
+  the web UI (injected into the served SPA shell at runtime; no rebuild needed)
 - `DATABASE_URL` — MySQL / MariaDB connection string
 - `SHADOW_DATABASE_URL` — shadow database used by Prisma migrations
 - `JWT_SECRET`, `CSRF_SECRET`, `TOTP_RECOVERY_CODE_SECRET` — security secrets

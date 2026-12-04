@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { appPath } from '#utils/paths';
+import config from '#config/index';
 import {
   EventFactory,
   EventManagerFactory,
@@ -20,6 +21,8 @@ const SHELL =
   '</head><body><div id=q-app></div></body></html>';
 
 // The backend test job does not build the frontend, so stand the artefact up
+// (shared by every test of the shell: workers run in parallel, so a second file
+// writing and removing it would pull it out from under this one)
 // here and restore whatever was there for a developer running against a build.
 let original: string | null = null;
 
@@ -187,5 +190,66 @@ describe('GET /events/:eventId (link preview)', () => {
       expect(asManager.text).toBe(anonymous.text);
       expect(asAdministrator.text).toBe(anonymous.text);
     });
+  });
+});
+
+const applicationName = (html: string): string | null =>
+  /<meta name="application-name" content="([^"]*)">/.exec(html)?.[1] ?? null;
+
+describe('SPA shell', () => {
+  it.each(['/management', '/events', '/some/unknown/path'])(
+    'names %s after APP_NAME',
+    async (url) => {
+      const { text, headers } = await request().get(url).expect(200);
+
+      expect(headers['content-type']).toContain('text/html');
+      expect(headers['cache-control']).toBe('no-cache');
+      expect(applicationName(text)).toBe(config.appName);
+      expect(text).toContain(`<title>${config.appName}</title>`);
+    },
+  );
+
+  it('does not serve the raw index.html as a static file at /', async () => {
+    const { text } = await request().get('/').expect(200);
+
+    expect(applicationName(text)).toBe(config.appName);
+    expect(text).not.toContain('<title>Camp Registrations</title>');
+  });
+});
+
+describe('GET / (link preview)', () => {
+  it('describes the product in the requested language', async () => {
+    const en = await request()
+      .get('/')
+      .set('Accept-Language', 'en')
+      .expect(200);
+    const de = await request()
+      .get('/')
+      .set('Accept-Language', 'de')
+      .expect(200);
+
+    expect(en.text).toContain(
+      `<title>Event management made simple | ${config.appName}</title>`,
+    );
+    expect(en.text).toContain(
+      `<meta property="og:site_name" content="${config.appName}">`,
+    );
+    expect(de.text).toContain('Veranstaltungsverwaltung einfach gemacht');
+    expect(de.text).toContain('Open-Source-Plattform');
+  });
+
+  it('replaces the built-in description rather than adding a second', async () => {
+    const { text } = await request().get('/').expect(200);
+
+    expect(text).not.toContain('Manage camp registrations');
+    expect(text.match(/name="?description"?/g)).toHaveLength(1);
+  });
+
+  it('carries a canonical link to the root', async () => {
+    const { text } = await request().get('/').expect(200);
+
+    expect(text).toContain(
+      '<link rel="canonical" href="http://localhost:3000/">',
+    );
   });
 });

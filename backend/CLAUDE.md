@@ -256,11 +256,17 @@ Driver: `REALTIME_DRIVER` env (`redis`/`memory`); defaults to `redis` only when
 
 ## Link previews (Open Graph)
 
-Crawlers never run the SPA, so `/events/:eventId` (and the legacy `/camps/:eventId`)
-is served with the shell's `<head>` rewritten. Three layers:
+Crawlers never run the SPA, so `/` (`app/seo`), `/events/:eventId` (and the legacy
+`/camps/:eventId`) are served with the shell's `<head>` rewritten. Three layers:
 
-- **`#core/seo/metaRoute`** — `metaRoute(resolver)` owns the mechanism: load the
-  built shell (cached per path by mtime), inject, set cache headers. A resolver
+- **`#core/seo/shell`** — loads the built shell (cached per path by mtime) and
+  `injectAppName()` names it: `<title>` plus `<meta name="application-name">`,
+  which the SPA reads as its `app_name` (`frontend/src/utils/appName.ts`). Every
+  copy of the shell gets this — the `#routes/static` fallback and each meta
+  route — so `APP_NAME` renames the web UI without rebuilding the frontend. The
+  SPA's `express.static` runs with `index: false`, so `/` is never sent raw.
+- **`#core/seo/metaRoute`** — `metaRoute(resolver)` owns the mechanism: load and
+  name the shell, inject the page's meta, set cache headers. A resolver
   returns `PageMeta` or `null`, and _every_ way of not producing a page — declined,
   no build, unrecognised shell, a throw — continues to the next handler, which
   serves the shell unchanged. A preview is never wrong, only ever absent.
