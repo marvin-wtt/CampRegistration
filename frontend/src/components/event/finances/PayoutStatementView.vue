@@ -30,23 +30,25 @@
           </q-item-section>
         </q-item>
         <q-item
-          v-if="hiddenCount > 0"
+          v-if="collapsible"
           clickable
           class="text-primary"
           data-test="statement-show-all"
-          @click="expanded = true"
+          @click="expanded = !expanded"
         >
           <q-item-section
             avatar
             class="number"
           >
-            <q-icon name="expand_more" />
+            <q-icon :name="expanded ? 'expand_less' : 'expand_more'" />
           </q-item-section>
           <q-item-section>
             {{
-              t('finance.statement.showAll', {
-                count: statement.expenses.length,
-              })
+              expanded
+                ? t('finance.statement.showLess')
+                : t('finance.statement.showAll', {
+                    count: statement.expenses.length,
+                  })
             }}
           </q-item-section>
         </q-item>
@@ -110,18 +112,13 @@ const statement = computed(() => payout.statement);
 
 const expanded = ref(false);
 // One more line costs no more than the button that would replace it.
-const limit = computed(() =>
-  expanded.value ||
-  preview === undefined ||
-  statement.value.expenses.length <= preview + 1
-    ? Infinity
-    : preview,
+const collapsible = computed(
+  () => preview !== undefined && statement.value.expenses.length > preview + 1,
 );
 const shownExpenses = computed(() =>
-  statement.value.expenses.slice(0, limit.value),
-);
-const hiddenCount = computed(
-  () => statement.value.expenses.length - shownExpenses.value.length,
+  collapsible.value && !expanded.value
+    ? statement.value.expenses.slice(0, preview)
+    : statement.value.expenses,
 );
 </script>
 

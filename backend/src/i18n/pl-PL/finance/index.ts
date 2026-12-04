@@ -68,7 +68,7 @@ export default {
   },
   statement: {
     receiptPending: 'Paragon oczekiwany',
-    paid: 'Zapłacone',
+    paid: 'Wyłożone z własnych środków',
     unpaid: 'Jeszcze niezapłacone faktury',
     notPaidYet: 'Jeszcze niezapłacone',
     refunds: 'Otrzymane zwroty',
@@ -80,7 +80,6 @@ export default {
     alreadyOUT: 'Już wypłacono',
     alreadyIN: 'Już zwrócono',
     remaining: 'Pozostaje do rozliczenia',
-    balanceAfter: 'Saldo po',
     declaration:
       'Potwierdzam, że wymienione w tym rozliczeniu wydatki rzeczywiście poniesiono na „{{event}}”, że kwoty i paragony są prawidłowe oraz że nie zgłaszałem/-am ich nigdzie indziej do zwrotu.',
     declarationUnpaid:

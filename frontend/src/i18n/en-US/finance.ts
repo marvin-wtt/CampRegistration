@@ -270,6 +270,7 @@ export default {
   statement: {
     title: 'Payout {label}',
     showAll: 'Show all {count} receipts',
+    showLess: 'Show less',
     expenses: 'Receipts paid by {name}',
     noExpenses: 'No receipts recorded for this person.',
     signHere: 'Sign here, {name}',

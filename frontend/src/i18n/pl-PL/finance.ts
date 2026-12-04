@@ -271,6 +271,7 @@ export default {
   statement: {
     title: 'Wypłata {label}',
     showAll: 'Pokaż wszystkie paragony ({count})',
+    showLess: 'Pokaż mniej',
     expenses: 'Paragony zapłacone przez: {name}',
     noExpenses: 'Brak paragonów zapisanych dla tej osoby.',
     signHere: 'Podpisz tutaj: {name}',

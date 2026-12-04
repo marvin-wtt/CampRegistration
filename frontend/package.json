@@ -1,6 +1,6 @@
 {
   "name": "@camp-registration/web",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "productName": "Camp Registrations",
   "description": "Manage camp registrations",
   "author": "marvin-wtt <31454580+marvin-wtt@users.noreply.github.com>",
@@ -53,7 +53,7 @@
     "apexcharts": "^8.8.1",
     "axios": "^1.17.0",
     "country-flag-icons": "^1.6.20",
-    "dompurify": "^3.4.13",
+    "dompurify": "^3.5.1",
     "libphonenumber-js": "^1.13.6",
     "markdown-it": "^15.0.3",
     "pinia": "^4.1.0",

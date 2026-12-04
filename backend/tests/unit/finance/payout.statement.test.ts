@@ -174,8 +174,26 @@ describe('frozen statements', () => {
       amount: '−47,80 €',
       strong: true,
     });
+    expect(content.balanceAfter.label).toBe('Danach noch offen');
     expect(content.balanceAfter.amount).toBe('0,00 €');
     expect(content.declaration).toContain('„Sommerlager“');
+  });
+
+  it('lists the total, earlier payouts and this one, without a subtotal', () => {
+    const advance = payout({ number: 1, amount: 2000, paidOn: '2026-07-01' });
+    const { content } = freezeStatement(
+      payout({ number: 2, amount: 2780 }),
+      expenses,
+      [advance],
+      1,
+      context,
+    );
+
+    expect(content.totals.map((line) => line.label)).toEqual([
+      'Ausgelegt',
+      'Bereits ausgezahlt · P1 · 01.07.2026',
+      'Auszahlung',
+    ]);
   });
 
   describe('breakdown', () => {
