@@ -28,7 +28,10 @@
               <!-- TODO: replace with the brand logo once available -->
               <q-icon name="cabin" />
             </q-avatar>
-            <span class="event-brand__name text-weight-medium q-ml-sm">
+            <span
+              class="event-brand__name text-weight-medium q-ml-sm"
+              data-test="app-brand-name"
+            >
               {{ t('app_name') }}
             </span>
           </router-link>
