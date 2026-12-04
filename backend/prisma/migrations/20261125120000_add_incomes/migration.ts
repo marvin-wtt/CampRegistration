@@ -1,6 +1,6 @@
 import type { Prisma } from '#generated/prisma/client.js';
 import { monotonicFactory } from 'ulidx';
-import { localesForCountries } from '@camp-registration/common/locales';
+import { localesForCountries } from '@inscriva/common/locales';
 
 /**
  * Income gets categories of its own (kind `INCOME`). New events are created

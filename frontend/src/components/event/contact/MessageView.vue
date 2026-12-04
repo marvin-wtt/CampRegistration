@@ -40,7 +40,7 @@
 </template>
 
 <script lang="ts">
-import type { Registration } from '@camp-registration/common/entities';
+import type { Registration } from '@inscriva/common/entities';
 
 /** What the manager chose to do with a sent message; the page carries it out. */
 export type MessageAction =
@@ -51,7 +51,7 @@ export type MessageAction =
 
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
-import type { Message } from '@camp-registration/common/entities';
+import type { Message } from '@inscriva/common/entities';
 import { MBtn } from '@anoyomoose/q2-fresh-paint-md3e/components/Md3eBtn';
 import MessageDetailsContent from '@/components/event/contact/MessageDetailsContent.vue';
 import MessageUndelivered from '@/components/event/contact/MessageUndelivered.vue';

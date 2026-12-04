@@ -4,7 +4,7 @@ import { ref } from 'vue';
 import EventCard from '@/components/listedEvents/EventCard.vue';
 import EventCover from '@/components/listedEvents/EventCover.vue';
 import { installQuasarPlugin } from '@/../test/vitest/utils/quasar';
-import type { Event } from '@camp-registration/common/entities';
+import type { Event } from '@inscriva/common/entities';
 
 vi.mock('vue-router', () => ({
   useLink: () => ({ href: ref('/events/1'), navigate: vi.fn() }),

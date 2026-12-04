@@ -10,13 +10,10 @@ import type {
   ServiceFileCreateData,
   ServiceFileUpdateData,
   ServiceFile,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { exportFile } from 'quasar';
 import { computed } from 'vue';
-import {
-  EVENT_LOGO_SLOT,
-  EVENT_BANNER_SLOT,
-} from '@camp-registration/common/form';
+import { EVENT_LOGO_SLOT, EVENT_BANNER_SLOT } from '@inscriva/common/form';
 import {
   missingSlotFiles,
   type MissingSlotFile,

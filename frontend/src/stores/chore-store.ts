@@ -6,7 +6,7 @@ import type {
   Chore,
   ChoreCreateData,
   ChoreUpdateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 // Results show in place, so writes only report failures.
 export const useChoreStore = defineStore('chore', () => {

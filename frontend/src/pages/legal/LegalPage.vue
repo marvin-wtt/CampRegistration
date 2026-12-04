@@ -36,7 +36,7 @@ import { useMeta } from 'quasar';
 import { useRouter } from 'vue-router';
 import { MBtn } from '@anoyomoose/q2-fresh-paint-md3e/components/Md3eBtn';
 import { computed, ref, watch } from 'vue';
-import type { LegalDocumentType } from '@camp-registration/common/entities';
+import type { LegalDocumentType } from '@inscriva/common/entities';
 import PageStateHandler from '@/components/common/PageStateHandler.vue';
 import LegalPlaceholder from '@/components/legal/LegalPlaceholder.vue';
 import { useLegalService } from '@/services/LegalService';

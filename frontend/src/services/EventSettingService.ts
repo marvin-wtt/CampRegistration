@@ -1,4 +1,4 @@
-import type { EventSetting } from '@camp-registration/common/entities';
+import type { EventSetting } from '@inscriva/common/entities';
 import axios from 'axios';
 import { api } from '@/services/api';
 

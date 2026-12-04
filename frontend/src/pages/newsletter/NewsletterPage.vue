@@ -711,12 +711,12 @@ import type {
   NewsletterUpdateData,
   NewsletterSubscriberCreateData,
   NewsletterSubscriberImportData,
-} from '@camp-registration/common/entities';
-import { NEWSLETTER_CONFIRMATION_RESEND_COOLDOWN_MS } from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
+import { NEWSLETTER_CONFIRMATION_RESEND_COOLDOWN_MS } from '@inscriva/common/entities';
 import type {
   NewsletterManagerRole,
   NewsletterPermission,
-} from '@camp-registration/common/permissions';
+} from '@inscriva/common/permissions';
 import NewsletterEditDialog from '@/components/newsletter/NewsletterEditDialog.vue';
 import NewsletterSubscriberAddDialog from '@/components/newsletter/NewsletterSubscriberAddDialog.vue';
 import NewsletterSubscriberImportDialog from '@/components/newsletter/NewsletterSubscriberImportDialog.vue';

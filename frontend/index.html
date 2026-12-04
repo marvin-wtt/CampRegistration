@@ -1,13 +1,77 @@
 <!doctype html>
 <html>
   <head>
-    <title><%= productName %></title>
-
+    <!--
+      The head is a Handlebars template over `ShellContext`
+      (@inscriva/common/shell), rendered per page by the backend in production
+      (backend/src/core/seo/shell.ts) and by the dev server in development
+      (quasar.config.ts). Handlebars escapes every value; the build keeps
+      attribute quotes (`removeAttributeQuotes: false`), without which a
+      templated attribute would lose them and its value would end at the
+      first space. The percent-tag syntax is Quasar's own build-time
+      templating. Keep template syntax out of this comment: the dev server
+      renders it too.
+    -->
     <meta charset="utf-8" />
+    <title>{{title}}</title>
+    <meta
+      name="application-name"
+      content="{{appName}}"
+    />
     <meta
       name="description"
-      content="<%= productDescription %>"
+      content="{{#if description}}{{description}}{{else}}<%= productDescription %>{{/if}}"
     />
+    {{#if robots}}
+    <meta
+      name="robots"
+      content="{{robots}}"
+    />
+    {{/if}} {{#if url}}
+    <link
+      rel="canonical"
+      href="{{url}}"
+    />
+    {{/if}}
+
+    <meta
+      property="og:type"
+      content="website"
+    />
+    <meta
+      property="og:site_name"
+      content="{{appName}}"
+    />
+    <meta
+      property="og:title"
+      content="{{title}}"
+    />
+    <meta
+      property="og:description"
+      content="{{#if description}}{{description}}{{else}}<%= productDescription %>{{/if}}"
+    />
+    {{#if url}}
+    <meta
+      property="og:url"
+      content="{{url}}"
+    />
+    {{/if}} {{#if locale}}
+    <meta
+      property="og:locale"
+      content="{{locale}}"
+    />
+    {{/if}} {{#if image}}
+    <meta
+      property="og:image"
+      content="{{image}}"
+    />
+    {{/if}}
+    <!-- The one Twitter tag with no Open Graph equivalent: the card size. -->
+    <meta
+      name="twitter:card"
+      content="{{#if image}}summary_large_image{{else}}summary{{/if}}"
+    />
+
     <meta
       name="format-detection"
       content="telephone=no"
@@ -21,34 +85,32 @@
       content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width<% if (ctx.mode.cordova || ctx.mode.capacitor) { %>, viewport-fit=cover<% } %>"
     />
 
+    <!--
+      Generated from src/assets/brand/symbol-*.svg. The SVG favicon follows
+      the browser's color scheme; the ICO is the fallback for browsers without
+      SVG favicons. Keep it to these two: Chrome prefers an icon whose `sizes`
+      match the tab, so sized PNGs here would win over the SVG and drop its
+      dark variant.
+    -->
     <link
       rel="icon"
-      type="image/png"
-      sizes="128x128"
-      href="icons/favicon-128x128.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="96x96"
-      href="icons/favicon-96x96.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="icons/favicon-32x32.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="16x16"
-      href="icons/favicon-16x16.png"
-    />
-    <link
-      rel="icon"
-      type="image/ico"
       href="favicon.ico"
+      sizes="32x32"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="icons/favicon.svg"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="icons/apple-icon-180x180.png"
+    />
+    <!-- Served by the backend, so it carries the deployment's APP_NAME. -->
+    <link
+      rel="manifest"
+      href="manifest.webmanifest"
     />
   </head>
   <body>

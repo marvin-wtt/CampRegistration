@@ -9,7 +9,7 @@ import { RealtimeService } from '#core/realtime/RealtimeService';
 import { ChoreService } from '#app/chore/chore.service';
 import { RegistrationService } from '#app/registration/registration.service';
 import type { ChoreWithSlots } from '#app/chore/chore.types';
-import type { ChoreAssignmentMemberData } from '@camp-registration/common/entities';
+import type { ChoreAssignmentMemberData } from '@inscriva/common/entities';
 import { inject, injectable } from 'inversify';
 
 @injectable()

@@ -7,7 +7,7 @@ import {
 } from '#app/audit/audit.diff';
 import type { AuditChangePolicy } from '#app/audit/audit.policy';
 import type { Registration } from '#generated/prisma/client';
-import type { AuditDetails } from '@camp-registration/common/entities';
+import type { AuditDetails } from '@inscriva/common/entities';
 
 // Bounded, non-identifying fields whose new value is recorded, not just the name.
 const VALUE_FIELDS = ['status', 'group'] as const;

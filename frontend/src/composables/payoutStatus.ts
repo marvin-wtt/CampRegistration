@@ -1,5 +1,5 @@
 import { useI18n } from 'vue-i18n';
-import type { Payout } from '@camp-registration/common/entities';
+import type { Payout } from '@inscriva/common/entities';
 import { parseLocalDate } from '@/utils/date';
 
 /** On screen, or as a scan of the slip signed on paper. */

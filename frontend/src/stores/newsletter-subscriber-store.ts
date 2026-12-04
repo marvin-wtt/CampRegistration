@@ -7,7 +7,7 @@ import type {
   NewsletterSubscriberCreateData,
   NewsletterSubscriberImportData,
   NewsletterSubscriberImportResult,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 export const useNewsletterSubscriberStore = defineStore(
   'newsletterSubscriber',

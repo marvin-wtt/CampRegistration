@@ -1,5 +1,5 @@
 import type { NewsletterMessage, User } from '#generated/prisma/client';
-import type { NewsletterMessage as NewsletterMessageData } from '@camp-registration/common/entities';
+import type { NewsletterMessage as NewsletterMessageData } from '@inscriva/common/entities';
 import { JsonResource } from '#core/resource/JsonResource';
 
 type NewsletterMessageWithSentBy = NewsletterMessage & {

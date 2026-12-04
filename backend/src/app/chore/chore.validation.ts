@@ -3,7 +3,7 @@ import { translatable } from '#core/validation/helper';
 import type {
   ChoreCreateData,
   ChoreUpdateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 const DEFAULT_COUNT = z.number().int().positive().nullable();
 const COUNT = z.number().int().min(0).max(1000);

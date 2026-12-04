@@ -3,7 +3,7 @@ import type {
   AuditLogEntry,
   Message,
   MessageDelivery,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { useAPIService } from '@/services/APIService';
 import { usePermissions } from '@/composables/permissions';
 

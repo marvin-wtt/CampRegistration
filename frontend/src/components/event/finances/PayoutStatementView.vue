@@ -92,7 +92,7 @@
 <script lang="ts" setup>
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { Payout } from '@camp-registration/common/entities';
+import type { Payout } from '@inscriva/common/entities';
 
 const {
   payout,

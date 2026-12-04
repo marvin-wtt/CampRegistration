@@ -3,10 +3,10 @@ import { inject, injectable } from 'inversify';
 import type {
   NewsletterManagerRole,
   ScopeGrant,
-} from '@camp-registration/common/permissions';
+} from '@inscriva/common/permissions';
 import { permissionRegistry } from '#core/permission/permission.registry';
 import { OrganizationMemberService } from '#app/organizationMember/organization-member.service';
-import type { AccountDeletionBlocker } from '@camp-registration/common/entities';
+import type { AccountDeletionBlocker } from '@inscriva/common/entities';
 
 @injectable()
 export class NewsletterManagerService extends BaseService {

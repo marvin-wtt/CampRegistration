@@ -1,4 +1,4 @@
-import type { ServiceFile } from '@camp-registration/common/entities';
+import type { ServiceFile } from '@inscriva/common/entities';
 
 export interface MissingSlotFile {
   slot: string;

@@ -48,7 +48,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
 import { computed } from 'vue';
-import type { Registration } from '@camp-registration/common/entities';
+import type { Registration } from '@inscriva/common/entities';
 
 const { registration } = defineProps<{
   registration: Registration;

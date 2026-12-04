@@ -1,4 +1,4 @@
-import type { ProgramPublishedDay } from '@camp-registration/common/entities';
+import type { ProgramPublishedDay } from '@inscriva/common/entities';
 import { api } from '@/services/api';
 
 export function useProgramPublishedDayService() {

@@ -15,7 +15,7 @@ import {
   type PrivacyNoticeContent,
   type PrivacyNoticeExclusions,
   type PrivacyNoticeUpdateData,
-} from '@camp-registration/common/privacy';
+} from '@inscriva/common/privacy';
 
 const TranslatableSchema = nullableTranslatable(z.string());
 

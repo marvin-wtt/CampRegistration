@@ -93,7 +93,7 @@
 import PageHeader from '@/components/common/PageHeader.vue';
 import { useI18n } from 'vue-i18n';
 import { computed } from 'vue';
-import type { Event } from '@camp-registration/common/entities';
+import type { Event } from '@inscriva/common/entities';
 import { useAssignedEventsStore } from '@/stores/assigned-events-store';
 import { storeToRefs } from 'pinia';
 import EventCardSection from '@/components/event/index/EventCardSection.vue';

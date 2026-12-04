@@ -6,7 +6,7 @@ import type {
   OrganizationMember,
   OrganizationMemberCreateData,
   OrganizationMemberUpdateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 export const useOrganizationMemberStore = defineStore(
   'organizationMember',

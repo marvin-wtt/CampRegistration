@@ -5,7 +5,7 @@ import {
   currentDateInTimeZone,
   dateRange,
   zonedNaiveDateTime,
-} from '@camp-registration/common/utils';
+} from '@inscriva/common/utils';
 import {
   TaskDueReminderMessage,
   type TaskDueReminderPayload,

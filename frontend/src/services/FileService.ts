@@ -1,10 +1,10 @@
 import { api } from '@/services/api';
-import { fileSlotPath } from '@camp-registration/common/form';
+import { fileSlotPath } from '@inscriva/common/form';
 import type {
   ServiceFileCreateData,
   ServiceFileUpdateData,
   ServiceFile,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 export function useFileService() {
   async function fetchEventFiles(eventId: string): Promise<ServiceFile[]> {

@@ -35,7 +35,7 @@ import WorkspaceSwitcher from '@/components/layout/WorkspaceSwitcher.vue';
 import { useOrganizationDetailsStore } from '@/stores/organization-details-store';
 import { useOrganizationPermissions } from '@/composables/organizationPermissions';
 import type { NavigationItemProps } from '@/components/NavigationItemProps';
-import type { OrganizationPermission } from '@camp-registration/common/permissions';
+import type { OrganizationPermission } from '@inscriva/common/permissions';
 import {
   type AdminAccessSubject,
   useAdminAccess,

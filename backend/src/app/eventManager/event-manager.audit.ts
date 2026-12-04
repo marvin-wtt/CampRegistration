@@ -5,7 +5,7 @@ import {
 } from '#app/audit/audit.diff';
 import type { AuditChangePolicy } from '#app/audit/audit.policy';
 import type { EventManager, EventInvitation } from '#generated/prisma/client';
-import type { AuditDetails } from '@camp-registration/common/entities';
+import type { AuditDetails } from '@inscriva/common/entities';
 import { maskEmail } from '#utils/maskEmail';
 
 const FIELD_ALLOWLIST = ['role', 'expiresAt'] as const;

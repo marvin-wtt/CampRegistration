@@ -4,7 +4,7 @@ import type {
   UserCreateData,
   UserUpdateData,
   UserQuery,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 const RoleSchema = z.enum(['USER', 'ADMIN']);
 

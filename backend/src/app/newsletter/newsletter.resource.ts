@@ -1,4 +1,4 @@
-import type { Newsletter as NewsletterData } from '@camp-registration/common/entities';
+import type { Newsletter as NewsletterData } from '@inscriva/common/entities';
 import { JsonResource } from '#core/resource/JsonResource';
 import type { NewsletterWithOrganization } from '#app/newsletter/newsletter.types';
 

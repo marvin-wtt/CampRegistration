@@ -4,7 +4,7 @@ import type {
   AuthTokens,
   Authentication,
   Profile,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { useRoute, useRouter } from 'vue-router';
 import type { RouteLocationRaw } from 'vue-router';
 import { useAuthBus } from '@/composables/bus';

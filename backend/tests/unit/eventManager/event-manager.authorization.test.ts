@@ -8,7 +8,7 @@ import {
   ORGANIZATION_EVENT_PERMISSIONS,
   ORGANIZATION_NEWSLETTER_PERMISSIONS,
   type Permission,
-} from '@camp-registration/common/permissions';
+} from '@inscriva/common/permissions';
 import type { EventManager } from '#generated/prisma/client.js';
 
 const EVENT_ID = 'event-1';

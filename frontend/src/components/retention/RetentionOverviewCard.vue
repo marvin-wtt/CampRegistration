@@ -68,7 +68,7 @@
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { RouteLocationRaw } from 'vue-router';
-import type { RetentionOverviewEntry } from '@camp-registration/common/privacy';
+import type { RetentionOverviewEntry } from '@inscriva/common/privacy';
 import { useObjectTranslation } from '@/composables/objectTranslation';
 import RetentionStatusChip from '@/components/retention/RetentionStatusChip.vue';
 import { parseLocalDate } from '@/utils/date';

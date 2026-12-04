@@ -1,4 +1,4 @@
-import type { EventRegistrationStatus } from '@camp-registration/common/entities';
+import type { EventRegistrationStatus } from '@inscriva/common/entities';
 import {
   allGroupValues,
   eventGroup,
@@ -10,8 +10,8 @@ import {
   translate,
   utcCarrierToNaiveDateTime,
   zonedInstant,
-} from '@camp-registration/common/utils';
-import { localeForCountry } from '@camp-registration/common/locales';
+} from '@inscriva/common/utils';
+import { localeForCountry } from '@inscriva/common/locales';
 import type { Event, Prisma, Registration } from '#generated/prisma/client';
 
 /**

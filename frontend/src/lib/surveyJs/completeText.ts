@@ -3,7 +3,7 @@ import {
   type LocalizableString,
   type SurveyModel,
 } from 'survey-core';
-import type { AppLocale } from '@camp-registration/common/locales';
+import type { AppLocale } from '@inscriva/common/locales';
 
 const PAID_KEY = 'registrationCompletePaid';
 const FREE_KEY = 'registrationCompleteFree';

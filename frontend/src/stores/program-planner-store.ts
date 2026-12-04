@@ -3,7 +3,7 @@ import type {
   ProgramItem,
   ProgramItemCreateData,
   ProgramItemUpdateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { useAPIService } from '@/services/APIService';
 import { useCollection, useRouteKey } from '@/composables/resource';
 import { useAction } from '@/composables/action';

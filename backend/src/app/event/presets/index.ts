@@ -5,9 +5,9 @@ import type { EventPreset } from './types.js';
 import {
   localeForCountry,
   localesForCountries,
-} from '@camp-registration/common/locales';
+} from '@inscriva/common/locales';
 import { SurveyModel } from 'survey-core';
-import type { EventPresetName } from '@camp-registration/common/entities';
+import type { EventPresetName } from '@inscriva/common/entities';
 
 export const EVENT_PRESETS: Record<EventPresetName, EventPreset> = {
   camp,

@@ -1,11 +1,8 @@
-import {
-  COUNTRY_CODES,
-  EEA_COUNTRY_CODES,
-} from '@camp-registration/common/utils';
+import { COUNTRY_CODES, EEA_COUNTRY_CODES } from '@inscriva/common/utils';
 
 // Distinct from `CountrySelect`, which offers only the handful of countries
 // an event can be run in; an organization may be registered anywhere.
-export { countryName } from '@camp-registration/common/utils';
+export { countryName } from '@inscriva/common/utils';
 
 export interface CountryOption {
   label: string;

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-CampRegistration is a full-stack web application for managing event registrations — camps, seminars, workshops, and similar events — covering forms, participants, room assignments, email notifications, and multi-language content.
+Inscriva is a full-stack web application for managing event registrations — camps, seminars, workshops, and similar events — covering forms, participants, room assignments, email notifications, and multi-language content.
 
 ## Repository Structure
 

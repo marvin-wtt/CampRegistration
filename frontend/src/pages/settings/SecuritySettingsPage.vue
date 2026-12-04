@@ -87,7 +87,7 @@ import SettingsSection from '@/components/common/SettingsSection.vue';
 import PageStateHandler from '@/components/common/PageStateHandler.vue';
 import PasswordSettingsCard from '@/components/settings/PasswordSettingsCard.vue';
 import { useProfileStore } from '@/stores/profile-store';
-import type { ProfileUpdateData } from '@camp-registration/common/entities';
+import type { ProfileUpdateData } from '@inscriva/common/entities';
 import TwoFactorDisableCard from '@/components/settings/twoFactor/TwoFactorDisableCard.vue';
 import { useTotpStore } from '@/stores/totp-store';
 import { storeToRefs } from 'pinia';

@@ -4,7 +4,7 @@ import type {
   EventRetentionDeadlineKind,
   RetentionOverviewEntry,
   RetentionPostponeData,
-} from '@camp-registration/common/privacy';
+} from '@inscriva/common/privacy';
 
 /** The retention workflow (docs/privacy.md, 8). Deletion is irreversible. */
 export function useRetentionService() {

@@ -5,7 +5,7 @@ import {
   type OrganizationPrivacyNotice,
   type OrganizationPrivacyNoticeDetails,
   type PublishedPrivacyNotice,
-} from '@camp-registration/common/privacy';
+} from '@inscriva/common/privacy';
 
 /**
  * Carries the completeness result alongside the notice so the wizard's progress

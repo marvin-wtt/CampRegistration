@@ -157,7 +157,7 @@ import type { TableCellProps } from '@/components/event/table/tableCells/TableCe
 import { computed, ref, watch, watchEffect } from 'vue';
 import { useRegistrationsStore } from '@/stores/registration-store';
 import { useObjectTranslation } from '@/composables/objectTranslation';
-import type { Translatable } from '@camp-registration/common/entities';
+import type { Translatable } from '@inscriva/common/entities';
 import { updateObjectAtPath } from '@/utils/updateObjectAtPath';
 import { useI18n } from 'vue-i18n';
 import { usePermissions } from '@/composables/permissions';

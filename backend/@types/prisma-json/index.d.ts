@@ -12,8 +12,8 @@ declare global {
     type RegistrationEventData = Record<string, unknown[]>;
 
     type PrivacyNoticeContent =
-      import('@camp-registration/common/privacy').PrivacyNoticeContent;
+      import('@inscriva/common/privacy').PrivacyNoticeContent;
     type PrivacyNoticeAddendum =
-      import('@camp-registration/common/privacy').PrivacyNoticeAddendum;
+      import('@inscriva/common/privacy').PrivacyNoticeAddendum;
   }
 }

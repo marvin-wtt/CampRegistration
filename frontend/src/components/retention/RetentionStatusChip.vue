@@ -16,7 +16,7 @@
 
 <script lang="ts" setup>
 import { useI18n } from 'vue-i18n';
-import type { EventRetentionDeadlineStatus } from '@camp-registration/common/privacy';
+import type { EventRetentionDeadlineStatus } from '@inscriva/common/privacy';
 
 type Status = EventRetentionDeadlineStatus | 'resolved';
 

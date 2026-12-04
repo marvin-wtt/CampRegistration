@@ -1,9 +1,5 @@
 import { EventBus } from 'quasar';
-import type {
-  Event,
-  Organization,
-  Profile,
-} from '@camp-registration/common/entities';
+import type { Event, Organization, Profile } from '@inscriva/common/entities';
 
 // App-wide singletons: every store and component shares the same bus, also
 // outside an injection context (e.g. a resource created in a plain function).

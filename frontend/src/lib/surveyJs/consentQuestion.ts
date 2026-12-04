@@ -1,5 +1,5 @@
 import type { SurveyModel } from 'survey-core';
-import { extractPrivacyTags } from '@camp-registration/common/form';
+import { extractPrivacyTags } from '@inscriva/common/form';
 
 /** Wording per form locale, already filled in with the category names. */
 export interface ConsentQuestionTexts {

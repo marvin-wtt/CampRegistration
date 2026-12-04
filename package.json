@@ -1,6 +1,40 @@
 {
-  "name": "camp-registration",
+  "name": "inscriva",
   "version": "1.5.0",
+  "description": "Inscriva — an open-source platform for national and international event registrations: camps, seminars, workshops and youth exchanges, from the registration form to rooms, program, finances and newsletters.",
+  "keywords": [
+    "inscriva",
+    "event-management",
+    "event-registration",
+    "registration",
+    "camp",
+    "seminar",
+    "youth-exchange",
+    "international-events",
+    "multilingual",
+    "form-builder",
+    "participant-management",
+    "room-planner",
+    "program-planner",
+    "newsletter",
+    "gdpr",
+    "vue",
+    "quasar",
+    "express",
+    "prisma",
+    "typescript"
+  ],
+  "private": true,
+  "author": "marvin-wtt <31454580+marvin-wtt@users.noreply.github.com>",
+  "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/marvin-wtt/Inscriva#readme",
+  "bugs": {
+    "url": "https://github.com/marvin-wtt/Inscriva/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/marvin-wtt/Inscriva"
+  },
   "scripts": {
     "prepare": "patch-package && husky",
     "build": "npm run build --workspaces --if-present",
@@ -10,14 +44,6 @@
     "build-and-migrate": "npm run build && npm run migrate",
     "production": "npm run production --workspace backend",
     "knip": "knip"
-  },
-  "keywords": [],
-  "author": "marvin-wtt <31454580+marvin-wtt@users.noreply.github.com>",
-  "private": true,
-  "license": "AGPL-3.0-only",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/marvin-wtt/CampRegistration"
   },
   "engines": {
     "node": ">=24"

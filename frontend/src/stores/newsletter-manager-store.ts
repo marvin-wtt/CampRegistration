@@ -5,7 +5,7 @@ import { removeById, upsertById } from '@/utils/collection';
 import type {
   NewsletterManager,
   NewsletterManagerCreateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 export const useNewsletterManagerStore = defineStore(
   'newsletterManager',

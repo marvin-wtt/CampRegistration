@@ -6,7 +6,7 @@ import type {
   RegistrationDeleteQuery,
   RegistrationUpdateData,
   RegistrationUpdateQuery,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { useCollection, useRouteKey } from '@/composables/resource';
 import { useEventBus } from '@/composables/bus';
 import { useQuasar } from 'quasar';

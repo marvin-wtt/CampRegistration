@@ -4,8 +4,8 @@ import type {
   OrganizationUpdateData,
   OrganizationQuery,
   OrganizationReviewData,
-} from '@camp-registration/common/entities';
-import { EEA_COUNTRY_CODES } from '@camp-registration/common/utils';
+} from '@inscriva/common/entities';
+import { EEA_COUNTRY_CODES } from '@inscriva/common/utils';
 
 const index = z.object({
   query: z

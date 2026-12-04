@@ -96,7 +96,7 @@ import type {
   Message,
   Registration,
   ServiceFile,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { useRegistrationHelper } from '@/composables/registrationHelper';
 import { formatPersonName } from '@/utils/formatters';
 import { useAPIService } from '@/services/APIService';

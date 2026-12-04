@@ -4,12 +4,12 @@ import type {
   FinanceFeeGroupTotal,
   FinanceIncomeCategoryTotal,
   FinanceSummary,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import {
   type PaymentLedgerEntry,
   partyKey,
   paymentBalance,
-} from '@camp-registration/common/utils';
+} from '@inscriva/common/utils';
 
 export interface BalanceExpense {
   type: 'EXPENSE' | 'REFUND';

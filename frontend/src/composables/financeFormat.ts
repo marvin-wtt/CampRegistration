@@ -1,11 +1,8 @@
 import { computed } from 'vue';
 import { storeToRefs } from 'pinia';
 import { useI18n } from 'vue-i18n';
-import { formatMoney } from '@camp-registration/common/utils';
-import type {
-  Expense,
-  FinanceCategory,
-} from '@camp-registration/common/entities';
+import { formatMoney } from '@inscriva/common/utils';
+import type { Expense, FinanceCategory } from '@inscriva/common/entities';
 import { useEventDetailsStore } from '@/stores/event-details-store';
 import { useFinanceStore } from '@/stores/finance-store';
 import { useObjectTranslation } from '@/composables/objectTranslation';

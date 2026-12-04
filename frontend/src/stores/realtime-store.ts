@@ -4,7 +4,7 @@ import { onScopeDispose, watch } from 'vue';
 import type {
   RealtimeEvent,
   RealtimeResource,
-} from '@camp-registration/common/realtime';
+} from '@inscriva/common/realtime';
 import { useRealtimeService } from '@/services/RealtimeService';
 import { useAuthBus } from '@/composables/bus';
 import { useAuthStore } from '@/stores/auth-store';

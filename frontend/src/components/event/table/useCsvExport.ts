@@ -4,11 +4,11 @@ import type {
   EventDetails,
   Registration,
   Translatable,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { useObjectTranslation } from '@/composables/objectTranslation';
 import { FormSelectCache } from '@/components/event/table/tableCells/FormSelectCache';
 import type { TableCellRenderer } from '@/components/event/table/TableCellRenderer';
-import { valueAtPath } from '@camp-registration/common/form';
+import { valueAtPath } from '@inscriva/common/form';
 import { isoToLocalDate } from '@/utils/date';
 import { csvSeparatorForLocale, toCsv } from '@/utils/csv';
 import {

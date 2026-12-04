@@ -83,10 +83,7 @@ import DialogCard from '@/components/common/dialogs/DialogCard.vue';
 import TaskNotesInput from '@/components/event/tasks/TaskNotesInput.vue';
 import { useTaskStore } from '@/stores/task-store';
 import { computed, reactive, ref } from 'vue';
-import type {
-  EventManager,
-  TaskCreateData,
-} from '@camp-registration/common/entities';
+import type { EventManager, TaskCreateData } from '@inscriva/common/entities';
 import EventDateInput from '@/components/event/EventDateInput.vue';
 
 // Creates a task. Existing tasks are edited in place in TaskDetailsDialog.

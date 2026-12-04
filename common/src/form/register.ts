@@ -6,7 +6,7 @@ import properties from './properties/index.js';
 /**
  * Registers the platform's question types, expression functions and
  * properties with SurveyJS's global registries. Importing
- * `@camp-registration/common/form` runs it, so no code that reads a form can
+ * `@inscriva/common/form` runs it, so no code that reads a form can
  * miss it — a form without them loses its `country`, `address` and `role`
  * questions. Safe to run again: each entry replaces its earlier copy.
  */

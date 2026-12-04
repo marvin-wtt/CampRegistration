@@ -8,9 +8,9 @@ import {
   type RegistrationUpdateData,
   type RegistrationUpdateQuery,
   type RegistrationDeleteQuery,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import type { EventWithRelations } from '#app/event/event.types';
-import { eventGroup } from '@camp-registration/common/utils';
+import { eventGroup } from '@inscriva/common/utils';
 
 const RegistrationDataSchema = z.record(z.string(), z.unknown());
 

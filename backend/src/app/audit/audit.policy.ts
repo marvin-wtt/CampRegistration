@@ -1,7 +1,4 @@
-import type {
-  AuditDetails,
-  AuditEntityType,
-} from '@camp-registration/common/entities';
+import type { AuditDetails, AuditEntityType } from '@inscriva/common/entities';
 
 // Implemented by each feature in its `*.audit.ts`, so entity knowledge stays
 // with the entity.

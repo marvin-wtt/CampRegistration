@@ -1,10 +1,10 @@
 import { Prisma } from '#generated/prisma/client.js';
 import { BaseService } from '#core/base/BaseService';
 import { injectable } from 'inversify';
-import type { LegalDocumentType } from '@camp-registration/common/entities';
+import type { LegalDocumentType } from '@inscriva/common/entities';
 import { sanitizeHtmlContent } from '#utils/sanitize';
-import type { Translatable } from '@camp-registration/common/entities';
-import { mapTranslatable } from '@camp-registration/common/utils';
+import type { Translatable } from '@inscriva/common/entities';
+import { mapTranslatable } from '@inscriva/common/utils';
 
 type NullableTranslation = Translatable | null;
 

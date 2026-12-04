@@ -216,7 +216,7 @@ import type {
   FinanceBalance,
   Payout,
   PayoutDirection,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { initials } from '@/utils/initials';
 import { useFinanceFormat } from '@/composables/financeFormat';
 import {
@@ -225,7 +225,7 @@ import {
 } from '@/composables/payoutStatus';
 import { usePermissions } from '@/composables/permissions';
 import { useFinanceStore } from '@/stores/finance-store';
-import { partyKey, partyNameKey } from '@camp-registration/common/utils';
+import { partyKey, partyNameKey } from '@inscriva/common/utils';
 
 const {
   balance,

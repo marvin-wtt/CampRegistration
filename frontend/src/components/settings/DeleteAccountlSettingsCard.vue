@@ -82,7 +82,7 @@
 <script lang="ts" setup>
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { AccountDeletionBlocker } from '@camp-registration/common/entities';
+import type { AccountDeletionBlocker } from '@inscriva/common/entities';
 import type { RouteLocationRaw } from 'vue-router';
 import DangerCard from '@/components/common/DangerCard.vue';
 import { MBtn } from '@anoyomoose/q2-fresh-paint-md3e/components/Md3eBtn';

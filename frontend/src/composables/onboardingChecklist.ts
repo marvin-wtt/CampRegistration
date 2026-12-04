@@ -3,9 +3,9 @@ import {
   SETTING_KEYS,
   type HideableNavigationItem,
   type OnboardingSettings,
-} from '@camp-registration/common/settings';
-import type { ScopePermission } from '@camp-registration/common/permissions';
-import type { EventPhase } from '@camp-registration/common/entities';
+} from '@inscriva/common/settings';
+import type { ScopePermission } from '@inscriva/common/permissions';
+import type { EventPhase } from '@inscriva/common/entities';
 import { useEventSettings } from '@/composables/eventSettings';
 import { useNavigationSettings } from '@/composables/eventNavigationSettings';
 import { useEventRouteAccess, usePermissions } from '@/composables/permissions';

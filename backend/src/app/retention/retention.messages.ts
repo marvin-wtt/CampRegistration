@@ -1,7 +1,7 @@
-import type { Translatable } from '@camp-registration/common/entities';
-import type { EventRetentionDeadlineKind } from '@camp-registration/common/privacy';
+import type { Translatable } from '@inscriva/common/entities';
+import type { EventRetentionDeadlineKind } from '@inscriva/common/privacy';
 import { MailBase } from '#core/mail/mail.base';
-import { translate } from '@camp-registration/common/utils';
+import { translate } from '@inscriva/common/utils';
 import { generateWebUrl } from '#utils/url';
 import { resolveActionCardText } from '#core/mail/actionCardText';
 import type { ActionCardProps, LocalContext } from '#views/emails/types';

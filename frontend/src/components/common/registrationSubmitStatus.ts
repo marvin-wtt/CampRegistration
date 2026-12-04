@@ -1,4 +1,4 @@
-import type { Registration } from '@camp-registration/common/entities';
+import type { Registration } from '@inscriva/common/entities';
 
 type RegistrationStatus = Registration['status'];
 

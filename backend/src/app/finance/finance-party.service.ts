@@ -6,11 +6,11 @@ import {
   normalizePartyName,
   partyNameKey,
   pickSpelling,
-} from '@camp-registration/common/utils';
+} from '@inscriva/common/utils';
 import type {
   EventManagerRole,
   FinancePartyLinkResult,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { AuditService } from '#app/audit/audit.service';
 import { expenseAuditPolicy } from '#app/expense/expense.audit';
 import { payoutAuditPolicy } from '#app/payout/payout.audit';

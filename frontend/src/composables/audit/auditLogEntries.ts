@@ -5,7 +5,7 @@ import type {
   AuditEntityType,
   AuditLogEntry,
   AuditValue,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { useAuditTimeline } from '@/composables/audit/auditTimeline';
 import {
   useAuditLabels,

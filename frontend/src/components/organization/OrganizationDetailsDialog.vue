@@ -54,7 +54,7 @@
 <script lang="ts" setup>
 import { useDialogPluginComponent } from 'quasar';
 import { useI18n } from 'vue-i18n';
-import type { Organization } from '@camp-registration/common/entities';
+import type { Organization } from '@inscriva/common/entities';
 import OrganizationDetailsPanel from '@/components/organization/OrganizationDetailsPanel.vue';
 
 defineProps<{ organization: Organization }>();

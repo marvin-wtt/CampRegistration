@@ -99,7 +99,7 @@
 <script lang="ts" setup>
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { Event } from '@camp-registration/common/entities';
+import type { Event } from '@inscriva/common/entities';
 import DashboardCardHeader from '@/components/event/dashboard/DashboardCardHeader.vue';
 import { type DayDuty, useDayDuties } from '@/composables/dayDuties';
 import { eventDayOf, shownEventDate } from '@/composables/eventPhase';

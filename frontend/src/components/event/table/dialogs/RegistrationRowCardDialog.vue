@@ -120,12 +120,12 @@ import type {
   EventDetails,
   Translatable,
   Registration,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import type { CTableColumnTemplate } from '@/types/CTableTemplate';
 import type { TableCellRenderer } from '@/components/event/table/TableCellRenderer';
 import type { QTableBodyCellProps } from '@/types/quasar/QTableBodyCellProps';
 import { useObjectTranslation } from '@/composables/objectTranslation';
-import { valueAtPath } from '@camp-registration/common/form';
+import { valueAtPath } from '@inscriva/common/form';
 import { useRegistrationsStore } from '@/stores/registration-store';
 import TableCellWrapper from '@/components/event/table/TableCellWrapper.vue';
 import RegistrationActionList from '@/components/event/table/RegistrationActionList.vue';

@@ -25,7 +25,7 @@ import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import { copyToClipboard, useQuasar } from 'quasar';
 import { MBtn } from '@anoyomoose/q2-fresh-paint-md3e/components/Md3eBtn';
-import type { EventDetails } from '@camp-registration/common/entities';
+import type { EventDetails } from '@inscriva/common/entities';
 
 /**
  * Copies the public event link. Sharing stays offered outside the

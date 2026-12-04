@@ -8,7 +8,7 @@ import {
   assertScopeResolversComplete,
   registerScopeResolver,
 } from '#core/permission/permission.guard';
-import { PERMISSION_SCOPES } from '@camp-registration/common/permissions';
+import { PERMISSION_SCOPES } from '@inscriva/common/permissions';
 import { JobScheduler } from '#core/scheduler/JobScheduler';
 import { ContainerModule } from 'inversify';
 import { container, resolve } from '#core/ioc/container';

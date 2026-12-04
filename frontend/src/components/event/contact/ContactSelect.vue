@@ -116,7 +116,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { Registration } from '@camp-registration/common/entities';
+import type { Registration } from '@inscriva/common/entities';
 import type { NamedColor, QSelectProps } from 'quasar';
 import { QSelect, useQuasar } from 'quasar';
 import { computed, ref, useAttrs, useTemplateRef, watch } from 'vue';

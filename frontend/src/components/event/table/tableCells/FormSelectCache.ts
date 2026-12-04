@@ -1,6 +1,6 @@
 import type { TableCellProps } from '@/components/event/table/tableCells/TableCellProps';
 import type { SelectOptions } from '@/utils/formatters/formSelectLabels';
-import { getSelectOptions } from '@camp-registration/common/form';
+import { getSelectOptions } from '@inscriva/common/form';
 
 export class FormSelectCache {
   private static eventId: string | undefined;

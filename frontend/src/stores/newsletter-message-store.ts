@@ -2,7 +2,7 @@ import { defineStore } from 'pinia';
 import { useAPIService } from '@/services/APIService';
 import { useCollection, useRouteKey } from '@/composables/resource';
 import { removeById } from '@/utils/collection';
-import type { NewsletterMessage } from '@camp-registration/common/entities';
+import type { NewsletterMessage } from '@inscriva/common/entities';
 
 export const useNewsletterMessageStore = defineStore(
   'newsletterMessage',

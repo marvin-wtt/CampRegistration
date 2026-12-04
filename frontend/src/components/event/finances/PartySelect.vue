@@ -82,12 +82,12 @@
 <script lang="ts" setup>
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { FinanceParties } from '@camp-registration/common/entities';
+import type { FinanceParties } from '@inscriva/common/entities';
 import {
   normalizePartyName,
   partyNameKey,
   pickSpelling,
-} from '@camp-registration/common/utils';
+} from '@inscriva/common/utils';
 
 export interface PartyValue {
   userId: string | null;

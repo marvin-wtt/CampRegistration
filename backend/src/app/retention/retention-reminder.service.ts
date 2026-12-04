@@ -2,10 +2,7 @@ import { inject, injectable } from 'inversify';
 import { BaseService } from '#core/base/BaseService';
 import logger from '#core/logger';
 import { EventManagerService } from '#app/eventManager/event-manager.service';
-import {
-  currentDateInTimeZone,
-  daysBetween,
-} from '@camp-registration/common/utils';
+import { currentDateInTimeZone, daysBetween } from '@inscriva/common/utils';
 import {
   RetentionService,
   type Deadline,

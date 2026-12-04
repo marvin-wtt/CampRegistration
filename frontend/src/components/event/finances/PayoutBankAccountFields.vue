@@ -81,14 +81,14 @@
 import { ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { MBtn } from '@anoyomoose/q2-fresh-paint-md3e/components/Md3eBtn';
-import type { PayoutBankAccount } from '@camp-registration/common/entities';
+import type { PayoutBankAccount } from '@inscriva/common/entities';
 import {
   formatIban,
   isValidBic,
   isValidIban,
   normalizeBic,
   normalizeIban,
-} from '@camp-registration/common/utils';
+} from '@inscriva/common/utils';
 
 const {
   defaultHolder,

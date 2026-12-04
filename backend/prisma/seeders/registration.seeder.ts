@@ -4,8 +4,8 @@ import { faker } from '@faker-js/faker/locale/en';
 import moment from 'moment';
 import { RegistrationForm } from '#app/registration/registration.form.js';
 import { registrationColumns } from '#app/registration/registration.columns.js';
-import { localeForCountry } from '@camp-registration/common/locales';
-import { computeAmountDue } from '@camp-registration/common/utils';
+import { localeForCountry } from '@inscriva/common/locales';
+import { computeAmountDue } from '@inscriva/common/utils';
 import {
   buildRegistrationData,
   freePlacesFor,

@@ -73,7 +73,7 @@ import type {
   TableTemplate,
   TableColumnTemplate,
   Registration,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 import TableCellWrapper from '@/components/event/table/TableCellWrapper.vue';
 import PurgedColumnIcon from '@/components/event/table/PurgedColumnIcon.vue';

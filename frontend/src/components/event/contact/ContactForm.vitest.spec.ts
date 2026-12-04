@@ -6,7 +6,7 @@ import { Dialog, Notify, QForm } from 'quasar';
 import { installQuasarPlugin } from '@/../test/vitest/utils/quasar';
 import ContactForm from '@/components/event/contact/ContactForm.vue';
 import type { Contact, ContactDraft } from '@/components/event/contact/Contact';
-import type { Message, ServiceFile } from '@camp-registration/common/entities';
+import type { Message, ServiceFile } from '@inscriva/common/entities';
 
 installQuasarPlugin({ plugins: { Dialog, Notify } });
 

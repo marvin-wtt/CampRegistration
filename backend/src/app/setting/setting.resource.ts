@@ -1,5 +1,5 @@
 import type { EventSetting as EventSettingModel } from '#generated/prisma/client.js';
-import type { EventSetting as EventSettingData } from '@camp-registration/common/entities';
+import type { EventSetting as EventSettingData } from '@inscriva/common/entities';
 import { JsonResource } from '#core/resource/JsonResource';
 
 export class SettingResource extends JsonResource<

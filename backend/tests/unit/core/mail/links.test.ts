@@ -1,18 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { renderEmailLinks } from '#core/mail/links';
 import { renderTemplate } from '#core/mail/templating';
-
-const options = { buttonColor: '#123456' };
+import { primaryColor } from '#core/mail/emailColors';
 
 describe('renderEmailLinks', () => {
   it('expands a button into a table with its link and label', () => {
     const html = renderEmailLinks(
       '<a data-button href="https://example.com/pay">Pay <strong>now</strong></a>',
-      options,
     );
 
     expect(html).toContain('<table role="presentation"');
-    expect(html).toContain('bgcolor="#123456"');
+    expect(html).toContain(`bgcolor="${primaryColor}"`);
     expect(html).toMatch(
       /<a href="https:\/\/example\.com\/pay" target="_blank" style="[^"]+">Pay <strong>now<\/strong><\/a>/,
     );
@@ -22,7 +20,6 @@ describe('renderEmailLinks', () => {
   it('expands every button, whatever the attribute order', () => {
     const html = renderEmailLinks(
       '<a data-button href="https://a.com">A</a><p>x</p><a href="https://b.com" data-button="">B</a>',
-      options,
     );
 
     expect(html.match(/<table/g)).toHaveLength(2);
@@ -31,12 +28,9 @@ describe('renderEmailLinks', () => {
 
   it('removes a button whose link was dropped or rendered empty', () => {
     expect(
-      renderEmailLinks(
-        '<a data-button href="javascript:alert(1)">X</a>',
-        options,
-      ),
+      renderEmailLinks('<a data-button href="javascript:alert(1)">X</a>'),
     ).toBe('');
-    expect(renderEmailLinks('<a data-button href="">X</a>', options)).toBe('');
+    expect(renderEmailLinks('<a data-button href="">X</a>')).toBe('');
   });
 
   it('drops a disallowed scheme that a template value put into a link', () => {
@@ -46,7 +40,7 @@ describe('renderEmailLinks', () => {
       'html',
     );
 
-    expect(renderEmailLinks(rendered, options)).toBe('<p><a>Site</a></p>');
+    expect(renderEmailLinks(rendered)).toBe('<p><a>Site</a></p>');
   });
 
   it('keeps plain links and existing inline styles', () => {
@@ -54,14 +48,13 @@ describe('renderEmailLinks', () => {
       '<p style="text-align:center">See <a href="https://example.com/?a=1&amp;b=2">here</a></p>' +
       '<ul class="list" style="color:#ff0000"><li><span class="value">v</span></li></ul>';
 
-    expect(renderEmailLinks(html, options)).toBe(html);
+    expect(renderEmailLinks(html)).toBe(html);
   });
 
   it('strips markup outside the content allowlist', () => {
     const html = renderEmailLinks(
       '<p onclick="x()">Hi</p><script>alert(1)</script><style>p{}</style>' +
         '<form action="https://evil.com"><input name="pw"></form>',
-      options,
     );
 
     expect(html).toBe('<p>Hi</p>');
@@ -76,9 +69,7 @@ describe('renderEmailLinks', () => {
       'html',
     );
 
-    expect(renderEmailLinks(rendered, options)).toBe(
-      '<p>Hello <img src="x" /></p>',
-    );
+    expect(renderEmailLinks(rendered)).toBe('<p>Hello <img src="x" /></p>');
   });
 
   it('keeps an escaped label escaped', () => {
@@ -88,8 +79,6 @@ describe('renderEmailLinks', () => {
       'html',
     );
 
-    expect(renderEmailLinks(rendered, options)).toContain(
-      '>&lt;b&gt;x&lt;/b&gt;</a>',
-    );
+    expect(renderEmailLinks(rendered)).toContain('>&lt;b&gt;x&lt;/b&gt;</a>');
   });
 });

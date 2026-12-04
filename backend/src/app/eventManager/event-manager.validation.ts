@@ -3,7 +3,7 @@ import {
   EVENT_MANAGER_ROLES,
   type EventManagerCreateData,
   type EventManagerUpdateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 const index = z.object({
   params: z.object({

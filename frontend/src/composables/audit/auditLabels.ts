@@ -1,12 +1,9 @@
 import { computed, type ComputedRef } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { storeToRefs } from 'pinia';
-import type {
-  AuditEntityType,
-  AuditValue,
-} from '@camp-registration/common/entities';
+import type { AuditEntityType, AuditValue } from '@inscriva/common/entities';
 import { useEventDetailsStore } from '@/stores/event-details-store';
-import { extractFormFields } from '@camp-registration/common/form';
+import { extractFormFields } from '@inscriva/common/form';
 import { countryName } from '@/utils/countries';
 
 // How the backend records a `Date` value.

@@ -1,5 +1,5 @@
 import type { LegalDocument as PrismaLegalDocument } from '#generated/prisma/client.js';
-import type { LegalDocument as LegalDocumentResourceData } from '@camp-registration/common/entities';
+import type { LegalDocument as LegalDocumentResourceData } from '@inscriva/common/entities';
 import { JsonResource } from '#core/resource/JsonResource';
 
 export class LegalDocumentResource extends JsonResource<

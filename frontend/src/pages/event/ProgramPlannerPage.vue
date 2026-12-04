@@ -24,7 +24,7 @@ import { storeToRefs } from 'pinia';
 import type {
   ProgramItemCreateData,
   ProgramItemUpdateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { useProgramPlannerStore } from '@/stores/program-planner-store';
 
 const programPlannerStore = useProgramPlannerStore();

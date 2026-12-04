@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { reactive, ref } from 'vue';
-import type { Expense } from '@camp-registration/common/entities';
+import type { Expense } from '@inscriva/common/entities';
 import { useExpenseFilters } from './expenseFilters';
 
 const query = reactive<Record<string, string | null>>({});

@@ -1,4 +1,4 @@
-import type { AuditEntityType } from '@camp-registration/common/entities';
+import type { AuditEntityType } from '@inscriva/common/entities';
 import type { AuditEntityView } from '@/composables/audit/auditEntityView';
 import { useEventAuditView } from '@/composables/audit/entities/event';
 import { useRegistrationAuditView } from '@/composables/audit/entities/registration';

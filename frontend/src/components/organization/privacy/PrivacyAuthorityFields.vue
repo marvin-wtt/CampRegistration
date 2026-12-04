@@ -46,7 +46,7 @@
 
 <script lang="ts" setup>
 import { useI18n } from 'vue-i18n';
-import type { PrivacyNoticeAuthority } from '@camp-registration/common/privacy';
+import type { PrivacyNoticeAuthority } from '@inscriva/common/privacy';
 
 const model = defineModel<PrivacyNoticeAuthority | null | undefined>();
 

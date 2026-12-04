@@ -65,7 +65,7 @@
 <script lang="ts" setup>
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { FinanceCategory } from '@camp-registration/common/entities';
+import type { FinanceCategory } from '@inscriva/common/entities';
 import { groupCategories } from '@/composables/financeFormat';
 import { useObjectTranslation } from '@/composables/objectTranslation';
 

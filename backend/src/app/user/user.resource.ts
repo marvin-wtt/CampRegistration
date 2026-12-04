@@ -1,5 +1,5 @@
 import { type User, Role } from '#generated/prisma/client.js';
-import type { User as UserResourceData } from '@camp-registration/common/entities';
+import type { User as UserResourceData } from '@inscriva/common/entities';
 import { JsonResource } from '#core/resource/JsonResource';
 
 type PartialUser = Pick<

@@ -83,8 +83,8 @@ import { MBtn } from '@anoyomoose/q2-fresh-paint-md3e/components/Md3eBtn';
 import {
   MAX_RETENTION_POSTPONE_MONTHS,
   type RetentionPostponeData,
-} from '@camp-registration/common/privacy';
-import { addToDate } from '@camp-registration/common/utils';
+} from '@inscriva/common/privacy';
+import { addToDate } from '@inscriva/common/utils';
 import DialogCard from '@/components/common/dialogs/DialogCard.vue';
 import ResponsiveDialog from '@/components/common/dialogs/ResponsiveDialog.vue';
 import DateInput from '@/components/common/inputs/DateInput.vue';

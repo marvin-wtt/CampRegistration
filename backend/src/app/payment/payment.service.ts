@@ -10,7 +10,7 @@ import {
   paymentBalance,
   refundableAmount,
   refundedAmount,
-} from '@camp-registration/common/utils';
+} from '@inscriva/common/utils';
 import {
   PAYMENT_SETTLEMENT_REQUIRED,
   type AmountDueUpdateData,
@@ -18,7 +18,7 @@ import {
   type PaymentRefundCreateData,
   type PaymentSettlement,
   type PaymentUpdateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 const paymentInclude = {
   refunds: { orderBy: [{ refundedOn: 'asc' }, { id: 'asc' }] },

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { ProgramPublicSettings } from '@camp-registration/common/settings';
+import type { ProgramPublicSettings } from '@inscriva/common/settings';
 import { DateSchema } from '#core/validation/helper';
 
 export const ProgramPublicSettingsValidation = z.object({

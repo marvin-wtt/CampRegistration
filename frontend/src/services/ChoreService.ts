@@ -18,7 +18,7 @@ import type {
   ChoreRebalanceData,
   ChoreSeriesPlanData,
   ChoreSeriesPlanResult,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 export function useChoreService() {
   async function fetchChores(eventId: string): Promise<Chore[]> {

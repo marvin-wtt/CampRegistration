@@ -5,8 +5,8 @@ import type {
   ModuleOptions,
 } from '#core/base/AppModule';
 import { RoomRouter } from '#app/room/room.routes';
-import type { ScopedPermissions } from '@camp-registration/common/permissions';
-import { SETTING_KEYS } from '@camp-registration/common/settings';
+import type { ScopedPermissions } from '@inscriva/common/permissions';
+import { SETTING_KEYS } from '@inscriva/common/settings';
 import { resolve } from '#core/ioc/container';
 import { RoomController } from '#app/room/room.controller.js';
 import { RoomService } from '#app/room/room.service.js';

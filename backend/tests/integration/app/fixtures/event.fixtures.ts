@@ -1,8 +1,8 @@
 import moment from 'moment';
 import { Prisma } from '#generated/prisma/client.js';
 import { createForm } from '../utils/form.js';
-import type { EventCreateData } from '@camp-registration/common/entities';
-import { utcCarrierToNaiveDateTime } from '@camp-registration/common/utils';
+import type { EventCreateData } from '@inscriva/common/entities';
+import { utcCarrierToNaiveDateTime } from '@inscriva/common/utils';
 
 export const eventListed = {
   listed: true,

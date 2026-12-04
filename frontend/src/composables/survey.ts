@@ -1,5 +1,5 @@
 import type { SurveyModel } from 'survey-core';
-import type { EventDetails } from '@camp-registration/common/entities';
+import type { EventDetails } from '@inscriva/common/entities';
 import { nextTick, type Ref, watchEffect } from 'vue';
 import { useQuasar } from 'quasar';
 import { resolveMd3Theme } from '@/lib/surveyJs/theme';

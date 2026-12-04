@@ -1,7 +1,7 @@
 import { inject, provide, type InjectionKey, type Ref } from 'vue';
 import { useEventSettings } from '@/composables/eventSettings';
-import { SETTING_KEYS } from '@camp-registration/common/settings';
-import type { NavigationSettings } from '@camp-registration/common/settings';
+import { SETTING_KEYS } from '@inscriva/common/settings';
+import type { NavigationSettings } from '@inscriva/common/settings';
 
 interface NavigationSettingsHandle {
   settings: NavigationSettings;

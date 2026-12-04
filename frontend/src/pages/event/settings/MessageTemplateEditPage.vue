@@ -181,7 +181,7 @@ import { countryName } from '@/utils/countries';
 import { useQuasar } from 'quasar';
 import MessageEditDialog from '@/components/event/settings/emails/MessageEditDialog.vue';
 import { useEventDetailsStore } from '@/stores/event-details-store';
-import type { MessageTemplate } from '@camp-registration/common/entities';
+import type { MessageTemplate } from '@inscriva/common/entities';
 import { useAPIService } from '@/services/APIService';
 import { useResource, useRouteKey } from '@/composables/resource';
 import { usePermissions } from '@/composables/permissions';

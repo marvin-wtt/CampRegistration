@@ -99,7 +99,7 @@ import type {
   Chore,
   ChoreCreateData,
   ChoreUpdateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { useChoreStore } from '@/stores/chore-store';
 import { useChoreAssignmentStore } from '@/stores/chore-assignment-store';
 import { useObjectTranslation } from '@/composables/objectTranslation';

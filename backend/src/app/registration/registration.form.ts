@@ -20,7 +20,7 @@ import {
   answerPathOf,
   joinPath,
   prepareEventSurvey,
-} from '@camp-registration/common/form';
+} from '@inscriva/common/form';
 import type { EventWithFreePlaces } from '#app/event/event.types';
 import { withTimeout } from '#utils/promiseUtils';
 

@@ -203,7 +203,7 @@ import { useI18n } from 'vue-i18n';
 import {
   SIGNATURE_VIEWBOX,
   type PayoutStatementLine,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { usePrintPage, waitForStableLayout } from '@/composables/printPage';
 import type { PrintPayoutSlipPayload } from '@/components/event/finances/printPayoutSlip';
 import {

@@ -7,7 +7,7 @@ import { removeById, replaceById, upsertById } from '@/utils/collection';
 import type {
   Organization,
   OrganizationCreateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 /** The organizations the signed-in user belongs to. */
 export const useOrganizationsStore = defineStore('organizations', () => {

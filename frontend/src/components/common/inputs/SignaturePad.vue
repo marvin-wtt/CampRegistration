@@ -59,7 +59,7 @@
 <script lang="ts" setup>
 import { computed, ref, useTemplateRef } from 'vue';
 import { MBtn } from '@anoyomoose/q2-fresh-paint-md3e/components/Md3eBtn';
-import { SIGNATURE_VIEWBOX } from '@camp-registration/common/entities';
+import { SIGNATURE_VIEWBOX } from '@inscriva/common/entities';
 
 const {
   label,

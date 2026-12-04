@@ -24,13 +24,13 @@ import { useEventDetailsStore } from '@/stores/event-details-store';
 import { useRegistrationsStore } from '@/stores/registration-store';
 import ResultTableInteractive from '@/components/event/table/ResultTableInteractive.vue';
 import { useTemplateStore } from '@/stores/template-store';
-import { untranslated } from '@camp-registration/common/utils';
+import { untranslated } from '@inscriva/common/utils';
 import { useRouteQueryParams } from '@/composables/useRouteQueryParams';
-import type { TableColumnTemplate } from '@camp-registration/common/entities';
+import type { TableColumnTemplate } from '@inscriva/common/entities';
 import PageStateHandler from '@/components/common/PageStateHandler.vue';
 import RegistrationDataPurgedState from '@/components/privacy/RegistrationDataPurgedState.vue';
 import RegistrationDetailsDialog from '@/components/event/table/dialogs/RegistrationDetailsDialog.vue';
-import { extractFormFields } from '@camp-registration/common/form';
+import { extractFormFields } from '@inscriva/common/form';
 import type {
   PrintTablesPayload,
   PrintTablesSelection,

@@ -1,5 +1,5 @@
 import type { Request } from 'express';
-import type { ScopePermission } from '@camp-registration/common/permissions';
+import type { ScopePermission } from '@inscriva/common/permissions';
 import { resolve } from '#core/ioc/container';
 import type { GuardFn } from '#core/guard';
 import { scoped, type ScopeResolver } from '#core/permission/permission.guard';

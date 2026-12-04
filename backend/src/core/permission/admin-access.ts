@@ -1,5 +1,5 @@
 import type { Request } from 'express';
-import type { PermissionScope } from '@camp-registration/common/permissions';
+import type { PermissionScope } from '@inscriva/common/permissions';
 import prisma from '#core/database/database.client';
 
 export interface ActiveAdminAccess {

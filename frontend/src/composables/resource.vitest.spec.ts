@@ -4,7 +4,7 @@ import { flushPromises } from '@vue/test-utils';
 import { AxiosError, AxiosHeaders } from 'axios';
 import { EventBus } from 'quasar';
 import type * as QuasarModule from 'quasar';
-import type { RealtimeEvent } from '@camp-registration/common/realtime';
+import type { RealtimeEvent } from '@inscriva/common/realtime';
 import { useCollection, useResource } from '@/composables/resource';
 import { isReportedError } from '@/utils/reportedError';
 import { replaceById } from '@/utils/collection';

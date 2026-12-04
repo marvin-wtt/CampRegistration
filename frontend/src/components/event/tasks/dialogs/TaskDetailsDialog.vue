@@ -319,7 +319,7 @@ import type {
   EventManager,
   Task,
   TaskUpdateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { taskPhaseOf } from '@/utils/taskPhase';
 import { parseLocalDate } from '@/utils/date';
 import { checklistProgress } from '@/utils/taskNotes';

@@ -182,7 +182,7 @@ import { ref } from 'vue';
 import { useOrganizationsStore } from '@/stores/organizations-store';
 import CountrySelect from '@/components/common/inputs/CountrySelect.vue';
 import { isValidWebsiteUrl, normalizeWebsiteUrl } from '@/utils/websiteUrl';
-import type { OrganizationCreateData } from '@camp-registration/common/entities';
+import type { OrganizationCreateData } from '@inscriva/common/entities';
 
 const { dialogRef, onDialogHide, onDialogOK, onDialogCancel } =
   useDialogPluginComponent();

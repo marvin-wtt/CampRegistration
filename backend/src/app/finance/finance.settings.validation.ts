@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { FinanceDisplaySettings } from '@camp-registration/common/settings';
+import type { FinanceDisplaySettings } from '@inscriva/common/settings';
 
 export const FinanceDisplaySettingsValidation = z.object({
   flagMissingCategories: z.boolean(),

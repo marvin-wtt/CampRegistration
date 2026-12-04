@@ -154,17 +154,14 @@ import {
   amountPresented,
   trackAmountDue,
 } from '@/lib/surveyJs/amountDue';
-import type {
-  EventDetails,
-  Registration,
-} from '@camp-registration/common/entities';
+import type { EventDetails, Registration } from '@inscriva/common/entities';
 import { useAPIService } from '@/services/APIService';
 import { registrationRefusal } from '@/services/RegistrationService';
 import {
   consentTexts,
   prepareEventSurvey,
   unconsentedQuestions,
-} from '@camp-registration/common/form';
+} from '@inscriva/common/form';
 import { useErrorExtractor } from '@/composables/errorText';
 
 const { locale, t } = useI18n();

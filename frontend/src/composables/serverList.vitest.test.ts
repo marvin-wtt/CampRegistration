@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { defineComponent, nextTick, ref } from 'vue';
 import { mount } from '@vue/test-utils';
-import type { CursorPaginated } from '@camp-registration/common/entities';
+import type { CursorPaginated } from '@inscriva/common/entities';
 import { useServerList } from '@/composables/serverList';
 
 vi.mock('@/composables/errorText', () => ({

@@ -1,4 +1,4 @@
-import type { PermissionMatrix } from '@camp-registration/common/permissions';
+import type { PermissionMatrix } from '@inscriva/common/permissions';
 import { api } from '@/services/api';
 
 export function usePermissionService() {

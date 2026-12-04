@@ -1,13 +1,13 @@
 import type {
   Profile as ProfileResourceData,
   OrganizationRole,
-} from '@camp-registration/common/entities';
-import type { ScopeGrant } from '@camp-registration/common/permissions';
+} from '@inscriva/common/entities';
+import type { ScopeGrant } from '@inscriva/common/permissions';
 import {
   ORGANIZATION_EVENT_ACCESS_ROLES,
   ORGANIZATION_EVENT_PERMISSIONS,
   ORGANIZATION_NEWSLETTER_PERMISSIONS,
-} from '@camp-registration/common/permissions';
+} from '@inscriva/common/permissions';
 import type { ProfileUser } from './profile.types.js';
 import { JsonResource } from '#core/resource/JsonResource';
 import { permissionRegistry } from '#core/permission/permission.registry';

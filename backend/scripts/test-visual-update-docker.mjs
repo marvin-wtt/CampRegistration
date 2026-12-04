@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 // directories: reinstalling here for Linux must not clobber the host's own
 // native bindings (e.g. rolldown's platform-specific package).
 const PLAYWRIGHT_IMAGE = 'mcr.microsoft.com/playwright:v1.65.0-noble';
-const VOLUME_PREFIX = 'camp-registration-visual';
+const VOLUME_PREFIX = 'inscriva-visual';
 
 const scriptDirectory = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(scriptDirectory, '..', '..');

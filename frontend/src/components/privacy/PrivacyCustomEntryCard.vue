@@ -127,8 +127,8 @@ import {
   type PrivacyDataCategoryEntry,
   type PrivacyPurposeEntry,
   type PrivacyRecipientEntry,
-} from '@camp-registration/common/privacy';
-import type { Translatable } from '@camp-registration/common/entities';
+} from '@inscriva/common/privacy';
+import type { Translatable } from '@inscriva/common/entities';
 import TranslatedInput from '@/components/common/inputs/TranslatedInput.vue';
 import SpecialCategoryBasisField from '@/components/privacy/SpecialCategoryBasisField.vue';
 import { usePrivacyLabels } from '@/composables/privacyLabels';

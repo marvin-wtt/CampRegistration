@@ -15,7 +15,7 @@
         "prisma/migrations/*/migration.ts"
       ],
       "project": ["src/**/*.{ts,vue}", "prisma/**/*.ts", "scripts/**/*.mjs"],
-      "ignoreDependencies": ["reflect-metadata", "@camp-registration/web"]
+      "ignoreDependencies": ["reflect-metadata", "@inscriva/web"]
     },
     "frontend": {
       "entry": [

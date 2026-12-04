@@ -3,8 +3,8 @@ import type {
   PermissionScope,
   ScopeGrant,
   ScopePermission,
-} from '@camp-registration/common/permissions';
-import { PERMISSION_SCOPES } from '@camp-registration/common/permissions';
+} from '@inscriva/common/permissions';
+import { PERMISSION_SCOPES } from '@inscriva/common/permissions';
 import { admin, type GuardFn, markAdminAccessRequired } from '#core/guard';
 import { activeAdminAccess } from '#core/permission/admin-access';
 import { type ModelKey, ownsBoundModel } from '#core/permission/ownership';

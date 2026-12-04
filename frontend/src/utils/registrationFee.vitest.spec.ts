@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type {
   PaymentBalance,
   RegistrationFee,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import {
   feeTotals,
   feeTotalsByCurrency,

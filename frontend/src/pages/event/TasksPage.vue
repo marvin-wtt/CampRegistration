@@ -146,7 +146,7 @@ import PageHeader from '@/components/common/PageHeader.vue';
 import { useI18n } from 'vue-i18n';
 import { useTaskStore } from '@/stores/task-store';
 import { computed, ref } from 'vue';
-import type { Task } from '@camp-registration/common/entities';
+import type { Task } from '@inscriva/common/entities';
 import PageStateHandler from '@/components/common/PageStateHandler.vue';
 import TaskRow from '@/components/event/tasks/TaskRow.vue';
 import TaskListSkeleton from '@/components/event/tasks/TaskListSkeleton.vue';

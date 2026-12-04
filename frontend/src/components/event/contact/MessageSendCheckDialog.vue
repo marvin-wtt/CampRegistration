@@ -156,7 +156,7 @@ import type {
   MessagePreview,
   Registration,
   ServiceFile,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { MBtn } from '@anoyomoose/q2-fresh-paint-md3e/components/Md3eBtn';
 import { MToolbar } from '@anoyomoose/q2-fresh-paint-md3e/components/Md3eToolbar';
 import ResponsiveDialog from '@/components/common/dialogs/ResponsiveDialog.vue';

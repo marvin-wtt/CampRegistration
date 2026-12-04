@@ -1,7 +1,7 @@
 import type {
   TranslationResult,
   TranslationStatus,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { JsonResource } from '#core/resource/JsonResource';
 
 export class TranslationStatusResource extends JsonResource<

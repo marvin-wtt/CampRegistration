@@ -1,14 +1,38 @@
 {
-  "name": "@camp-registration/web",
+  "name": "@inscriva/web",
   "version": "1.5.0",
-  "productName": "Camp Registrations",
-  "description": "Manage camp registrations",
-  "author": "marvin-wtt <31454580+marvin-wtt@users.noreply.github.com>",
-  "private": true,
+  "productName": "Inscriva",
+  "description": "Register for camps, seminars and international events, and manage them: forms, participants, rooms, program, finances and newsletters",
+  "keywords": [
+    "inscriva",
+    "event-management",
+    "event-registration",
+    "registration",
+    "camp",
+    "seminar",
+    "youth-exchange",
+    "international-events",
+    "multilingual",
+    "form-builder",
+    "surveyjs",
+    "participant-management",
+    "room-planner",
+    "program-planner",
+    "vue",
+    "quasar",
+    "typescript"
+  ],
   "type": "module",
+  "private": true,
+  "author": "marvin-wtt <31454580+marvin-wtt@users.noreply.github.com>",
+  "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/marvin-wtt/Inscriva#readme",
+  "bugs": {
+    "url": "https://github.com/marvin-wtt/Inscriva/issues"
+  },
   "repository": {
     "type": "git",
-    "url": "https://github.com/marvin-wtt/CampRegistration",
+    "url": "https://github.com/marvin-wtt/Inscriva",
     "directory": "frontend"
   },
   "scripts": {
@@ -30,8 +54,9 @@
   "dependencies": {
     "@anoyomoose/q2-fresh-paint-core": "^0.1.7",
     "@anoyomoose/q2-fresh-paint-md3e": "^0.1.13",
-    "@camp-registration/common": "*",
     "@floating-ui/dom": "^1.7.6",
+    "@fontsource/manrope": "^5.3.0",
+    "@inscriva/common": "*",
     "@quasar/extras": "^2.0.1",
     "@quasar/quasar-ui-qcalendar": "^5.0.0",
     "@timestamp-js/core": "^1.0.0",
@@ -86,6 +111,7 @@
     "eslint": "^10.5.0",
     "eslint-plugin-vue": "^10.9.2",
     "globals": "^17.6.0",
+    "handlebars": "^4.7.10",
     "happy-dom": "^21.0.4",
     "jiti": "^2.7.0",
     "prettier": "^3.8.4",

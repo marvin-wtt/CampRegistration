@@ -1,9 +1,9 @@
-import type { Ownable } from '@camp-registration/common/entities';
+import type { Ownable } from '@inscriva/common/entities';
 import type {
   PermissionScope,
   ScopeGrant,
   ScopePermission,
-} from '@camp-registration/common/permissions';
+} from '@inscriva/common/permissions';
 
 /**
  * A declarative access requirement, used by navigation items, quick actions and

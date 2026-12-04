@@ -87,7 +87,7 @@
 import { useDialogPluginComponent } from 'quasar';
 import { useI18n } from 'vue-i18n';
 import { ref } from 'vue';
-import type { NewsletterSubscriberCreateData } from '@camp-registration/common/entities';
+import type { NewsletterSubscriberCreateData } from '@inscriva/common/entities';
 import DateInput from '@/components/common/inputs/DateInput.vue';
 import { formatLocalDate } from '@/utils/date';
 

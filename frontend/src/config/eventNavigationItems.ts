@@ -1,4 +1,4 @@
-import type { HideableNavigationItem } from '@camp-registration/common/settings';
+import type { HideableNavigationItem } from '@inscriva/common/settings';
 
 interface EventNavigationItemBase {
   icon: string;

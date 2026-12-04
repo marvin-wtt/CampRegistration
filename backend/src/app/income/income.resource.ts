@@ -1,4 +1,4 @@
-import type { Income as IncomeData } from '@camp-registration/common/entities';
+import type { Income as IncomeData } from '@inscriva/common/entities';
 import { JsonResource } from '#core/resource/JsonResource';
 import { FileResource } from '#app/file/file.resource';
 import type { IncomeView } from '#app/income/income.service';

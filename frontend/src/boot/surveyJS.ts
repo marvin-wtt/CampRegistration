@@ -1,5 +1,5 @@
 import { defineBoot } from '#q-app';
-import '@camp-registration/common/form';
+import '@inscriva/common/form';
 // English is built in; the rest match the app's locales.
 import 'survey-core/i18n/german';
 import 'survey-core/i18n/french';

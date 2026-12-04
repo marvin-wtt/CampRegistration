@@ -8,7 +8,7 @@ import type {
   ChoreMemberRole,
   ChoreRebalanceChange,
   ChoreRotationUnit,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { shuffleTiedRuns, spreadWithinTies } from '#utils/ordering';
 
 // Kept out of the UI: people only ever see Light / Normal / Heavy.

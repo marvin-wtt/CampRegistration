@@ -1,6 +1,6 @@
 import { useI18n } from 'vue-i18n';
-import type { Translatable } from '@camp-registration/common/entities';
-import { translate } from '@camp-registration/common/utils';
+import type { Translatable } from '@inscriva/common/entities';
+import { translate } from '@inscriva/common/utils';
 
 export function useObjectTranslation() {
   const { locale, fallbackLocale } = useI18n({

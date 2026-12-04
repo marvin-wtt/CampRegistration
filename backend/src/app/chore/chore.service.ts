@@ -6,7 +6,7 @@ import type {
   ChoreCreateData,
   ChoreSlotData,
   ChoreUpdateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import type { PrismaTransaction } from '#core/database/transaction';
 
 const CHORE_INCLUDE = {

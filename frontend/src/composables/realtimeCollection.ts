@@ -5,7 +5,7 @@ import { removeById, upsertById } from '@/utils/collection';
 import type {
   RealtimeEvent,
   RealtimeResource,
-} from '@camp-registration/common/realtime';
+} from '@inscriva/common/realtime';
 import { useRealtimeStore } from '@/stores/realtime-store';
 import { isAPIServiceError } from '@/services/APIService';
 

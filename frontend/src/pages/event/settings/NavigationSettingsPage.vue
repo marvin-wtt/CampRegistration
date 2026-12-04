@@ -120,7 +120,7 @@ import { DEFAULT_ONBOARDING_SETTINGS } from '@/composables/onboardingChecklist';
 import {
   SETTING_KEYS,
   type OnboardingSettings,
-} from '@camp-registration/common/settings';
+} from '@inscriva/common/settings';
 
 const { t } = useI18n();
 const { can } = usePermissions();

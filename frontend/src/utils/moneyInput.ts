@@ -1,7 +1,4 @@
-import {
-  currencyFractionDigits,
-  fromMinorUnits,
-} from '@camp-registration/common/utils';
+import { currencyFractionDigits, fromMinorUnits } from '@inscriva/common/utils';
 
 /** Enough digits for any receipt, short of what the API refuses. */
 const MAX_AMOUNT_DIGITS = 9;

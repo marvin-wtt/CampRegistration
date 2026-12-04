@@ -3,11 +3,8 @@ import { Spacious } from 'survey-pdf/layouts';
 import { buildMd3LiteralTheme } from '@/lib/surveyJs/theme';
 import { addMarkdownRenderer } from '@/lib/surveyJs/textProcessing';
 import { safeFileName } from '@/utils/safeFileName';
-import { prepareEventSurvey } from '@camp-registration/common/form';
-import type {
-  EventDetails,
-  Registration,
-} from '@camp-registration/common/entities';
+import { prepareEventSurvey } from '@inscriva/common/form';
+import type { EventDetails, Registration } from '@inscriva/common/entities';
 
 interface RegistrationPdfOptions {
   event: EventDetails;

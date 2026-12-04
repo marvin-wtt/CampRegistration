@@ -1,7 +1,7 @@
 import type {
   CaptchaAction,
   CaptchaClientConfig,
-} from '@camp-registration/common/captcha';
+} from '@inscriva/common/captcha';
 
 // Origins the provider's browser widget loads from, added to the CSP.
 export interface CaptchaCspSources {

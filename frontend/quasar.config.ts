@@ -3,6 +3,13 @@
 
 import { defineConfig } from '#q-app';
 import { fileURLToPath } from 'node:url';
+import { readFileSync } from 'node:fs';
+import { parseEnv } from 'node:util';
+import Handlebars from 'handlebars';
+import type { Plugin } from 'vite';
+import type { ShellContext } from '@inscriva/common/shell';
+// From source: `quasar prepare` runs on install, before common/dist is built.
+import { BRAND_SOURCE_COLOR } from '../common/src/brand/index.js';
 import { freshPaint } from '@anoyomoose/q2-fresh-paint-core';
 import { md3eTheme } from '@anoyomoose/q2-fresh-paint-md3e';
 
@@ -68,6 +75,14 @@ export default defineConfig((ctx) => {
       defineEnv: {
         SURVEYJS_LICENSE_KEY: import.meta.env.SURVEYJS_LICENSE_KEY,
       },
+
+      // index.html is a Handlebars template the backend renders at runtime.
+      // Unquoted, `content="{{x}}"` would become `content={{x}}` and the
+      // rendered value would end at its first space. Deep-merged with
+      // Quasar's other minifier defaults.
+      htmlMinifyOptions: {
+        removeAttributeQuotes: false,
+      },
       // define: {}
       // ignorePublicFolder: true,
       // minify: false,
@@ -96,10 +111,13 @@ export default defineConfig((ctx) => {
             ssr: ctx.modeName === 'ssr',
           },
         ],
+        ...shellTemplatePlugin(),
         freshPaint({
           themes: [
             md3eTheme({
-              sourceColor: '#4573ff',
+              // Emails use the primary derived from it (BRAND_PRIMARY_COLOR);
+              // brand.vitest.spec.ts keeps both in step with these options.
+              sourceColor: BRAND_SOURCE_COLOR,
               scheme: 'tonalSpot',
               contrastLevel: 0,
               // MD3 maps the warning role to tone 40 in light mode, which turns
@@ -123,6 +141,7 @@ export default defineConfig((ctx) => {
         },
         '/robots.txt': 'http://localhost:3000',
         '/sitemap.xml': 'http://localhost:3000',
+        '/manifest.webmanifest': 'http://localhost:3000',
       },
     },
 
@@ -261,3 +280,69 @@ export default defineConfig((ctx) => {
     },
   };
 });
+
+/**
+ * index.html's head is a Handlebars template (see the comment in it).
+ *
+ * In development this renders it the way the backend does in production
+ * (`backend/src/core/seo/shell.ts`), so the dev server shows the same tags and
+ * the configured name rather than raw template syntax.
+ *
+ * Builds keep the template for the backend to render per page, but Quasar
+ * prefixes the public path to every quoted `href`/`src` that is not absolute —
+ * which a template tag never looks like — so `href="{{url}}"` would ship as
+ * `href="/{{url}}"`. The build half undoes exactly that: a value starting with
+ * a template tag is only ever one of ours.
+ */
+function shellTemplatePlugin(): Plugin[] {
+  return [
+    {
+      name: 'inscriva:shell-template-dev',
+      apply: 'serve',
+      transformIndexHtml: {
+        // Before Vite injects its client scripts: only our template is rendered.
+        order: 'pre',
+        handler(html) {
+          const appName = devAppName();
+          const context: ShellContext = { appName, title: appName };
+
+          // The backend's settings (`#core/mail/templating`): built-in blocks
+          // only, values escaped.
+          return Handlebars.compile(html, {
+            knownHelpersOnly: true,
+            knownHelpers: { if: true, unless: true, each: true, with: true },
+          })(context);
+        },
+      },
+    },
+    {
+      name: 'inscriva:shell-template-build',
+      apply: 'build',
+      transformIndexHtml: {
+        order: 'post',
+        handler: (html) =>
+          html.replaceAll(/\b(href|src)=(["'])\/\{\{/g, '$1=$2{{'),
+      },
+    },
+  ];
+}
+
+/** The backend's `APP_NAME`: from the environment, else its own `.env`. */
+function devAppName(): string {
+  if (process.env.APP_NAME) {
+    return process.env.APP_NAME;
+  }
+
+  try {
+    const env = parseEnv(
+      readFileSync(new URL('../backend/.env', import.meta.url), 'utf8'),
+    );
+    if (env.APP_NAME) {
+      return env.APP_NAME;
+    }
+  } catch {
+    // No backend env file: fall through to the built-in name.
+  }
+
+  return 'Inscriva';
+}

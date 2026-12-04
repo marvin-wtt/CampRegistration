@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { ref } from 'vue';
 import { useObjectTranslation } from '@/composables/objectTranslation';
-import type { Translatable } from '@camp-registration/common/entities';
+import type { Translatable } from '@inscriva/common/entities';
 
 const locale = ref('en-US');
 const fallbackLocale = ref('en-US');

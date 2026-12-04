@@ -37,7 +37,7 @@
 import { computed, nextTick, useTemplateRef, watch } from 'vue';
 import type { QInput } from 'quasar';
 import { useI18n } from 'vue-i18n';
-import { currencySymbol } from '@camp-registration/common/utils';
+import { currencySymbol } from '@inscriva/common/utils';
 import {
   amountDigits,
   amountFromInput,

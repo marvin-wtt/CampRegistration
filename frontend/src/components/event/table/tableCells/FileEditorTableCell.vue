@@ -94,7 +94,7 @@ import FileTableCell from '@/components/event/table/tableCells/FileTableCell.vue
 import { useAPIService } from '@/services/APIService';
 import { useRegistrationsStore } from '@/stores/registration-store';
 import { useObjectTranslation } from '@/composables/objectTranslation';
-import type { Translatable } from '@camp-registration/common/entities';
+import type { Translatable } from '@inscriva/common/entities';
 import { usePermissions } from '@/composables/permissions';
 import { formatPersonName } from '@/utils/formatters';
 

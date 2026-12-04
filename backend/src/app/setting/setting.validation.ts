@@ -1,5 +1,5 @@
 import { z, type ZodType } from 'zod';
-import type { EventSettingUpdateData } from '@camp-registration/common/entities';
+import type { EventSettingUpdateData } from '@inscriva/common/entities';
 
 const paramsSchema = z.object({
   params: z.object({

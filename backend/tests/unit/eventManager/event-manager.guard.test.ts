@@ -9,7 +9,7 @@ import {
   eventManagerSelf,
   eventManagerSubscriber,
 } from '#app/eventManager/event-manager.guard';
-import { RESOURCE_VIEW_PERMISSION } from '@camp-registration/common/realtime';
+import { RESOURCE_VIEW_PERMISSION } from '@inscriva/common/realtime';
 
 const managerService = mock<EventManagerService>();
 

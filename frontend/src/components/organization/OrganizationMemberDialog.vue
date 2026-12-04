@@ -64,7 +64,7 @@ import { computed, ref } from 'vue';
 import type {
   OrganizationMember,
   OrganizationRole,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import CaptionSelect, {
   type CaptionSelectOption,
 } from '@/components/common/inputs/CaptionSelect.vue';

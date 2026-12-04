@@ -6,7 +6,7 @@ import {
   type Ref,
   type WatchSource,
 } from 'vue';
-import type { CursorPaginated } from '@camp-registration/common/entities';
+import type { CursorPaginated } from '@inscriva/common/entities';
 import { useErrorExtractor } from '@/composables/errorText';
 import { useAction } from '@/composables/action';
 

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { Registration } from '@camp-registration/common/entities';
+import type { Registration } from '@inscriva/common/entities';
 import { useEventStatistics } from '@/composables/eventStatistics';
 
 const person = (group: string, addressCountry: string) =>

@@ -14,7 +14,7 @@ import { EventManagerService } from '#app/eventManager/event-manager.service';
 import { UserService } from '#app/user/user.service';
 import type { NewsletterSubscriber } from '#generated/prisma/client';
 import type { NewsletterWithOrganization } from '#app/newsletter/newsletter.types';
-import type { NewsletterConfirmation } from '@camp-registration/common/entities';
+import type { NewsletterConfirmation } from '@inscriva/common/entities';
 
 @injectable()
 export class NewsletterSubscriberController extends BaseController {

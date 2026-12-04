@@ -434,7 +434,7 @@ import FileUploadDialog from '@/components/event/settings/files/FileUploadDialog
 import SettingsSection from '@/components/common/SettingsSection.vue';
 import FileSlotCard from '@/components/event/settings/files/FileSlotCard.vue';
 import EventCover from '@/components/listedEvents/EventCover.vue';
-import type { ServiceFile } from '@camp-registration/common/entities';
+import type { ServiceFile } from '@inscriva/common/entities';
 import { formatBytes } from '@/utils/formatters/formatBytes';
 import { formatUtcDateTime } from '@/utils/formatters/formatUtcDateTime';
 import { fileIcon, fileTileClass } from '@/utils/fileTypeIcon';
@@ -443,10 +443,7 @@ import {
   useEventFilesStore,
 } from '@/stores/event-files-store';
 import { usePermissions } from '@/composables/permissions';
-import {
-  EVENT_LOGO_SLOT,
-  EVENT_BANNER_SLOT,
-} from '@camp-registration/common/form';
+import { EVENT_LOGO_SLOT, EVENT_BANNER_SLOT } from '@inscriva/common/form';
 import { MBtn } from '@anoyomoose/q2-fresh-paint-md3e/components/Md3eBtn';
 
 // eslint-disable-next-line @typescript-eslint/unbound-method

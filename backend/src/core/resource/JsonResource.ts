@@ -1,6 +1,6 @@
 export type ResourceMetadata<T = unknown> = Partial<PaginatedMeta> &
   Record<string, T>;
-import type { PaginatedMeta } from '@camp-registration/common/entities';
+import type { PaginatedMeta } from '@inscriva/common/entities';
 
 export abstract class JsonResource<TInput, TOutput> {
   constructor(

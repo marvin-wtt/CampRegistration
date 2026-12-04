@@ -1,6 +1,6 @@
 import type { AppModule, AppRouter, BindOptions } from '#core/base/AppModule';
 import { TableTemplateRouter } from '#app/tableTemplate/table-template.routes';
-import type { ScopedPermissions } from '@camp-registration/common/permissions';
+import type { ScopedPermissions } from '@inscriva/common/permissions';
 import { resolve } from '#core/ioc/container';
 import { TableTemplateService } from '#app/tableTemplate/table-template.service';
 import { TableTemplateController } from '#app/tableTemplate/table-template.controller';

@@ -1,9 +1,6 @@
 import { z, type ZodType } from 'zod';
-import type { ServiceFileUpdateData } from '@camp-registration/common/entities';
-import {
-  EVENT_BANNER_SLOT,
-  EVENT_LOGO_SLOT,
-} from '@camp-registration/common/form';
+import type { ServiceFileUpdateData } from '@inscriva/common/entities';
+import { EVENT_BANNER_SLOT, EVENT_LOGO_SLOT } from '@inscriva/common/form';
 
 const stream = z.object({
   params: z.object({

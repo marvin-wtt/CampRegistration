@@ -6,14 +6,14 @@ import {
   payerKey,
   recipientKey,
   translate,
-} from '@camp-registration/common/utils';
+} from '@inscriva/common/utils';
 import type {
   ExpenseType,
   PayoutDirection,
   PayoutStatementContent,
   PerGroup,
   Translatable,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 export interface StatementExpense {
   id: string;

@@ -2,9 +2,9 @@ import httpStatus from 'http-status';
 import {
   REGISTRATION_CONSENT_CHANGED,
   REGISTRATION_CONSENT_MISSING,
-} from '@camp-registration/common/entities';
-import { consentBasedCategories } from '@camp-registration/common/form';
-import type { ComposedPrivacyNotice } from '@camp-registration/common/privacy';
+} from '@inscriva/common/entities';
+import { consentBasedCategories } from '@inscriva/common/form';
+import type { ComposedPrivacyNotice } from '@inscriva/common/privacy';
 import ApiError from '#core/router/ApiError';
 import type { RegistrationForm } from './registration.form.js';
 

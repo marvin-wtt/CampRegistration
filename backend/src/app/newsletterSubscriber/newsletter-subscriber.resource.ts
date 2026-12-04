@@ -1,5 +1,5 @@
 import type { NewsletterSubscriber } from '#generated/prisma/client';
-import type { NewsletterSubscriber as NewsletterSubscriberData } from '@camp-registration/common/entities';
+import type { NewsletterSubscriber as NewsletterSubscriberData } from '@inscriva/common/entities';
 import { JsonResource } from '#core/resource/JsonResource';
 
 export class NewsletterSubscriberResource extends JsonResource<

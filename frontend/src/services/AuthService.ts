@@ -1,8 +1,5 @@
 import { api, withCaptcha, ensureCsrfToken } from '@/services/api';
-import type {
-  AuthTokens,
-  Authentication,
-} from '@camp-registration/common/entities';
+import type { AuthTokens, Authentication } from '@inscriva/common/entities';
 import authRefreshToken from '@/services/authRefreshToken';
 import csrfTokenRetry from '@/services/csrfTokenRetry';
 import { type AxiosError, type AxiosRequestConfig, isAxiosError } from 'axios';

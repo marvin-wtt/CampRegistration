@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia';
 import { useAPIService } from '@/services/APIService';
 import { useCollection, useRouteKey } from '@/composables/resource';
-import type { Event } from '@camp-registration/common/entities';
+import type { Event } from '@inscriva/common/entities';
 
 /** The events owned by the organization in the current route. */
 export const useOrganizationEventsStore = defineStore(

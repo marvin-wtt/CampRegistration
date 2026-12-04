@@ -189,7 +189,7 @@
 <script lang="ts" setup>
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { Event, ProgramItem } from '@camp-registration/common/entities';
+import type { Event, ProgramItem } from '@inscriva/common/entities';
 import { MBtn } from '@anoyomoose/q2-fresh-paint-md3e/components/Md3eBtn';
 import DashboardCardHeader from '@/components/event/dashboard/DashboardCardHeader.vue';
 import CalendarItemPopup from '@/components/event/programPlanner/CalendarItemPopup.vue';

@@ -8,7 +8,7 @@ import {
 import { generateAccessToken } from './utils/token.js';
 import { request } from '../utils/request.js';
 import prisma from '../utils/prisma.js';
-import { SETTING_KEYS } from '@camp-registration/common/settings';
+import { SETTING_KEYS } from '@inscriva/common/settings';
 import { Event } from '#generated/prisma/client.js';
 
 describe('/api/v1/events/:eventId/settings', () => {

@@ -133,10 +133,7 @@ import { useOrganizationEventsStore } from '@/stores/organization-events-store';
 import { useObjectTranslation } from '@/composables/objectTranslation';
 import { useOrganizationPermissions } from '@/composables/organizationPermissions';
 import { useCreateEventFlow } from '@/composables/createEventFlow';
-import type {
-  Event,
-  EventRegistrationStatus,
-} from '@camp-registration/common/entities';
+import type { Event, EventRegistrationStatus } from '@inscriva/common/entities';
 
 const { t, d } = useI18n();
 const { to } = useObjectTranslation();

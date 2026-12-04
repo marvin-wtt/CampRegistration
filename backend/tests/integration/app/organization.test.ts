@@ -9,8 +9,8 @@ import { generateAccessToken } from './utils/token.js';
 import { request } from '../utils/request.js';
 import prisma from '../utils/prisma.js';
 import { ulid } from 'ulidx';
-import type { OrganizationRole } from '@camp-registration/common/permissions';
-import type { OrganizationVerificationStatus } from '@camp-registration/common/entities';
+import type { OrganizationRole } from '@inscriva/common/permissions';
+import type { OrganizationVerificationStatus } from '@inscriva/common/entities';
 
 const BASE = '/api/v1/organizations';
 

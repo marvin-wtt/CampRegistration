@@ -5,7 +5,7 @@ import type {
   NewsletterUpdateData,
   NewsletterQuery,
   CursorPaginated,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 export function useNewsletterService() {
   async function fetchNewsletters(

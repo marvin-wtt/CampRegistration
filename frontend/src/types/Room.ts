@@ -1,8 +1,4 @@
-import type {
-  Identifiable,
-  Room,
-  Bed,
-} from '@camp-registration/common/entities';
+import type { Identifiable, Room, Bed } from '@inscriva/common/entities';
 
 export interface Roommate extends Identifiable {
   name: string;

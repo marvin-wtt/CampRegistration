@@ -296,11 +296,11 @@ import SafeDeleteDialog from '@/components/common/dialogs/SafeDeleteDialog.vue';
 import DangerCard from '@/components/common/DangerCard.vue';
 import { MBtn } from '@anoyomoose/q2-fresh-paint-md3e/components/Md3eBtn';
 import { isValidWebsiteUrl, normalizeWebsiteUrl } from '@/utils/websiteUrl';
-import { requiresReverification } from '@camp-registration/common/entities';
+import { requiresReverification } from '@inscriva/common/entities';
 import type {
   OrganizationDetails,
   OrganizationUpdateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 const { t } = useI18n();
 const quasar = useQuasar();

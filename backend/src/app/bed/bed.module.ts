@@ -1,6 +1,6 @@
 import type { AppModule, AppRouter, BindOptions } from '#core/base/AppModule';
 import { BedRouter } from '#app/bed/bed.routes';
-import type { ScopedPermissions } from '@camp-registration/common/permissions';
+import type { ScopedPermissions } from '@inscriva/common/permissions';
 import { BedService } from '#app/bed/bed.service';
 import { BedController } from '#app/bed/bed.controller';
 

@@ -1,4 +1,4 @@
-import type { QueueInfo } from '@camp-registration/common/entities';
+import type { QueueInfo } from '@inscriva/common/entities';
 import { JsonResource } from '#core/resource/JsonResource';
 
 export class QueueResource extends JsonResource<QueueInfo, QueueInfo> {

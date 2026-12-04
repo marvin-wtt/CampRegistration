@@ -1,7 +1,7 @@
 import { describe, expect, it, onTestFinished } from 'vitest';
 import http from 'node:http';
 import type { AddressInfo } from 'node:net';
-import type { RealtimeEvent } from '@camp-registration/common/realtime';
+import type { RealtimeEvent } from '@inscriva/common/realtime';
 import {
   AdminAccessGrantFactory,
   EventFactory,

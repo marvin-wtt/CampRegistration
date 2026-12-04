@@ -3,7 +3,7 @@ import {
   webPath,
   type WebRouteName,
   type WebRouteParams,
-} from '@camp-registration/common/routes';
+} from '@inscriva/common/routes';
 
 export function generateUrl(
   path: string | string[],

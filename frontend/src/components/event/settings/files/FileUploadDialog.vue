@@ -193,14 +193,11 @@ import type {
   ServiceFileCreateData,
   ServiceFileUpdateData,
   ServiceFile,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { useEventFilesStore } from '@/stores/event-files-store';
 import { useEventDetailsStore } from '@/stores/event-details-store';
 import { countryName } from '@/utils/countries';
-import {
-  EVENT_BANNER_SLOT,
-  EVENT_LOGO_SLOT,
-} from '@camp-registration/common/form';
+import { EVENT_BANNER_SLOT, EVENT_LOGO_SLOT } from '@inscriva/common/form';
 import {
   FIELD_NAME_PATTERN,
   MAX_FIELD_LENGTH,

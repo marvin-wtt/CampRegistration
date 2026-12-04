@@ -45,7 +45,7 @@ import {
   DEFAULT_LOCALE_KEY,
   type PerGroup,
   type Translatable,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 const { to } = useObjectTranslation();
 

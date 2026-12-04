@@ -308,7 +308,7 @@ import {
   isSpecialCategory,
   retentionExceptions,
   type PublishedPrivacyNotice,
-} from '@camp-registration/common/privacy';
+} from '@inscriva/common/privacy';
 import { useObjectTranslation } from '@/composables/objectTranslation';
 import { usePrivacyLabels } from '@/composables/privacyLabels';
 

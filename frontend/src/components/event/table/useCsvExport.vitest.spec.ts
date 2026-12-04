@@ -15,10 +15,7 @@ import { useCsvExport } from '@/components/event/table/useCsvExport';
 import { TableCellRenderer } from '@/components/event/table/TableCellRenderer';
 import type { ComponentRegistryEntry } from '@/components/event/table/ComponentRegistry';
 import type { CTableColumnTemplate } from '@/types/CTableTemplate';
-import type {
-  EventDetails,
-  Registration,
-} from '@camp-registration/common/entities';
+import type { EventDetails, Registration } from '@inscriva/common/entities';
 import type { Component } from 'vue';
 import type { TableCellProps } from '@/components/event/table/tableCells/TableCellProps';
 

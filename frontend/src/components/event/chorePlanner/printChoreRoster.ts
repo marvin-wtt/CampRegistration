@@ -2,7 +2,7 @@ import type {
   Chore,
   ChoreAssignment,
   Translatable,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { openPrintIframe } from '@/utils/printIframe';
 import { addDays } from '@/utils/date';
 import { eachDate } from '@/utils/chores';

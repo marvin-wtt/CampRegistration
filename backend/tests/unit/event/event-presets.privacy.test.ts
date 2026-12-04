@@ -2,12 +2,12 @@ import { describe, expect, it } from 'vitest';
 import {
   extractPrivacyTags,
   uncoveredConsentCategories,
-} from '@camp-registration/common/form';
-import { EVENT_PRESET_NAMES } from '@camp-registration/common/entities';
+} from '@inscriva/common/form';
+import { EVENT_PRESET_NAMES } from '@inscriva/common/entities';
 import {
   PRIVACY_PURPOSE_KEYS,
   SPECIAL_CATEGORY_DATA_KEYS,
-} from '@camp-registration/common/privacy';
+} from '@inscriva/common/privacy';
 import { EVENT_PRESETS } from '#app/event/presets/index';
 import { SurveyModel } from 'survey-core';
 

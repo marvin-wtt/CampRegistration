@@ -15,7 +15,7 @@ import {
   type PrivacyPurposeEntry,
   type PrivacyRecipientEntry,
   type PrivacyRetentionException,
-} from '@camp-registration/common/privacy';
+} from '@inscriva/common/privacy';
 import { useObjectTranslation } from '@/composables/objectTranslation';
 
 /** The notice whose law is cited: its framework and the record version. */

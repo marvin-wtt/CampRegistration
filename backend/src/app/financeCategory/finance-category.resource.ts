@@ -1,4 +1,4 @@
-import type { FinanceCategory as FinanceCategoryData } from '@camp-registration/common/entities';
+import type { FinanceCategory as FinanceCategoryData } from '@inscriva/common/entities';
 import { JsonResource } from '#core/resource/JsonResource';
 import type { FinanceCategoryWithCount } from '#app/financeCategory/finance-category.service';
 

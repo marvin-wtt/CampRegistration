@@ -3,7 +3,7 @@ import { mount } from '@vue/test-utils';
 import ResultTableInteractive from '@/components/event/table/ResultTableInteractive.vue';
 import ResultTableInteractiveContent from '@/components/event/table/ResultTableInteractiveContent.vue';
 import ResultTableSkeleton from '@/components/event/table/ResultTableSkeleton.vue';
-import type { EventDetails } from '@camp-registration/common/entities';
+import type { EventDetails } from '@inscriva/common/entities';
 
 // The table resolves its initial state (selected template, sort) at setup, so
 // it must never be created before its data is complete.

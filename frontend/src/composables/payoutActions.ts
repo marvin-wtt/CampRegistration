@@ -5,7 +5,7 @@ import type {
   FinanceBalance,
   Payout,
   PayoutDirection,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import ConfirmDialog from '@/components/common/dialogs/ConfirmDialog.vue';
 import type { ResponsiveMenuItem } from '@/types/menu';
 import PayoutDialog from '@/components/event/finances/dialogs/PayoutDialog.vue';

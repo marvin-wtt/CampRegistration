@@ -84,7 +84,7 @@
   </q-menu>
 </template>
 <script lang="ts" setup>
-import type { Event } from '@camp-registration/common/entities';
+import type { Event } from '@inscriva/common/entities';
 import { useI18n } from 'vue-i18n';
 import { usePermissions } from '@/composables/permissions';
 

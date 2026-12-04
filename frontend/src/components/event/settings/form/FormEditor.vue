@@ -23,19 +23,16 @@ import type {
   EventDetails,
   ServiceFile,
   FormJson,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { useQuasar } from 'quasar';
-import {
-  formLintOptions,
-  prepareEventSurvey,
-} from '@camp-registration/common/form';
+import { formLintOptions, prepareEventSurvey } from '@inscriva/common/form';
 import { usePrivacyNoticeService } from '@/services/PrivacyNoticeService';
 import type { ConsentQuestionTexts } from '@/lib/surveyJs/consentQuestion';
 import { attachPrivacyIssues } from '@/lib/surveyJs/privacyIssues';
 import { lostSensitiveQuestions } from '@/lib/surveyJs/sensitiveAnswers';
-import { isSensitiveDataCleared } from '@camp-registration/common/privacy';
+import { isSensitiveDataCleared } from '@inscriva/common/privacy';
 import { APP_LOCALES } from '@/i18n/locales';
-import { allGroupValues } from '@camp-registration/common/utils';
+import { allGroupValues } from '@inscriva/common/utils';
 import {
   addDesignerFileSlotResolver,
   addMarkdownRenderer,

@@ -6,16 +6,19 @@ import os from 'node:os';
 import path from 'node:path';
 import { metaRoute, type PageMetaResolver } from '#core/seo/metaRoute';
 import type { PageMeta } from '#core/seo/pageMeta';
+import config from '#config/index';
+import {
+  metaContent,
+  SHELL_BODY,
+  SHELL_TEMPLATE,
+  titleOf,
+} from '../../support/shell.js';
 
-/** The shell as Quasar emits it: minified, comments stripped, quotes dropped. */
-const SHELL =
-  '<!doctype html><html><head><title>Camp Registrations</title>' +
-  '<meta charset=utf-8><meta name=description content="Manage camp registrations">' +
-  '</head><body><div id=q-app></div></body></html>';
+/** What the shell handler this route falls through to sends, in these tests. */
+const FALLBACK = 'the shell handler';
 
 const meta: PageMeta = {
   title: 'Sommerlager',
-  siteName: 'Camp Registrations',
   description: 'Berlin',
   url: 'https://example.org/events/1',
 };
@@ -29,9 +32,8 @@ const serve = (resolve: PageMetaResolver, indexPath = shellPath) => {
   const app = express();
 
   app.get('/page', metaRoute(resolve, indexPath));
-  // Stands in for the SPA shell handler this route falls through to.
   app.get('/page', (_req, res) => {
-    res.type('html').send(SHELL);
+    res.type('text').send(FALLBACK);
   });
 
   return supertest(app);
@@ -39,8 +41,8 @@ const serve = (resolve: PageMetaResolver, indexPath = shellPath) => {
 
 beforeAll(async () => {
   await fs.mkdir(directory, { recursive: true });
-  await fs.writeFile(shellPath, SHELL);
-  await fs.writeFile(brokenShellPath, '<html><body>no head</body></html>');
+  await fs.writeFile(shellPath, SHELL_TEMPLATE);
+  await fs.writeFile(brokenShellPath, '<title>{{#if}}</title>');
 });
 
 afterAll(async () => {
@@ -48,14 +50,24 @@ afterAll(async () => {
 });
 
 describe('metaRoute', () => {
-  it('rewrites the head when the resolver returns meta', async () => {
+  it('renders the shell for the page the resolver describes', async () => {
     const { text } = await serve(() => meta)
       .get('/page')
       .expect(200);
 
-    expect(text).toContain('<title>Sommerlager</title>');
-    expect(text).toContain('<meta property="og:title" content="Sommerlager">');
-    expect(text).toContain('<div id=q-app></div>');
+    expect(titleOf(text)).toBe('Sommerlager');
+    expect(metaContent(text, 'property', 'og:title')).toBe('Sommerlager');
+    expect(metaContent(text, 'name', 'description')).toBe('Berlin');
+    expect(text).toContain(SHELL_BODY);
+  });
+
+  it('names the shell after the deployment', async () => {
+    const { text } = await serve(() => meta)
+      .get('/page')
+      .expect(200);
+
+    expect(metaContent(text, 'name', 'application-name')).toBe(config.appName);
+    expect(metaContent(text, 'property', 'og:site_name')).toBe(config.appName);
   });
 
   it('awaits an asynchronous resolver', async () => {
@@ -63,7 +75,7 @@ describe('metaRoute', () => {
       .get('/page')
       .expect(200);
 
-    expect(text).toContain('<title>Sommerlager</title>');
+    expect(titleOf(text)).toBe('Sommerlager');
   });
 
   it('falls through when the resolver declines', async () => {
@@ -71,23 +83,23 @@ describe('metaRoute', () => {
       .get('/page')
       .expect(200);
 
-    expect(text).toBe(SHELL);
+    expect(text).toBe(FALLBACK);
   });
 
-  it('falls through when there is no build to rewrite', async () => {
+  it('falls through when there is no build to render', async () => {
     const { text } = await serve(() => meta, missingShellPath)
       .get('/page')
       .expect(200);
 
-    expect(text).toBe(SHELL);
+    expect(text).toBe(FALLBACK);
   });
 
-  it('falls through when the shell is unrecognised', async () => {
+  it('falls through when the template does not compile', async () => {
     const { text } = await serve(() => meta, brokenShellPath)
       .get('/page')
       .expect(200);
 
-    expect(text).toBe(SHELL);
+    expect(text).toBe(FALLBACK);
   });
 
   it('falls through instead of erroring when the resolver throws', async () => {
@@ -97,15 +109,15 @@ describe('metaRoute', () => {
       .get('/page')
       .expect(200);
 
-    expect(text).toBe(SHELL);
+    expect(text).toBe(FALLBACK);
   });
 
-  it('marks the page cacheable and language dependent', async () => {
+  it('marks the page shareable but revalidated, and language dependent', async () => {
     const { headers } = await serve(() => meta)
       .get('/page')
       .expect(200);
 
-    expect(headers['cache-control']).toBe('public, max-age=300');
+    expect(headers['cache-control']).toBe('public, no-cache');
     expect(headers.vary).toContain('Accept-Language');
   });
 
@@ -118,7 +130,7 @@ describe('metaRoute', () => {
       .get('/page')
       .expect(200);
 
-    expect(rendered.text).toContain('<title>Sommerlager</title>');
-    expect(declined.text).toBe(SHELL);
+    expect(titleOf(rendered.text)).toBe('Sommerlager');
+    expect(declined.text).toBe(FALLBACK);
   });
 });

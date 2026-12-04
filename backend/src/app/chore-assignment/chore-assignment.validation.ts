@@ -9,7 +9,7 @@ import type {
   ChoreMemberRemovalQuery,
   ChoreRebalanceData,
   ChoreSeriesPlanData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 // Roughly a year — longer ranges are a typo, not a camp.
 const MAX_SERIES_DAYS = 400;

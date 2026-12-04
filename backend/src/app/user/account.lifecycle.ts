@@ -1,6 +1,6 @@
 import type { User } from '#generated/prisma/client.js';
 import { injectable } from 'inversify';
-import type { AccountDeletionBlocker } from '@camp-registration/common/entities';
+import type { AccountDeletionBlocker } from '@inscriva/common/entities';
 
 export type VerifiedAccount = Pick<User, 'id' | 'email'>;
 export type DeletedAccount = Pick<User, 'id' | 'name'>;

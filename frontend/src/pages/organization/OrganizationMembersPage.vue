@@ -156,7 +156,7 @@ import type {
   OrganizationMember,
   OrganizationMemberCreateData,
   OrganizationMemberUpdateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 const { t } = useI18n();
 const quasar = useQuasar();

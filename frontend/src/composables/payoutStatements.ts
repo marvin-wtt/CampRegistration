@@ -1,7 +1,7 @@
 import { useQuasar } from 'quasar';
 import { useI18n } from 'vue-i18n';
-import type { Expense, Payout } from '@camp-registration/common/entities';
-import { payerKey, recipientKey } from '@camp-registration/common/utils';
+import type { Expense, Payout } from '@inscriva/common/entities';
+import { payerKey, recipientKey } from '@inscriva/common/utils';
 import ConfirmDialog from '@/components/common/dialogs/ConfirmDialog.vue';
 import { useFinanceStore } from '@/stores/finance-store';
 

@@ -1,4 +1,4 @@
-import type { SettingKey } from '@camp-registration/common/settings';
+import type { SettingKey } from '@inscriva/common/settings';
 import { BaseService } from '#core/base/BaseService';
 import { injectable } from 'inversify';
 

@@ -43,10 +43,7 @@
 <script lang="ts" setup>
 import { computed } from 'vue';
 import type { TableCellRenderer } from '@/components/event/table/TableCellRenderer';
-import type {
-  EventDetails,
-  Registration,
-} from '@camp-registration/common/entities';
+import type { EventDetails, Registration } from '@inscriva/common/entities';
 import type { QTableBodyCellProps } from '@/types/quasar/QTableBodyCellProps';
 
 const {

@@ -46,10 +46,7 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useQuasar } from 'quasar';
 import type { QTableColumn } from 'quasar';
-import type {
-  Newsletter,
-  NewsletterQuery,
-} from '@camp-registration/common/entities';
+import type { Newsletter, NewsletterQuery } from '@inscriva/common/entities';
 import PageStateHandler from '@/components/common/PageStateHandler.vue';
 import AdminListToolbar from '@/components/administration/AdminListToolbar.vue';
 import RowActions, {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { ChoreRebalanceChange } from '@camp-registration/common/entities';
+import type { ChoreRebalanceChange } from '@inscriva/common/entities';
 import {
   balanceOf,
   buildLedger,

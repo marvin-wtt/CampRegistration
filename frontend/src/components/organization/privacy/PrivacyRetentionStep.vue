@@ -333,8 +333,8 @@ import {
   type PrivacyNoticeContent,
   type PrivacyRetentionException,
   type RetentionUntil,
-} from '@camp-registration/common/privacy';
-import type { Translatable } from '@camp-registration/common/entities';
+} from '@inscriva/common/privacy';
+import type { Translatable } from '@inscriva/common/entities';
 import TranslatedInput from '@/components/common/inputs/TranslatedInput.vue';
 import { useObjectTranslation } from '@/composables/objectTranslation';
 import { usePrivacyLabels } from '@/composables/privacyLabels';

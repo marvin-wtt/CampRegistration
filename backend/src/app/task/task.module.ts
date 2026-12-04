@@ -1,6 +1,6 @@
 import type { AppModule, AppRouter, BindOptions } from '#core/base/AppModule';
 import { TaskRouter } from '#app/task/task.routes';
-import type { ScopedPermissions } from '@camp-registration/common/permissions';
+import type { ScopedPermissions } from '@inscriva/common/permissions';
 import { TaskService } from '#app/task/task.service';
 import { TaskController } from '#app/task/task.controller';
 import { resolve } from '#core/ioc/container';

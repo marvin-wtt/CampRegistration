@@ -97,7 +97,7 @@ import type {
   Organization,
   OrganizationQuery,
   OrganizationVerificationStatus,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 const { t, d, locale } = useI18n();
 const quasar = useQuasar();

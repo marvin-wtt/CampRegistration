@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { ProgramItem } from '@camp-registration/common/entities';
+import type { ProgramItem } from '@inscriva/common/entities';
 import {
   COMPACT_EVENT_H_PX,
   fillColor,

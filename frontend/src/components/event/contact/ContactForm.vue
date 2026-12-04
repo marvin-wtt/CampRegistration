@@ -247,7 +247,7 @@ import type {
   Message,
   Registration,
   ServiceFile,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import type { Contact, ContactDraft } from '@/components/event/contact/Contact';
 import { QForm, type QSelectOption, useQuasar } from 'quasar';
 import { type QRejectedEntry } from 'quasar';
@@ -267,7 +267,7 @@ import {
 } from '@/composables/messageDraft';
 import { useRegistrationContact } from '@/composables/registrationContact';
 import { uniqueRegistrations } from '@/components/event/contact/contactHelpers';
-import { eventGroup, forGroup } from '@camp-registration/common/utils';
+import { eventGroup, forGroup } from '@inscriva/common/utils';
 
 const {
   registrations,

@@ -65,7 +65,7 @@
 
 <script lang="ts" setup>
 import EventManagementCard from '@/components/event/index/EventManagementCard.vue';
-import type { Event } from '@camp-registration/common/entities';
+import type { Event } from '@inscriva/common/entities';
 import { ref } from 'vue';
 
 const {

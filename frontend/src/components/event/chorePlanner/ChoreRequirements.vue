@@ -60,7 +60,7 @@
 <script lang="ts" setup>
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { ChoreEffort } from '@camp-registration/common/entities';
+import type { ChoreEffort } from '@inscriva/common/entities';
 import ChoreCountStepper from '@/components/event/chorePlanner/ChoreCountStepper.vue';
 
 defineProps<{

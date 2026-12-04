@@ -14,7 +14,7 @@ import { randomBytes } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { NoOpMailer } from '#core/mail/drivers/noop.mailer.js';
 import { expectEmailCount, expectEmailWith } from '../utils/mail';
-import type { NewsletterManagerRole } from '@camp-registration/common/permissions';
+import type { NewsletterManagerRole } from '@inscriva/common/permissions';
 
 const mailer = NoOpMailer.prototype;
 

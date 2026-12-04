@@ -1,5 +1,5 @@
-import type { Event } from '@camp-registration/common/entities';
-import { zonedInstant } from '@camp-registration/common/utils';
+import type { Event } from '@inscriva/common/entities';
+import { zonedInstant } from '@inscriva/common/utils';
 
 export type EventPhase = 'ongoing' | 'upcoming' | 'ended';
 

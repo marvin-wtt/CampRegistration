@@ -8,6 +8,7 @@ import organization from './organization/index.js';
 import programPublic from './programPublic/index.js';
 import registration from './registration/index.js';
 import retention from './retention/index.js';
+import seo from './seo/index.js';
 import task from './task/index.js';
 
 export default {
@@ -23,5 +24,6 @@ export default {
   programPublic,
   registration,
   retention,
+  seo,
   task,
 };

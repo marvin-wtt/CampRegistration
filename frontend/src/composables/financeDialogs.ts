@@ -4,7 +4,7 @@ import type {
   FinanceCategoryKind,
   Income,
   Payout,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import ExpenseCaptureDialog, {
   type ExpensePrefill,
 } from '@/components/event/finances/dialogs/ExpenseCaptureDialog.vue';

@@ -6,7 +6,7 @@ import type {
 import type {
   EventManager as EventManagerData,
   EventManagerIdentity as EventManagerIdentityData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { JsonResource } from '#core/resource/JsonResource';
 
 export interface ManagerWithRelationships extends EventManager {

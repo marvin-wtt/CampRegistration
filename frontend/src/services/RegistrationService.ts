@@ -7,7 +7,7 @@ import {
   type RegistrationDeleteQuery,
   type RegistrationUpdateData,
   type RegistrationUpdateQuery,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { api, withCaptcha } from '@/services/api';
 import axios from 'axios';
 

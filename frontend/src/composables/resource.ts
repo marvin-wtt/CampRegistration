@@ -9,7 +9,7 @@ import {
   watch,
 } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { RealtimeResource } from '@camp-registration/common/realtime';
+import type { RealtimeResource } from '@inscriva/common/realtime';
 import { useAuthBus } from '@/composables/bus';
 import { isAPIServiceError, isNotFoundError } from '@/services/APIService';
 import { useErrorExtractor } from '@/composables/errorText';

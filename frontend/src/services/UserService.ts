@@ -5,7 +5,7 @@ import type {
   UserUpdateData,
   UserQuery,
   CursorPaginated,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 export function useUserService() {
   async function fetchUsers(): Promise<User[]> {

@@ -1,12 +1,6 @@
-import { DEFAULT_LOCALE_KEY } from '@camp-registration/common/entities';
-import {
-  APP_LOCALES,
-  COUNTRY_LOCALES,
-} from '@camp-registration/common/locales';
-import {
-  SUPPORTED_CURRENCIES,
-  untranslated,
-} from '@camp-registration/common/utils';
+import { DEFAULT_LOCALE_KEY } from '@inscriva/common/entities';
+import { APP_LOCALES, COUNTRY_LOCALES } from '@inscriva/common/locales';
+import { SUPPORTED_CURRENCIES, untranslated } from '@inscriva/common/utils';
 import { z, type ZodType } from 'zod';
 
 export const PasswordSchema = z.string().min(8).max(72);

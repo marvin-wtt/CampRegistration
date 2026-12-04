@@ -61,8 +61,8 @@
 import { useDialogPluginComponent } from 'quasar';
 import { useI18n } from 'vue-i18n';
 import { computed, ref } from 'vue';
-import type { NewsletterManagerCreateData } from '@camp-registration/common/entities';
-import type { NewsletterManagerRole } from '@camp-registration/common/permissions';
+import type { NewsletterManagerCreateData } from '@inscriva/common/entities';
+import type { NewsletterManagerRole } from '@inscriva/common/permissions';
 
 const { dialogRef, onDialogHide, onDialogOK, onDialogCancel } =
   useDialogPluginComponent();

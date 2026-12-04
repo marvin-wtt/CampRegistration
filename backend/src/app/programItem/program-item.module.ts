@@ -5,8 +5,8 @@ import type {
   ModuleOptions,
 } from '#core/base/AppModule';
 import { ProgramItemRouter } from '#app/programItem/program-item.routes';
-import type { ScopedPermissions } from '@camp-registration/common/permissions';
-import { SETTING_KEYS } from '@camp-registration/common/settings';
+import type { ScopedPermissions } from '@inscriva/common/permissions';
+import { SETTING_KEYS } from '@inscriva/common/settings';
 import { ProgramItemService } from '#app/programItem/program-item.service';
 import { ProgramItemController } from '#app/programItem/program-item.controller';
 import { resolve } from '#core/ioc/container';

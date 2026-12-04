@@ -3,7 +3,7 @@ import type {
   EventManager,
   EventManagerCreateData,
   EventManagerUpdateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 export function useEventManagerService() {
   async function fetchEventManagers(eventId: string): Promise<EventManager[]> {

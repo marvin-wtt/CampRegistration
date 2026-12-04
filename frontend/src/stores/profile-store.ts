@@ -6,8 +6,8 @@ import type {
   AdminAccessGrantCreateData,
   Profile,
   ProfileUpdateData,
-} from '@camp-registration/common/entities';
-import type { PermissionScope } from '@camp-registration/common/permissions';
+} from '@inscriva/common/entities';
+import type { PermissionScope } from '@inscriva/common/permissions';
 import { useRouter } from 'vue-router';
 import { useAuthBus, useEventBus } from '@/composables/bus';
 import { useResource } from '@/composables/resource';

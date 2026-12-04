@@ -15,10 +15,7 @@ import type {
 } from '#generated/prisma/client.js';
 import { getRequestContext } from '#core/context/requestContext';
 import { batchesById } from '#core/database/batches';
-import {
-  extractPrivacyTags,
-  isSpecialCategory,
-} from '@camp-registration/common/form';
+import { extractPrivacyTags, isSpecialCategory } from '@inscriva/common/form';
 import {
   composePrivacyNotice,
   EVENT_RETENTION_DEADLINE_KINDS,
@@ -27,12 +24,12 @@ import {
   type PrivacyNoticeContent,
   type RetentionPeriods,
   type RetentionPostponeData,
-} from '@camp-registration/common/privacy';
+} from '@inscriva/common/privacy';
 import {
   currentDateInTimeZone,
   utcCarrierToNaiveDateTime,
   zonedInstant,
-} from '@camp-registration/common/utils';
+} from '@inscriva/common/utils';
 import {
   deadlineStatus,
   effectiveDeadlines,

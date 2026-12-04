@@ -3,7 +3,7 @@ import { mount } from '@vue/test-utils';
 import TimeAgoTableCell from '@/components/event/table/tableCells/TimeAgoTableCell.vue';
 import type { TableCellProps } from '@/components/event/table/tableCells/TableCellProps';
 import { installQuasarPlugin } from '@/../test/vitest/utils/quasar';
-import type { Registration } from '@camp-registration/common/entities';
+import type { Registration } from '@inscriva/common/entities';
 
 installQuasarPlugin();
 

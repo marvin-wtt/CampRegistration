@@ -4,7 +4,7 @@ import { QueueManager } from '#core/queue/QueueManager';
 import type { PrunedJobs } from '#core/queue/Queue';
 import { BaseService } from '#core/base/BaseService';
 import ApiError from '#core/router/ApiError';
-import type { QueueInfo } from '@camp-registration/common/entities';
+import type { QueueInfo } from '@inscriva/common/entities';
 
 @injectable()
 export class QueueService extends BaseService {

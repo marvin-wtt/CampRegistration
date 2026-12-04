@@ -2,12 +2,12 @@ import type {
   Payment as PaymentData,
   PaymentRefund as PaymentRefundData,
   RegistrationFee,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import {
   paymentBalance,
   amountDueReductions,
   refundableAmount,
-} from '@camp-registration/common/utils';
+} from '@inscriva/common/utils';
 import type { PaymentRefund } from '#generated/prisma/client';
 import { JsonResource } from '#core/resource/JsonResource';
 import type {
