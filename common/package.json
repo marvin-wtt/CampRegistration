@@ -43,6 +43,7 @@
   },
   "main": "dist/index.js",
   "exports": {
+    "./brand": "./dist/brand/index.js",
     "./form": "./dist/form/index.js",
     "./captcha": "./dist/captcha/index.js",
     "./entities": "./dist/entities/index.js",

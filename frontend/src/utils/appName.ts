@@ -1,5 +1,4 @@
-/** The name the SPA ships with, used whenever the server named nothing. */
-export const DEFAULT_APP_NAME = 'Inscriva';
+import { DEFAULT_APP_NAME } from '@inscriva/common/brand';
 
 /**
  * The deployment's name — the backend's `APP_NAME`.

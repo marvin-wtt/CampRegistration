@@ -64,7 +64,9 @@ include:
 
 - `APP_PORT`, `APP_URL` — application host configuration
 - `APP_NAME` — the product name in emails, the TOTP issuer, link previews and
-  the web UI (injected into the served SPA shell at runtime; no rebuild needed)
+  the web UI (injected into the served SPA shell at runtime; no rebuild needed).
+  Defaults to `Inscriva`. The brand color is not configurable: it is
+  `BRAND_SOURCE_COLOR` in `common/src/brand`, shared by the web theme and emails
 - `DATABASE_URL` — MySQL / MariaDB connection string
 - `SHADOW_DATABASE_URL` — shadow database used by Prisma migrations
 - `JWT_SECRET`, `CSRF_SECRET`, `TOTP_RECOVERY_CODE_SECRET` — security secrets

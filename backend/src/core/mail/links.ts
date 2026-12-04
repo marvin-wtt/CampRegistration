@@ -1,6 +1,7 @@
 import sanitizeHtml from 'sanitize-html';
 import { HTML_CONTENT_OPTIONS, LINK_SCHEMES } from '#utils/sanitize';
 import { escapeHtml } from '#core/mail/templating';
+import { primaryColor } from '#core/mail/emailColors';
 
 // Buttons are stored as `<a data-button href="…">Label</a>` and only take their
 // email markup here, so restyling them never needs a migration.
@@ -32,10 +33,7 @@ function buttonMarkup(href: string, label: string, color: string): string {
  * Sanitizing here, not only on save, covers what a save can't see: newsletter
  * bodies, and values a `{{{ }}}` placeholder inserts unescaped.
  */
-export function renderEmailLinks(
-  html: string,
-  options: { buttonColor: string },
-): string {
+export function renderEmailLinks(html: string): string {
   const marked = sanitizeHtml(html, {
     ...HTML_CONTENT_OPTIONS,
     allowedTags: [...HTML_CONTENT_OPTIONS.allowedTags, BUTTON_TAG],
@@ -61,6 +59,6 @@ export function renderEmailLinks(
   return marked.replace(
     BUTTON_RE,
     (_: string, href: string | undefined, label: string) =>
-      href ? buttonMarkup(href, label, options.buttonColor) : '',
+      href ? buttonMarkup(href, label, primaryColor) : '',
   );
 }

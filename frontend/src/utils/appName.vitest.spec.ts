@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createI18n } from 'vue-i18n';
-import { appName, DEFAULT_APP_NAME, i18nLiteral } from '@/utils/appName';
+import { appName, i18nLiteral } from '@/utils/appName';
+import { DEFAULT_APP_NAME } from '@inscriva/common/brand';
 
 // The global setup mocks vue-i18n; `i18nLiteral` is about the real compiler.
 vi.unmock('vue-i18n');

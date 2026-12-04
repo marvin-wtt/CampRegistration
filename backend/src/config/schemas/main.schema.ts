@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { DEFAULT_APP_NAME } from '@inscriva/common/brand';
 
 export const MainEnvSchema = z.object({
   NODE_ENV: z.enum(['production', 'development', 'test']),
@@ -9,12 +10,10 @@ export const MainEnvSchema = z.object({
     .describe('The port on which is app listens')
     .default(8000),
   APP_URL: z.url().describe('URL, where the app is hosted.'),
-  APP_NAME: z.string().readonly().describe('The name of the app.'),
-  APP_PRIMARY_COLOR: z
+  APP_NAME: z
     .string()
-    .regex(/^#[0-9a-fA-F]{6}$/)
-    .default('#338d8e')
-    .describe('Primary color used in email templates.'),
+    .describe('The name of the app.')
+    .default(DEFAULT_APP_NAME),
   SENTRY_DSN: z.url().optional().describe('Sentry DSN for error tracking.'),
   ERROR_TRACKING_DRIVERS: z
     .string()

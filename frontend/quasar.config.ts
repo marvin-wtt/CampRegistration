@@ -8,6 +8,7 @@ import { parseEnv } from 'node:util';
 import Handlebars from 'handlebars';
 import type { Plugin } from 'vite';
 import type { ShellContext } from '@inscriva/common/shell';
+import { BRAND_SOURCE_COLOR } from '@inscriva/common/brand';
 import { freshPaint } from '@anoyomoose/q2-fresh-paint-core';
 import { md3eTheme } from '@anoyomoose/q2-fresh-paint-md3e';
 
@@ -113,7 +114,9 @@ export default defineConfig((ctx) => {
         freshPaint({
           themes: [
             md3eTheme({
-              sourceColor: '#4573ff',
+              // Emails use the primary derived from it (BRAND_PRIMARY_COLOR);
+              // brand.vitest.spec.ts keeps both in step with these options.
+              sourceColor: BRAND_SOURCE_COLOR,
               scheme: 'tonalSpot',
               contrastLevel: 0,
               // MD3 maps the warning role to tone 40 in light mode, which turns

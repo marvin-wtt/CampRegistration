@@ -31,7 +31,6 @@ import type { RegistrationChange } from '../registration.changes.js';
 import { insertChangesBlock, redactChangeValues } from './changes.markup.js';
 import { renderTemplate, TemplateError } from '#core/mail/templating';
 import { renderEmailLinks } from '#core/mail/links';
-import config from '#config/index';
 import { RegistrationMessage } from './base.mail.js';
 import { RegistrationForm } from '../registration.form.js';
 import type { RenderableMessage } from './renderable-message.js';
@@ -374,7 +373,7 @@ export class RegistrationTemplateMessage extends RegistrationMessage<Registratio
     const list = this.renderChanges('html');
     const placeholder = list ? `changes-${ulid()}` : '';
     const html = renderTemplate(template, this.context(placeholder), 'html');
-    const body = renderEmailLinks(html, { buttonColor: config.primaryColor });
+    const body = renderEmailLinks(html);
 
     return placeholder ? insertChangesBlock(body, placeholder, list) : body;
   }
