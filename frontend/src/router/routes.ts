@@ -10,7 +10,9 @@ declare module 'vue-router' {
 }
 
 // Public pages are children of `/`; every other top-level path is private and
-// must be listed in `DISALLOWED_PATHS` (backend/src/app/seo/seo.routes.ts).
+// must fall under `NON_INDEXED_PATHS`. The backend links to routes through
+// `webRoutes` (both in `@camp-registration/common/routes`);
+// `webRoutes.vitest.spec.ts` fails when either drifts from this file.
 const routes: RouteRecordRaw[] = [
   {
     path: '/',

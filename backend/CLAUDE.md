@@ -271,6 +271,13 @@ is served with the shell's `<head>` rewritten. Three layers:
   JSON routes; `buildEventPageMeta` turns the event into values. `#routes/web`
   collects every module's web routes and `#routes/static` mounts them ahead of the shell.
 
+Paths are never written by hand: meta routes are declared with
+`webRoutes[...]` (`@camp-registration/common/routes`) and links to frontend pages
+(`og:url`, emails, sitemap) built with `generateWebUrl(name, params, query?)`
+from `#utils/url`. A backend link to a new page needs its frontend route name
+added to `webRoutes`;
+`frontend/src/router/webRoutes.vitest.spec.ts` checks the table against the router.
+
 A resolver **must not depend on who is asking** — rendered pages are publicly
 cacheable and shared between viewers.
 

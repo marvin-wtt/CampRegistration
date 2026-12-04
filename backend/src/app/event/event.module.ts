@@ -52,7 +52,7 @@ export class EventModule implements AppModule {
   }
 
   registerWebRoutes(router: AppRouter): void {
-    router.use('/events', createEventMetaRouter());
+    router.use(createEventMetaRouter());
   }
 
   registerPermissions(): ScopedPermissions {

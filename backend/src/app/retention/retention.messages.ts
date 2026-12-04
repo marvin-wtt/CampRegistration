@@ -2,7 +2,7 @@ import type { Translatable } from '@camp-registration/common/entities';
 import type { EventRetentionDeadlineKind } from '@camp-registration/common/privacy';
 import { MailBase } from '#core/mail/mail.base';
 import { translate } from '@camp-registration/common/utils';
-import { generateUrl } from '#utils/url';
+import { generateWebUrl } from '#utils/url';
 import { resolveActionCardText } from '#core/mail/actionCardText';
 import type { ActionCardProps, LocalContext } from '#views/emails/types';
 
@@ -62,12 +62,9 @@ export class EventRetentionDeadlineMessage extends MailBase<EventRetentionDeadli
       template: 'action-card',
       context: {
         ...resolveActionCardText(t, this.context()),
-        url: generateUrl([
-          'management',
-          'events',
-          this.payload.event.id,
-          'dashboard',
-        ]),
+        url: generateWebUrl('management.event.dashboard', {
+          eventId: this.payload.event.id,
+        }),
       } satisfies LocalContext<ActionCardProps>,
     };
   }

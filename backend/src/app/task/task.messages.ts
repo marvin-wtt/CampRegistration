@@ -1,7 +1,7 @@
 import type { Translatable } from '@camp-registration/common/entities';
 import { MailBase } from '#core/mail/mail.base';
 import { translate } from '@camp-registration/common/utils';
-import { generateUrl } from '#utils/url';
+import { generateWebUrl } from '#utils/url';
 import type { LocalContext, TaskReminderProps } from '#views/emails/types';
 
 export interface TaskDueReminderPayload {
@@ -106,7 +106,7 @@ export class TaskDueReminderMessage extends MailBase<TaskDueReminderPayload> {
 }
 
 function tasksUrl(eventId: string): string {
-  return generateUrl(['management', 'events', eventId, 'tasks']);
+  return generateWebUrl('management.event.tasks', { eventId });
 }
 
 /** `YYYY-MM-DD` as a numeric date in the recipient's locale. */

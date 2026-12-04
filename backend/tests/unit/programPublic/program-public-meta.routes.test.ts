@@ -75,7 +75,7 @@ beforeAll(async () => {
   // as `#routes/web` provides them.
   app.use(extensions);
 
-  app.use('/events', router);
+  app.use(router);
   app.get('*splat', (_req, res) => {
     res.type('html').send(SHELL);
   });
