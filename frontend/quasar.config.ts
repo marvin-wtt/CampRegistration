@@ -8,7 +8,8 @@ import { parseEnv } from 'node:util';
 import Handlebars from 'handlebars';
 import type { Plugin } from 'vite';
 import type { ShellContext } from '@inscriva/common/shell';
-import { BRAND_SOURCE_COLOR } from '@inscriva/common/brand';
+// From source: `quasar prepare` runs on install, before common/dist is built.
+import { BRAND_SOURCE_COLOR } from '../common/src/brand/index.js';
 import { freshPaint } from '@anoyomoose/q2-fresh-paint-core';
 import { md3eTheme } from '@anoyomoose/q2-fresh-paint-md3e';
 
