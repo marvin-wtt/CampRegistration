@@ -193,6 +193,37 @@ const seminarMessageTemplates: PresetMessageTemplates = {
            <p>S pozdravem,<br>Tým semináře</p>`,
     },
   },
+  payment_received: {
+    subject: {
+      en: 'Payment Received – {{ event.name }}',
+      de: 'Zahlung erhalten – {{ event.name }}',
+      fr: 'Paiement reçu – {{ event.name }}',
+      pl: 'Płatność otrzymana – {{ event.name }}',
+      cs: 'Platba přijata – {{ event.name }}',
+    },
+    body: {
+      en: `<p>Dear {{ registration.computedData.firstName }} {{ registration.computedData.lastName }},</p>
+           <p>We have received your payment of <strong>{{ payment.amountWithCurrency }}</strong> on {{ payment.paidOn }} for the seminar <strong>{{ event.name }}</strong>. Thank you very much.</p>
+           <p>{{#if payment.outstanding}}<strong>{{ payment.outstandingWithCurrency }}</strong> is still outstanding. Please quote the reference <strong>{{ registration.reference }}</strong> with your transfer.{{else}}Your registration is now paid in full.{{/if}}</p>
+           <p>Kind regards,<br>The Seminar Team</p>`,
+      de: `<p>Guten Tag {{ registration.computedData.firstName }} {{ registration.computedData.lastName }},</p>
+           <p>wir haben Ihre Zahlung über <strong>{{ payment.amountWithCurrency }}</strong> am {{ payment.paidOn }} für das Seminar <strong>{{ event.name }}</strong> erhalten. Vielen Dank.</p>
+           <p>{{#if payment.outstanding}}Noch offen sind <strong>{{ payment.outstandingWithCurrency }}</strong>. Bitte geben Sie bei der Überweisung den Verwendungszweck <strong>{{ registration.reference }}</strong> an.{{else}}Ihre Anmeldung ist damit vollständig bezahlt.{{/if}}</p>
+           <p>Mit freundlichen Grüßen<br>Ihr Seminarteam</p>`,
+      fr: `<p>Bonjour {{ registration.computedData.firstName }} {{ registration.computedData.lastName }},</p>
+           <p>Nous avons bien reçu votre paiement de <strong>{{ payment.amountWithCurrency }}</strong> le {{ payment.paidOn }} pour le séminaire <strong>{{ event.name }}</strong>. Nous vous en remercions.</p>
+           <p>{{#if payment.outstanding}}Il reste <strong>{{ payment.outstandingWithCurrency }}</strong> à régler. Merci d'indiquer la référence <strong>{{ registration.reference }}</strong> lors de votre virement.{{else}}Votre inscription est désormais entièrement réglée.{{/if}}</p>
+           <p>Cordialement,<br>L'équipe du séminaire</p>`,
+      pl: `<p>Dzień dobry,</p>
+           <p>otrzymaliśmy Państwa płatność w wysokości <strong>{{ payment.amountWithCurrency }}</strong> z dnia {{ payment.paidOn }} za seminarium <strong>{{ event.name }}</strong>. Dziękujemy.</p>
+           <p>{{#if payment.outstanding}}Do zapłaty pozostało jeszcze <strong>{{ payment.outstandingWithCurrency }}</strong>. Prosimy podać w tytule przelewu <strong>{{ registration.reference }}</strong>.{{else}}Zgłoszenie jest teraz w pełni opłacone.{{/if}}</p>
+           <p>Z poważaniem,<br>Zespół seminarium</p>`,
+      cs: `<p>Dobrý den,</p>
+           <p>obdrželi jsme Vaši platbu ve výši <strong>{{ payment.amountWithCurrency }}</strong> ze dne {{ payment.paidOn }} za seminář <strong>{{ event.name }}</strong>. Děkujeme.</p>
+           <p>{{#if payment.outstanding}}Zbývá ještě zaplatit <strong>{{ payment.outstandingWithCurrency }}</strong>. Při převodu prosím uveďte referenci <strong>{{ registration.reference }}</strong>.{{else}}Vaše registrace je nyní plně zaplacena.{{/if}}</p>
+           <p>S pozdravem,<br>Tým semináře</p>`,
+    },
+  },
 };
 
 export default seminarMessageTemplates;

@@ -71,12 +71,28 @@ function formatDate(
   );
 }
 
+/** A recorded payment, with what was still open right after it. */
+export interface PaymentMessageData {
+  /** Minor units, like `outstanding`. */
+  amount: number;
+  currency: string;
+  paidOn: string;
+  outstanding: number;
+}
+
+/** What only some triggers render: the "updated" and "payment" tokens. */
+export type RegistrationMessageExtras = Pick<
+  RegistrationTemplatePayload,
+  'changes' | 'payment'
+>;
+
 export interface RegistrationTemplatePayload {
   registration: Registration;
   event: Event;
   message: RenderableMessage;
   email: string;
   changes?: RegistrationChange[];
+  payment?: PaymentMessageData;
   // Groups this send's per-address deliveries; absent on jobs queued before it.
   batchId?: string;
 }
@@ -176,6 +192,33 @@ export class RegistrationTemplateMessage extends RegistrationMessage<Registratio
     return {
       price: fromMinorUnits(quotedAmount, code),
       priceWithCurrency: formatMoney(quotedAmount, code, this.locale()),
+    };
+  }
+
+  /** Empty outside the "payment received" trigger. */
+  private paymentContext(): RegistrationMessageContext['payment'] {
+    const { payment } = this.payload;
+    if (!payment) {
+      return {
+        amount: null,
+        amountWithCurrency: null,
+        paidOn: null,
+        outstanding: null,
+        outstandingWithCurrency: null,
+      };
+    }
+    const locale = this.locale();
+
+    return {
+      amount: fromMinorUnits(payment.amount, payment.currency),
+      amountWithCurrency: formatMoney(payment.amount, payment.currency, locale),
+      paidOn: formatDate(payment.paidOn, locale, NUMERIC_DATE),
+      outstanding: fromMinorUnits(payment.outstanding, payment.currency),
+      outstandingWithCurrency: formatMoney(
+        payment.outstanding,
+        payment.currency,
+        locale,
+      ),
     };
   }
 
@@ -295,6 +338,7 @@ export class RegistrationTemplateMessage extends RegistrationMessage<Registratio
           event.timezone,
         ),
       },
+      payment: this.paymentContext(),
     };
   }
 
@@ -423,7 +467,7 @@ export class RegistrationTemplateMessage extends RegistrationMessage<Registratio
     event: Event,
     registration: Registration,
     message: RenderableMessage,
-    changes?: RegistrationChange[],
+    extras: RegistrationMessageExtras = {},
   ): RegistrationTemplatePayload[] | null {
     const emails = Array.from(new Set(registration.emails));
     if (emails.length === 0) {
@@ -438,7 +482,7 @@ export class RegistrationTemplateMessage extends RegistrationMessage<Registratio
       registration,
       message,
       email,
-      changes,
+      ...extras,
       batchId,
     }));
   }

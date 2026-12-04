@@ -229,6 +229,7 @@ export default {
             'Inscription acceptée depuis la liste d’attente',
           registration_updated: 'Inscription mise à jour',
           registration_canceled: 'Inscription annulée',
+          payment_received: 'Paiement reçu',
         },
       },
     },

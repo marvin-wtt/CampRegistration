@@ -229,6 +229,7 @@ export default {
             'Rejestracja z listy oczekujących zaakceptowana',
           registration_updated: 'Rejestracja zaktualizowana',
           registration_canceled: 'Rejestracja anulowana',
+          payment_received: 'Płatność otrzymana',
         },
       },
     },

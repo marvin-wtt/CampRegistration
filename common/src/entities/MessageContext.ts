@@ -52,6 +52,15 @@ export interface RegistrationMessageContext {
     createdAt: string;
     updatedAt: string;
   };
+  /** The payment just recorded; empty outside the "payment received" trigger. */
+  payment: {
+    amount: number | null;
+    amountWithCurrency: string | null;
+    paidOn: string | null;
+    /** What is still open after it, 0 once paid in full. */
+    outstanding: number | null;
+    outstandingWithCurrency: string | null;
+  };
 }
 
 type Dot<P extends string, K extends string> = P extends '' ? K : `${P}.${K}`;

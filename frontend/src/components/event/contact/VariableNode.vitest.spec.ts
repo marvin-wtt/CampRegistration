@@ -4,7 +4,9 @@ import StarterKit from '@tiptap/starter-kit';
 import Variable, {
   cleanFallback,
   parseVariable,
+  unwrapTemplateVariables,
   variableSource,
+  wrapTemplateVariables,
 } from './VariableNode';
 
 describe('parseVariable', () => {
@@ -67,5 +69,24 @@ describe('Variable node', () => {
     expect(editor.getHTML()).toBe(
       `<p>Hallo <span data-variable="true">${source}</span></p>`,
     );
+  });
+
+  // Block helpers have no node of their own: they stay text around the
+  // variables, which the backend renders as Handlebars.
+  it('keeps a conditional block through the editor', () => {
+    const source =
+      '<p>{{#if payment.outstanding}}<strong>{{ payment.outstandingWithCurrency }}</strong> is still open.{{else}}Paid in full.{{/if}}</p>';
+    editor = new Editor({
+      extensions: [StarterKit, Variable],
+      content: wrapTemplateVariables(source),
+    });
+
+    expect(editor.getJSON().content?.[0]?.content).toContainEqual(
+      expect.objectContaining({
+        type: 'variable',
+        attrs: { value: 'payment.outstandingWithCurrency', fallback: null },
+      }),
+    );
+    expect(unwrapTemplateVariables(editor.getHTML())).toBe(source);
   });
 });

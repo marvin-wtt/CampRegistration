@@ -228,6 +228,7 @@ export default {
           registration_waitlist_accepted: 'Waitlist registration accepted',
           registration_updated: 'Registration updated',
           registration_canceled: 'Registration canceled',
+          payment_received: 'Payment received',
         },
       },
     },

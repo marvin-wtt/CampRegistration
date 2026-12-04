@@ -11,6 +11,7 @@ import type {
   AmountDueUpdateData,
   Payment,
   PaymentCreateData,
+  PaymentCreateQuery,
   PaymentRefundCreateData,
   PaymentUpdateData,
   RegistrationFee,
@@ -64,10 +65,11 @@ export const useFeeStore = defineStore('fee', () => {
   function recordPayment(
     registrationId: string,
     data: PaymentCreateData,
+    query?: PaymentCreateQuery,
   ): Promise<RegistrationFee> {
     return registrations.mutate(
       'record',
-      (eventId) => api.recordPayment(eventId, registrationId, data),
+      (eventId) => api.recordPayment(eventId, registrationId, data, query),
       { apply: replaceById, feedback: 'result' },
     );
   }

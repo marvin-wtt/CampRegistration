@@ -246,6 +246,7 @@ const TEMPLATE_ICONS: Record<string, string> = {
   registration_waitlist_accepted: 'verified_user',
   registration_updated: 'edit',
   registration_canceled: 'cancel',
+  payment_received: 'o_payments',
 };
 
 const TEMPLATE_ORDER = [
@@ -255,6 +256,7 @@ const TEMPLATE_ORDER = [
   'registration_waitlist_accepted',
   'registration_updated',
   'registration_canceled',
+  'payment_received',
 ] as const;
 
 const loading = computed<boolean>(() => {
@@ -507,6 +509,9 @@ template:
   registration_canceled:
     label: 'Registration canceled'
     description: 'Triggered when a registration is canceled.'
+  payment_received:
+    label: 'Payment received'
+    description: 'Triggered when a payment for a registration is recorded.'
 
 status:
   notSent: 'No email is sent'
@@ -567,6 +572,9 @@ template:
   registration_canceled:
     label: 'Anmeldung storniert'
     description: 'Wird ausgelöst, wenn eine Anmeldung storniert wird.'
+  payment_received:
+    label: 'Zahlung eingegangen'
+    description: 'Wird ausgelöst, wenn eine Zahlung für eine Anmeldung erfasst wird.'
 
 status:
   notSent: 'Es wird keine E-Mail gesendet'
@@ -627,6 +635,9 @@ template:
   registration_canceled:
     label: 'Inscription annulée'
     description: "Déclenché lorsque l'inscription est annulée."
+  payment_received:
+    label: 'Paiement reçu'
+    description: "Déclenché lorsqu'un paiement est enregistré pour une inscription."
 
 status:
   notSent: "Aucun e-mail n'est envoyé"
@@ -687,6 +698,9 @@ template:
   registration_canceled:
     label: 'Rejestracja anulowana'
     description: 'Wyzwalane, gdy rejestracja zostaje anulowana.'
+  payment_received:
+    label: 'Płatność otrzymana'
+    description: 'Wyzwalane, gdy zostanie zarejestrowana płatność za rejestrację.'
 
 status:
   notSent: 'Żaden e-mail nie jest wysyłany'
@@ -747,6 +761,9 @@ template:
   registration_canceled:
     label: 'Registrace zrušena'
     description: 'Spouští se, když je registrace zrušena.'
+  payment_received:
+    label: 'Platba přijata'
+    description: 'Spouští se, když je zaznamenána platba za registraci.'
 
 status:
   notSent: 'Žádný e-mail se neodesílá'

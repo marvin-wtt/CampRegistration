@@ -228,6 +228,7 @@ export default {
           registration_waitlist_accepted: 'Registrace z čekací listiny přijata',
           registration_updated: 'Registrace aktualizována',
           registration_canceled: 'Registrace zrušena',
+          payment_received: 'Platba přijata',
         },
       },
     },

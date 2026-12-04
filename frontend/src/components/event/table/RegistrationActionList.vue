@@ -3,6 +3,8 @@
     <!-- Items of the host, e.g. the details dialog's history -->
     <slot />
 
+    <q-separator v-if="hasHostItems && hasViewItems" />
+
     <q-item
       v-if="!hideDetails"
       v-close-popup
@@ -14,9 +16,8 @@
       </q-item-section>
     </q-item>
 
-    <!-- Pending registrations can't be written to: the server refuses them. -->
     <q-item
-      v-if="can('event.messages.create') && registration.status !== 'PENDING'"
+      v-if="canMessage"
       v-close-popup
       :disable="!hasEmail"
       clickable
@@ -30,8 +31,8 @@
       </q-tooltip>
     </q-item>
 
-    <template v-if="!readonly && can('event.registrations.edit')">
-      <q-separator />
+    <template v-if="canEdit">
+      <q-separator v-if="hasHostItems || hasViewItems" />
 
       <q-item
         v-close-popup
@@ -66,7 +67,7 @@
     </template>
 
     <template v-if="!readonly && can('event.registrations.delete')">
-      <q-separator />
+      <q-separator v-if="hasHostItems || hasViewItems || canEdit" />
 
       <q-item
         v-close-popup
@@ -89,7 +90,7 @@ import RegistrationEditor from '@/components/event/table/dialogs/RegistrationEdi
 
 import { useEventDetailsStore } from '@/stores/event-details-store';
 import { storeToRefs } from 'pinia';
-import { computed } from 'vue';
+import { computed, useSlots } from 'vue';
 import type {
   MessageTemplate,
   Registration,
@@ -98,6 +99,7 @@ import type {
 } from '@camp-registration/common/entities';
 import { useRegistrationsStore } from '@/stores/registration-store';
 import { usePermissions } from '@/composables/permissions';
+import { hasTemplateForTrigger } from '@/utils/messageTemplates';
 import RegistrationDeleteDialog from '@/components/event/table/dialogs/RegistrationDeleteDialog.vue';
 import RegistrationAcceptDialog from '@/components/event/table/dialogs/RegistrationAcceptDialog.vue';
 import RegistrationMoveDialog from '@/components/event/table/dialogs/RegistrationMoveDialog.vue';
@@ -125,6 +127,19 @@ const registrationStore = useRegistrationsStore();
 const messageTemplateService = useMessageTemplateService();
 const { data: eventData } = storeToRefs(eventDetailStore);
 const { can } = usePermissions();
+
+const slots = useSlots();
+
+// Separators go only between groups that render, never doubled or trailing.
+const hasHostItems = computed<boolean>(() => !!slots.default);
+// Pending registrations can't be written to: the server refuses them.
+const canMessage = computed<boolean>(
+  () => can('event.messages.create') && registration.status !== 'PENDING',
+);
+const hasViewItems = computed<boolean>(() => !hideDetails || canMessage.value);
+const canEdit = computed<boolean>(
+  () => !readonly && can('event.registrations.edit'),
+);
 
 const accepted = computed<boolean>(() => {
   return registration.status === 'ACCEPTED';
@@ -172,23 +187,15 @@ function ensureTemplates(): Promise<MessageTemplate[] | null> {
   });
 }
 
-function hasTemplateForTrigger(
+function hasTemplateFor(
   allTemplates: MessageTemplate[] | null,
   trigger: string,
 ): boolean {
-  // Unknown counts as yes: otherwise the dialog hides the "send email" choice
-  // and the backend sends one without asking.
-  if (allTemplates === null) {
-    return true;
-  }
-
-  const group = registration.group ?? null;
-
-  return allTemplates
-    .filter((tmpl) => tmpl.trigger === trigger && !tmpl.paused)
-    .some(
-      (tmpl) => group === null || tmpl.group === null || tmpl.group === group,
-    );
+  return hasTemplateForTrigger(
+    allTemplates,
+    trigger,
+    registration.group ?? null,
+  );
 }
 
 function showDetails(): void {
@@ -211,10 +218,7 @@ function sendMessage(): void {
 
 async function deleteItem(): Promise<void> {
   const allTemplates = await ensureTemplates();
-  const hasTemplate = hasTemplateForTrigger(
-    allTemplates,
-    'registration_canceled',
-  );
+  const hasTemplate = hasTemplateFor(allTemplates, 'registration_canceled');
 
   quasar
     .dialog({
@@ -235,7 +239,7 @@ async function accept(): Promise<void> {
     registration.status === 'WAITLISTED'
       ? 'registration_waitlist_accepted'
       : 'registration_confirmed';
-  const hasTemplate = hasTemplateForTrigger(allTemplates, trigger);
+  const hasTemplate = hasTemplateFor(allTemplates, trigger);
 
   quasar
     .dialog({
@@ -261,10 +265,7 @@ interface EditCallbackData {
 
 async function editItem(): Promise<void> {
   const allTemplates = await ensureTemplates();
-  const hasTemplate = hasTemplateForTrigger(
-    allTemplates,
-    'registration_updated',
-  );
+  const hasTemplate = hasTemplateFor(allTemplates, 'registration_updated');
 
   quasar
     .dialog({

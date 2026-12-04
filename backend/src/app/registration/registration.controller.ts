@@ -128,11 +128,13 @@ export class RegistrationController extends BaseController {
         data !== undefined &&
         !isDeepStrictEqual(previousRegistration.data, registration.data)
       ) {
-        await RegistrationUpdatedMessage.enqueueFor(
-          event,
-          registration,
-          changesForRegistration(event, previousRegistration, registration),
-        );
+        await RegistrationUpdatedMessage.enqueueFor(event, registration, {
+          changes: changesForRegistration(
+            event,
+            previousRegistration,
+            registration,
+          ),
+        });
       }
 
       if (

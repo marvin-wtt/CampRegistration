@@ -118,6 +118,10 @@ export interface PaymentCreateData {
   note?: string | null | undefined;
 }
 
+export interface PaymentCreateQuery {
+  suppressMessage?: boolean | undefined;
+}
+
 export type PaymentUpdateData = Partial<Pick<Payment, 'paidOn' | 'note'>>;
 
 export interface PaymentRefundCreateData {

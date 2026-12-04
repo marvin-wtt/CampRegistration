@@ -106,6 +106,13 @@ const tokens = computed<TokenItem<Path>[]>(() => [
     group('payment', [
       token('payment', 'price', 'registration.priceWithCurrency'),
       token('payment', 'reference', 'registration.reference'),
+      ...(trigger === 'payment_received'
+        ? [
+            token('payment', 'received', 'payment.amountWithCurrency'),
+            token('payment', 'paidOn', 'payment.paidOn'),
+            token('payment', 'outstanding', 'payment.outstandingWithCurrency'),
+          ]
+        : []),
     ]),
     token('registration', 'group', 'registration.group'),
     token('registration', 'createdAt', 'registration.createdAt'),
@@ -192,6 +199,15 @@ token:
     reference:
       label: 'Transfer reference'
       caption: 'For the description of a bank transfer, e.g. K7MX-0042'
+    received:
+      label: 'Amount received'
+      caption: 'The payment just recorded, with currency'
+    paidOn:
+      label: 'Paid on'
+      caption: 'The booking date of the payment'
+    outstanding:
+      label: 'Still open'
+      caption: 'What is left to pay after this payment, with currency'
   event:
     label: 'Event'
     caption: 'General information about the event'
@@ -289,6 +305,15 @@ token:
     reference:
       label: 'Verwendungszweck'
       caption: 'Für die Überweisung, z. B. K7MX-0042'
+    received:
+      label: 'Erhaltener Betrag'
+      caption: 'Die gerade erfasste Zahlung, mit Währung'
+    paidOn:
+      label: 'Bezahlt am'
+      caption: 'Das Buchungsdatum der Zahlung'
+    outstanding:
+      label: 'Noch offen'
+      caption: 'Was nach dieser Zahlung noch zu zahlen ist, mit Währung'
   event:
     label: 'Veranstaltung'
     caption: 'Allgemeine Informationen zur Veranstaltung'
@@ -386,6 +411,15 @@ token:
     reference:
       label: 'Référence du virement'
       caption: 'À indiquer dans le libellé du virement, p. ex. K7MX-0042'
+    received:
+      label: 'Montant reçu'
+      caption: 'Le paiement qui vient d’être enregistré, avec devise'
+    paidOn:
+      label: 'Payé le'
+      caption: 'La date de réception du paiement'
+    outstanding:
+      label: 'Reste à payer'
+      caption: 'Ce qui reste à payer après ce paiement, avec devise'
   event:
     label: 'Événement'
     caption: "Informations générales sur l'événement"
@@ -483,6 +517,15 @@ token:
     reference:
       label: 'Tytuł przelewu'
       caption: 'Do wpisania w tytule przelewu, np. K7MX-0042'
+    received:
+      label: 'Otrzymana kwota'
+      caption: 'Właśnie zarejestrowana płatność, z walutą'
+    paidOn:
+      label: 'Data płatności'
+      caption: 'Data zaksięgowania płatności'
+    outstanding:
+      label: 'Pozostało do zapłaty'
+      caption: 'Kwota pozostała do zapłaty po tej płatności, z walutą'
   event:
     label: 'Wydarzenie'
     caption: 'Ogólne informacje o wydarzeniu'
@@ -580,6 +623,15 @@ token:
     reference:
       label: 'Reference platby'
       caption: 'Do zprávy pro příjemce u převodu, např. K7MX-0042'
+    received:
+      label: 'Přijatá částka'
+      caption: 'Právě zaznamenaná platba, s měnou'
+    paidOn:
+      label: 'Zaplaceno dne'
+      caption: 'Datum připsání platby'
+    outstanding:
+      label: 'Zbývá zaplatit'
+      caption: 'Co zbývá zaplatit po této platbě, s měnou'
   event:
     label: 'Akce'
     caption: 'Obecné informace o akci'

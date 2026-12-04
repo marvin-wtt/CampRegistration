@@ -67,6 +67,26 @@ export function variableSource({ value, fallback }: VariableAttributes) {
     : `{{ ${value} }}`;
 }
 
+/** The editor's input: each variable in a node, block helpers left as text. */
+export function wrapTemplateVariables(html: string): string {
+  // Matches a whole tag, so a {{ some.variable }} inside an attribute such as
+  // a button's href stays as it is, or a variable in text.
+  const regex = new RegExp(`(<[^>]*>)|${VARIABLE_SOURCE}`, 'g');
+  return html.replace(regex, (match, tag?: string) =>
+    tag ? match : `<span data-variable>${match}</span>`,
+  );
+}
+
+export function unwrapTemplateVariables(html: string): string {
+  // This regex matches the <span data-variable> wrapper around the template pattern.
+  const regex = new RegExp(
+    String.raw`<span\b(?=[^>]*\bdata-variable\b)[^>]*>(${VARIABLE_SOURCE})<\/span>`,
+    'g',
+  );
+
+  return html.replace(regex, (_match, variable: string) => variable);
+}
+
 // Helper function to resolve label and category based on a variable value.
 function resolveProperties(
   variables: VariableDefinition[],

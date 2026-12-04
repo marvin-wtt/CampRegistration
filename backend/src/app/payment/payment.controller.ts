@@ -48,10 +48,10 @@ export class PaymentController extends BaseController {
   }
 
   async store(req: Request, res: Response) {
-    const { body } = await req.validate(validator.store);
+    const { body, query } = await req.validate(validator.store);
     const fee = req.modelOrFail('registrationFee');
 
-    await this.paymentService.recordPayment(fee, body, req.authUserId());
+    await this.paymentService.recordPayment(fee, body, req.authUserId(), query);
 
     await this.respondWithFee(
       req,

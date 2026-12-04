@@ -321,7 +321,8 @@ import Typography from '@tiptap/extension-typography';
 import Document from '@tiptap/extension-document';
 import HardBreak from '@tiptap/extension-hard-break';
 import Variable, {
-  VARIABLE_SOURCE,
+  unwrapTemplateVariables,
+  wrapTemplateVariables,
   type VariableAttributes,
   type VariableDefinition,
   type VariableList,
@@ -464,25 +465,6 @@ watch(model, (value) => {
 
 function getEditorValue(editor: Editor) {
   return plainText ? editor.getText() : editor.getHTML();
-}
-
-function wrapTemplateVariables(html: string): string {
-  // Matches a whole tag, so a {{ some.variable }} inside an attribute such as
-  // a button's href stays as it is, or a variable in text.
-  const regex = new RegExp(`(<[^>]*>)|${VARIABLE_SOURCE}`, 'g');
-  return html.replace(regex, (match, tag?: string) =>
-    tag ? match : `<span data-variable>${match}</span>`,
-  );
-}
-
-function unwrapTemplateVariables(html: string): string {
-  // This regex matches the <span data-variable> wrapper around the template pattern.
-  const regex = new RegExp(
-    String.raw`<span\b(?=[^>]*\bdata-variable\b)[^>]*>(${VARIABLE_SOURCE})<\/span>`,
-    'g',
-  );
-
-  return html.replace(regex, (_match, variable: string) => variable);
 }
 
 watch(
