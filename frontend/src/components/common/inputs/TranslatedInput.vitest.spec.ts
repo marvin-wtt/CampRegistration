@@ -145,6 +145,24 @@ describe('TranslatedInput', () => {
     expect(wrapper.props().modelValue).toEqual({ default: 'Test Value de' });
   });
 
+  it('should not rewrite a value the parent replaces', async () => {
+    const onUpdate = vi.fn();
+    const wrapper = mount(TranslatedInput, {
+      props: {
+        modelValue: { de: 'Bergwochen', en: 'Mountain Weeks' },
+        locales: ['de'],
+        'onUpdate:modelValue': onUpdate,
+      },
+    });
+
+    await wrapper.setProps({
+      modelValue: { de: 'Bergwochen', en: 'Mountain Weeks' },
+    });
+    await flushPromises();
+
+    expect(onUpdate).not.toHaveBeenCalled();
+  });
+
   it('should edit untranslated text in the single input', () => {
     const wrapper = mount(TranslatedInput, {
       props: { modelValue: { default: 'Camp' }, locales: ['de', 'fr'] },

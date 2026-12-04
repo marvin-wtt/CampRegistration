@@ -1,6 +1,6 @@
 <template>
   <q-list>
-    <!-- Items of the host, e.g. the details dialog's history -->
+    <!-- Items of the host, e.g. the details dialog's form data -->
     <slot />
 
     <q-separator v-if="hasHostItems && hasViewItems" />
@@ -127,6 +127,18 @@ const registrationStore = useRegistrationsStore();
 const messageTemplateService = useMessageTemplateService();
 const { data: eventData } = storeToRefs(eventDetailStore);
 const { can } = usePermissions();
+const slots = useSlots();
+
+// Separators go only between groups that render, never doubled or trailing.
+const hasHostItems = computed<boolean>(() => !!slots.default);
+// Pending registrations can't be written to: the server refuses them.
+const canMessage = computed<boolean>(
+  () => can('event.messages.create') && registration.status !== 'PENDING',
+);
+const hasViewItems = computed<boolean>(() => !hideDetails || canMessage.value);
+const canEdit = computed<boolean>(
+  () => !readonly && can('event.registrations.edit'),
+);
 
 const slots = useSlots();
 

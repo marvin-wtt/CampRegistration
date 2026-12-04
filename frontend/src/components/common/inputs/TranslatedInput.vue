@@ -488,14 +488,17 @@ function singleModelValue(single: string | number): ModelValueType {
   return hasContent(single) ? { [DEFAULT_LOCALE_KEY]: single } : null;
 }
 
+function currentModelValue(): ModelValueType {
+  return useTranslations.value && enabled.value
+    ? translatedModelValue()
+    : singleModelValue(value.value);
+}
+
 const lastEmittedValue = ref<ModelValueType>();
 watch(
   [translations, value, useTranslations],
   () => {
-    const v =
-      useTranslations.value && enabled.value
-        ? translatedModelValue()
-        : singleModelValue(value.value);
+    const v = currentModelValue();
 
     if (!sameValue(v, lastEmittedValue.value)) {
       lastEmittedValue.value = v;
@@ -730,6 +733,10 @@ watch(
       value.value = defaultValue();
       useTranslations.value = false;
     }
+
+    // A value from the parent is mirrored, not echoed back: rewritten to what
+    // the fields show, it would turn a reset draft or a refetch into an edit.
+    lastEmittedValue.value = currentModelValue();
   },
 );
 </script>

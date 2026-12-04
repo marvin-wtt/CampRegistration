@@ -38,16 +38,6 @@
                   {{ t('action.showFormData') }}
                 </q-item-section>
               </q-item>
-              <q-item
-                clickable
-                data-test="registration-history"
-                @click="showHistory"
-              >
-                <q-item-section>
-                  {{ t('action.history') }}
-                </q-item-section>
-              </q-item>
-              <q-separator />
             </registration-action-list>
           </q-menu>
         </q-btn>
@@ -109,10 +99,40 @@
             </div>
           </section>
 
-          <registration-fee-section
-            class="area-side"
-            :registration-id
-          />
+          <!-- Wide: one column beside contact. Narrow: its children join the
+               grid, and history moves to the end. -->
+          <div class="area-side side-column">
+            <registration-fee-section :registration-id />
+
+            <section class="history-link">
+              <div class="section-title">{{ t('history.title') }}</div>
+              <q-list class="segmented-list">
+                <q-item
+                  class="segment"
+                  clickable
+                  data-test="registration-history"
+                  @click="showHistory"
+                >
+                  <q-item-section avatar>
+                    <div class="row-icon">
+                      <q-icon
+                        name="history"
+                        size="20px"
+                      />
+                    </div>
+                  </q-item-section>
+                  <q-item-section class="overflow-hidden">
+                    <q-item-label class="row-value ellipsis">
+                      {{ t('history.caption') }}
+                    </q-item-label>
+                  </q-item-section>
+                  <q-item-section side>
+                    <q-icon name="chevron_right" />
+                  </q-item-section>
+                </q-item>
+              </q-list>
+            </section>
+          </div>
 
           <section
             v-if="emails?.length || phoneNumbers.length || hasAddress"
@@ -543,9 +563,12 @@ role:
 action:
   close: 'Close'
   menu: 'More actions'
-  history: 'History'
   copy: 'Copy'
   showFormData: 'Show form data'
+
+history:
+  title: 'History'
+  caption: 'Status and emails'
 
 notification:
   copied: 'Copied to clipboard'
@@ -582,9 +605,12 @@ role:
 action:
   close: 'Schließen'
   menu: 'Weitere Aktionen'
-  history: 'Verlauf'
   copy: 'Kopieren'
   showFormData: 'Formulardaten anzeigen'
+
+history:
+  title: 'Verlauf'
+  caption: 'Status und E-Mails'
 
 notification:
   copied: 'In die Zwischenablage kopiert'
@@ -621,9 +647,12 @@ role:
 action:
   close: 'Fermer'
   menu: 'Plus d’actions'
-  history: 'Historique'
   copy: 'Copier'
   showFormData: 'Afficher les données du formulaire'
+
+history:
+  title: 'Historique'
+  caption: 'Statut et e-mails'
 
 notification:
   copied: 'Copié dans le presse-papiers'
@@ -660,9 +689,12 @@ role:
 action:
   close: 'Zamknij'
   menu: 'Więcej działań'
-  history: 'Historia'
   copy: 'Kopiuj'
   showFormData: 'Pokaż dane formularza'
+
+history:
+  title: 'Historia'
+  caption: 'Status i e-maile'
 
 notification:
   copied: 'Skopiowano do schowka'
@@ -699,9 +731,12 @@ role:
 action:
   close: 'Zavřít'
   menu: 'Další akce'
-  history: 'Historie'
   copy: 'Kopírovat'
   showFormData: 'Zobrazit data formuláře'
+
+history:
+  title: 'Historie'
+  caption: 'Stav a e-maily'
 
 notification:
   copied: 'Zkopírováno do schránky'
@@ -738,6 +773,14 @@ empty: 'Pro tuto registraci nejsou k dispozici žádné podrobnosti'
   gap: 20px;
 }
 
+.side-column {
+  display: contents;
+}
+
+.history-link {
+  order: 1;
+}
+
 /* Short facts as tiles: two per row, an odd last one takes the full row. */
 .fact-grid {
   display: grid;
@@ -771,6 +814,16 @@ empty: 'Pro tuto registraci nejsou k dispozici žádné podrobnosti'
 
   .details-grid:has(> .area-side) .area-main {
     grid-column: 1;
+  }
+
+  .side-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .history-link {
+    order: 0;
   }
 
   .details-grid .area-side {

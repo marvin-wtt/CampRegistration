@@ -4,7 +4,7 @@
     :prevent-leave
     :error
     :loading
-    class="event-edit-page row justify-center"
+    class="row justify-center"
   >
     <q-form
       v-if="event"
@@ -18,395 +18,387 @@
         :subtitle="t('subtitle')"
       />
 
-      <!-- Two-column card grid. A CSS gap rather than q-col-gutter, whose
-           negative margins pulled the cards into the header. -->
-      <div class="edit-grid">
-        <!-- Left column -->
-        <div class="column no-wrap q-gutter-y-md">
-          <!-- General -->
-          <settings-section
-            icon="badge"
-            :title="t('section.general')"
-          >
-            <div class="column no-wrap q-gutter-y-md">
-              <!-- Name -->
-              <translated-input
-                v-model="event.name"
-                :disable="loading"
-                :label="t('field.name')"
-                :locales="eventTextLocales(event.countries)"
-                :rules="[
-                  (val?: string) => !!val || t('validation.name.empty'),
-                  (val: string) =>
-                    val.length <= 255 || t('validation.name.length'),
-                ]"
-                hide-bottom-space
-                outlined
-                rounded
-              >
-                <template #before>
-                  <q-icon name="title" />
-                </template>
-              </translated-input>
-
-              <!-- Organizer -->
-              <translated-input
-                v-model="event.organizer"
-                :disable="loading"
-                :label="t('field.organizer')"
-                :countries="event.countries"
-                :rules="[
-                  (val?: string) => !!val || t('validation.organizer.empty'),
-                  (val: string) =>
-                    val.length <= 255 || t('validation.organizer.length'),
-                ]"
-                hide-bottom-space
-                per-group
-                outlined
-                rounded
-              >
-                <template #before>
-                  <q-icon name="corporate_fare" />
-                </template>
-              </translated-input>
-
-              <!-- Contact email -->
-              <translated-input
-                v-model="event.contactEmail"
-                :disable="loading"
-                :label="t('field.contactEmail')"
-                :countries="event.countries"
-                :rules="[
-                  (val?: string) => !!val || t('validation.contactEmail.empty'),
-                ]"
-                type="email"
-                hide-bottom-space
-                per-group
-                outlined
-                rounded
-              >
-                <template #before>
-                  <q-icon name="email" />
-                </template>
-              </translated-input>
-
-              <!-- Location -->
-              <translated-input
-                v-model="event.location"
-                :disable="loading"
-                :label="t('field.location')"
-                :locales="eventTextLocales(event.countries)"
-                :rules="[
-                  (val?: string) => !!val || t('validation.location.empty'),
-                  (val: string) =>
-                    val.length < 255 || t('validation.location.length'),
-                ]"
-                hide-bottom-space
-                outlined
-                rounded
-              >
-                <template #before>
-                  <q-icon name="map" />
-                </template>
-              </translated-input>
-            </div>
-          </settings-section>
-
-          <!-- Participants -->
-          <settings-section
-            icon="groups"
-            :title="t('section.participants')"
-          >
-            <div class="column no-wrap q-gutter-y-md">
-              <!-- Max participants -->
-              <translated-input
-                v-model.number="event.maxParticipants"
-                :disable="loading"
-                :label="t('field.maxParticipants')"
-                :countries="event.countries"
-                :rules="[
-                  (val?: number) =>
-                    !!val || t('validation.maxParticipants.empty'),
-                  (val: number) =>
-                    val >= 0 || t('validation.maxParticipants.positive'),
-                ]"
-                hide-bottom-space
-                per-group
-                outlined
-                rounded
-                type="number"
-              >
-                <template #before>
-                  <q-icon name="group" />
-                </template>
-              </translated-input>
-
-              <!-- Age range -->
-              <div class="row q-col-gutter-sm">
-                <q-input
-                  v-model.number="event.minAge"
-                  :disable="loading"
-                  :label="t('field.minAge')"
-                  :rules="[
-                    (val?: number) => !!val || t('validation.minAge.empty'),
-                    (val: number) => val > 0 || t('validation.minAge.positive'),
-                    (val: number) => val < 100 || t('validation.minAge.max'),
-                  ]"
-                  class="col"
-                  hide-bottom-space
-                  outlined
-                  rounded
-                  type="number"
-                >
-                  <template #before>
-                    <q-icon name="remove" />
-                  </template>
-                </q-input>
-
-                <q-input
-                  v-model.number="event.maxAge"
-                  :disable="loading"
-                  :label="t('field.maxAge')"
-                  :rules="[
-                    (val?: number) => !!val || t('validation.maxAge.empty'),
-                    (val: number) =>
-                      (event?.minAge && val >= event.minAge) ||
-                      t('validation.maxAge.min'),
-                    (val: number) => val < 100 || t('validation.minAge.max'),
-                  ]"
-                  class="col"
-                  hide-bottom-space
-                  outlined
-                  rounded
-                  type="number"
-                >
-                  <template #before>
-                    <q-icon name="add" />
-                  </template>
-                </q-input>
-              </div>
-            </div>
-          </settings-section>
-        </div>
-
-        <!-- Right column -->
-        <div class="column no-wrap q-gutter-y-md">
-          <!-- Schedule -->
-          <settings-section
-            icon="event"
-            :title="t('section.schedule')"
-          >
-            <div class="column no-wrap q-gutter-y-md">
-              <!-- Dates -->
-              <date-range-input
-                v-model:from="event.startAt"
-                v-model:to="event.endAt"
-                :disable="loading"
-                :label="t('field.dateRange')"
-                :rules="[
-                  (val?: string) => !!val || t('validation.dateRange.empty'),
-                ]"
-                hide-bottom-space
-                outlined
-                rounded
-              >
-                <template #before>
-                  <q-icon name="event" />
-                </template>
-              </date-range-input>
-
-              <!-- Times -->
-              <div class="row q-col-gutter-sm">
-                <time-input
-                  v-model="event.startAt"
-                  :disable="loading"
-                  :label="t('field.startTime')"
-                  :rules="[
-                    (val?: string) => !!val || t('validation.startAt.empty'),
-                  ]"
-                  class="col"
-                  hide-bottom-space
-                  outlined
-                  rounded
-                >
-                  <template #before>
-                    <q-icon name="schedule" />
-                  </template>
-                </time-input>
-
-                <time-input
-                  v-model="event.endAt"
-                  :disable="loading"
-                  :label="t('field.endTime')"
-                  :rules="[
-                    (val?: string) => !!val || t('validation.endAt.empty'),
-                    () =>
-                      !event?.startAt ||
-                      !event?.endAt ||
-                      new Date(event?.endAt) > new Date(event?.startAt) ||
-                      t('validation.endAt.min'),
-                  ]"
-                  class="col"
-                  hide-bottom-space
-                  outlined
-                  rounded
-                >
-                  <template #before>
-                    <q-icon name="schedule" />
-                  </template>
-                </time-input>
-              </div>
-
-              <!-- Timezone -->
-              <timezone-select
-                v-model="event.timezone"
-                :disable="loading"
-                :label="t('field.timezone')"
-                :rules="[
-                  (val?: string) => !!val || t('validation.timezone.empty'),
-                ]"
-              />
-            </div>
-          </settings-section>
-
-          <!-- Registration -->
-          <settings-section
-            icon="how_to_reg"
-            :title="t('section.registration')"
-          >
-            <div class="column no-wrap q-gutter-y-md">
-              <div
-                v-if="windowFrozen"
-                class="text-body2 text-on-surface-variant"
-                data-test="registration-window-frozen"
-              >
-                {{ t('registrationPurged') }}
-              </div>
-              <!-- Registration opens -->
-              <date-time-input
-                v-model="event.registrationOpensAt"
-                :disable="loading || windowFrozen"
-                :label="t('field.registrationOpensAt')"
-                :rules="[
-                  (val?: string | null) =>
-                    !val ||
-                    !event?.registrationClosesAt ||
-                    new Date(val) < new Date(event.registrationClosesAt) ||
-                    t('validation.registrationOpensAt.before_close'),
-                ]"
-                clearable
-                hide-bottom-space
-                outlined
-                rounded
-              >
-                <template #before>
-                  <q-icon name="lock_open" />
-                </template>
-              </date-time-input>
-
-              <!-- Registration closes -->
-              <date-time-input
-                v-model="event.registrationClosesAt"
-                :disable="loading || windowFrozen"
-                :label="t('field.registrationClosesAt')"
-                :rules="[
-                  (val?: string | null) =>
-                    !!val ||
-                    !event?.registrationOpensAt ||
-                    t('validation.registrationClosesAt.required'),
-                  (val?: string | null) =>
-                    !val ||
-                    !event?.registrationOpensAt ||
-                    new Date(val) > new Date(event.registrationOpensAt) ||
-                    t('validation.registrationClosesAt.after_open'),
-                ]"
-                clearable
-                hide-bottom-space
-                outlined
-                rounded
-              >
-                <template #before>
-                  <q-icon name="lock" />
-                </template>
-              </date-time-input>
-
-              <!-- Admission mode -->
-              <q-select
-                v-model="event.confirmationMode"
-                :label="t('field.confirmation_mode')"
-                :options="confirmationModeOptions"
-                map-options
-                emit-value
-                outlined
-                rounded
-              >
-                <template #before>
-                  <q-icon name="task_alt" />
-                </template>
-              </q-select>
-            </div>
-          </settings-section>
-
-          <!-- Pricing & visibility -->
-          <settings-section
-            icon="sell"
-            :title="t('section.pricing')"
-          >
-            <div class="column no-wrap q-gutter-y-md">
-              <!-- Price -->
-              <translated-input
-                v-model.number="event.price"
-                :countries="event.countries"
-                :disable="loading"
-                :label="t('field.price')"
-                :rules="[
-                  (val?: number) =>
-                    !!val || val === 0 || t('validation.price.empty'),
-                  (val: number) => val >= 0 || t('validation.price.positive'),
-                ]"
-                hide-bottom-space
-                input-class="text-right"
-                per-group
-                outlined
-                rounded
-                :suffix="currencySymbol(event.currency, locale)"
-                type="number"
-              >
-                <template #before>
-                  <q-icon name="sell" />
-                </template>
-              </translated-input>
-
-              <!-- Listed -->
-              <q-toggle
-                v-model="event.listed"
-                :label="t('field.listed')"
-              />
-            </div>
-          </settings-section>
-        </div>
-      </div>
-
-      <!-- Floating MD3 action toolbar -->
-      <m-toolbar
-        floating
-        class="event-actions"
+      <!-- General -->
+      <settings-section
+        icon="badge"
+        :title="t('section.general')"
       >
-        <m-btn
-          :label="t('action.reset')"
-          :disable="loading"
-          color="primary"
-          text
-          type="reset"
-        />
+        <div class="row q-col-gutter-md">
+          <!-- Name -->
+          <translated-input
+            v-model="event.name"
+            :disable="loading"
+            :label="t('field.name')"
+            :locales="eventTextLocales(event.countries)"
+            :rules="[
+              (val?: string) => !!val || t('validation.name.empty'),
+              (val: string) => val.length <= 255 || t('validation.name.length'),
+            ]"
+            class="col-12"
+            hide-bottom-space
+            outlined
+            rounded
+          >
+            <template #before>
+              <q-icon name="title" />
+            </template>
+          </translated-input>
+
+          <!-- Location -->
+          <translated-input
+            v-model="event.location"
+            :disable="loading"
+            :label="t('field.location')"
+            :locales="eventTextLocales(event.countries)"
+            :rules="[
+              (val?: string) => !!val || t('validation.location.empty'),
+              (val: string) =>
+                val.length < 255 || t('validation.location.length'),
+            ]"
+            class="col-12"
+            hide-bottom-space
+            outlined
+            rounded
+          >
+            <template #before>
+              <q-icon name="map" />
+            </template>
+          </translated-input>
+
+          <!-- Organizer -->
+          <translated-input
+            v-model="event.organizer"
+            :disable="loading"
+            :label="t('field.organizer')"
+            :countries="event.countries"
+            :rules="[
+              (val?: string) => !!val || t('validation.organizer.empty'),
+              (val: string) =>
+                val.length <= 255 || t('validation.organizer.length'),
+            ]"
+            class="col-12 col-md-6"
+            hide-bottom-space
+            per-group
+            outlined
+            rounded
+          >
+            <template #before>
+              <q-icon name="corporate_fare" />
+            </template>
+          </translated-input>
+
+          <!-- Contact email -->
+          <translated-input
+            v-model="event.contactEmail"
+            :disable="loading"
+            :label="t('field.contactEmail')"
+            :countries="event.countries"
+            :rules="[
+              (val?: string) => !!val || t('validation.contactEmail.empty'),
+            ]"
+            class="col-12 col-md-6"
+            type="email"
+            hide-bottom-space
+            per-group
+            outlined
+            rounded
+          >
+            <template #before>
+              <q-icon name="email" />
+            </template>
+          </translated-input>
+        </div>
+      </settings-section>
+
+      <!-- Schedule -->
+      <settings-section
+        icon="event"
+        :title="t('section.schedule')"
+      >
+        <div class="row q-col-gutter-md">
+          <!-- Dates. Wrapped: the input forwards attributes to its inner field. -->
+          <div class="col-12 col-md-6">
+            <date-range-input
+              v-model:from="event.startAt"
+              v-model:to="event.endAt"
+              :disable="loading"
+              :label="t('field.dateRange')"
+              :rules="[
+                (val?: string) => !!val || t('validation.dateRange.empty'),
+              ]"
+              hide-bottom-space
+              outlined
+              rounded
+            >
+              <template #before>
+                <q-icon name="event" />
+              </template>
+            </date-range-input>
+          </div>
+
+          <!-- Timezone -->
+          <timezone-select
+            v-model="event.timezone"
+            :disable="loading"
+            :label="t('field.timezone')"
+            :rules="[(val?: string) => !!val || t('validation.timezone.empty')]"
+            class="col-12 col-md-6"
+          >
+            <template #before>
+              <q-icon name="public" />
+            </template>
+          </timezone-select>
+
+          <!-- Times -->
+          <time-input
+            v-model="event.startAt"
+            :disable="loading"
+            :label="t('field.startTime')"
+            :rules="[(val?: string) => !!val || t('validation.startAt.empty')]"
+            class="col-12 col-sm-6"
+            hide-bottom-space
+            outlined
+            rounded
+          >
+            <template #before>
+              <q-icon name="schedule" />
+            </template>
+          </time-input>
+
+          <time-input
+            v-model="event.endAt"
+            :disable="loading"
+            :label="t('field.endTime')"
+            :rules="[
+              (val?: string) => !!val || t('validation.endAt.empty'),
+              () =>
+                !event?.startAt ||
+                !event?.endAt ||
+                new Date(event?.endAt) > new Date(event?.startAt) ||
+                t('validation.endAt.min'),
+            ]"
+            class="col-12 col-sm-6"
+            hide-bottom-space
+            outlined
+            rounded
+          >
+            <template #before>
+              <q-icon name="schedule" />
+            </template>
+          </time-input>
+        </div>
+      </settings-section>
+
+      <!-- Registration -->
+      <settings-section
+        icon="how_to_reg"
+        :title="t('section.registration')"
+        :summary="
+          windowFrozen ? t('registrationPurged') : t('registrationHint')
+        "
+      >
+        <div class="row q-col-gutter-md">
+          <!-- Registration opens -->
+          <date-time-input
+            v-model="event.registrationOpensAt"
+            :disable="loading || windowFrozen"
+            :label="t('field.registrationOpensAt')"
+            :rules="[
+              (val?: string | null) =>
+                !val ||
+                !event?.registrationClosesAt ||
+                new Date(val) < new Date(event.registrationClosesAt) ||
+                t('validation.registrationOpensAt.before_close'),
+            ]"
+            class="col-12 col-md-6"
+            clearable
+            hide-bottom-space
+            outlined
+            rounded
+          >
+            <template #before>
+              <q-icon name="lock_open" />
+            </template>
+          </date-time-input>
+
+          <!-- Registration closes -->
+          <date-time-input
+            v-model="event.registrationClosesAt"
+            :disable="loading || windowFrozen"
+            :label="t('field.registrationClosesAt')"
+            :rules="[
+              (val?: string | null) =>
+                !!val ||
+                !event?.registrationOpensAt ||
+                t('validation.registrationClosesAt.required'),
+              (val?: string | null) =>
+                !val ||
+                !event?.registrationOpensAt ||
+                new Date(val) > new Date(event.registrationOpensAt) ||
+                t('validation.registrationClosesAt.after_open'),
+            ]"
+            class="col-12 col-md-6"
+            clearable
+            hide-bottom-space
+            outlined
+            rounded
+          >
+            <template #before>
+              <q-icon name="lock" />
+            </template>
+          </date-time-input>
+
+          <!-- Admission mode -->
+          <q-select
+            v-model="event.confirmationMode"
+            :disable="loading"
+            :label="t('field.confirmation_mode')"
+            :options="confirmationModeOptions"
+            class="col-12 col-md-6"
+            map-options
+            emit-value
+            outlined
+            rounded
+          >
+            <template #before>
+              <q-icon name="task_alt" />
+            </template>
+          </q-select>
+        </div>
+      </settings-section>
+
+      <!-- Participants -->
+      <settings-section
+        icon="groups"
+        :title="t('section.participants')"
+      >
+        <div class="row q-col-gutter-md">
+          <!-- Max participants -->
+          <translated-input
+            v-model.number="event.maxParticipants"
+            :disable="loading"
+            :label="t('field.maxParticipants')"
+            :countries="event.countries"
+            :rules="[
+              (val?: number) => !!val || t('validation.maxParticipants.empty'),
+              (val: number) =>
+                val >= 0 || t('validation.maxParticipants.positive'),
+            ]"
+            class="col-12 col-md-6"
+            hide-bottom-space
+            per-group
+            outlined
+            rounded
+            type="number"
+          >
+            <template #before>
+              <q-icon name="group" />
+            </template>
+          </translated-input>
+
+          <!-- Age range -->
+          <q-input
+            v-model.number="event.minAge"
+            :disable="loading"
+            :label="t('field.minAge')"
+            :rules="[
+              (val?: number) => !!val || t('validation.minAge.empty'),
+              (val: number) => val > 0 || t('validation.minAge.positive'),
+              (val: number) => val < 100 || t('validation.minAge.max'),
+            ]"
+            class="col-6 col-md-3"
+            hide-bottom-space
+            outlined
+            rounded
+            type="number"
+          >
+            <template #before>
+              <q-icon name="remove" />
+            </template>
+          </q-input>
+
+          <q-input
+            v-model.number="event.maxAge"
+            :disable="loading"
+            :label="t('field.maxAge')"
+            :rules="[
+              (val?: number) => !!val || t('validation.maxAge.empty'),
+              (val: number) =>
+                (event?.minAge && val >= event.minAge) ||
+                t('validation.maxAge.min'),
+              (val: number) => val < 100 || t('validation.minAge.max'),
+            ]"
+            class="col-6 col-md-3"
+            hide-bottom-space
+            outlined
+            rounded
+            type="number"
+          >
+            <template #before>
+              <q-icon name="add" />
+            </template>
+          </q-input>
+        </div>
+      </settings-section>
+
+      <!-- Pricing & visibility -->
+      <settings-section
+        icon="sell"
+        :title="t('section.pricing')"
+      >
+        <div class="row q-col-gutter-md">
+          <!-- Price -->
+          <translated-input
+            v-model.number="event.price"
+            :countries="event.countries"
+            :disable="loading"
+            :label="t('field.price')"
+            :rules="[
+              (val?: number) =>
+                !!val || val === 0 || t('validation.price.empty'),
+              (val: number) => val >= 0 || t('validation.price.positive'),
+            ]"
+            class="col-12 col-md-6"
+            hide-bottom-space
+            input-class="text-right"
+            per-group
+            outlined
+            rounded
+            :suffix="currencySymbol(event.currency, locale)"
+            type="number"
+          >
+            <template #before>
+              <q-icon name="sell" />
+            </template>
+          </translated-input>
+
+          <!-- Listed -->
+          <div class="col-12">
+            <q-toggle
+              v-model="event.listed"
+              :disable="loading"
+              :label="t('field.listed')"
+            />
+          </div>
+        </div>
+      </settings-section>
+
+      <div class="row items-center q-gutter-sm">
         <m-btn
           :label="t('action.submit.edit')"
           :loading
-          :disable="!can('event.edit')"
-          color="primary"
+          :disable="!preventLeave || !can('event.edit')"
+          primary
           type="submit"
         />
-      </m-toolbar>
+        <m-btn
+          :label="t('action.reset')"
+          :disable="!preventLeave || loading"
+          primary
+          text
+          type="reset"
+        />
+      </div>
     </q-form>
   </page-state-handler>
 </template>
@@ -435,7 +427,6 @@ import TimezoneSelect from '@/components/common/inputs/TimezoneSelect.vue';
 import { useI18n } from 'vue-i18n';
 import type { QSelectOption } from 'quasar';
 import { deepToRaw } from '@/utils/deepToRaw';
-import { MToolbar } from '@anoyomoose/q2-fresh-paint-md3e/components/Md3eToolbar';
 import { MBtn } from '@anoyomoose/q2-fresh-paint-md3e/components/Md3eBtn';
 import { usePermissions } from '@/composables/permissions';
 import { useDraft } from '@/composables/draft';
@@ -524,41 +515,7 @@ async function onSubmit() {
 
 <style scoped>
 .event-edit {
-  max-width: 1100px;
-  /* Reserve space so the last card never hides behind the floating bar. */
-  padding-bottom: 88px;
-}
-
-/* The default page padding feels cramped under the app bar on phones. */
-@media (max-width: 599px) {
-  .event-edit-page {
-    padding-top: 24px;
-  }
-}
-
-.edit-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: start;
-  gap: 16px;
-}
-
-/* Quasar's md breakpoint, where the cards used to split into two columns. */
-@media (min-width: 1024px) {
-  .edit-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* Pin the toolbar to the bottom-centre of the viewport so it always floats
-   above the content, regardless of form length. The pill/elevation styling
-   comes from the `floating` prop. */
-.event-actions {
-  position: fixed;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 5;
+  max-width: 960px;
 }
 </style>
 
@@ -639,10 +596,11 @@ confirmation_mode:
   manual: 'Manual'
 
 action:
-  reset: 'Reset'
+  reset: 'Discard changes'
   submit:
     create: 'Create'
     edit: 'Save'
+registrationHint: 'Leave both times empty to keep registration closed. Without an opening time, it opens right away.'
 registrationPurged: 'Registration data of this event was deleted, so its registration stays closed.'
 </i18n>
 
@@ -723,10 +681,11 @@ confirmation_mode:
   manual: 'Manuell'
 
 action:
-  reset: 'Reset'
+  reset: 'Änderungen verwerfen'
   submit:
     create: 'Erstellen'
     edit: 'Speichern'
+registrationHint: 'Ohne Öffnungs- und Schließzeitpunkt bleibt die Anmeldung geschlossen. Ohne Öffnungszeitpunkt öffnet sie sofort.'
 registrationPurged: 'Die Anmeldedaten dieser Veranstaltung wurden gelöscht, deshalb bleibt die Anmeldung geschlossen.'
 </i18n>
 
@@ -810,10 +769,11 @@ confirmation_mode:
   manual: 'Manuel'
 
 action:
-  reset: 'Réinitialiser'
+  reset: 'Annuler les modifications'
   submit:
     create: 'Créer'
     edit: 'Sauver'
+registrationHint: "Sans heure d'ouverture ni de clôture, les inscriptions restent fermées. Sans heure d'ouverture, elles ouvrent immédiatement."
 registrationPurged: 'Les données d’inscription de cet événement ont été supprimées, les inscriptions restent donc fermées.'
 </i18n>
 
@@ -894,10 +854,11 @@ confirmation_mode:
   manual: 'Ręczny'
 
 action:
-  reset: 'Resetuj'
+  reset: 'Odrzuć zmiany'
   submit:
     create: 'Utwórz'
     edit: 'Zapisz'
+registrationHint: 'Bez czasu otwarcia i zamknięcia rejestracja pozostaje zamknięta. Bez czasu otwarcia otwiera się od razu.'
 registrationPurged: 'Dane zgłoszeń tego wydarzenia zostały usunięte, dlatego zgłoszenia pozostają zamknięte.'
 </i18n>
 
@@ -978,9 +939,10 @@ confirmation_mode:
   manual: 'Manuální'
 
 action:
-  reset: 'Resetovat'
+  reset: 'Zahodit změny'
   submit:
     create: 'Vytvořit'
     edit: 'Uložit'
+registrationHint: 'Bez času otevření i uzavření zůstane registrace zavřená. Bez času otevření se otevře okamžitě.'
 registrationPurged: 'Údaje z přihlášek této akce byly smazány, proto přihlašování zůstává uzavřené.'
 </i18n>
