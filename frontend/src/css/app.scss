@@ -1,5 +1,23 @@
 // app global css in SCSS form
 
+// The wordmark's typeface, self-hosted: only the weight the brand uses.
+@import '@fontsource/manrope/700.css';
+
+// The app name set as the wordmark, in the logo's own ink. Fixed brand colors
+// rather than theme tokens, like the logo beside it, so it matches the symbol
+// in both modes.
+.brand-name {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  font-size: 24px;
+  color: #33406d;
+}
+
+.body--dark .brand-name {
+  color: #dde2ff;
+}
+
 // q-bar — used as dialog title headers; align with MD3 surface tokens
 // instead of the default flat grey. Explicit `bg-*` classes still win
 // because Quasar's color helpers use `!important`.

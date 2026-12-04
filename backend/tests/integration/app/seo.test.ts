@@ -4,6 +4,7 @@ import {
   OrganizationFactory,
 } from '../../../prisma/factories/index.js';
 import { request } from '../utils/request.js';
+import config from '#config/index';
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -28,6 +29,30 @@ describe('GET /robots.txt', () => {
     expect(headers['content-type']).toContain('text/plain');
     expect(text).toContain('Disallow: /management');
     expect(text).toContain('Sitemap: http://localhost:3000/sitemap.xml');
+  });
+});
+
+describe('GET /manifest.webmanifest', () => {
+  it('should name the deployment and list installable icons', async () => {
+    const { text, headers } = await request()
+      .get('/manifest.webmanifest')
+      .expect(200);
+
+    expect(headers['content-type']).toContain('application/manifest+json');
+
+    const manifest = JSON.parse(text) as {
+      name: string;
+      display: string;
+      icons: { sizes: string; purpose: string }[];
+    };
+    expect(manifest.name).toBe(config.appName);
+    expect(manifest.display).toBe('standalone');
+    expect(manifest.icons).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ sizes: '512x512', purpose: 'any' }),
+        expect.objectContaining({ sizes: '512x512', purpose: 'maskable' }),
+      ]),
+    );
   });
 });
 

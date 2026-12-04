@@ -1,4 +1,9 @@
-# Inscriva
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="frontend/src/assets/brand/horizontal-dark.svg">
+    <img src="frontend/src/assets/brand/horizontal-light.svg" alt="Inscriva" height="80">
+  </picture>
+</h1>
 
 An open-source platform for national and international event registrations —
 camps, seminars, workshops, youth exchanges, and similar events. Inscriva takes an
