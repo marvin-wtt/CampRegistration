@@ -1,6 +1,7 @@
 export default {
   title: '{event.name}',
   description: '{event.startAtDate} - {event.endAtDate}',
+  logo: '{event.logo}',
   logoHeight: '80px',
   logoPosition: 'right',
   pages: [
@@ -191,7 +192,7 @@ export default {
       name: 'p_consent',
       title: {
         en: 'Consents',
-        fr: 'Approbations',
+        fr: 'Consentements',
         de: 'Zustimmung',
         pl: 'Zgody',
         cs: 'Souhlasy',

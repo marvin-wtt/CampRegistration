@@ -180,19 +180,19 @@ const generalMessageTemplates: PresetMessageTemplates = {
     },
     body: {
       en: `<p>Hi {{ registration.computedData.firstName }},</p>
-           <p>We're sorry to inform you that your registration for <strong>{{ event.name }}</strong> has been canceled. If you believe this is a mistake or have any questions, please reply to this email.</p>
+           <p>Your registration for <strong>{{ event.name }}</strong> has been canceled. If you believe this is a mistake or have any questions, please reply to this email.</p>
            <p>Best regards,<br>Your Event Team</p>`,
       de: `<p>Hallo {{ registration.computedData.firstName }},</p>
-           <p>wir bedauern, dir mitteilen zu müssen, dass deine Anmeldung zu <strong>{{ event.name }}</strong> storniert wurde. Falls du denkst, dass dies ein Fehler ist oder du Fragen hast, antworte bitte auf diese E-Mail.</p>
+           <p>deine Anmeldung zu <strong>{{ event.name }}</strong> wurde storniert. Falls du denkst, dass dies ein Fehler ist oder du Fragen hast, antworte bitte auf diese E-Mail.</p>
            <p>Herzliche Grüße<br>Dein Veranstaltungsteam</p>`,
       fr: `<p>Salut {{ registration.computedData.firstName }},</p>
-           <p>nous sommes désolés de t'informer que ton inscription à l'événement <strong>{{ event.name }}</strong> a été annulée. Si tu penses qu'il s'agit d'une erreur ou si tu as des questions, réponds à cet e-mail.</p>
+           <p>ton inscription à l'événement <strong>{{ event.name }}</strong> a été annulée. Si tu penses qu'il s'agit d'une erreur ou si tu as des questions, réponds à cet e-mail.</p>
            <p>Bien à toi,<br>Ton équipe de l'événement</p>`,
       pl: `<p>Cześć {{ registration.computedData.firstName }},</p>
-           <p>z przykrością informujemy, że Twoje zgłoszenie na wydarzenie <strong>{{ event.name }}</strong> zostało anulowane. Jeśli uważasz, że to pomyłka lub masz pytania, odpowiedz na tego maila.</p>
+           <p>Twoje zgłoszenie na wydarzenie <strong>{{ event.name }}</strong> zostało anulowane. Jeśli uważasz, że to pomyłka lub masz pytania, odpowiedz na tego maila.</p>
            <p>Serdecznie pozdrawiamy,<br>Zespół wydarzenia</p>`,
       cs: `<p>Ahoj {{ registration.computedData.firstName }},</p>
-           <p>s politováním ti oznamujeme, že tvoje registrace na akci <strong>{{ event.name }}</strong> byla zrušena. Pokud si myslíš, že jde o omyl, nebo máš dotazy, odpověz na tento e-mail.</p>
+           <p>tvoje registrace na akci <strong>{{ event.name }}</strong> byla zrušena. Pokud si myslíš, že jde o omyl, nebo máš dotazy, odpověz na tento e-mail.</p>
            <p>S pozdravem,<br>Tým akce</p>`,
     },
   },

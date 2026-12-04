@@ -167,7 +167,7 @@
           <q-select
             v-model="data.align"
             :label="t('field.align.label')"
-            :hint="t('field.hideIf.hint')"
+            :hint="t('field.align.hint')"
             :options="alignOptions"
             emit-value
             map-options
