@@ -1,5 +1,9 @@
-import { afterEach, describe, expect, it } from 'vitest';
-import { appName, DEFAULT_APP_NAME } from '@/utils/appName';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { createI18n } from 'vue-i18n';
+import { appName, DEFAULT_APP_NAME, i18nLiteral } from '@/utils/appName';
+
+// The global setup mocks vue-i18n; `i18nLiteral` is about the real compiler.
+vi.unmock('vue-i18n');
 
 const setMeta = (content: string) => {
   const meta = document.createElement('meta');
@@ -29,5 +33,39 @@ describe('appName', () => {
     setMeta('   ');
 
     expect(appName()).toBe(DEFAULT_APP_NAME);
+  });
+});
+
+describe('i18nLiteral', () => {
+  const render = (name: string) => {
+    const i18n = createI18n({
+      legacy: false,
+      locale: 'en-US',
+      missingWarn: false,
+      fallbackWarn: false,
+      messages: { 'en-US': { tagline: '@:app_name runs here' } },
+    });
+    i18n.global.mergeLocaleMessage('en-US', { app_name: i18nLiteral(name) });
+
+    return {
+      direct: i18n.global.t('app_name'),
+      linked: i18n.global.t('tagline'),
+    };
+  };
+
+  it.each([
+    'Inscriva',
+    'Camps | Seminars',
+    'Lager {2026}',
+    'events@home',
+    '@:other',
+    '100% Camps',
+    'Camps $ Co',
+    "Max's Camps",
+  ])('renders %s literally, directly and through a link', (name) => {
+    expect(render(name)).toEqual({
+      direct: name,
+      linked: `${name} runs here`,
+    });
   });
 });

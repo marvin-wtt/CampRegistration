@@ -16,3 +16,16 @@ export function appName(doc: Document = document): string {
 
   return content || DEFAULT_APP_NAME;
 }
+
+// vue-i18n's message syntax: `{…}` interpolation, `@` linked messages, `|`
+// plural forms, `%` / `$` reserved for named-format modifiers.
+const MESSAGE_SYNTAX = /[{}@|%$]/g;
+
+/**
+ * `text` as a vue-i18n message that renders literally. Each special character
+ * becomes a literal interpolation (`{'|'}`), the format's own escape — none of
+ * them is `'` or `\`, the two that would need escaping inside one.
+ */
+export function i18nLiteral(text: string): string {
+  return text.replace(MESSAGE_SYNTAX, (char) => `{'${char}'}`);
+}
