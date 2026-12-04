@@ -1,122 +1,174 @@
 <template>
-  <div class="row q-gutter-x-sm justify-center no-wrap">
-    <q-input
+  <!-- One native input carries the value (paste, autofill, Enter-to-submit);
+       it sits invisibly on top of the drawn slots. -->
+  <div
+    class="otp"
+    :class="{ 'otp--disabled': disable }"
+  >
+    <div
       v-for="i in length"
       :key="i"
-      v-model="fieldValues[i - 1]"
-      v-bind="attrs"
-      :ref="(el) => updateFieldRef(el as QInput | null, i - 1)"
-      :rules="[
-        (val?: string) => !required || (!!val && val.trim().length === 1),
-      ]"
-      hide-bottom-space
-      outlined
+      class="otp-slot rounded-md"
+      :class="{
+        'otp-slot--active': focused && i - 1 === activeIndex,
+        'otp-slot--error': hasError,
+      }"
+    >
+      {{ model?.[i - 1] ?? '' }}
+      <span
+        v-if="focused && i - 1 === activeIndex && !model?.[i - 1]"
+        class="otp-caret"
+      />
+    </div>
+
+    <input
+      ref="input"
+      :value="model"
+      :maxlength="length"
+      :disabled="disable"
+      :aria-invalid="hasError"
+      class="otp-native"
+      type="text"
       name="otp"
       inputmode="numeric"
-      maxlength="1"
-      mask="#"
-      input-class="text-center"
-      error-message=""
-      no-error-icon
-      style="width: 6ch"
-      @paste="(e: ClipboardEvent) => onPaste(e, i - 1)"
-      @keyup="(e: KeyboardEvent) => onKeyUp(e, i - 1)"
-      @update:model-value="(v) => onUpdate(v, i - 1)"
+      autocomplete="one-time-code"
+      autofocus
+      spellcheck="false"
+      @input="onInput"
+      @focus="onFocus"
+      @blur="focused = false"
+      @select="moveCaretToEnd"
+      @click="moveCaretToEnd"
     />
   </div>
 </template>
 
 <script setup lang="ts">
-import { nextTick, onBeforeUpdate, ref, useAttrs } from 'vue';
-import { QInput } from 'quasar';
+import { computed, ref, useTemplateRef } from 'vue';
+import { useFormChild } from 'quasar';
 
-const model = defineModel<string>();
-const attrs = useAttrs();
-const { length = 6, required = false } = defineProps<{
+const model = defineModel<string>({ default: '' });
+
+const {
+  length = 6,
+  required = false,
+  disable = false,
+} = defineProps<{
   length?: number;
   required?: boolean;
+  disable?: boolean;
 }>();
 
-const fields = ref<QInput[]>([]);
-const fieldValues = ref<string[]>([]);
+const input = useTemplateRef<HTMLInputElement>('input');
+const focused = ref<boolean>(false);
+const hasError = ref<boolean>(false);
 
-// make sure to reset the refs before each update
-onBeforeUpdate(() => {
-  fields.value = [];
+const activeIndex = computed(() => Math.min(model.value.length, length - 1));
+
+useFormChild({
+  validate: () => {
+    hasError.value = required && model.value.length !== length;
+    return !hasError.value;
+  },
+  resetValidation: () => {
+    hasError.value = false;
+  },
+  requiresQForm: false,
 });
 
-const updateFieldRef = (element: QInput | null, index: number) => {
-  if (element) {
-    fields.value[index] = element;
+function onInput(event: Event) {
+  const target = event.target as HTMLInputElement;
+  const digits = target.value.replace(/\D/g, '').slice(0, length);
+  // Write back so rejected characters never show up in the field
+  target.value = digits;
+  model.value = digits;
+  hasError.value = false;
+}
+
+function onFocus() {
+  focused.value = true;
+  moveCaretToEnd();
+}
+
+// Digits are entered and removed only at the end, like the slots show
+function moveCaretToEnd() {
+  const el = input.value;
+  if (el) {
+    el.setSelectionRange(el.value.length, el.value.length);
   }
-};
-
-const focus = (index: number) => {
-  if (index < 0) {
-    return;
-  }
-
-  if (index < length) {
-    fields.value[index]?.select();
-    return;
-  }
-
-  // If the index is out of bounds, unselect the last field
-  fields.value[length - 1]?.select();
-  fields.value[length - 1]?.blur();
-};
-
-const onUpdate = (value: string | number | null, index: number) => {
-  model.value = fieldValues.value.join('');
-
-  if (!value) {
-    return;
-  }
-
-  focus(index + 1);
-};
-
-const onKeyUp = (event: KeyboardEvent, index: number) => {
-  const key = event.key;
-
-  switch (key) {
-    case 'Delete':
-      fieldValues.value[index] = '';
-      break;
-    case 'ArrowLeft':
-    case 'Backspace':
-      focus(index - 1);
-      break;
-    case 'ArrowRight':
-      focus(index + 1);
-      break;
-  }
-};
-
-function onPaste(event: ClipboardEvent, index: number) {
-  const clipboardData = event.clipboardData;
-  if (!clipboardData) {
-    return;
-  }
-
-  const pastedData = clipboardData.getData('text/plain').trim();
-  if (pastedData.length === 0 || pastedData.length > length - index) {
-    return;
-  }
-
-  event.preventDefault();
-
-  for (let i = 0; i < pastedData.length; i++) {
-    fieldValues.value[index + i] = pastedData[i]!;
-  }
-
-  model.value = fieldValues.value.join('');
-
-  void nextTick(() => {
-    // Postpone focus to wait for initial update by the input
-    focus(index + pastedData.length);
-  });
 }
 </script>
 
-<style scoped></style>
+<style scoped lang="scss">
+.otp {
+  position: relative;
+  display: flex;
+  gap: 0.5rem;
+  // Shrink to the slots so the native input doesn't overhang them
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.otp--disabled {
+  opacity: 0.38;
+}
+
+.otp-slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  flex: 0 1 auto;
+  min-width: 0;
+  height: 3.5rem;
+  border: 1px solid var(--md3-outline);
+  background: var(--md3-surface-container-highest);
+  color: var(--md3-on-surface);
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.otp-slot--active {
+  border-color: var(--md3-primary);
+  box-shadow: inset 0 0 0 1px var(--md3-primary);
+}
+
+.otp-slot--error {
+  border-color: var(--md3-error);
+}
+
+.otp-caret {
+  width: 2px;
+  height: 1.5rem;
+  background: var(--md3-primary);
+  animation: otp-blink 1s steps(1) infinite;
+}
+
+@keyframes otp-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.otp-native {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+  font-size: 16px; // ≥16px keeps iOS from zooming on focus
+  cursor: text;
+
+  &::selection {
+    background: transparent;
+  }
+}
+</style>
