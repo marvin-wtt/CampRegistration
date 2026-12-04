@@ -8,10 +8,25 @@ import {
 const KEY_LENGTH = 32;
 const MAX_KEY_ID_LENGTH = 255;
 
-// Baked into every encrypted message; changing it breaks decryption of
-// already-encrypted files. NOT tied to the product name — do not update this
-// during a rename, only via a deliberate re-encryption migration.
+/**
+ * The namespace new files' data keys are wrapped under. It is stored beside
+ * each wrapped data key, and a raw keyring only unwraps keys whose namespace
+ * matches its own — so it is a matching label, not key material.
+ *
+ * Changing it is safe only by moving the old value into
+ * `LEGACY_KEY_NAMESPACES` in the same change, never by replacing it outright:
+ * files written under the old one would otherwise stop decrypting.
+ */
 const KEY_NAMESPACE = 'inscriva/file-storage';
+
+/**
+ * Namespaces earlier versions wrapped data keys under. Decrypt-only: every
+ * configured key is also tried under each of these, so files written before a
+ * rename keep decrypting. Remove one only once no file written under it
+ * remains (re-encrypted, or purged by retention) — the frozen production
+ * fixture in `backward-compat.test.ts` was written under the first.
+ */
+const LEGACY_KEY_NAMESPACES = ['camp-registration/file-storage'] as const;
 
 /**
  * Encrypt and decrypt are separate keyrings on purpose: a multi-keyring
@@ -22,9 +37,27 @@ const KEY_NAMESPACE = 'inscriva/file-storage';
 export interface StorageKeyring {
   /** The first configured key only — wraps the data key of new files. */
   encrypt: KeyringNode;
-  /** All configured keys — old keys stay readable after rotation. */
+  /**
+   * All configured keys, each under the current and every legacy namespace —
+   * old keys stay readable after rotation, old files after a rename.
+   */
   decrypt: KeyringNode;
 }
+
+const rawKeyring = (
+  keyName: string,
+  key: Buffer,
+  keyNamespace: string,
+): KeyringNode =>
+  new RawAesKeyringNode({
+    keyName,
+    keyNamespace,
+    // The ESDK rejects views into Node's shared buffer pool; copy the key
+    // into a buffer that owns its whole allocation.
+    unencryptedMasterKey: new Uint8Array(key),
+    wrappingSuite:
+      RawAesWrappingSuiteIdentifier.AES256_GCM_IV12_TAG16_NO_PADDING,
+  });
 
 /**
  * Builds the ESDK keyrings holding the master keys that wrap per-file data
@@ -45,7 +78,7 @@ export function parseStorageKeyring(spec: string): StorageKeyring {
   }
 
   const seen = new Set<string>();
-  const keyrings = entries.map((entry) => {
+  const keys = entries.map((entry) => {
     const separatorIndex = entry.indexOf(':');
     if (separatorIndex <= 0) {
       throw new Error(
@@ -73,24 +106,22 @@ export function parseStorageKeyring(spec: string): StorageKeyring {
       );
     }
 
-    return new RawAesKeyringNode({
-      keyName: id,
-      keyNamespace: KEY_NAMESPACE,
-      // The ESDK rejects views into Node's shared buffer pool; copy the key
-      // into a buffer that owns its whole allocation.
-      unencryptedMasterKey: new Uint8Array(key),
-      wrappingSuite:
-        RawAesWrappingSuiteIdentifier.AES256_GCM_IV12_TAG16_NO_PADDING,
-    });
+    return { id, key };
   });
 
-  const [generator, ...children] = keyrings;
+  const [current] = keys;
 
   return {
-    encrypt: generator,
-    decrypt:
-      children.length === 0
-        ? generator
-        : new MultiKeyringNode({ generator, children }),
+    encrypt: rawKeyring(current.id, current.key, KEY_NAMESPACE),
+    // Children only, no generator: a multi-keyring without one cannot
+    // encrypt at all, so neither a rotated-out key nor a legacy namespace can
+    // ever end up wrapping a new file's data key.
+    decrypt: new MultiKeyringNode({
+      children: keys.flatMap(({ id, key }) =>
+        [KEY_NAMESPACE, ...LEGACY_KEY_NAMESPACES].map((namespace) =>
+          rawKeyring(id, key, namespace),
+        ),
+      ),
+    }),
   };
 }
