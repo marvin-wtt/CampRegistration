@@ -5,9 +5,9 @@
     @hide="onDialogHide"
   >
     <dialog-card
-      :title="t('title')"
-      :subtitle="t('description')"
-      icon="data_object"
+      :title="t(condition ? 'condition.title' : 'title')"
+      :subtitle="t(condition ? 'condition.description' : 'description')"
+      :icon="condition ? 'alt_route' : 'data_object'"
       :width="520"
       no-form
       @cancel="onDialogCancel"
@@ -102,8 +102,10 @@ const { dialogRef, onDialogHide, onDialogOK, onDialogCancel } =
 const { t } = useI18n();
 const quasar = useQuasar();
 
-const { tokens } = defineProps<{
+const { tokens, condition = false } = defineProps<{
   tokens: TokenItem[];
+  // Picks what a condition tests rather than a variable to insert.
+  condition?: boolean | undefined;
 }>();
 
 defineEmits([...useDialogPluginComponent.emits]);
@@ -161,6 +163,9 @@ title: 'Insert a variable'
 description: 'Variables are placeholders that are replaced with the actual values when the message is sent.'
 search: 'Search variables'
 empty: 'No matching variables'
+condition:
+  title: 'Add a condition'
+  description: 'The text inside the condition is only sent when this variable has a value. Add an otherwise branch for when it has none.'
 </i18n>
 
 <i18n lang="yaml" locale="de">
@@ -168,6 +173,9 @@ title: 'Variable einfügen'
 description: 'Variablen sind Platzhalter, die beim Versand der Nachricht durch die tatsächlichen Werte ersetzt werden.'
 search: 'Variablen durchsuchen'
 empty: 'Keine passenden Variablen'
+condition:
+  title: 'Bedingung hinzufügen'
+  description: 'Der Text in der Bedingung wird nur gesendet, wenn diese Variable einen Wert hat. Mit „Sonst“ legst du fest, was sonst gesendet wird.'
 </i18n>
 
 <i18n lang="yaml" locale="fr">
@@ -175,6 +183,9 @@ title: 'Insérer une variable'
 description: "Les variables sont des espaces réservés qui sont remplacés par les valeurs réelles lors de l'envoi du message."
 search: 'Rechercher des variables'
 empty: 'Aucune variable correspondante'
+condition:
+  title: 'Ajouter une condition'
+  description: "Le texte de la condition n'est envoyé que si cette variable a une valeur. Ajoutez une branche « sinon » pour le cas contraire."
 </i18n>
 
 <i18n lang="yaml" locale="pl">
@@ -182,6 +193,9 @@ title: 'Wstaw zmienną'
 description: 'Zmienne to symbole zastępcze, które podczas wysyłania wiadomości są zastępowane rzeczywistymi wartościami.'
 search: 'Szukaj zmiennych'
 empty: 'Brak pasujących zmiennych'
+condition:
+  title: 'Dodaj warunek'
+  description: 'Tekst w warunku jest wysyłany tylko wtedy, gdy ta zmienna ma wartość. Dodaj gałąź „w przeciwnym razie” na pozostałe przypadki.'
 </i18n>
 
 <i18n lang="yaml" locale="cs">
@@ -189,4 +203,7 @@ title: 'Vložit proměnnou'
 description: 'Proměnné jsou zástupné symboly, které se při odeslání zprávy nahradí skutečnými hodnotami.'
 search: 'Hledat proměnné'
 empty: 'Žádné odpovídající proměnné'
+condition:
+  title: 'Přidat podmínku'
+  description: 'Text v podmínce se odešle jen tehdy, když má tato proměnná hodnotu. Větví „jinak“ určíš, co se odešle v opačném případě.'
 </i18n>

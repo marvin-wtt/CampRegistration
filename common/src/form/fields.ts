@@ -220,6 +220,14 @@ export function extractEventDataTypes(form: object): string[] {
   return [...tags];
 }
 
+/** The field of the first question tagged `tag`, as `role`. */
+export function taggedField(form: object, tag: string): string | undefined {
+  return new SurveyModel(form)
+    .getAllQuestions(false, undefined, true)
+    .find((question) => eventDataTypeOf(question) === tag)
+    ?.getValueName();
+}
+
 function getNestedQuestion(
   question: Question | null | undefined,
   path: string[],

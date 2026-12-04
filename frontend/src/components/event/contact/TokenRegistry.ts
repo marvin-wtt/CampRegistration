@@ -6,6 +6,15 @@ export interface Token<TPath extends string = string> {
   category?: string | undefined;
   // `url` tokens always hold a link, so a button may point at them.
   type?: 'url' | undefined;
+  condition?: TokenCondition<TPath> | undefined;
+}
+
+/** What a condition on a token compares, and how. */
+export interface TokenCondition<TPath extends string = string> {
+  // The compared path, when not the token's own: a stored value, say.
+  path?: TPath | undefined;
+  type?: 'choice' | 'number' | undefined;
+  choices?: { value: string; label: string }[] | undefined;
 }
 
 export interface TokenGroup<TPath extends string = string> {

@@ -96,6 +96,12 @@ export interface RegistrationTemplatePayload {
   batchId?: string;
 }
 
+interface MailAnswers {
+  data: Record<string, unknown>;
+  role: unknown;
+  stored: Record<string, unknown>;
+}
+
 export class RegistrationTemplateMessage extends RegistrationMessage<RegistrationTemplatePayload> {
   static readonly type: string = 'registration:template:simple';
 
@@ -221,7 +227,7 @@ export class RegistrationTemplateMessage extends RegistrationMessage<Registratio
     };
   }
 
-  private mailAnswers?: { data: Record<string, unknown>; role: unknown };
+  private mailAnswers?: MailAnswers;
 
   /**
    * The answers a template may print, as shown in the template's language:
@@ -229,7 +235,7 @@ export class RegistrationTemplateMessage extends RegistrationMessage<Registratio
    * here, at render time, so the mail shows the snapshot it was queued with. A
    * form that can't be read yields none — never all of them.
    */
-  private answers(): { data: Record<string, unknown>; role: unknown } {
+  private answers(): MailAnswers {
     if (this.mailAnswers) {
       return this.mailAnswers;
     }
@@ -242,7 +248,7 @@ export class RegistrationTemplateMessage extends RegistrationMessage<Registratio
         registration.group,
         this.contact().locale,
       ).load(registration.data);
-      form.withoutSensitiveAnswers();
+      const stored = { ...form.withoutSensitiveAnswers() };
       // A tag no question carries is missing.
       const tagged: Partial<Record<string, unknown[]>> =
         form.extractEventData('displayValue');
@@ -251,12 +257,13 @@ export class RegistrationTemplateMessage extends RegistrationMessage<Registratio
         // Dates like the other dates: in the registration's full locale.
         data: form.displayData(this.locale()),
         role: tagged.role?.[0],
+        stored,
       };
     } catch (error) {
       logger.warn(
         `Registration ${registration.id}: answers left out of the mail, form unreadable: ${describeError(error)}`,
       );
-      this.mailAnswers = { data: {}, role: undefined };
+      this.mailAnswers = { data: {}, role: undefined, stored: {} };
     }
 
     return this.mailAnswers;
@@ -324,6 +331,11 @@ export class RegistrationTemplateMessage extends RegistrationMessage<Registratio
         reference: registration.paymentReference,
         locale: registration.locale,
         group: country(registration.group),
+        values: {
+          role: registration.role,
+          group: registration.group,
+          data: answers.stored,
+        },
         createdAt: formatDate(
           registration.createdAt,
           locale,

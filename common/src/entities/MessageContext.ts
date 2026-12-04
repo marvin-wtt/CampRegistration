@@ -49,6 +49,17 @@ export interface RegistrationMessageContext {
     locale: string;
     /** The group's country name. */
     group: string | null;
+    /**
+     * Stored values for conditions to compare (`{{#if (eq … "x")}}`): the same
+     * in every language, unlike the labels above. Not offered for printing.
+     */
+    values: {
+      role: string | null;
+      /** The group's country code. */
+      group: string | null;
+      /** The answers as stored, special-category ones cleared. */
+      data: Record<string, unknown>;
+    };
     createdAt: string;
     updatedAt: string;
   };

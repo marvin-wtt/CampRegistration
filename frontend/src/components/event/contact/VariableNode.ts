@@ -1,10 +1,20 @@
 import { Node, mergeAttributes, InputRule, PasteRule } from '@tiptap/core';
+import { CONDITION_SOURCE } from './ConditionNode';
 
 export interface VariableDefinition {
   value: string;
   label: string;
   category?: string | undefined;
   type?: 'url' | undefined;
+  condition?: ConditionTarget | undefined;
+}
+
+/** What a condition on a variable compares, and how. */
+export interface ConditionTarget {
+  // The compared path, when not the variable's own: a stored value, say.
+  path?: string | undefined;
+  type?: 'choice' | 'number' | undefined;
+  choices?: { value: string; label: string }[] | undefined;
 }
 
 export type VariableList = VariableDefinition[];
@@ -67,24 +77,33 @@ export function variableSource({ value, fallback }: VariableAttributes) {
     : `{{ ${value} }}`;
 }
 
-/** The editor's input: each variable in a node, block helpers left as text. */
+/** The editor's input: each variable and condition marker in a node. */
 export function wrapTemplateVariables(html: string): string {
   // Matches a whole tag, so a {{ some.variable }} inside an attribute such as
-  // a button's href stays as it is, or a variable in text.
-  const regex = new RegExp(`(<[^>]*>)|${VARIABLE_SOURCE}`, 'g');
-  return html.replace(regex, (match, tag?: string) =>
-    tag ? match : `<span data-variable>${match}</span>`,
+  // a button's href stays as it is. A variable with a fallback is tried
+  // before the condition markers it is made of.
+  const regex = new RegExp(
+    `(<[^>]*>)|(${VARIABLE_SOURCE})|${CONDITION_SOURCE}`,
+    'g',
   );
+  return html.replace(regex, (match, tag?: string, variable?: string) => {
+    if (tag) {
+      return match;
+    }
+    return variable
+      ? `<span data-variable>${match}</span>`
+      : `<span data-condition>${match}</span>`;
+  });
 }
 
 export function unwrapTemplateVariables(html: string): string {
-  // This regex matches the <span data-variable> wrapper around the template pattern.
+  // Matches the <span data-variable|data-condition> wrapper around a pattern.
   const regex = new RegExp(
-    String.raw`<span\b(?=[^>]*\bdata-variable\b)[^>]*>(${VARIABLE_SOURCE})<\/span>`,
+    String.raw`<span\b(?=[^>]*\bdata-(?:variable|condition)\b)[^>]*>((?:${VARIABLE_SOURCE})|(?:${CONDITION_SOURCE}))<\/span>`,
     'g',
   );
 
-  return html.replace(regex, (_match, variable: string) => variable);
+  return html.replace(regex, (_match, source: string) => source);
 }
 
 // Helper function to resolve label and category based on a variable value.

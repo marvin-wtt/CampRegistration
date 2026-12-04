@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   extractFormFields,
   getSelectOptions,
+  taggedField,
 } from '../../../src/form/index.js';
 
 describe('extractFormFields', () => {
@@ -287,5 +288,23 @@ describe('getSelectOptions', () => {
     };
 
     expect(getSelectOptions(form, 'p.d')).toEqual({ x: 'x' });
+  });
+});
+
+describe('taggedField', () => {
+  it('finds the field of a tagged question, nested in a panel too', () => {
+    const form = {
+      elements: [
+        { type: 'text', name: 'name' },
+        {
+          type: 'panel',
+          name: 'p',
+          elements: [{ type: 'dropdown', name: 'job', eventDataType: 'role' }],
+        },
+      ],
+    };
+
+    expect(taggedField(form, 'role')).toBe('job');
+    expect(taggedField(form, 'address.city')).toBeUndefined();
   });
 });

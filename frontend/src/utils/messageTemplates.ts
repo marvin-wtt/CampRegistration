@@ -1,4 +1,4 @@
-import type { MessageTemplate } from '@camp-registration/common/entities';
+import type { MessageTemplate } from '@inscriva/common/entities';
 
 /**
  * Whether a registration of `group` gets a mail for `trigger`. Unknown

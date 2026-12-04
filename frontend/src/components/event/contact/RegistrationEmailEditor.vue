@@ -14,15 +14,27 @@ import type {
   RegistrationMessagePath,
 } from '@inscriva/common/entities';
 import { computed } from 'vue';
-import { extractFormFields } from '@inscriva/common/form';
+import {
+  extractFormFields,
+  getSelectOptions,
+  taggedField,
+  withoutWildcard,
+} from '@inscriva/common/form';
+import { storeToRefs } from 'pinia';
+import { useEventDetailsStore } from '@/stores/event-details-store';
+import { useObjectTranslation } from '@/composables/objectTranslation';
+import { countryName } from '@/utils/countries';
 import EmailEditor from '@/components/event/contact/EmailEditor.vue';
 import { useI18n } from 'vue-i18n';
 import type {
   Token,
+  TokenCondition,
   TokenItem,
 } from '@/components/event/contact/TokenRegistry';
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
+const { to } = useObjectTranslation();
+const { data: event } = storeToRefs(useEventDetailsStore());
 
 const model = defineModel<string>({
   required: true,
@@ -39,13 +51,45 @@ const { form, trigger, singleLine, plainText, placeholder } = defineProps<{
 type Path = RegistrationMessagePath;
 
 // Keys under `token.<group>.<key>` name each token's label and caption.
-function token(group: string, key: string, value: Path): Token<Path> {
+function token(
+  group: string,
+  key: string,
+  value: Path,
+  condition?: TokenCondition<Path>,
+): Token<Path> {
   return {
     label: t(`token.${group}.${key}.label`),
     caption: t(`token.${group}.${key}.caption`),
     value,
+    condition,
   };
 }
+
+const NUMBER = { type: 'number' } as const;
+
+/** The choices a form field offers, compared by their stored values. */
+function choicesOf(field: string): TokenCondition<Path>['choices'] {
+  const options = form ? getSelectOptions(form, field) : undefined;
+  return options
+    ? Object.entries(options).map(([value, label]) => ({
+        value,
+        label: typeof label === 'string' ? label : to(label),
+      }))
+    : undefined;
+}
+
+// A list field (`tags.*`) is compared as a whole: it matches when any item does.
+function formFieldCondition(field: string): TokenCondition<Path> | undefined {
+  const path = withoutWildcard(field);
+  const choices = path.includes('*') ? undefined : choicesOf(field);
+  return choices
+    ? { path: `registration.values.data.${path}`, type: 'choice', choices }
+    : undefined;
+}
+
+const roleField = computed(() =>
+  form ? taggedField(form, 'role') : undefined,
+);
 
 function group(key: string, items: TokenItem<Path>[]): TokenItem<Path> {
   return {
@@ -71,7 +115,11 @@ const tokens = computed<TokenItem<Path>[]>(() => [
         'dateOfBirth',
         'registration.computedData.dateOfBirth',
       ),
-      token('participant', 'role', 'registration.computedData.role'),
+      token('participant', 'role', 'registration.computedData.role', {
+        path: 'registration.values.role',
+        type: 'choice',
+        choices: roleField.value ? choicesOf(roleField.value) : undefined,
+      }),
       group('address', [
         token('address', 'street', 'registration.computedData.address.street'),
         token(
@@ -97,6 +145,7 @@ const tokens = computed<TokenItem<Path>[]>(() => [
             label,
             caption: value,
             value: `registration.data.${replaceWildcard(value)}`,
+            condition: formFieldCondition(value),
           }))
         : [],
     ),
@@ -104,17 +153,36 @@ const tokens = computed<TokenItem<Path>[]>(() => [
       ? [token('registration', 'changes', 'registration.changes')]
       : []),
     group('payment', [
-      token('payment', 'price', 'registration.priceWithCurrency'),
+      token('payment', 'price', 'registration.priceWithCurrency', {
+        ...NUMBER,
+        path: 'registration.price',
+      }),
       token('payment', 'reference', 'registration.reference'),
       ...(trigger === 'payment_received'
         ? [
-            token('payment', 'received', 'payment.amountWithCurrency'),
+            token('payment', 'received', 'payment.amountWithCurrency', {
+              ...NUMBER,
+              path: 'payment.amount',
+            }),
             token('payment', 'paidOn', 'payment.paidOn'),
-            token('payment', 'outstanding', 'payment.outstandingWithCurrency'),
+            token(
+              'payment',
+              'outstanding',
+              'payment.outstandingWithCurrency',
+              // The formatted amount reads "0,00 €" when nothing is left.
+              { ...NUMBER, path: 'payment.outstanding' },
+            ),
           ]
         : []),
     ]),
-    token('registration', 'group', 'registration.group'),
+    token('registration', 'group', 'registration.group', {
+      path: 'registration.values.group',
+      type: 'choice',
+      choices: event.value?.countries.map((code) => ({
+        value: code,
+        label: countryName(code, locale.value),
+      })),
+    }),
     token('registration', 'createdAt', 'registration.createdAt'),
   ]),
   group('event', [
@@ -125,9 +193,9 @@ const tokens = computed<TokenItem<Path>[]>(() => [
     token('event', 'endAt', 'event.endAt'),
     token('event', 'location', 'event.location'),
     token('event', 'countries', 'event.countries'),
-    token('event', 'minAge', 'event.minAge'),
-    token('event', 'maxAge', 'event.maxAge'),
-    token('event', 'maxParticipants', 'event.maxParticipants'),
+    token('event', 'minAge', 'event.minAge', NUMBER),
+    token('event', 'maxAge', 'event.maxAge', NUMBER),
+    token('event', 'maxParticipants', 'event.maxParticipants', NUMBER),
   ]),
 ]);
 
