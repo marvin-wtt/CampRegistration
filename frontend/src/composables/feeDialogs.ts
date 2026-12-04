@@ -36,9 +36,6 @@ export function useFeeDialogs() {
   // The treasurer can't read templates: unknown, so the choice is offered.
   async function hasPaymentTemplate(fee: RegistrationFee): Promise<boolean> {
     const eventId = eventKey();
-    if (!fee.email) {
-      return false;
-    }
     if (!eventId || !can('event.message_templates.view')) {
       return true;
     }

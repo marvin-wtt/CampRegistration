@@ -62,14 +62,23 @@
           data-test="payment-note"
         />
 
-        <q-checkbox
-          v-if="hasTemplate"
-          v-model="sendMessage"
-          :label="t('sendMessage')"
-          color="primary"
-          dense
-          data-test="payment-send-message"
-        />
+        <!-- Without an address there is nobody to tell. -->
+        <template v-if="fee.email">
+          <q-checkbox
+            v-if="hasTemplate"
+            v-model="sendMessage"
+            :label="t('sendMessage')"
+            color="primary"
+            dense
+            data-test="payment-send-message"
+          />
+          <span
+            v-else
+            class="text-caption text-on-surface-variant"
+          >
+            {{ t('noTemplate') }}
+          </span>
+        </template>
       </div>
 
       <template #actions>
@@ -175,6 +184,7 @@ paidOn: 'Booked on'
 noteHint: 'E.g. who paid, if it was someone else'
 submit: 'Record'
 sendMessage: 'Send payment confirmation email'
+noTemplate: 'No message template configured — no notification will be sent.'
 </i18n>
 
 <i18n lang="yaml" locale="de">
@@ -184,6 +194,7 @@ paidOn: 'Gebucht am'
 noteHint: 'Z. B. wer bezahlt hat, wenn es jemand anderes war'
 submit: 'Erfassen'
 sendMessage: 'Zahlungsbestätigung per E-Mail senden'
+noTemplate: 'Keine Nachrichtenvorlage konfiguriert — es wird keine Benachrichtigung gesendet.'
 </i18n>
 
 <i18n lang="yaml" locale="fr">
@@ -193,6 +204,7 @@ paidOn: 'Reçu le'
 noteHint: "Par ex. qui a payé, si c'était quelqu'un d'autre"
 submit: 'Enregistrer'
 sendMessage: 'Envoyer un e-mail de confirmation du paiement'
+noTemplate: 'Aucun modèle de message configuré — aucune notification ne sera envoyée.'
 </i18n>
 
 <i18n lang="yaml" locale="pl">
@@ -202,6 +214,7 @@ paidOn: 'Zaksięgowano'
 noteHint: 'Np. kto zapłacił, jeśli była to inna osoba'
 submit: 'Zarejestruj'
 sendMessage: 'Wyślij e-mail z potwierdzeniem płatności'
+noTemplate: 'Brak skonfigurowanego szablonu wiadomości — nie zostanie wysłane żadne powiadomienie.'
 </i18n>
 
 <i18n lang="yaml" locale="cs">
@@ -211,4 +224,5 @@ paidOn: 'Připsáno'
 noteHint: 'Např. kdo platil, pokud to byl někdo jiný'
 submit: 'Zaznamenat'
 sendMessage: 'Odeslat e-mail s potvrzením platby'
+noTemplate: 'Žádná šablona zprávy není nakonfigurována — žádné oznámení nebude odesláno.'
 </i18n>
