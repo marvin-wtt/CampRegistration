@@ -46,43 +46,13 @@
           v-else
           class="pm-wrap"
         >
-          <div
-            class="pm-matrix"
-            role="table"
-            :style="{ '--pm-role-count': roles.length }"
-          >
-            <!-- Role header -->
-            <div
-              class="pm-row pm-head"
-              role="row"
-            >
-              <div class="pm-feature-col" />
-              <div
-                v-for="role in roles"
-                :key="role"
-                class="pm-role-col pm-role-head"
-                role="columnheader"
-              >
-                <span
-                  class="md3-chip role-chip"
-                  :class="roleClass(role)"
-                >
-                  {{ roleLabel(role) }}
-                </span>
-              </div>
-            </div>
-
-            <!-- Feature rows -->
-            <div
+          <div class="pm-grid">
+            <section
               v-for="row in orderedRows"
               :key="row.group"
-              class="pm-row pm-body-row"
-              role="row"
+              class="pm-card"
             >
-              <div
-                class="pm-feature-col pm-feature"
-                role="rowheader"
-              >
+              <div class="pm-feature">
                 <q-avatar
                   size="34px"
                   class="pm-feature-avatar"
@@ -100,10 +70,15 @@
               <div
                 v-for="role in roles"
                 :key="role"
-                class="pm-role-col"
-                :data-role="roleLabel(role)"
-                role="cell"
+                class="pm-role-row"
+                :class="{ 'pm-role-row--none': !row.actions[role]?.length }"
               >
+                <span
+                  class="md3-chip role-chip"
+                  :class="roleClass(role)"
+                >
+                  {{ roleLabel(role) }}
+                </span>
                 <div
                   v-if="row.actions[role]?.length"
                   class="pm-actions"
@@ -117,18 +92,15 @@
                     :label="actionLabel(action)"
                   />
                 </div>
-                <span
+                <q-icon
                   v-else
+                  name="remove"
+                  size="18px"
                   class="pm-none"
-                  aria-hidden="true"
-                >
-                  <q-icon
-                    name="remove"
-                    size="18px"
-                  />
-                </span>
+                  :aria-label="t('noAccess')"
+                />
               </div>
-            </div>
+            </section>
           </div>
 
           <!-- Access that no event role grants, so the matrix alone misleads. -->
@@ -345,7 +317,6 @@ function actionIcon(action: string): string {
 }
 
 .pm-wrap {
-  overflow-x: auto;
   padding: 16px;
 }
 
@@ -356,54 +327,28 @@ function actionIcon(action: string): string {
   padding: 48px;
 }
 
-.pm-matrix {
-  min-width: calc(178px + var(--pm-role-count) * 128px);
+/* Columns rather than a grid, so cards of different heights pack without gaps. */
+.pm-grid {
+  columns: 340px;
+  column-gap: 12px;
+}
+
+.pm-card {
+  break-inside: avoid;
+  margin-bottom: 12px;
   overflow: hidden;
   border: 1px solid var(--md3-outline-variant);
   border-radius: 16px;
   background: var(--md3-surface);
 }
 
-.pm-row {
-  display: grid;
-  grid-template-columns:
-    minmax(178px, 1.2fr)
-    repeat(var(--pm-role-count), minmax(128px, 1fr));
-  align-items: stretch;
-}
-
-.pm-row + .pm-row {
-  border-top: 1px solid var(--md3-outline-variant);
-}
-
-.pm-head {
-  background: var(--md3-surface-container-low);
-}
-
-.pm-feature-col,
-.pm-role-col {
-  min-width: 0;
-  padding: 12px;
-}
-
-.pm-feature-col {
-  border-right: 1px solid var(--md3-outline-variant);
-}
-
-.pm-role-col + .pm-role-col {
-  border-left: 1px solid var(--md3-outline-variant);
-}
-
-.pm-role-head {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
 .pm-feature {
   display: flex;
   align-items: center;
   gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--md3-outline-variant);
+  background: var(--md3-surface-container-low);
 }
 
 .pm-feature-avatar {
@@ -422,17 +367,28 @@ function actionIcon(action: string): string {
   line-height: 1.25;
 }
 
-.pm-role-col {
-  display: flex;
+/* Role chip and its grants side by side; both columns wrap instead of overlapping. */
+.pm-role-row {
+  display: grid;
+  grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr);
   align-items: center;
-  justify-content: center;
-  min-height: 58px;
+  justify-items: start;
+  gap: 12px;
+  min-height: 44px;
+  padding: 8px 12px;
+}
+
+.pm-role-row + .pm-role-row {
+  border-top: 1px solid var(--md3-outline-variant);
+}
+
+.pm-role-row--none .role-chip {
+  opacity: 0.6;
 }
 
 .pm-actions {
   display: flex;
   min-width: 0;
-  justify-content: center;
   flex-wrap: wrap;
   gap: 6px;
 }
@@ -464,13 +420,6 @@ function actionIcon(action: string): string {
 }
 
 .pm-none {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 999px;
-  background: var(--md3-surface-container-low);
   color: var(--md3-outline);
 }
 
@@ -561,79 +510,12 @@ function actionIcon(action: string): string {
   background: var(--md3-surface-container-highest);
   color: var(--md3-on-surface-variant);
 }
-
-@media (max-width: 840px) {
-  .pm-wrap {
-    overflow: visible;
-    padding: 12px;
-  }
-
-  .pm-matrix {
-    display: grid;
-    min-width: 0;
-    gap: 12px;
-    border: 0;
-    background: transparent;
-  }
-
-  .pm-row {
-    display: block;
-    overflow: hidden;
-    border: 1px solid var(--md3-outline-variant);
-    border-radius: 16px;
-    background: var(--md3-surface);
-  }
-
-  .pm-head {
-    display: none;
-  }
-
-  .pm-row + .pm-row {
-    border-top: 1px solid var(--md3-outline-variant);
-  }
-
-  .pm-feature-col {
-    border-right: 0;
-    border-bottom: 1px solid var(--md3-outline-variant);
-    background: var(--md3-surface-container-low);
-  }
-
-  /* Role name and its grants side by side; both columns wrap instead of overlapping. */
-  .pm-role-col {
-    display: grid;
-    grid-template-columns: minmax(0, 6.5rem) minmax(0, 1fr);
-    align-items: center;
-    justify-items: start;
-    gap: 12px;
-    min-height: 48px;
-    padding: 10px 12px;
-  }
-
-  .pm-role-col + .pm-role-col {
-    border-left: 0;
-    border-top: 1px solid var(--md3-outline-variant);
-  }
-
-  .pm-role-col::before {
-    content: attr(data-role);
-    max-width: 100%;
-    overflow-wrap: anywhere;
-    hyphens: auto;
-    color: var(--md3-on-surface-variant);
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 1.15;
-  }
-
-  .pm-actions {
-    justify-content: flex-start;
-  }
-}
 </style>
 
 <i18n lang="yaml" locale="en">
 title: 'Role permissions'
 close: 'Close'
+noAccess: 'No access'
 
 role:
   coordinator: 'Coordinator'
@@ -680,6 +562,7 @@ organization:
 <i18n lang="yaml" locale="de">
 title: 'Rollenberechtigungen'
 close: 'Schließen'
+noAccess: 'Kein Zugriff'
 
 role:
   coordinator: 'Koordination'
@@ -726,6 +609,7 @@ organization:
 <i18n lang="yaml" locale="fr">
 title: 'Permissions par rôle'
 close: 'Fermer'
+noAccess: 'Aucun accès'
 
 role:
   coordinator: 'Coordination'
@@ -772,6 +656,7 @@ organization:
 <i18n lang="yaml" locale="pl">
 title: 'Uprawnienia ról'
 close: 'Zamknij'
+noAccess: 'Brak dostępu'
 
 role:
   coordinator: 'Koordynacja'
@@ -818,6 +703,7 @@ organization:
 <i18n lang="yaml" locale="cs">
 title: 'Oprávnění rolí'
 close: 'Zavřít'
+noAccess: 'Bez přístupu'
 
 role:
   coordinator: 'Koordinace'
