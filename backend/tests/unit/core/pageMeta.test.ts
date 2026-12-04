@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { injectPageMeta, type PageMeta } from '#core/seo/pageMeta';
+import { escapeHtml, injectPageMeta, type PageMeta } from '#core/seo/pageMeta';
 
 /** The shell as Quasar emits it: minified, comments stripped, quotes dropped. */
 const SHELL =
@@ -105,5 +105,24 @@ describe('injectPageMeta', () => {
     expect(
       injectPageMeta('<html><body>no head</body></html>', meta()),
     ).toBeNull();
+  });
+
+  // `String.replace` expands `$&`, `$'`, `` $` `` and `$$` in a replacement
+  // string; user-written titles must come through literally.
+  it.each([
+    "Summer $' Camp",
+    'Summer $& Camp',
+    'Summer $` Camp',
+    'Summer $$ Camp',
+  ])('keeps %s literal', (title) => {
+    const html =
+      injectPageMeta(SHELL, meta({ title, description: title })) ?? '';
+
+    expect(html).toContain(`<title>${escapeHtml(title)}</title>`);
+    expect(html.match(/<head>/g)).toHaveLength(1);
+    expect(html.match(/<\/head>/g)).toHaveLength(1);
+    expect(html.indexOf('<div id=q-app>')).toBeGreaterThan(
+      html.indexOf('</head>'),
+    );
   });
 });

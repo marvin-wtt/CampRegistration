@@ -5,7 +5,8 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { metaRoute, type PageMetaResolver } from '#core/seo/metaRoute';
-import type { PageMeta } from '#core/seo/pageMeta';
+import { escapeHtml, type PageMeta } from '#core/seo/pageMeta';
+import config from '#config/index';
 
 /** The shell as Quasar emits it: minified, comments stripped, quotes dropped. */
 const SHELL =
@@ -58,13 +59,16 @@ describe('metaRoute', () => {
     expect(text).toContain('<div id=q-app></div>');
   });
 
-  it('names the shell after the site, as every shell is', async () => {
-    const { text } = await serve(() => meta)
+  it('names the shell after the deployment, not the page', async () => {
+    const { text } = await serve(() => ({
+      ...meta,
+      siteName: 'Some Organization',
+    }))
       .get('/page')
       .expect(200);
 
     expect(text).toContain(
-      '<meta name="application-name" content="Camp Registrations">',
+      `<meta name="application-name" content="${escapeHtml(config.appName)}">`,
     );
   });
 
@@ -110,12 +114,12 @@ describe('metaRoute', () => {
     expect(text).toBe(SHELL);
   });
 
-  it('marks the page cacheable and language dependent', async () => {
+  it('marks the page shareable but revalidated, and language dependent', async () => {
     const { headers } = await serve(() => meta)
       .get('/page')
       .expect(200);
 
-    expect(headers['cache-control']).toBe('public, max-age=300');
+    expect(headers['cache-control']).toBe('public, no-cache');
     expect(headers.vary).toContain('Accept-Language');
   });
 

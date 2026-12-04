@@ -3,6 +3,7 @@ import { injectPageMeta, type PageMeta } from '#core/seo/pageMeta';
 import { injectAppName, loadShell } from '#core/seo/shell';
 import { spaIndexPath } from '#utils/paths';
 import logger from '#core/logger';
+import config from '#config/index';
 
 type MaybePromise<T> = T | Promise<T>;
 
@@ -44,9 +45,12 @@ export function metaRoute(
         return;
       }
 
-      // Every resolver names the site after `config.appName`, so the page's own
-      // `siteName` is what the SPA must read back as its name too.
-      const html = injectPageMeta(injectAppName(document, meta.siteName), meta);
+      // The deployment's name, never the page's `siteName`: what the SPA reads
+      // back here renames its whole UI, not just this page's preview card.
+      const html = injectPageMeta(
+        injectAppName(document, config.appName),
+        meta,
+      );
       if (html === null) {
         next();
         return;
@@ -54,7 +58,10 @@ export function metaRoute(
 
       res
         .type('html')
-        .set('Cache-Control', 'public, max-age=300')
+        // Shareable, but revalidated (a cheap 304 via the ETag) on every use:
+        // this is the SPA's entry document, and a copy that outlives a deploy
+        // names bundles the deploy removed — the page then fails to boot.
+        .set('Cache-Control', 'public, no-cache')
         .set('Vary', 'Accept-Language')
         .send(html);
     } catch (error) {

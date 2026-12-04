@@ -62,11 +62,13 @@ export function injectAppName(template: string, appName: string): string {
 
   const name = escapeHtml(appName);
 
+  // Replacer functions, not strings: `escapeHtml` leaves `$` alone, and a
+  // replacement string would expand `$&`/`$'` in the name.
   return template
     .replace(APPLICATION_NAME_PATTERN, '')
-    .replace(TITLE_PATTERN, `<title>${name}</title>`)
+    .replace(TITLE_PATTERN, () => `<title>${name}</title>`)
     .replace(
       HEAD_END_PATTERN,
-      `<meta name="application-name" content="${name}"></head>`,
+      () => `<meta name="application-name" content="${name}"></head>`,
     );
 }

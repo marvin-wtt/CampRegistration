@@ -106,9 +106,13 @@ export function injectPageMeta(
         : truncate(singleLine(meta.description), DESCRIPTION_MAX_LENGTH),
   };
 
+  // Replacer functions, not strings: a replacement string expands `$&`, `$'`
+  // and friends, and `escapeHtml` leaves `$` alone — an event named
+  // `Summer $' Camp` would otherwise copy the rest of the document into the
+  // head.
   return template
     .replace(REPLACED_META_PATTERN, '')
     .replace(REPLACED_CANONICAL_PATTERN, '')
-    .replace(TITLE_PATTERN, `<title>${escapeHtml(fitted.title)}</title>`)
-    .replace(HEAD_END_PATTERN, `${renderTags(fitted)}</head>`);
+    .replace(TITLE_PATTERN, () => `<title>${escapeHtml(fitted.title)}</title>`)
+    .replace(HEAD_END_PATTERN, () => `${renderTags(fitted)}</head>`);
 }

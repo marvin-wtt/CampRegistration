@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { injectAppName } from '#core/seo/shell';
+import { escapeHtml } from '#core/seo/pageMeta';
 
 /** The shell as Quasar emits it: minified, comments stripped, quotes dropped. */
 const SHELL =
@@ -52,4 +53,19 @@ describe('injectAppName', () => {
 
     expect(injectAppName(broken, 'New')).toBe(broken);
   });
+
+  it.each(["Camps $' Co", 'Camps $& Co', 'Camps $` Co', 'Camps $$ Co'])(
+    'keeps %s literal',
+    (appName) => {
+      const html = injectAppName(SHELL, appName);
+      const escaped = escapeHtml(appName);
+
+      expect(html).toContain(`<title>${escaped}</title>`);
+      expect(html).toContain(`content="${escaped}"></head>`);
+      expect(html.match(/<\/head>/g)).toHaveLength(1);
+      expect(html.indexOf('<div id=q-app>')).toBeGreaterThan(
+        html.indexOf('</head>'),
+      );
+    },
+  );
 });
