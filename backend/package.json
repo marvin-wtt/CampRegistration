@@ -1,8 +1,41 @@
 {
-  "name": "@camp-registration/api",
+  "name": "@inscriva/api",
   "version": "1.5.0",
+  "description": "REST API of the Inscriva event registration platform — events, registrations, organizations, rooms, program, finances, email and newsletters",
+  "keywords": [
+    "inscriva",
+    "event-management",
+    "event-registration",
+    "registration",
+    "camp",
+    "seminar",
+    "youth-exchange",
+    "international-events",
+    "multilingual",
+    "rest-api",
+    "organizations",
+    "rbac",
+    "email",
+    "newsletter",
+    "gdpr",
+    "express",
+    "prisma",
+    "inversify",
+    "typescript"
+  ],
   "type": "module",
-  "description": "An API for event registrations",
+  "private": true,
+  "author": "marvin-wtt <31454580+marvin-wtt@users.noreply.github.com>",
+  "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/marvin-wtt/Inscriva#readme",
+  "bugs": {
+    "url": "https://github.com/marvin-wtt/Inscriva/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/marvin-wtt/Inscriva",
+    "directory": "backend"
+  },
   "scripts": {
     "clean": "rimraf ./build/ && rimraf ./node_modules/",
     "build": "prisma generate && tsc && tsc-alias && npm run build:entry && npm run build:views",
@@ -39,15 +72,6 @@
     "dev:serve": "cross-env NODE_ENV=development tsx watch src/index.ts",
     "production": "cross-env NODE_ENV=production node build/entry.cjs"
   },
-  "keywords": [],
-  "author": "marvin-wtt <31454580+marvin-wtt@users.noreply.github.com>",
-  "private": true,
-  "license": "AGPL-3.0-only",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/marvin-wtt/CampRegistration",
-    "directory": "backend"
-  },
   "engines": {
     "node": ">=24"
   },
@@ -65,8 +89,8 @@
   "dependencies": {
     "@aws-crypto/client-node": "^5.0.0",
     "@aws-sdk/client-s3": "^3.1083.0",
-    "@camp-registration/common": "*",
-    "@camp-registration/web": "*",
+    "@inscriva/common": "*",
+    "@inscriva/web": "*",
     "@prisma/adapter-mariadb": "^7.10.1",
     "@prisma/client": "^7.10.1",
     "@sentry/node": "^11.12.0",

@@ -68,7 +68,7 @@
 import { computed } from 'vue';
 import { useQuasar } from 'quasar';
 import { useI18n } from 'vue-i18n';
-import type { Message, Registration } from '@camp-registration/common/entities';
+import type { Message, Registration } from '@inscriva/common/entities';
 import { MBtn } from '@anoyomoose/q2-fresh-paint-md3e/components/Md3eBtn';
 import RegistrationDetailsDialog from '@/components/event/table/dialogs/RegistrationDetailsDialog.vue';
 import { useRegistrationHelper } from '@/composables/registrationHelper';

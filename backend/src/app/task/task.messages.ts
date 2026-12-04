@@ -1,6 +1,6 @@
-import type { Translatable } from '@camp-registration/common/entities';
+import type { Translatable } from '@inscriva/common/entities';
 import { MailBase } from '#core/mail/mail.base';
-import { translate } from '@camp-registration/common/utils';
+import { translate } from '@inscriva/common/utils';
 import { generateWebUrl } from '#utils/url';
 import type { LocalContext, TaskReminderProps } from '#views/emails/types';
 

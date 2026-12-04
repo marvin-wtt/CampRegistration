@@ -1,19 +1,19 @@
 import { z, type ZodType } from 'zod';
 import { DateSchema } from '#core/validation/helper';
-import { RECORD_VIEWS } from '@camp-registration/common/permissions';
+import { RECORD_VIEWS } from '@inscriva/common/permissions';
 import { FINANCE_AMOUNT } from '#app/expense/expense.validation';
 import {
   isValidBic,
   isValidIban,
   normalizeBic,
   normalizeIban,
-} from '@camp-registration/common/utils';
+} from '@inscriva/common/utils';
 import type {
   PayoutBankAccount,
   PayoutCreateData,
   PayoutSignatureData,
   PayoutUpdateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 const eventParams = z.object({ eventId: z.ulid() });
 const payoutParams = z.object({ eventId: z.ulid(), payoutId: z.ulid() });

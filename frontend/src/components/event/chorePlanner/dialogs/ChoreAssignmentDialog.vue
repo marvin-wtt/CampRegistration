@@ -273,7 +273,7 @@ import type {
   ChoreRotationUnit,
   Registration,
   Room,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { useChoreStore } from '@/stores/chore-store';
 import { useChoreAssignmentStore } from '@/stores/chore-assignment-store';
 import { useRegistrationHelper } from '@/composables/registrationHelper';

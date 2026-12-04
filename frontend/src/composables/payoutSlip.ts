@@ -1,7 +1,7 @@
 import { useQuasar } from 'quasar';
 import { useI18n } from 'vue-i18n';
-import type { Payout } from '@camp-registration/common/entities';
-import { formatIban } from '@camp-registration/common/utils';
+import type { Payout } from '@inscriva/common/entities';
+import { formatIban } from '@inscriva/common/utils';
 import { parseLocalDate } from '@/utils/date';
 import { printPayoutSlip } from '@/components/event/finances/printPayoutSlip';
 

@@ -15,13 +15,13 @@ import { mailer } from '../utils/mailer.js';
 import { generateAccessToken } from './utils/token.js';
 import { resolve } from '#core/ioc/container';
 import { RetentionReminderService } from '#app/retention/retention-reminder.service';
-import type { EventRetentionDeadlineKind } from '@camp-registration/common/privacy';
+import type { EventRetentionDeadlineKind } from '@inscriva/common/privacy';
 import {
   addToDate,
   currentDateInTimeZone,
   dateInTimeZone,
   zonedInstant,
-} from '@camp-registration/common/utils';
+} from '@inscriva/common/utils';
 
 const RETENTION_MONTHS = 24;
 const SENSITIVE_WEEKS = 4;

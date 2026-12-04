@@ -266,7 +266,7 @@ import { useQuasar } from 'quasar';
 import DashboardCardHeader from '@/components/event/dashboard/DashboardCardHeader.vue';
 import { MBtn } from '@anoyomoose/q2-fresh-paint-md3e/components/Md3eBtn';
 import { MBtnGroup } from '@anoyomoose/q2-fresh-paint-md3e/components/Md3eBtnGroup';
-import type { Registration } from '@camp-registration/common/entities';
+import type { Registration } from '@inscriva/common/entities';
 import {
   useEventStatistics,
   type Dimension,

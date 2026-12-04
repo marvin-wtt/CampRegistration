@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { ConditionsParser } from 'survey-core';
-import { TableTemplateReferenceChecker } from '@camp-registration/common/form';
+import { TableTemplateReferenceChecker } from '@inscriva/common/form';
 import {
   EVENT_PRESET_NAMES,
   type TableTemplate,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { EVENT_PRESETS } from '#app/event/presets/index';
 
 function templatesOf(name: (typeof EVENT_PRESET_NAMES)[number]) {

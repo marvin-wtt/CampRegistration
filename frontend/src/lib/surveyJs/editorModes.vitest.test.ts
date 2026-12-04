@@ -9,7 +9,7 @@ import {
   type Question,
   type SurveyModel,
 } from 'survey-core';
-import '@camp-registration/common/form';
+import '@inscriva/common/form';
 import { hideIrrelevantProperties } from './hiddenProperties';
 import { showPricesOnlyWhenTagged } from './pricedQuestions';
 import {

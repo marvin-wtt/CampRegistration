@@ -1,6 +1,6 @@
 import { z, type ZodType } from 'zod';
 import { nullableTranslatable } from '#core/validation/helper';
-import type { LegalDocumentUpdateData } from '@camp-registration/common/entities';
+import type { LegalDocumentUpdateData } from '@inscriva/common/entities';
 
 const LegalDocumentTypeSchema = z.enum(['IMPRINT', 'PRIVACY_POLICY']);
 

@@ -2,7 +2,7 @@ import type { Message, File, User } from '#generated/prisma/client.js';
 import type {
   Message as MessageData,
   MessageRecipient,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { FileResource } from '#app/file/file.resource';
 import { JsonResource } from '#core/resource/JsonResource';
 

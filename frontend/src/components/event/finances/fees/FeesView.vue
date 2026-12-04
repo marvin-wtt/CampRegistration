@@ -209,11 +209,8 @@ import { computed, ref } from 'vue';
 import { useQuasar } from 'quasar';
 import { useI18n } from 'vue-i18n';
 import { MBtn } from '@anoyomoose/q2-fresh-paint-md3e/components/Md3eBtn';
-import type {
-  Payment,
-  RegistrationFee,
-} from '@camp-registration/common/entities';
-import { refundedAmount } from '@camp-registration/common/utils';
+import type { Payment, RegistrationFee } from '@inscriva/common/entities';
+import { refundedAmount } from '@inscriva/common/utils';
 import ListControls from '@/components/common/ListControls.vue';
 import FilterChip from '@/components/common/FilterChip.vue';
 import BottomSheet from '@/components/BottomSheet.vue';

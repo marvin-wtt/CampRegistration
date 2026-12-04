@@ -79,7 +79,7 @@ import { date as dateUtil, type QInputProps, type QPopupProxy } from 'quasar';
 import {
   formatNaiveDateTime,
   localDateToNaiveDateTime,
-} from '@camp-registration/common/utils';
+} from '@inscriva/common/utils';
 import { parseLocalDate } from '@/utils/date';
 import {
   type ForwardedFieldSlots,

@@ -2,7 +2,7 @@ import { z, type ZodType } from 'zod';
 import type {
   OrganizationMemberCreateData,
   OrganizationMemberUpdateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 const index = z.object({
   params: z.object({

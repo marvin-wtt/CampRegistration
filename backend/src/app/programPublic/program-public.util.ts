@@ -1,4 +1,4 @@
-import { currentDateInTimeZone } from '@camp-registration/common/utils';
+import { currentDateInTimeZone } from '@inscriva/common/utils';
 
 /**
  * The day a public program viewer lands on when opening the link with no day

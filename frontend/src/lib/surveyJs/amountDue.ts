@@ -1,8 +1,8 @@
 import { reactive } from 'vue';
 import type { SurveyModel } from 'survey-core';
 import { ComponentFactory } from 'survey-vue3-ui';
-import type { PerGroup } from '@camp-registration/common/entities';
-import type { PaymentTotalMode } from '@camp-registration/common/form';
+import type { PerGroup } from '@inscriva/common/entities';
+import type { PaymentTotalMode } from '@inscriva/common/form';
 import { surveyAmountDue } from '@/lib/surveyJs/quote';
 import {
   setCompleteTextDefault,

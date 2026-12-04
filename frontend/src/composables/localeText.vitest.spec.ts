@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ref } from 'vue';
-import type { Translatable } from '@camp-registration/common/entities';
+import type { Translatable } from '@inscriva/common/entities';
 import { localeText, useLocaleTextModel, withLocaleText } from './localeText';
 
 describe('localeText', () => {

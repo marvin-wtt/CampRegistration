@@ -361,8 +361,8 @@ import {
   type AuditEntityType,
   type AuditLogEntry,
   type AuditLogQuery,
-} from '@camp-registration/common/entities';
-import { zonedInstant } from '@camp-registration/common/utils';
+} from '@inscriva/common/entities';
+import { zonedInstant } from '@inscriva/common/utils';
 import { useAPIService } from '@/services/APIService';
 import { useServerList } from '@/composables/serverList';
 import { useRouteQueryParams } from '@/composables/useRouteQueryParams';

@@ -2,7 +2,7 @@ import {
   emptyPrivacyNoticeContent,
   type PrivacyNoticeAddendum,
   type PrivacyNoticeContent,
-} from '@camp-registration/common/privacy';
+} from '@inscriva/common/privacy';
 import prisma from '../client.js';
 
 /**

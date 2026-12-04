@@ -1,9 +1,9 @@
 import type { Event } from '#generated/prisma/client.js';
-import { SETTING_KEYS } from '@camp-registration/common/settings';
+import { SETTING_KEYS } from '@inscriva/common/settings';
 import type {
   ProgramPlannerSettings,
   RoomPlannerSettings,
-} from '@camp-registration/common/settings';
+} from '@inscriva/common/settings';
 import { EventSettingFactory } from '../factories';
 
 // `satisfies`, not an annotation: the JSON column is typed as

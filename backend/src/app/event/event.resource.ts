@@ -1,16 +1,13 @@
 import {
   type Event as EventResourceData,
   type EventDetails as EventDetailsResourceData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { JsonResource } from '#core/resource/JsonResource';
-import { localesForCountries } from '@camp-registration/common/locales';
+import { localesForCountries } from '@inscriva/common/locales';
 import { eventRegistrationStatus } from '#app/event/event.util';
-import { utcCarrierToNaiveDateTime } from '@camp-registration/common/utils';
+import { utcCarrierToNaiveDateTime } from '@inscriva/common/utils';
 import type { EventWithRelations } from '#app/event/event.types';
-import {
-  EVENT_LOGO_SLOT,
-  EVENT_BANNER_SLOT,
-} from '@camp-registration/common/form';
+import { EVENT_LOGO_SLOT, EVENT_BANNER_SLOT } from '@inscriva/common/form';
 import { generateApiUrl } from '#utils/url';
 
 function eventLogoUrl(event: EventWithRelations): string | null {

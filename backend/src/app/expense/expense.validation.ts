@@ -1,11 +1,11 @@
 import { z, type ZodType } from 'zod';
 import { DateSchema } from '#core/validation/helper';
-import { RECORD_VIEWS } from '@camp-registration/common/permissions';
+import { RECORD_VIEWS } from '@inscriva/common/permissions';
 import type {
   ExpenseCreateData,
   ExpenseQuery,
   ExpenseUpdateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 /** Minor units; one million in a two-decimal currency is plenty for a receipt. */
 export const FINANCE_AMOUNT = z.number().int().min(1).max(100_000_000);

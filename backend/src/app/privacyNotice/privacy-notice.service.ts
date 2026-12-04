@@ -3,7 +3,7 @@ import { inject, injectable } from 'inversify';
 import httpStatus from 'http-status';
 import ApiError from '#core/router/ApiError';
 import { perRequest } from '#core/context/requestContext';
-import { localesForCountries } from '@camp-registration/common/locales';
+import { localesForCountries } from '@inscriva/common/locales';
 import { sanitizeHtmlContent, sanitizePlainText } from '#utils/sanitize';
 import {
   addendumGaps,
@@ -34,9 +34,9 @@ import {
   type PrivacyRetention,
   type PrivacyThirdCountryTransfers,
   type PublishedPrivacyNotice,
-} from '@camp-registration/common/privacy';
-import type { Translatable } from '@camp-registration/common/entities';
-import { mapTranslatable } from '@camp-registration/common/utils';
+} from '@inscriva/common/privacy';
+import type { Translatable } from '@inscriva/common/entities';
+import { mapTranslatable } from '@inscriva/common/utils';
 import { LegalService } from '#app/legal/legal.service';
 import { Prisma, type PrivacyNoticeVersion } from '#generated/prisma/client.js';
 import type { PrivacyNoticeScope } from '#generated/prisma/enums';

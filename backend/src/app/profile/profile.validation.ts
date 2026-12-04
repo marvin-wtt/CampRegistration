@@ -1,6 +1,6 @@
 import { z, type ZodType } from 'zod';
 import { LocaleSchema, PasswordSchema } from '#core/validation/helper';
-import type { ProfileUpdateData } from '@camp-registration/common/entities';
+import type { ProfileUpdateData } from '@inscriva/common/entities';
 
 const update = z.object({
   body: z

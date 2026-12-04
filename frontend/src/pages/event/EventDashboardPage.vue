@@ -173,7 +173,7 @@ import { useEventStatistics } from '@/composables/eventStatistics';
 import { useEventRouteAccess, usePermissions } from '@/composables/permissions';
 import { useNavigationSettings } from '@/composables/eventNavigationSettings';
 import { type EventPhase, useEventPhase } from '@/composables/eventPhase';
-import type { HideableNavigationItem } from '@camp-registration/common/settings';
+import type { HideableNavigationItem } from '@inscriva/common/settings';
 type CardKey =
   | 'onboarding'
   | 'attention'

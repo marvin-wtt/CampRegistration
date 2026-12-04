@@ -7,8 +7,8 @@ import {
   privacyIssueKind,
   type FormPrivacyIssueKind,
   type FormPrivacyIssues,
-} from '@camp-registration/common/form';
-import type { ComposedPrivacyNotice } from '@camp-registration/common/privacy';
+} from '@inscriva/common/form';
+import type { ComposedPrivacyNotice } from '@inscriva/common/privacy';
 import {
   consentQuestionJson,
   type ConsentQuestionTexts,

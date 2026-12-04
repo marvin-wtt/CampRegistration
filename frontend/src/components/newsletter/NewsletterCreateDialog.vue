@@ -82,7 +82,7 @@ import { computed, ref } from 'vue';
 import { storeToRefs } from 'pinia';
 import { useOrganizationsStore } from '@/stores/organizations-store';
 import { useOrganizationPermissions } from '@/composables/organizationPermissions';
-import type { NewsletterCreateData } from '@camp-registration/common/entities';
+import type { NewsletterCreateData } from '@inscriva/common/entities';
 
 const { dialogRef, onDialogHide, onDialogOK, onDialogCancel } =
   useDialogPluginComponent();

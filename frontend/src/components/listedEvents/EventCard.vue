@@ -145,12 +145,12 @@
 
 <script lang="ts" setup>
 import { computed } from 'vue';
-import type { Event } from '@camp-registration/common/entities';
+import type { Event } from '@inscriva/common/entities';
 import {
   allGroupValues,
   eventGroupFields,
   fromMinorUnits,
-} from '@camp-registration/common/utils';
+} from '@inscriva/common/utils';
 import { useObjectTranslation } from '@/composables/objectTranslation';
 import { useLink } from 'vue-router';
 import { useI18n } from 'vue-i18n';

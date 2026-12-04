@@ -1,6 +1,6 @@
 import type { AppModule, AppRouter, BindOptions } from '#core/base/AppModule';
 import { ChoreRouter } from '#app/chore/chore.routes';
-import type { ScopedPermissions } from '@camp-registration/common/permissions';
+import type { ScopedPermissions } from '@inscriva/common/permissions';
 import { ChoreService } from '#app/chore/chore.service';
 import { ChoreController } from '#app/chore/chore.controller';
 import { resolve } from '#core/ioc/container';

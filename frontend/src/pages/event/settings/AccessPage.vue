@@ -237,7 +237,7 @@ import {
   type EventManagerCreateData,
   type EventManagerRole,
   type EventManagerUpdateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import PageStateHandler from '@/components/common/PageStateHandler.vue';
 import { type QSelectOption, useQuasar } from 'quasar';
 import SafeDeleteDialog from '@/components/common/dialogs/SafeDeleteDialog.vue';

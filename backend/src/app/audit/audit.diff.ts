@@ -1,8 +1,5 @@
 import { isDeepStrictEqual } from 'node:util';
-import type {
-  AuditDetails,
-  AuditValue,
-} from '@camp-registration/common/entities';
+import type { AuditDetails, AuditValue } from '@inscriva/common/entities';
 
 type AnyRecord = Record<string, unknown>;
 

@@ -3,10 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { Dialog, QDialog, QOptionGroup } from 'quasar';
 import { DOMWrapper, mount } from '@vue/test-utils';
 import { nextTick } from 'vue';
-import type {
-  EventDetails,
-  Registration,
-} from '@camp-registration/common/entities';
+import type { EventDetails, Registration } from '@inscriva/common/entities';
 import RegistrationMoveDialog from '@/components/event/table/dialogs/RegistrationMoveDialog.vue';
 
 installQuasarPlugin({

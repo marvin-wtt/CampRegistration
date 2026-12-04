@@ -3,7 +3,7 @@ import type {
   EventRetentionDeadline,
   RetentionOverviewEntry,
   RetentionPeriods,
-} from '@camp-registration/common/privacy';
+} from '@inscriva/common/privacy';
 import { JsonResource } from '#core/resource/JsonResource';
 import type { DeadlineDates } from './retention.deadlines.js';
 import {

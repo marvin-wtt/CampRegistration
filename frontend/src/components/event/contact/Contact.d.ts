@@ -1,7 +1,7 @@
 import type {
   Registration,
   ServiceFile,
-} from '@camp-registration/common/dist/node/entities';
+} from '@inscriva/common/dist/node/entities';
 
 interface GroupContact {
   type: 'group';

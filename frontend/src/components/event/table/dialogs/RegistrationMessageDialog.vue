@@ -41,7 +41,7 @@
 import { useDialogPluginComponent, useQuasar } from 'quasar';
 import { useI18n } from 'vue-i18n';
 import { computed, ref } from 'vue';
-import type { Registration } from '@camp-registration/common/entities';
+import type { Registration } from '@inscriva/common/entities';
 import type { Contact } from '@/components/event/contact/Contact';
 import ContactForm from '@/components/event/contact/ContactForm.vue';
 import { useRegistrationsStore } from '@/stores/registration-store';

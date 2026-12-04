@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { REGISTRATION_PRICE_CHANGED } from '@camp-registration/common/entities';
+import { REGISTRATION_PRICE_CHANGED } from '@inscriva/common/entities';
 import {
   assertAmountWithinLimit,
   assertPriceUnchanged,

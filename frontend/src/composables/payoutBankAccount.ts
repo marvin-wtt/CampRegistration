@@ -1,13 +1,10 @@
-import type {
-  Payout,
-  PayoutBankAccount,
-} from '@camp-registration/common/entities';
+import type { Payout, PayoutBankAccount } from '@inscriva/common/entities';
 import {
   isValidBic,
   isValidIban,
   partyKey,
   recipientKey,
-} from '@camp-registration/common/utils';
+} from '@inscriva/common/utils';
 import { useFinanceStore } from '@/stores/finance-store';
 
 /** Ready to send: none at all, or all required parts valid. */

@@ -28,10 +28,7 @@ vi.mock('quasar', async (importOriginal) => {
 
 import { useCsvExport } from '@/components/event/table/useCsvExport';
 import type { CTableColumnTemplate } from '@/types/CTableTemplate';
-import type {
-  EventDetails,
-  Registration,
-} from '@camp-registration/common/entities';
+import type { EventDetails, Registration } from '@inscriva/common/entities';
 
 describe('useCsvExport with a German locale', () => {
   it('separates fields with a semicolon instead of a comma', async () => {

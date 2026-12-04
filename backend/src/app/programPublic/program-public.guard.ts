@@ -1,4 +1,4 @@
-import { RESOURCE_VIEW_PERMISSION } from '@camp-registration/common/realtime';
+import { RESOURCE_VIEW_PERMISSION } from '@inscriva/common/realtime';
 import { admin } from '#core/guard';
 import { resolve } from '#core/ioc/container';
 import { EventService } from '#app/event/event.service';

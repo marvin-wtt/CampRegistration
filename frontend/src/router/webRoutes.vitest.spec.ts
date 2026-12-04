@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createMemoryHistory, createRouter } from 'vue-router';
-import { NON_INDEXED_PATHS, webRoutes } from '@camp-registration/common/routes';
+import { NON_INDEXED_PATHS, webRoutes } from '@inscriva/common/routes';
 import routes from './routes';
 
 // The backend builds links from `webRoutes`; this keeps them pointing at pages

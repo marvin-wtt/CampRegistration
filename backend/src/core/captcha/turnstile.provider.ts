@@ -1,7 +1,7 @@
 import type {
   CaptchaAction,
   CaptchaClientConfig,
-} from '@camp-registration/common/captcha';
+} from '@inscriva/common/captcha';
 import {
   type CaptchaCspSources,
   type CaptchaProvider,

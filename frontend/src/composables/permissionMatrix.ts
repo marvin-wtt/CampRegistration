@@ -2,7 +2,7 @@ import { computed, ref } from 'vue';
 import type {
   PermissionMatrix,
   PermissionScope,
-} from '@camp-registration/common/permissions';
+} from '@inscriva/common/permissions';
 import { usePermissionService } from '@/services/PermissionService';
 
 /**

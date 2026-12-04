@@ -4,7 +4,7 @@ import { nextTick, ref } from 'vue';
 import { installQuasarPlugin } from '@/../test/vitest/utils/quasar';
 import { QSelect } from 'quasar';
 import ContactSelect from '@/components/event/contact/ContactSelect.vue';
-import type { Registration } from '@camp-registration/common/entities';
+import type { Registration } from '@inscriva/common/entities';
 import type { Contact } from '@/components/event/contact/Contact';
 
 installQuasarPlugin();

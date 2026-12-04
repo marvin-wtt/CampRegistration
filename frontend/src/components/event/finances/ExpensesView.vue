@@ -140,10 +140,7 @@
 import { computed, ref } from 'vue';
 import { useQuasar } from 'quasar';
 import { useI18n } from 'vue-i18n';
-import type {
-  Expense,
-  FinanceCategory,
-} from '@camp-registration/common/entities';
+import type { Expense, FinanceCategory } from '@inscriva/common/entities';
 import { MBtn } from '@anoyomoose/q2-fresh-paint-md3e/components/Md3eBtn';
 import ListControls from '@/components/common/ListControls.vue';
 import ExpenseFilterBar from '@/components/event/finances/ExpenseFilterBar.vue';

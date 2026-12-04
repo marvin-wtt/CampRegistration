@@ -15,10 +15,7 @@ import type { BuiltMail } from '#core/mail/mail.types';
 import { resolve } from '#core/ioc/container';
 import { PaymentService } from '#app/payment/payment.service';
 import type { Event, Registration } from '#generated/prisma/client.js';
-import type {
-  Payment,
-  RegistrationFee,
-} from '@camp-registration/common/entities';
+import type { Payment, RegistrationFee } from '@inscriva/common/entities';
 
 describe('payments', () => {
   const addManager = async (event: Event, role: string) => {

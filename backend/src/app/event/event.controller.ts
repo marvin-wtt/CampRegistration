@@ -14,7 +14,7 @@ import { PrivacyNoticeService } from '#app/privacyNotice/privacy-notice.service'
 import { RealtimeService } from '#core/realtime/RealtimeService';
 import { FinanceCategoryService } from '#app/financeCategory/finance-category.service';
 import ApiError from '#core/router/ApiError';
-import type { EventCopyPart } from '@camp-registration/common/permissions';
+import type { EventCopyPart } from '@inscriva/common/permissions';
 import { inject, injectable } from 'inversify';
 
 @injectable()

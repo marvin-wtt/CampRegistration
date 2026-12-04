@@ -1,6 +1,6 @@
-# Camp Registration E2E
+# Inscriva E2E
 
-`@camp-registration/e2e` — end-to-end tests for the Camp Registration application,
+`@inscriva/e2e` — end-to-end tests for the Inscriva event registration platform,
 powered by [Playwright](https://playwright.dev/).
 
 ## Technologies
@@ -45,7 +45,7 @@ npx playwright test --project=mobile-chrome --project=mobile-safari
 
 ## Visual Regression Snapshots
 
-`camp-page.visual.spec.ts` compares rendered screenshots against committed baselines. Screenshots are rendering-engine
+`event-page.visual.spec.ts` compares rendered screenshots against committed baselines. Screenshots are rendering-engine
 _and_ platform specific — the baselines are stored with a `-linux` suffix and compared on the `ubuntu-24.04`
 CI runners, so they cannot be captured on Windows or macOS directly.
 

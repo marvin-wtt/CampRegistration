@@ -1,7 +1,7 @@
 import { computed, type MaybeRefOrGetter, toValue } from 'vue';
 import { useQuasar } from 'quasar';
-import type { Profile } from '@camp-registration/common/entities';
-import type { PermissionScope } from '@camp-registration/common/permissions';
+import type { Profile } from '@inscriva/common/entities';
+import type { PermissionScope } from '@inscriva/common/permissions';
 import { useProfileStore } from '@/stores/profile-store';
 import AdminAccessDialog from '@/components/administration/access/AdminAccessDialog.vue';
 

@@ -18,7 +18,7 @@ import {
   SvgRegistry,
 } from 'survey-core';
 
-import { REGISTRATION_PROPERTY_CATEGORY } from '@camp-registration/common/form';
+import { REGISTRATION_PROPERTY_CATEGORY } from '@inscriva/common/form';
 
 export const EDITOR_MODES = ['simple', 'standard', 'expert'] as const;
 export type EditorMode = (typeof EDITOR_MODES)[number];

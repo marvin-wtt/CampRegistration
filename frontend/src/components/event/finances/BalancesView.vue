@@ -118,12 +118,8 @@ import type {
   FinanceBalance,
   Payout,
   PayoutDirection,
-} from '@camp-registration/common/entities';
-import {
-  partyKey,
-  partyNameKey,
-  recipientKey,
-} from '@camp-registration/common/utils';
+} from '@inscriva/common/entities';
+import { partyKey, partyNameKey, recipientKey } from '@inscriva/common/utils';
 import BalanceCard from '@/components/event/finances/BalanceCard.vue';
 import FinanceHeadline from '@/components/event/finances/FinanceHeadline.vue';
 import FinanceTabLayout from '@/components/event/finances/FinanceTabLayout.vue';

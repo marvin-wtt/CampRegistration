@@ -1,5 +1,5 @@
 import { computed } from 'vue';
-import type { Event } from '@camp-registration/common/entities';
+import type { Event } from '@inscriva/common/entities';
 import { useRegistrationsStore } from '@/stores/registration-store';
 import { useRegistrationHelper } from '@/composables/registrationHelper';
 import { usePermissions } from '@/composables/permissions';

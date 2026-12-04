@@ -33,7 +33,7 @@ import type { QFileProps } from 'quasar';
 import { useQuasar } from 'quasar';
 import { useI18n } from 'vue-i18n';
 import { useAPIService } from '@/services/APIService';
-import type { ServiceFile } from '@camp-registration/common/entities';
+import type { ServiceFile } from '@inscriva/common/entities';
 import { createUuid } from '@/utils/uuid';
 import {
   type ForwardedFieldSlots,

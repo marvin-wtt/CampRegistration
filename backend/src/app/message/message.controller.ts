@@ -18,7 +18,7 @@ import { FileResource } from '#app/file/file.resource';
 import { inject, injectable } from 'inversify';
 import { FileService } from '#app/file/file.service';
 import { RealtimeService } from '#core/realtime/RealtimeService';
-import type { MessagePreview } from '@camp-registration/common/entities';
+import type { MessagePreview } from '@inscriva/common/entities';
 
 @injectable()
 export class MessageController extends BaseController {

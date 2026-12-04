@@ -16,7 +16,8 @@ const BATCH_SIZE = 40;
 function systemPrompt(sourceName, targetName) {
   return [
     `You are a professional software localizer translating UI strings for a`,
-    `youth camp registration web app from ${sourceName} to ${targetName}.`,
+    `web app for event registrations (camps, seminars, youth exchanges and`,
+    `other national and international events) from ${sourceName} to ${targetName}.`,
     ``,
     `Rules:`,
     `- Translate the meaning naturally and concisely, as a native ${targetName}`,
@@ -35,7 +36,10 @@ function systemPrompt(sourceName, targetName) {
 
 /** Pull the first top-level JSON array out of the model's text response. */
 function extractJsonArray(text) {
-  const trimmed = text.trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/i, '');
+  const trimmed = text
+    .trim()
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/```\s*$/i, '');
   const start = trimmed.indexOf('[');
   const end = trimmed.lastIndexOf(']');
   if (start === -1 || end === -1 || end < start) {
@@ -84,7 +88,12 @@ async function callAnthropic(client, texts, sourceLocale, targetLocale) {
  * On a placeholder mismatch for an item, the source string is kept and a
  * warning is recorded rather than shipping a broken interpolation.
  */
-export async function translateStrings(texts, sourceLocale, targetLocale, { stub } = {}) {
+export async function translateStrings(
+  texts,
+  sourceLocale,
+  targetLocale,
+  { stub } = {},
+) {
   if (texts.length === 0) return { translations: [], warnings: [] };
 
   if (stub) {
@@ -106,7 +115,12 @@ export async function translateStrings(texts, sourceLocale, targetLocale, { stub
 
   for (let start = 0; start < texts.length; start += BATCH_SIZE) {
     const batch = texts.slice(start, start + BATCH_SIZE);
-    const result = await callAnthropic(client, batch, sourceLocale, targetLocale);
+    const result = await callAnthropic(
+      client,
+      batch,
+      sourceLocale,
+      targetLocale,
+    );
     for (let i = 0; i < batch.length; i++) {
       const idx = start + i;
       const srcPh = placeholders(batch[i]);

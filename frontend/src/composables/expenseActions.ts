@@ -1,6 +1,6 @@
 import { useQuasar } from 'quasar';
 import { useI18n } from 'vue-i18n';
-import type { Expense } from '@camp-registration/common/entities';
+import type { Expense } from '@inscriva/common/entities';
 import ConfirmDialog from '@/components/common/dialogs/ConfirmDialog.vue';
 import type { ResponsiveMenuItem } from '@/types/menu';
 import ExpenseCaptureDialog from '@/components/event/finances/dialogs/ExpenseCaptureDialog.vue';

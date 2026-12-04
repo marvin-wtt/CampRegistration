@@ -270,7 +270,7 @@ import {
 } from 'quasar';
 import { useI18n } from 'vue-i18n';
 import { useObjectTranslation } from '@/composables/objectTranslation';
-import { translate, untranslated } from '@camp-registration/common/utils';
+import { translate, untranslated } from '@inscriva/common/utils';
 import {
   EVENT_PHASES,
   type TableTemplate,
@@ -278,10 +278,10 @@ import {
   type EventDetails,
   type EventPhase,
   type Registration,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import TranslatedInput from '@/components/common/inputs/TranslatedInput.vue';
 import { computed, reactive, ref, toRaw } from 'vue';
-import type { TableTemplateReferenceChecker } from '@camp-registration/common/form';
+import type { TableTemplateReferenceChecker } from '@inscriva/common/form';
 import { useTableTemplateIssueMessage } from '@/components/event/table/tableTemplateIssues';
 import SortableList from '@/components/common/SortableList.vue';
 import TableTemplateColumnEditDialog from '@/components/event/table/dialogs/TableTemplateColumnEditDialog.vue';

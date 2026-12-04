@@ -1,8 +1,8 @@
 import { EventEmitter } from 'node:events';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Request, Response } from 'express';
-import type { RealtimeEvent } from '@camp-registration/common/realtime';
-import type { ScopeGrant } from '@camp-registration/common/permissions';
+import type { RealtimeEvent } from '@inscriva/common/realtime';
+import type { ScopeGrant } from '@inscriva/common/permissions';
 import * as container from '#core/ioc/container';
 import {
   realtimeStream,

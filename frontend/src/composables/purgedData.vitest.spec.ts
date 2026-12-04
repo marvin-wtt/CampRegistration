@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { SurveyModel } from 'survey-core';
-import '@camp-registration/common/form';
+import '@inscriva/common/form';
 import { lockPurgedQuestions } from './purgedData';
 
 describe('lockPurgedQuestions', () => {

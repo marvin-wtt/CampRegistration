@@ -1,4 +1,4 @@
-import type { CaptchaClientConfig } from '@camp-registration/common/captcha';
+import type { CaptchaClientConfig } from '@inscriva/common/captcha';
 import { JsonResource } from '#core/resource/JsonResource';
 
 export class CaptchaConfigResource extends JsonResource<

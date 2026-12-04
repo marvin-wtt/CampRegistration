@@ -1,7 +1,7 @@
 import httpStatus from 'http-status';
 import { inject, injectable } from 'inversify';
 import type { Request, Response } from 'express';
-import { utcCarrierToNaiveDateTime } from '@camp-registration/common/utils';
+import { utcCarrierToNaiveDateTime } from '@inscriva/common/utils';
 import { BaseController } from '#core/base/BaseController';
 import { RealtimeService } from '#core/realtime/RealtimeService';
 import { ProgramPublishedDayService } from './program-published-day.service.js';

@@ -1,5 +1,5 @@
 import { nextTick, reactive, ref, watch, type Ref } from 'vue';
-import type { SettingKey } from '@camp-registration/common/settings';
+import type { SettingKey } from '@inscriva/common/settings';
 import { useEventDetailsStore } from '@/stores/event-details-store';
 import { useRealtimeStore } from '@/stores/realtime-store';
 import { useAPIService } from '@/services/APIService';

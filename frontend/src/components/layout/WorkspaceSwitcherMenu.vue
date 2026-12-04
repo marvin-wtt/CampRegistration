@@ -232,7 +232,7 @@ import { computed } from 'vue';
 import { useQuasar } from 'quasar';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter, type RouteLocationRaw } from 'vue-router';
-import type { AdminAccessGrant } from '@camp-registration/common/entities';
+import type { AdminAccessGrant } from '@inscriva/common/entities';
 import { useEventRouteAccess } from '@/composables/permissions';
 import { storeToRefs } from 'pinia';
 import { useProfileStore } from '@/stores/profile-store';

@@ -1,4 +1,4 @@
-import type { Chore as ChoreData } from '@camp-registration/common/entities';
+import type { Chore as ChoreData } from '@inscriva/common/entities';
 import { JsonResource } from '#core/resource/JsonResource';
 import type { ChoreWithSlots } from '#app/chore/chore.types';
 

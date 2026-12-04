@@ -7,7 +7,7 @@ import { useProfileStore } from '@/stores/profile-store';
 import type {
   OrganizationDetails,
   OrganizationUpdateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 /**
  * The organization named by the current route. Mirrors `event-details-store`:

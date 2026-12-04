@@ -5,8 +5,8 @@ import type {
   ScopedPermissions,
   ScopeGrant,
   ScopeRole,
-} from '@camp-registration/common/permissions';
-import { PERMISSION_SCOPES } from '@camp-registration/common/permissions';
+} from '@inscriva/common/permissions';
+import { PERMISSION_SCOPES } from '@inscriva/common/permissions';
 
 /**
  * The role → permission map of a single scope. Registration is additive: every

@@ -4,7 +4,7 @@ import { FINANCE_AMOUNT } from '#app/expense/expense.validation';
 import type {
   IncomeCreateData,
   IncomeUpdateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 const CURRENCY = z.string().regex(/^[A-Z]{3}$/, 'An ISO 4217 code, e.g. PLN');
 

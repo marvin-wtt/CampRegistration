@@ -10,7 +10,7 @@ import {
   type ScopeResolver,
 } from '#core/permission/permission.guard';
 import { clearOwnership, registerOwnership } from '#core/permission/ownership';
-import { PERMISSION_SCOPES } from '@camp-registration/common/permissions';
+import { PERMISSION_SCOPES } from '@inscriva/common/permissions';
 
 const stub = <S extends 'event' | 'newsletter' | 'organization'>(
   model: ScopeResolver<S>['model'],

@@ -1,9 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { eventAuditPolicy } from '#app/event/event.audit';
-import type {
-  AuditDetails,
-  AuditEntityType,
-} from '@camp-registration/common/entities';
+import type { AuditDetails, AuditEntityType } from '@inscriva/common/entities';
 
 const policy = eventAuditPolicy as unknown as {
   entityType: AuditEntityType;

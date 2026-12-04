@@ -3,7 +3,7 @@ import type {
   Registration,
   TableColumnTemplate,
   TableTemplate,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import type { useRegistrationHelper } from '@/composables/registrationHelper';
 
 /**

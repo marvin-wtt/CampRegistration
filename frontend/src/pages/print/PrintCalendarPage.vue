@@ -213,7 +213,7 @@ import {
   DEFAULT_LOCALE_KEY,
   type ProgramItem,
   type Translatable,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 interface PrintEvent {
   name: Translatable;

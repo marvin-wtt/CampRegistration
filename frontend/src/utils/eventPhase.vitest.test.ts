@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Event } from '@camp-registration/common/entities';
+import type { Event } from '@inscriva/common/entities';
 import { isEventArchived, phaseOf } from '@/utils/eventPhase';
 
 function event(overrides: Partial<Event> = {}): Event {

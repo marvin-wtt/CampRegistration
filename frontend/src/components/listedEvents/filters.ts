@@ -1,4 +1,4 @@
-import type { EventQuery } from '@camp-registration/common/entities';
+import type { EventQuery } from '@inscriva/common/entities';
 
 export { EVENT_COUNTRIES } from '@/i18n/locales';
 

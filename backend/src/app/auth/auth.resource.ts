@@ -1,7 +1,7 @@
 import type {
   Authentication as AuthenticationResource,
   Token,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import type { AuthTokensResponse, TokenResponse } from '#types/response';
 import { ProfileResource } from '#app/profile/profile.resource';
 import type { ProfileUser } from '#app/profile/profile.types';

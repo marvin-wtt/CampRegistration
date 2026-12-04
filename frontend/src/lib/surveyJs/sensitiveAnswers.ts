@@ -4,7 +4,7 @@ import {
   isSpecialCategory,
   privacyCategoryOf,
   specialCategoryFieldTest,
-} from '@camp-registration/common/form';
+} from '@inscriva/common/form';
 
 /**
  * The special-category questions of the saved form whose stored answers the

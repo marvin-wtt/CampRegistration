@@ -1,8 +1,8 @@
-import type { AppLocale } from '@camp-registration/common/locales';
+import type { AppLocale } from '@inscriva/common/locales';
 import type {
   HideableNavigationItem,
   SETTING_KEYS,
-} from '@camp-registration/common/settings';
+} from '@inscriva/common/settings';
 
 type MessageTemplateTrigger =
   | 'registration_submitted'

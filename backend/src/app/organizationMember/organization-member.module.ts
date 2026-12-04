@@ -7,7 +7,7 @@ import type {
 import { OrganizationMemberRouter } from './organization-member.routes.js';
 import { OrganizationMemberService } from './organization-member.service.js';
 import { OrganizationMemberController } from './organization-member.controller.js';
-import type { ScopedPermissions } from '@camp-registration/common/permissions';
+import type { ScopedPermissions } from '@inscriva/common/permissions';
 import { resolve } from '#core/ioc/container';
 import { AccountLifecycle } from '#app/user/account.lifecycle';
 

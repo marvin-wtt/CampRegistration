@@ -99,7 +99,7 @@ import type {
   Chore,
   ChoreRebalanceChange,
   Registration,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { useChoreAssignmentStore } from '@/stores/chore-assignment-store';
 import { useRegistrationHelper } from '@/composables/registrationHelper';
 import { useObjectTranslation } from '@/composables/objectTranslation';

@@ -4,7 +4,7 @@ import type {
   ChoreAssignmentMember,
   ChoreMemberRole,
   ChoreSlot,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 export function findSlot(
   chore: Chore | undefined,

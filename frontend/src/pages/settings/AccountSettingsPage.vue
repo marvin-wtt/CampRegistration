@@ -42,7 +42,7 @@ import ExportDataSettingsCard from '@/components/settings/ExportDataSettingsCard
 import SafeDeleteDialog from '@/components/common/dialogs/SafeDeleteDialog.vue';
 import { useI18n } from 'vue-i18n';
 import { ref } from 'vue';
-import type { AccountDeletionBlocker } from '@camp-registration/common/entities';
+import type { AccountDeletionBlocker } from '@inscriva/common/entities';
 import { useAPIService } from '@/services/APIService';
 
 const { t } = useI18n();

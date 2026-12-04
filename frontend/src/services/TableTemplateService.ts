@@ -2,7 +2,7 @@ import type {
   TableTemplate,
   TableTemplateCreateData,
   TableTemplateUpdateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { api } from '@/services/api';
 
 export function useTableTemplateService() {

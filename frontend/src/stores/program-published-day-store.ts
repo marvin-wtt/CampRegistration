@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia';
-import type { ProgramPublishedDay } from '@camp-registration/common/entities';
+import type { ProgramPublishedDay } from '@inscriva/common/entities';
 import { useAPIService } from '@/services/APIService';
 import { useCollection, useRouteKey } from '@/composables/resource';
 

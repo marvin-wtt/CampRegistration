@@ -98,7 +98,7 @@
 import { QForm, type QSelectOption, useDialogPluginComponent } from 'quasar';
 import { useI18n } from 'vue-i18n';
 import { ref } from 'vue';
-import type { User, UserUpdateData } from '@camp-registration/common/entities';
+import type { User, UserUpdateData } from '@inscriva/common/entities';
 
 const { dialogRef, onDialogHide, onDialogOK, onDialogCancel } =
   useDialogPluginComponent();

@@ -25,7 +25,7 @@
 <script lang="ts" setup>
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { EventDetails } from '@camp-registration/common/entities';
+import type { EventDetails } from '@inscriva/common/entities';
 import EventCover from '@/components/listedEvents/EventCover.vue';
 import { useObjectTranslation } from '@/composables/objectTranslation';
 

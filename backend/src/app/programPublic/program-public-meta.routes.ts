@@ -1,4 +1,4 @@
-import { webRoutes } from '@camp-registration/common/routes';
+import { webRoutes } from '@inscriva/common/routes';
 import { createRouter } from '#core/router/router';
 import type { AppRouter } from '#core/base/AppModule';
 import { metaRoute } from '#core/seo/metaRoute';

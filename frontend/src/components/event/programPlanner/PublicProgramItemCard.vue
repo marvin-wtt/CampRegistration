@@ -33,7 +33,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { ProgramItem } from '@camp-registration/common/entities';
+import type { ProgramItem } from '@inscriva/common/entities';
 import { useObjectTranslation } from '@/composables/objectTranslation';
 import PlanLetterIcon from '@/components/event/programPlanner/PlanLetterIcon.vue';
 import { DEFAULT_PROGRAM_ITEM_COLOR } from '@/utils/programItem';

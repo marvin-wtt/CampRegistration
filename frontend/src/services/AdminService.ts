@@ -1,5 +1,5 @@
 import { api } from '@/services/api';
-import type { AdminOverview } from '@camp-registration/common/entities';
+import type { AdminOverview } from '@inscriva/common/entities';
 
 export function useAdminService() {
   async function fetchAdminOverview(): Promise<AdminOverview> {

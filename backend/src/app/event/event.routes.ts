@@ -4,7 +4,7 @@ import { EventService } from './event.service.js';
 import { auth } from '#core/auth/auth.middleware';
 import { admin, and, guard, or } from '#core/guard';
 import { eventManagerSubscriber } from '#app/eventManager/event-manager.guard';
-import type { EventQuery } from '@camp-registration/common/entities';
+import type { EventQuery } from '@inscriva/common/entities';
 import { controller } from '#core/router/bindController';
 import { realtimeStream } from '#app/realtime/realtime.stream';
 import { resolve } from '#core/ioc/container';

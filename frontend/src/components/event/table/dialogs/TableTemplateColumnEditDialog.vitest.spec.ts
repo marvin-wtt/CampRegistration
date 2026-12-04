@@ -7,8 +7,8 @@ import { nextTick } from 'vue';
 import type {
   EventDetails,
   TableColumnTemplate,
-} from '@camp-registration/common/entities';
-import { TableTemplateReferenceChecker } from '@camp-registration/common/form';
+} from '@inscriva/common/entities';
+import { TableTemplateReferenceChecker } from '@inscriva/common/form';
 import TableTemplateColumnEditDialog from '@/components/event/table/dialogs/TableTemplateColumnEditDialog.vue';
 
 installQuasarPlugin({

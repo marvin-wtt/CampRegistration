@@ -167,7 +167,7 @@ import TimeOfDayInput from '@/components/common/inputs/TimeOfDayInput.vue';
 import type {
   ProgramItemCreateData,
   Translatable,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import {
   formatMinutesAsTime,
   isoToLocalDate,

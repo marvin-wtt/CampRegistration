@@ -5,7 +5,7 @@ import { encryptPassword } from '#core/encryption';
 import type {
   AccountDeletionBlocker,
   UserUpdateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { BaseService } from '#core/base/BaseService';
 import { EventService } from '#app/event/event.service';
 import { inject, injectable } from 'inversify';

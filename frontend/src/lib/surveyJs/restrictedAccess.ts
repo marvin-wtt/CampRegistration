@@ -1,6 +1,6 @@
 import type { SurveyCreatorModel } from 'survey-creator-core';
 import type { Base, PageModel, PanelModel, SurveyElement } from 'survey-core';
-import { EVENT_DATA_TYPE_PROPERTY } from '@camp-registration/common/form';
+import { EVENT_DATA_TYPE_PROPERTY } from '@inscriva/common/form';
 
 /**
  * Restricted access, for a form that already holds registrations: the form

@@ -53,7 +53,7 @@
 
 <script lang="ts" setup>
 import { computed, ref, watch } from 'vue';
-import type { Event } from '@camp-registration/common/entities';
+import type { Event } from '@inscriva/common/entities';
 import { useObjectTranslation } from '@/composables/objectTranslation';
 import { eventTone } from '@/utils/eventTone';
 

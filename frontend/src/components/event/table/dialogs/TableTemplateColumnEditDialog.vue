@@ -288,7 +288,7 @@ import {
   TABLE_META_FIELDS,
   type EventDetails,
   type TableColumnTemplate,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import TranslatedInput from '@/components/common/inputs/TranslatedInput.vue';
 import { useObjectTranslation } from '@/composables/objectTranslation';
 import ComponentRegistry from '@/components/event/table/ComponentRegistry';
@@ -296,7 +296,7 @@ import ToggleItem from '@/components/common/ToggleItem.vue';
 import {
   extractFormFields,
   type TableTemplateReferenceChecker,
-} from '@camp-registration/common/form';
+} from '@inscriva/common/form';
 import type { PartialBy } from '@/types';
 import ColumnWarnings from '@/components/event/table/dialogs/ColumnWarnings.vue';
 import { useTableTemplateIssueMessage } from '@/components/event/table/tableTemplateIssues';

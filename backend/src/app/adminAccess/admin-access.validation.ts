@@ -2,8 +2,8 @@ import { z, type ZodType } from 'zod';
 import type {
   AdminAccessGrantCreateData,
   AdminAccessGrantQuery,
-} from '@camp-registration/common/entities';
-import { PERMISSION_SCOPES } from '@camp-registration/common/permissions';
+} from '@inscriva/common/entities';
+import { PERMISSION_SCOPES } from '@inscriva/common/permissions';
 
 const index = z.object({
   query: z

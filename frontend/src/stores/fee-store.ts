@@ -15,7 +15,7 @@ import type {
   PaymentRefundCreateData,
   PaymentUpdateData,
   RegistrationFee,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 /**
  * Registration fees: each registration's balance and ledger, live by

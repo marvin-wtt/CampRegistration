@@ -1,4 +1,4 @@
-import type { Translatable } from '@camp-registration/common/entities';
+import type { Translatable } from '@inscriva/common/entities';
 import { Prisma } from '#generated/prisma/client';
 import { BaseService } from '#core/base/BaseService';
 import { injectable } from 'inversify';

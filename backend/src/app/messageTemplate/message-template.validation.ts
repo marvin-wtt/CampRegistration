@@ -3,7 +3,7 @@ import type {
   MessageTemplateCreateData,
   MessageTemplateUpdateData,
   MessageTemplateQuery,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 const show = z.object({
   params: z.object({

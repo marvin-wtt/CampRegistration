@@ -1,4 +1,4 @@
-import type { Event } from '@camp-registration/common/entities';
+import type { Event } from '@inscriva/common/entities';
 
 export interface AvailabilityEntry {
   groups: string[];

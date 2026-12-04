@@ -1,5 +1,5 @@
 import { z, type ZodType } from 'zod';
-import type { NewsletterManagerCreateData } from '@camp-registration/common/entities';
+import type { NewsletterManagerCreateData } from '@inscriva/common/entities';
 
 const index = z.object({
   params: z.object({

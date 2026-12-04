@@ -5,7 +5,7 @@ import type {
   ModuleOptions,
 } from '#core/base/AppModule';
 import { EventManagerRouter } from '#app/eventManager/event-manager.routes';
-import type { ScopedPermissions } from '@camp-registration/common/permissions';
+import type { ScopedPermissions } from '@inscriva/common/permissions';
 import { EventManagerController } from '#app/eventManager/event-manager.controller';
 import { EventManagerService } from '#app/eventManager/event-manager.service';
 import { MailableRegistry } from '#core/mail/mail.registry';

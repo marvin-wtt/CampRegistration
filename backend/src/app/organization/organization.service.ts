@@ -8,8 +8,8 @@ import type {
   OrganizationCreateData,
   OrganizationUpdateData,
   OrganizationVerificationStatus,
-} from '@camp-registration/common/entities';
-import { requiresReverification } from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
+import { requiresReverification } from '@inscriva/common/entities';
 import type { Organization } from '#generated/prisma/client.js';
 
 @injectable()

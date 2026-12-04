@@ -4,7 +4,7 @@ import type {
   FinanceCategoryCreateData,
   FinanceCategoryOrderData,
   FinanceCategoryUpdateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 const NAME = translatable(z.string().trim().min(1).max(100));
 const CAPTION = nullableTranslatable(z.string().trim().max(500)).optional();

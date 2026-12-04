@@ -1,6 +1,6 @@
 import type { AppModule, AppRouter, BindOptions } from '#core/base/AppModule';
 import type { JobScheduler } from '#core/scheduler/JobScheduler';
-import type { ScopedPermissions } from '@camp-registration/common/permissions';
+import type { ScopedPermissions } from '@inscriva/common/permissions';
 import { resolve } from '#core/ioc/container';
 import { registerFileGuard } from '#app/file/file.guard';
 import { IncomeService } from '#app/income/income.service';

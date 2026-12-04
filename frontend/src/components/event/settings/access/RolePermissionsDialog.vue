@@ -150,7 +150,7 @@ import {
   splitPermission,
   usePermissionMatrix,
 } from '@/composables/permissionMatrix';
-import { ORGANIZATION_EVENT_PERMISSIONS } from '@camp-registration/common/permissions';
+import { ORGANIZATION_EVENT_PERMISSIONS } from '@inscriva/common/permissions';
 
 defineEmits([...useDialogPluginComponent.emits]);
 

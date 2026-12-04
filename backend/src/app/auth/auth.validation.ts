@@ -1,6 +1,6 @@
 import { z, type ZodType } from 'zod';
 import { PasswordSchema } from '#core/validation/helper';
-import type { LoginData } from '@camp-registration/common/entities';
+import type { LoginData } from '@inscriva/common/entities';
 
 const register = z.object({
   body: z.object({

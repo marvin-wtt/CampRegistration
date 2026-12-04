@@ -1,7 +1,7 @@
 import type {
   TotpData,
   TotpRecoveryCodesData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { JsonResource } from '#core/resource/JsonResource';
 
 interface Totp {

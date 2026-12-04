@@ -3,7 +3,7 @@ import httpStatus from 'http-status';
 import {
   type CaptchaAction,
   CAPTCHA_TOKEN_HEADER,
-} from '@camp-registration/common/captcha';
+} from '@inscriva/common/captcha';
 import ApiError from '#core/router/ApiError';
 import { catchMiddlewareAsync } from '#core/router/catchAsync';
 import { resolve } from '#core/ioc/container';

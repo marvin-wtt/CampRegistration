@@ -1,10 +1,7 @@
 import { injectable, inject } from 'inversify';
-import { SETTING_KEYS } from '@camp-registration/common/settings';
-import type { ProgramPublicSettings } from '@camp-registration/common/settings';
-import {
-  clampDate,
-  currentDateInTimeZone,
-} from '@camp-registration/common/utils';
+import { SETTING_KEYS } from '@inscriva/common/settings';
+import type { ProgramPublicSettings } from '@inscriva/common/settings';
+import { clampDate, currentDateInTimeZone } from '@inscriva/common/utils';
 import { SettingService } from '#app/setting/setting.service';
 import { ProgramItemService } from '#app/programItem/program-item.service';
 import { ProgramPublishedDayService } from '#app/programPublishedDay/program-published-day.service';

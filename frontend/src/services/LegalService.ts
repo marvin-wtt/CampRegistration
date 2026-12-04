@@ -3,7 +3,7 @@ import type {
   LegalDocument,
   LegalDocumentType,
   Translatable,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 export function useLegalService() {
   async function fetchLegalDocuments(): Promise<LegalDocument[]> {

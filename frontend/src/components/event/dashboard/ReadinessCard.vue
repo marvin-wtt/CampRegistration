@@ -77,7 +77,7 @@
 <script lang="ts" setup>
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { Event } from '@camp-registration/common/entities';
+import type { Event } from '@inscriva/common/entities';
 import DashboardCardHeader from '@/components/event/dashboard/DashboardCardHeader.vue';
 import { useProgramPlannerStore } from '@/stores/program-planner-store';
 import { useEventStatistics } from '@/composables/eventStatistics';

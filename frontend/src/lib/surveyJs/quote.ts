@@ -1,7 +1,7 @@
 import type { SurveyModel } from 'survey-core';
-import type { PerGroup } from '@camp-registration/common/entities';
-import { extractPaymentAmounts } from '@camp-registration/common/form';
-import { computeAmountDue } from '@camp-registration/common/utils';
+import type { PerGroup } from '@inscriva/common/entities';
+import { extractPaymentAmounts } from '@inscriva/common/form';
+import { computeAmountDue } from '@inscriva/common/utils';
 
 /**
  * What a survey's current answers cost, as the server computes it: at the

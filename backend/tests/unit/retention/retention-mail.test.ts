@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import i18n, { initI18n } from '#core/i18n/i18n.client';
-import { EVENT_RETENTION_DEADLINE_KINDS } from '@camp-registration/common/privacy';
+import { EVENT_RETENTION_DEADLINE_KINDS } from '@inscriva/common/privacy';
 
 /**
  * The retention mail names the kind of data by i18next nesting: the payload

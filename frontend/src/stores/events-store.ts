@@ -3,7 +3,7 @@ import type {
   Event,
   EventCreateData,
   EventUpdateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { useAPIService } from '@/services/APIService';
 import { useAction } from '@/composables/action';
 import { useEventBus } from '@/composables/bus';

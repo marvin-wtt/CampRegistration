@@ -2,9 +2,9 @@ import { describe, expect, it, vi } from 'vitest';
 import type {
   RealtimeEvent,
   RealtimeResource,
-} from '@camp-registration/common/realtime';
-import { RESOURCE_VIEW_PERMISSION } from '@camp-registration/common/realtime';
-import type { ScopeGrant } from '@camp-registration/common/permissions';
+} from '@inscriva/common/realtime';
+import { RESOURCE_VIEW_PERMISSION } from '@inscriva/common/realtime';
+import type { ScopeGrant } from '@inscriva/common/permissions';
 import { MemoryRealtimeBus } from '#core/realtime/MemoryRealtimeBus';
 import { RealtimeService } from '#core/realtime/RealtimeService';
 import { runWithRequestContext } from '#core/context/requestContext';

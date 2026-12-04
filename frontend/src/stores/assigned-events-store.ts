@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia';
-import type { Event } from '@camp-registration/common/entities';
+import type { Event } from '@inscriva/common/entities';
 import { useAPIService } from '@/services/APIService';
 import { useCollection } from '@/composables/resource';
 import { useEventBus } from '@/composables/bus';

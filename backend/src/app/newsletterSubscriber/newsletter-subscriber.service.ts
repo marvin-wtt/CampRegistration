@@ -4,7 +4,7 @@ import crypto from 'crypto';
 import {
   NEWSLETTER_CONFIRMATION_RESEND_COOLDOWN_MS,
   type NewsletterSubscriberImportResult,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import type { NewsletterSubscriber } from '#generated/prisma/client';
 
 /** How long a confirmation link stays valid; pending entries are then deleted. */

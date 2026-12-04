@@ -1,4 +1,4 @@
-import type { RecordView } from '@camp-registration/common/permissions';
+import type { RecordView } from '@inscriva/common/permissions';
 import type {
   Expense,
   FinanceCategory,
@@ -23,7 +23,7 @@ import type {
   PayoutCreateData,
   PayoutSignatureData,
   PayoutUpdateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { api } from '@/services/api';
 
 export function useFinanceService() {

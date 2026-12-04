@@ -1,5 +1,5 @@
 import type { File } from '#generated/prisma/client.js';
-import type { ServiceFile as FileResourceData } from '@camp-registration/common/entities';
+import type { ServiceFile as FileResourceData } from '@inscriva/common/entities';
 import { JsonResource } from '#core/resource/JsonResource';
 import config from '#config/index';
 

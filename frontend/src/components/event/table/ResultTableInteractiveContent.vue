@@ -466,10 +466,10 @@ import type {
   TableTemplate,
   TableColumnTemplate,
   Registration,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { useObjectTranslation } from '@/composables/objectTranslation';
 import { usePermissions } from '@/composables/permissions';
-import { TableTemplateReferenceChecker } from '@camp-registration/common/form';
+import { TableTemplateReferenceChecker } from '@inscriva/common/form';
 import { useTemplateStore } from '@/stores/template-store';
 import TableTemplateIndexDialog from '@/components/event/table/dialogs/TableTemplateIndexDialog.vue';
 import TableCellWrapper from '@/components/event/table/TableCellWrapper.vue';

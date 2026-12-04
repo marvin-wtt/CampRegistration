@@ -1,5 +1,5 @@
 import type { SurveyModel } from 'survey-core';
-import { FILE_VARIABLE } from '@camp-registration/common/form';
+import { FILE_VARIABLE } from '@inscriva/common/form';
 import { createMarkdownConverter } from '@/utils/markdown';
 
 const FILE_PREFIX = `${FILE_VARIABLE}.`;

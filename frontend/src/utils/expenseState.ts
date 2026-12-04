@@ -1,4 +1,4 @@
-import type { Expense } from '@camp-registration/common/entities';
+import type { Expense } from '@inscriva/common/entities';
 
 /** A receipt still to come: no date yet. */
 export const isPending = (e: Pick<Expense, 'date'>): boolean => e.date === null;

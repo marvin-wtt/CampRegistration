@@ -1,11 +1,11 @@
 import type { Event, Registration } from '#generated/prisma/client.js';
-import type { RegistrationMessageContext } from '@camp-registration/common/entities';
+import type { RegistrationMessageContext } from '@inscriva/common/entities';
 import {
   countryName,
   formatMoney,
   fromMinorUnits,
   translate,
-} from '@camp-registration/common/utils';
+} from '@inscriva/common/utils';
 import { eventContactFor, translateEventContext } from '#app/event/event.util';
 import type {
   Address,
@@ -31,7 +31,6 @@ import type { RegistrationChange } from '../registration.changes.js';
 import { insertChangesBlock, redactChangeValues } from './changes.markup.js';
 import { renderTemplate, TemplateError } from '#core/mail/templating';
 import { renderEmailLinks } from '#core/mail/links';
-import config from '#config/index';
 import { RegistrationMessage } from './base.mail.js';
 import { RegistrationForm } from '../registration.form.js';
 import type { RenderableMessage } from './renderable-message.js';
@@ -56,7 +55,7 @@ const NUMERIC_DATE_TIME: Intl.DateTimeFormatOptions = {
 
 /**
  * Event dates and birth dates are UTC carriers of the digits the organizer or
- * participant entered (see `@camp-registration/common/utils`), so they format
+ * participant entered (see `@inscriva/common/utils`), so they format
  * in UTC. A real instant, like `createdAt`, formats in the event's timezone.
  * Queued payloads went through JSON, so their dates arrive as ISO strings.
  */
@@ -418,7 +417,7 @@ export class RegistrationTemplateMessage extends RegistrationMessage<Registratio
     const list = this.renderChanges('html');
     const placeholder = list ? `changes-${ulid()}` : '';
     const html = renderTemplate(template, this.context(placeholder), 'html');
-    const body = renderEmailLinks(html, { buttonColor: config.primaryColor });
+    const body = renderEmailLinks(html);
 
     return placeholder ? insertChangesBlock(body, placeholder, list) : body;
   }

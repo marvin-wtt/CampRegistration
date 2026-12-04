@@ -8,7 +8,7 @@ import type {
   Income,
   IncomeCreateData,
   IncomeUpdateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 /**
  * Money the event receives other than registration fees — grants, donations

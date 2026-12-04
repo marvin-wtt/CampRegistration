@@ -246,7 +246,7 @@ import { useI18n } from 'vue-i18n';
 import type {
   FinanceCategory,
   FinanceSummary,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { MBtn } from '@anoyomoose/q2-fresh-paint-md3e/components/Md3eBtn';
 import CategoryTotalsCard from '@/components/event/finances/CategoryTotalsCard.vue';
 import type {

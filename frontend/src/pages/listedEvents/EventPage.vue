@@ -237,16 +237,16 @@ import { countryName } from '@/utils/countries';
 import {
   type EventDetails,
   type EventRegistrationStatus,
-} from '@camp-registration/common/entities';
-import { forGroup } from '@camp-registration/common/utils';
+} from '@inscriva/common/entities';
+import { forGroup } from '@inscriva/common/utils';
 import { isAPIServiceError, useAPIService } from '@/services/APIService';
 import { usePrivacyNoticeService } from '@/services/PrivacyNoticeService';
 import {
   consentBasedCategories,
   formPrivacyIssues,
   hasPrivacyIssues,
-} from '@camp-registration/common/form';
-import type { PublishedPrivacyNotice } from '@camp-registration/common/privacy';
+} from '@inscriva/common/form';
+import type { PublishedPrivacyNotice } from '@inscriva/common/privacy';
 import { useRoute, useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import { useErrorExtractor } from '@/composables/errorText';

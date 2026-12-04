@@ -5,7 +5,7 @@ import type {
   ModuleOptions,
 } from '#core/base/AppModule';
 import { RegistrationRouter } from '#app/registration/registration.routes';
-import type { ScopedPermissions } from '@camp-registration/common/permissions';
+import type { ScopedPermissions } from '@inscriva/common/permissions';
 import { registerFileGuard } from '#app/file/file.guard';
 import { registrationFileGuard } from '#app/registration/registration.guard';
 import { RegistrationFilesRouter } from '#app/registration/registration-files.routes';

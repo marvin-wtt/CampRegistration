@@ -230,7 +230,7 @@ import type {
   ChoreSeriesPlanData,
   ChoreCreateData,
   ChoreSlot,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { useObjectTranslation } from '@/composables/objectTranslation';
 import { formatLocalDate } from '@/utils/date';
 import { eachDate, requiredCount } from '@/utils/chores';

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { MessageDelivery } from '@camp-registration/common/entities';
+import type { MessageDelivery } from '@inscriva/common/entities';
 import { groupDeliveries } from '@/composables/audit/registrationTimeline';
 
 function delivery(overrides: Partial<MessageDelivery>): MessageDelivery {

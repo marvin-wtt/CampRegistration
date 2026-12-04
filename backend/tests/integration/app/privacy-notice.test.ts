@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { Translatable } from '@camp-registration/common/entities';
+import type { Translatable } from '@inscriva/common/entities';
 import { NoOpMailer } from '#core/mail/drivers/noop.mailer';
 import {
   EventFactory,
@@ -14,7 +14,7 @@ import prisma from '../utils/prisma.js';
 import {
   emptyPrivacyNoticeContent,
   type PrivacyNoticeContent,
-} from '@camp-registration/common/privacy';
+} from '@inscriva/common/privacy';
 import { eventListed } from './fixtures/registration.fixtures.js';
 
 /** An organization whose notice was never published — the blocked state. */

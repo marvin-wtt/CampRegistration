@@ -25,7 +25,7 @@
 <script lang="ts" setup>
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { formatMoney } from '@camp-registration/common/utils';
+import { formatMoney } from '@inscriva/common/utils';
 import type { AmountDueState } from '@/lib/surveyJs/amountDue';
 
 // Rendered by survey-vue3-ui as a layout element, which passes its data as `model`.

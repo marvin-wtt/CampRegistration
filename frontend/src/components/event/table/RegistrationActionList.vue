@@ -96,7 +96,7 @@ import type {
   Registration,
   RegistrationDeleteQuery,
   RegistrationUpdateQuery,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { useRegistrationsStore } from '@/stores/registration-store';
 import { usePermissions } from '@/composables/permissions';
 import { hasTemplateForTrigger } from '@/utils/messageTemplates';

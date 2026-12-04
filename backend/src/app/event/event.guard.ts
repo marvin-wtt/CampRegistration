@@ -2,7 +2,7 @@ import type { Request } from 'express';
 import {
   EVENT_COPY_REQUIRED_PERMISSIONS,
   type ScopePermission,
-} from '@camp-registration/common/permissions';
+} from '@inscriva/common/permissions';
 import { SettingsRegistry } from '#app/setting/setting.registry';
 import { type GuardFn, or } from '#core/guard';
 import {
@@ -17,12 +17,9 @@ import { EventService } from '#app/event/event.service';
 import { EventManagerService } from '#app/eventManager/event-manager.service';
 import { resolve } from '#core/ioc/container';
 import { eventRegistrationStatus } from '#app/event/event.util';
-import { isRetentionPurged } from '@camp-registration/common/privacy';
+import { isRetentionPurged } from '@inscriva/common/privacy';
 import { PrivacyNoticeService } from '#app/privacyNotice/privacy-notice.service';
-import {
-  formPrivacyIssues,
-  hasPrivacyIssues,
-} from '@camp-registration/common/form';
+import { formPrivacyIssues, hasPrivacyIssues } from '@inscriva/common/form';
 
 export const eventScopeResolver: ScopeResolver<'event'> = {
   model: 'event',

@@ -129,7 +129,7 @@ import { countryName } from '@/utils/countries';
 import type {
   Organization,
   OrganizationVerificationStatus,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 const { t, locale } = useI18n();
 

@@ -1,4 +1,4 @@
-import type { ProgramItem } from '@camp-registration/common/entities';
+import type { ProgramItem } from '@inscriva/common/entities';
 import { parseTimeToMinutes } from '@/utils/date';
 
 /**

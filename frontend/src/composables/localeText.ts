@@ -2,7 +2,7 @@ import { computed, type Ref, type WritableComputedRef } from 'vue';
 import {
   DEFAULT_LOCALE_KEY,
   type Translatable,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 /** The text of one locale; the untranslated text stands for every other. */
 export function localeText(

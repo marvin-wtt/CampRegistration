@@ -8,7 +8,7 @@ import type {
   OrganizationQuery,
   OrganizationReviewData,
   OrganizationUpdateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 export function useOrganizationService() {
   async function fetchOrganizations(

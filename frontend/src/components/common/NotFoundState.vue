@@ -30,7 +30,7 @@
 <script lang="ts" setup>
 import { useI18n } from 'vue-i18n';
 import { MBtn } from '@anoyomoose/q2-fresh-paint-md3e/components/Md3eBtn';
-import type { PermissionScope } from '@camp-registration/common/permissions';
+import type { PermissionScope } from '@inscriva/common/permissions';
 
 const { scope } = defineProps<{
   scope: PermissionScope;

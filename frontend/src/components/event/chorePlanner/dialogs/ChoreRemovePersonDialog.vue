@@ -85,7 +85,7 @@ import { computed, ref } from 'vue';
 import type {
   ChoreMemberRemovalQuery,
   Registration,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { useRegistrationHelper } from '@/composables/registrationHelper';
 import { formatPersonName } from '@/utils/formatters';
 import { formatLocalDate } from '@/utils/date';

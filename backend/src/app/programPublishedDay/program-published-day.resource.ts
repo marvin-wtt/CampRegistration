@@ -1,5 +1,5 @@
 import type { ProgramPublishedDay } from '#generated/prisma/client';
-import type { ProgramPublishedDay as ProgramPublishedDayResourceData } from '@camp-registration/common/entities';
+import type { ProgramPublishedDay as ProgramPublishedDayResourceData } from '@inscriva/common/entities';
 import { JsonResource } from '#core/resource/JsonResource';
 
 export class ProgramPublishedDayResource extends JsonResource<

@@ -1,5 +1,5 @@
 import { useI18n } from 'vue-i18n';
-import type { TableTemplateIssue } from '@camp-registration/common/form';
+import type { TableTemplateIssue } from '@inscriva/common/form';
 
 export function useTableTemplateIssueMessage() {
   const { t } = useI18n({ useScope: 'global' });

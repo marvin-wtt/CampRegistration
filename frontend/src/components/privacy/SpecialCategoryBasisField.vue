@@ -72,8 +72,8 @@ import {
   DEFAULT_SPECIAL_CATEGORY_BASIS,
   needsLegalReference,
   type SpecialCategoryBasisKey,
-} from '@camp-registration/common/privacy';
-import type { Translatable } from '@camp-registration/common/entities';
+} from '@inscriva/common/privacy';
+import type { Translatable } from '@inscriva/common/entities';
 import TranslatedInput from '@/components/common/inputs/TranslatedInput.vue';
 import { usePrivacyLabels } from '@/composables/privacyLabels';
 

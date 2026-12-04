@@ -4,8 +4,8 @@ import { createPinia, setActivePinia } from 'pinia';
 import { flushPromises } from '@vue/test-utils';
 import { EventBus } from 'quasar';
 import type * as QuasarModule from 'quasar';
-import type { RealtimeEvent } from '@camp-registration/common/realtime';
-import type { Room } from '@camp-registration/common/entities';
+import type { RealtimeEvent } from '@inscriva/common/realtime';
+import type { Room } from '@inscriva/common/entities';
 import { useRoomStore } from '@/stores/room-store';
 
 const mocks = vi.hoisted(() => ({

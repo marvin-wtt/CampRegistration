@@ -137,8 +137,8 @@ import type { RouteLocationRaw } from 'vue-router';
 import type {
   AdminAccessGrantQuery,
   AdminAccessGrantReview,
-} from '@camp-registration/common/entities';
-import type { PermissionScope } from '@camp-registration/common/permissions';
+} from '@inscriva/common/entities';
+import type { PermissionScope } from '@inscriva/common/permissions';
 import PageStateHandler from '@/components/common/PageStateHandler.vue';
 import AdminListToolbar from '@/components/administration/AdminListToolbar.vue';
 import RowActions, {

@@ -1,4 +1,4 @@
-import type { EventDetails } from '@camp-registration/common/entities';
+import type { EventDetails } from '@inscriva/common/entities';
 
 /**
  * Props passed to a cell renderer's `customOptionsComponent` (registered via

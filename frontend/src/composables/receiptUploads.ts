@@ -1,7 +1,7 @@
 import { computed, onBeforeUnmount, ref } from 'vue';
 import { useQuasar } from 'quasar';
 import { useI18n } from 'vue-i18n';
-import type { ServiceFile } from '@camp-registration/common/entities';
+import type { ServiceFile } from '@inscriva/common/entities';
 import { useAPIService } from '@/services/APIService';
 
 export interface ReceiptFile {

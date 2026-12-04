@@ -41,7 +41,7 @@
 <script lang="ts" setup>
 import { computed, nextTick, ref, useTemplateRef, watch } from 'vue';
 import type { QVirtualScroll } from 'quasar';
-import type { Event } from '@camp-registration/common/entities';
+import type { Event } from '@inscriva/common/entities';
 import EventCard from '@/components/listedEvents/EventCard.vue';
 import {
   chunkIntoRows,

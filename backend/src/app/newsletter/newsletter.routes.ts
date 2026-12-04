@@ -6,7 +6,7 @@ import { NewsletterService } from './newsletter.service.js';
 import { controller } from '#core/router/bindController';
 import { newsletterManager } from './newsletter.guard.js';
 import { resolve } from '#core/ioc/container';
-import type { NewsletterQuery } from '@camp-registration/common/entities';
+import type { NewsletterQuery } from '@inscriva/common/entities';
 import { organizationFromBody } from '#app/organization/organization.middleware';
 import { organizationMember } from '#app/organization/organization.guard';
 

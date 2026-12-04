@@ -6,7 +6,7 @@ import { resolve } from '#core/ioc/container';
 import { OrganizationController } from './organization.controller.js';
 import { OrganizationService } from './organization.service.js';
 import { organizationMember } from './organization.guard.js';
-import type { OrganizationQuery } from '@camp-registration/common/entities';
+import type { OrganizationQuery } from '@inscriva/common/entities';
 
 export class OrganizationRouter extends ModuleRouter {
   protected registerBindings() {

@@ -1,5 +1,5 @@
 import type { AppModule, AppRouter, BindOptions } from '#core/base/AppModule';
-import type { ScopedPermissions } from '@camp-registration/common/permissions';
+import type { ScopedPermissions } from '@inscriva/common/permissions';
 import { resolve } from '#core/ioc/container';
 import { PayoutService } from '#app/payout/payout.service';
 import { PayoutController } from '#app/payout/payout.controller';

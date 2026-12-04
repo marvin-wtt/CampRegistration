@@ -1,4 +1,4 @@
-import type { RealtimeEvent } from '@camp-registration/common/realtime';
+import type { RealtimeEvent } from '@inscriva/common/realtime';
 
 export type RealtimeListener = (event: RealtimeEvent) => void;
 

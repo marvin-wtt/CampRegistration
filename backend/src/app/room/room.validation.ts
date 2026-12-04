@@ -4,7 +4,7 @@ import type {
   RoomCreateData,
   RoomUpdateData,
   RoomBulkUpdateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 // Keeps one resize to a single small insert.
 const MAX_BEDS = 100;

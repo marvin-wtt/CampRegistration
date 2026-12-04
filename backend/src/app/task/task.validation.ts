@@ -1,9 +1,6 @@
 import { z, type ZodType } from 'zod';
 import { DateSchema } from '#core/validation/helper';
-import type {
-  TaskCreateData,
-  TaskUpdateData,
-} from '@camp-registration/common/entities';
+import type { TaskCreateData, TaskUpdateData } from '@inscriva/common/entities';
 
 const show = z.object({
   params: z.object({

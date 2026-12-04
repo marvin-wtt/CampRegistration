@@ -12,9 +12,9 @@
 import type {
   EventDetails,
   RegistrationMessagePath,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { computed } from 'vue';
-import { extractFormFields } from '@camp-registration/common/form';
+import { extractFormFields } from '@inscriva/common/form';
 import EmailEditor from '@/components/event/contact/EmailEditor.vue';
 import { useI18n } from 'vue-i18n';
 import type {

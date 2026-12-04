@@ -9,7 +9,7 @@ import {
   type PaymentCreateQuery,
   type PaymentRefundCreateData,
   type PaymentUpdateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 // Blank means none, like a cleared input.
 const NOTE = z

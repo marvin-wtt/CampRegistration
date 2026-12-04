@@ -506,7 +506,7 @@ import {
   fromMinorUnits,
   mapPerGroup,
   toMinorUnits,
-} from '@camp-registration/common/utils';
+} from '@inscriva/common/utils';
 import {
   date as dateUtil,
   type QSelectOption,
@@ -525,7 +525,7 @@ import {
   type EventCreateData,
   type EventDetails,
   type Organization,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { useI18n } from 'vue-i18n';
 import { useObjectTranslation } from '@/composables/objectTranslation';
 import { useAssignedEventsStore } from '@/stores/assigned-events-store';
@@ -537,7 +537,7 @@ import { storeToRefs } from 'pinia';
 import { useQuasar } from 'quasar';
 import { browserTimezone } from '@/utils/timezones';
 import { useProfileStore } from '@/stores/profile-store';
-import { EVENT_COPY_REQUIRED_PERMISSIONS } from '@camp-registration/common/permissions';
+import { EVENT_COPY_REQUIRED_PERMISSIONS } from '@inscriva/common/permissions';
 
 const props = defineProps<{
   organizationId?: string | undefined;

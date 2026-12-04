@@ -883,8 +883,8 @@ import {
   type PrivacyRecipientRef,
   type PublishedPrivacyNotice,
   type SpecialCategoryBasisKey,
-} from '@camp-registration/common/privacy';
-import type { Translatable } from '@camp-registration/common/entities';
+} from '@inscriva/common/privacy';
+import type { Translatable } from '@inscriva/common/entities';
 import PageStateHandler from '@/components/common/PageStateHandler.vue';
 import RichTextEditor from '@/components/common/inputs/RichTextEditor.vue';
 import TranslatedInput from '@/components/common/inputs/TranslatedInput.vue';
@@ -923,7 +923,7 @@ import {
   eventDataTagPrivacyCategory,
   extractEventDataTypes,
   extractPrivacyTags,
-} from '@camp-registration/common/form';
+} from '@inscriva/common/form';
 import { APP_LOCALES, eventTextLocales } from '@/i18n/locales';
 
 const { t, d } = useI18n();

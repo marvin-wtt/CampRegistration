@@ -4,8 +4,8 @@ import type {
   EventInvitation,
   User,
 } from '#generated/prisma/client.js';
-import { translate } from '@camp-registration/common/utils';
-import { localeForCountry } from '@camp-registration/common/locales';
+import { translate } from '@inscriva/common/utils';
+import { localeForCountry } from '@inscriva/common/locales';
 import { MailBase } from '#core/mail/mail.base';
 import { generateWebUrl } from '#utils/url';
 import { resolveActionCardText } from '#core/mail/actionCardText';

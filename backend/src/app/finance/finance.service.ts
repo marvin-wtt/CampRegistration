@@ -17,7 +17,7 @@ import type {
   FinanceSettings,
   FinanceSettingsUpdateData,
   FinanceSummary,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 @injectable()
 export class FinanceService extends BaseService {

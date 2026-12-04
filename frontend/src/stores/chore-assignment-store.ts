@@ -17,7 +17,7 @@ import type {
   ChoreMemberRemovalQuery,
   ChoreSeriesPlanData,
   ChoreRebalanceChange,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 // The page groups assignments by date assuming the list is sorted ascending
 // (as the backend returns it), so a created or updated one is placed by date

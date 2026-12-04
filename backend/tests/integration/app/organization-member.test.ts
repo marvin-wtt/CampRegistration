@@ -11,7 +11,7 @@ import {
 import { TokenType } from '#generated/prisma/client.js';
 import { request } from '../utils/request.js';
 import prisma from '../utils/prisma.js';
-import type { OrganizationRole } from '@camp-registration/common/permissions';
+import type { OrganizationRole } from '@inscriva/common/permissions';
 
 const url = (organizationId: string) =>
   `/api/v1/organizations/${organizationId}/members`;

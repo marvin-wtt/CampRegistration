@@ -1,4 +1,4 @@
-import type { AuditActor } from '@camp-registration/common/entities';
+import type { AuditActor } from '@inscriva/common/entities';
 
 const ACTION_COLORS: Record<string, string> = {
   created: 'positive',

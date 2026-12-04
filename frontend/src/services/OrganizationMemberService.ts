@@ -3,7 +3,7 @@ import type {
   OrganizationMember,
   OrganizationMemberCreateData,
   OrganizationMemberUpdateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 export function useOrganizationMemberService() {
   async function fetchOrganizationMembers(

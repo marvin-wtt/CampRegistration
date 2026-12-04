@@ -33,7 +33,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { ProgramItem } from '@camp-registration/common/entities';
+import type { ProgramItem } from '@inscriva/common/entities';
 import { computed, ref, type StyleValue } from 'vue';
 import { useObjectTranslation } from '@/composables/objectTranslation';
 import CalendarItemPopup from '@/components/event/programPlanner/CalendarItemPopup.vue';

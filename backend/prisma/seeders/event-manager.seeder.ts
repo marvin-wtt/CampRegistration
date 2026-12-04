@@ -1,6 +1,6 @@
 import { BaseSeeder } from './BaseSeeder';
 import { EventManagerFactory, InvitationFactory } from '../factories';
-import type { EventManagerRole } from '@camp-registration/common/permissions';
+import type { EventManagerRole } from '@inscriva/common/permissions';
 import { EVENT_IDS, USER_IDS } from './ids';
 import { seedDate } from './timeline';
 

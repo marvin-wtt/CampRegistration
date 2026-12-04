@@ -1,12 +1,12 @@
 import { defineStore } from 'pinia';
 import { computed } from 'vue';
 import { useRouter } from 'vue-router';
-import type { EventDetails } from '@camp-registration/common/entities';
+import type { EventDetails } from '@inscriva/common/entities';
 import { useAPIService } from '@/services/APIService';
 import { useResource, useRouteKey } from '@/composables/resource';
 import type { Feedback } from '@/composables/action';
 import { useEventBus } from '@/composables/bus';
-import type { RealtimeEvent } from '@camp-registration/common/realtime';
+import type { RealtimeEvent } from '@inscriva/common/realtime';
 import { useRealtimeStore } from '@/stores/realtime-store';
 import { omitProperty } from '@/utils/omitProperty';
 import { isDeepEqual } from '@/utils/deepEqual';

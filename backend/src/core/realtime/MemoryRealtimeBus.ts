@@ -1,5 +1,5 @@
 import { EventEmitter } from 'node:events';
-import type { RealtimeEvent } from '@camp-registration/common/realtime';
+import type { RealtimeEvent } from '@inscriva/common/realtime';
 import type { RealtimeBus, RealtimeListener } from '#core/realtime/RealtimeBus';
 
 /**

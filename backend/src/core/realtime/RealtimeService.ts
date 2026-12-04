@@ -3,8 +3,8 @@ import type {
   RealtimeEvent,
   RealtimeOperation,
   RealtimeResource,
-} from '@camp-registration/common/realtime';
-import { RESOURCE_VIEW_PERMISSION } from '@camp-registration/common/realtime';
+} from '@inscriva/common/realtime';
+import { RESOURCE_VIEW_PERMISSION } from '@inscriva/common/realtime';
 import type { RealtimeBus, RealtimeListener } from '#core/realtime/RealtimeBus';
 import { MemoryRealtimeBus } from '#core/realtime/MemoryRealtimeBus';
 import { RedisRealtimeBus } from '#core/realtime/RedisRealtimeBus';

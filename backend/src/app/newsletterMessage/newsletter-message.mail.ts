@@ -8,7 +8,6 @@ import type { StorageFile } from '#core/storage/storage';
 import type { NewsletterProps, LocalContext } from '#views/emails/types';
 import { htmlToPreviewText } from '#core/mail/emailPreview';
 import { renderEmailLinks } from '#core/mail/links';
-import config from '#config/index';
 
 export interface NewsletterMailPayload {
   to: string;
@@ -84,9 +83,7 @@ export class NewsletterMessageMail extends MailBase<NewsletterMailPayload> {
 
   protected content() {
     const t = this.getT();
-    const body = renderEmailLinks(this.payload.body, {
-      buttonColor: config.primaryColor,
-    });
+    const body = renderEmailLinks(this.payload.body);
 
     return {
       template: 'newsletter',

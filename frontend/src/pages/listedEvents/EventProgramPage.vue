@@ -74,8 +74,8 @@ import { useI18n } from 'vue-i18n';
 import type {
   EventDetails,
   ProgramPublicView,
-} from '@camp-registration/common/entities';
-import { clampDate } from '@camp-registration/common/utils';
+} from '@inscriva/common/entities';
+import { clampDate } from '@inscriva/common/utils';
 import { addDays } from '@/utils/date';
 import PageStateHandler from '@/components/common/PageStateHandler.vue';
 import PublicProgramCalendar from '@/components/event/programPlanner/PublicProgramCalendar.vue';

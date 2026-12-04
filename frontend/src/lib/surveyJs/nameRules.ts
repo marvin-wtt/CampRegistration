@@ -8,7 +8,7 @@ import {
   reservedNameUses,
   type ReservedNameIssue,
   type ReservedNameUse,
-} from '@camp-registration/common/form';
+} from '@inscriva/common/form';
 
 const NAME_PROPERTIES = ['name', 'valueName'];
 

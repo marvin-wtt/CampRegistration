@@ -1,8 +1,5 @@
 import { JsonResource } from '#core/resource/JsonResource';
-import type {
-  AuditEntityType,
-  AuditLogEntry,
-} from '@camp-registration/common/entities';
+import type { AuditEntityType, AuditLogEntry } from '@inscriva/common/entities';
 import type { AuditLogView } from '#app/audit/audit.service';
 
 export class AuditResource extends JsonResource<AuditLogView, AuditLogEntry> {

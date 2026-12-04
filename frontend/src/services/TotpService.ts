@@ -5,7 +5,7 @@ import type {
   TotpEnableData,
   TotpRecoveryCodesData,
   TotpRecoveryCodesGenerateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { api } from '@/services/api';
 
 export function useTotpService() {

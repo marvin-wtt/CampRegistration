@@ -1,4 +1,4 @@
-import type { Task as TaskResourceData } from '@camp-registration/common/entities';
+import type { Task as TaskResourceData } from '@inscriva/common/entities';
 import { JsonResource } from '#core/resource/JsonResource';
 import { EventManagerIdentityResource } from '#app/eventManager/event-manager.resource';
 import type { TaskWithAssignee } from '#app/task/task.types';

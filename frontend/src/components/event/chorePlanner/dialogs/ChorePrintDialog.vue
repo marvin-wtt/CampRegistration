@@ -77,7 +77,7 @@ import { useDialogPluginComponent } from 'quasar';
 import ResponsiveDialog from '@/components/common/dialogs/ResponsiveDialog.vue';
 import DateRangeInput from '@/components/common/inputs/DateRangeInput.vue';
 import DialogCard from '@/components/common/dialogs/DialogCard.vue';
-import type { Chore } from '@camp-registration/common/entities';
+import type { Chore } from '@inscriva/common/entities';
 import { useObjectTranslation } from '@/composables/objectTranslation';
 import { rosterPages } from '@/components/event/chorePlanner/printChoreRoster';
 

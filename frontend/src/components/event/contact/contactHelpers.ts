@@ -2,7 +2,7 @@ import type {
   Message,
   MessageRecipient,
   Registration,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import type { Contact } from '@/components/event/contact/Contact';
 
 export function contactRegistrations(contact: Contact): Registration[] {

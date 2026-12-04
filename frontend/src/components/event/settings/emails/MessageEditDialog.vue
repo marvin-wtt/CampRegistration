@@ -111,10 +111,7 @@ import DialogCard from '@/components/common/dialogs/DialogCard.vue';
 import ResponsiveDialog from '@/components/common/dialogs/ResponsiveDialog.vue';
 import CountryIcon from '@/components/common/localization/CountryIcon.vue';
 import RegistrationEmailEditor from '@/components/event/contact/RegistrationEmailEditor.vue';
-import type {
-  EventDetails,
-  ServiceFile,
-} from '@camp-registration/common/entities';
+import type { EventDetails, ServiceFile } from '@inscriva/common/entities';
 import { deepToRaw } from '@/utils/deepToRaw';
 import FileInput, {
   type FileInputModel,

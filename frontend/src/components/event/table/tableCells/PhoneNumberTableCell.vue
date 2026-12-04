@@ -13,7 +13,7 @@ import { useQuasar } from 'quasar';
 import type { TableCellProps } from '@/components/event/table/tableCells/TableCellProps';
 import { useRegistrationHelper } from '@/composables/registrationHelper';
 import { formatPhoneNumber } from '@/utils/formatPhoneNumber';
-import type { Registration } from '@camp-registration/common/entities';
+import type { Registration } from '@inscriva/common/entities';
 
 const { props: cellProps, event } = defineProps<TableCellProps>();
 const quasar = useQuasar();

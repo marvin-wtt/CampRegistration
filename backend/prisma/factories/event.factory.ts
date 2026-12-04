@@ -1,6 +1,6 @@
 import { faker } from '@faker-js/faker/locale/en';
 import { Prisma } from '#generated/prisma/client.js';
-import type { PerGroup } from '@camp-registration/common/entities';
+import type { PerGroup } from '@inscriva/common/entities';
 import prisma from '../client.js';
 import { MessageTemplateFactory } from './message-template.factory';
 import { OrganizationFactory } from './organization.factory';

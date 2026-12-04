@@ -2,7 +2,7 @@ import { z, type ZodType } from 'zod';
 import {
   EVENT_RETENTION_DEADLINE_KINDS,
   type RetentionPostponeData,
-} from '@camp-registration/common/privacy';
+} from '@inscriva/common/privacy';
 
 const event = z.object({ eventId: z.ulid() });
 

@@ -1,4 +1,4 @@
-import type { ScopedPermissions } from '@camp-registration/common/permissions';
+import type { ScopedPermissions } from '@inscriva/common/permissions';
 import type { ScopeResolvers } from '#core/permission/permission.guard';
 import type {
   AppRouter,

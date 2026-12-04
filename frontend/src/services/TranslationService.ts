@@ -2,7 +2,7 @@ import { api } from '@/services/api';
 import type {
   TranslationResult,
   TranslationStatus,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 export function useTranslationService() {
   async function fetchTranslationStatus(): Promise<TranslationStatus> {

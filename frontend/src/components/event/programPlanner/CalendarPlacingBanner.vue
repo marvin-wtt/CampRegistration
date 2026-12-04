@@ -37,7 +37,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { ProgramItem } from '@camp-registration/common/entities';
+import type { ProgramItem } from '@inscriva/common/entities';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useObjectTranslation } from '@/composables/objectTranslation';
