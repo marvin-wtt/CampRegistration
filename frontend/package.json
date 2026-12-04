@@ -55,6 +55,7 @@
     "@anoyomoose/q2-fresh-paint-core": "^0.1.7",
     "@anoyomoose/q2-fresh-paint-md3e": "^0.1.13",
     "@floating-ui/dom": "^1.7.6",
+    "@fontsource/manrope": "^5.3.0",
     "@inscriva/common": "*",
     "@quasar/extras": "^2.0.1",
     "@quasar/quasar-ui-qcalendar": "^5.0.0",

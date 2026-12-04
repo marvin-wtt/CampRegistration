@@ -7,6 +7,26 @@ import { NON_INDEXED_PATHS, webRoutes } from '@inscriva/common/routes';
 import { generateUrl, generateWebUrl } from '#utils/url';
 import { metaRoute } from '#core/seo/metaRoute';
 import { buildHomePageMeta } from '#app/seo/home.meta';
+import config from '#config/index';
+
+/**
+ * Icon paths are relative, so they resolve against the manifest's own URL —
+ * the SPA's public folder (`frontend/public/icons`).
+ */
+const MANIFEST_ICONS = [
+  { src: 'icons/icon-192x192.png', sizes: '192x192', purpose: 'any' },
+  { src: 'icons/icon-512x512.png', sizes: '512x512', purpose: 'any' },
+  {
+    src: 'icons/icon-maskable-192x192.png',
+    sizes: '192x192',
+    purpose: 'maskable',
+  },
+  {
+    src: 'icons/icon-maskable-512x512.png',
+    sizes: '512x512',
+    purpose: 'maskable',
+  },
+].map((icon) => ({ ...icon, type: 'image/png' }));
 
 /**
  * Served here rather than as static files, because both must name the
@@ -37,6 +57,28 @@ export function createSeoRouter(indexPath?: string): AppRouter {
       .type('text/plain')
       .set('Cache-Control', 'public, max-age=86400')
       .send(`${body.join('\n')}\n`);
+  });
+
+  // The web app manifest, so the app installs under the deployment's own name
+  // (`APP_NAME`) — a static file would be frozen to the build's.
+  router.get('/manifest.webmanifest', (_req, res) => {
+    const manifest = {
+      name: config.appName,
+      short_name: config.appName,
+      id: '/',
+      start_url: '/',
+      scope: '/',
+      display: 'standalone',
+      // The logo's own navy and the light surface its icons are drawn on.
+      theme_color: '#33406D',
+      background_color: '#FFFFFF',
+      icons: MANIFEST_ICONS,
+    };
+
+    res
+      .type('application/manifest+json')
+      .set('Cache-Control', 'public, max-age=86400')
+      .send(JSON.stringify(manifest));
   });
 
   router.get('/sitemap.xml', async (_req, res) => {
