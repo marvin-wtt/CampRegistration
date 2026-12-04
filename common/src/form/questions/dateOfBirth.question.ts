@@ -3,7 +3,6 @@ import type { Localized } from '../../locales.js';
 
 const dateOfBirth: ICustomQuestionTypeConfiguration = {
   name: 'date_of_birth',
-  title: 'Date of Birth',
   inheritBaseProps: true,
   questionJSON: {
     type: 'text',

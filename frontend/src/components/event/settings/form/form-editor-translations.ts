@@ -47,7 +47,7 @@ export const surveyCreatorCustomLocaleConfig: Record<LocaleKey, LocaleSection> =
       qt: {
         address: 'Adresse',
         country: 'Land',
-        date_of_birth: 'Geburtstag',
+        date_of_birth: 'Geburtsdatum',
         role: 'Rolle',
       },
       toolboxCategories: {
@@ -127,7 +127,7 @@ export const surveyCreatorCustomLocaleConfig: Record<LocaleKey, LocaleSection> =
       qt: {
         address: 'Address',
         country: 'Country',
-        date_of_birth: 'Birthday',
+        date_of_birth: 'Date of birth',
         role: 'Role',
       },
       toolboxCategories: {

@@ -9,7 +9,6 @@ import type { Localized } from '../../locales.js';
 
 const country: ICustomQuestionTypeConfiguration = {
   name: 'country',
-  title: 'Country',
   questionJSON: {
     type: 'dropdown',
     autocomplete: 'country',
