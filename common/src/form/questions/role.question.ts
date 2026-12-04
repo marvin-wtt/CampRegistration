@@ -31,7 +31,7 @@ const roleQuestion: RoleQuestionConfiguration = {
       de: 'Rolle auswählen...',
       en: 'Select a role...',
       fr: 'Sélectionner un rôle...',
-      pl: 'Wybierz rolkę...',
+      pl: 'Wybierz rolę...',
       cs: 'Vyberte roli...',
     } satisfies Localized,
     choices: [
@@ -41,8 +41,8 @@ const roleQuestion: RoleQuestionConfiguration = {
           de: 'Teilnehmer',
           en: 'Participant',
           fr: 'Participant',
-          pl: 'Uczestnicy',
-          cs: 'Účastníci',
+          pl: 'Uczestnik',
+          cs: 'Účastník',
         } satisfies Localized,
       },
       {
@@ -50,9 +50,9 @@ const roleQuestion: RoleQuestionConfiguration = {
         text: {
           de: 'Betreuer',
           en: 'Counselor',
-          fr: 'Conseiller',
+          fr: 'Animateur',
           pl: 'Opiekun',
-          cs: 'Pečovatel',
+          cs: 'Vedoucí',
         } satisfies Localized,
       },
     ],

@@ -78,23 +78,23 @@ const campMessageTemplates: PresetMessageTemplates = {
     },
     body: {
       en: `<p>Hi {{ registration.computedData.firstName }},</p>
-           <p>Your registration for the camp <strong>{{ event.name }}</strong> has been placed on the waitlist because the limit for your group has been reached. We'll keep you updated and let you know as soon as a spot becomes available.</p>
+           <p>Your registration for the camp <strong>{{ event.name }}</strong> has been placed on the waitlist because all available spots are currently taken. We'll keep you updated and let you know as soon as a spot becomes available.</p>
            <p>If you have any questions, feel free to reply to this email.</p>
            <p>Best regards,<br>Your Camp Team</p>`,
       de: `<p>Hallo {{ registration.computedData.firstName }},</p>
-           <p>deine Anmeldung für das Camp <strong>{{ event.name }}</strong> wurde auf die Warteliste gesetzt, da das Kontingent für deine Gruppe erreicht wurde. Wir halten dich auf dem Laufenden und informieren dich, sobald ein Platz frei wird.</p>
+           <p>deine Anmeldung für das Camp <strong>{{ event.name }}</strong> wurde auf die Warteliste gesetzt, da derzeit alle Plätze vergeben sind. Wir halten dich auf dem Laufenden und informieren dich, sobald ein Platz frei wird.</p>
            <p>Wenn du Fragen hast, antworte einfach auf diese E-Mail.</p>
            <p>Herzliche Grüße<br>Dein Camp-Team</p>`,
       fr: `<p>Salut {{ registration.computedData.firstName }},</p>
-           <p>ton inscription au camp <strong>{{ event.name }}</strong> a été placée sur la liste d'attente, car la limite pour ton groupe a été atteinte. Nous te tiendrons informé(e) et te contacterons dès qu'une place sera disponible.</p>
+           <p>ton inscription au camp <strong>{{ event.name }}</strong> a été placée sur la liste d'attente, car toutes les places sont actuellement occupées. Nous te tiendrons informé(e) et te contacterons dès qu'une place sera disponible.</p>
            <p>Si tu as des questions, n'hésite pas à répondre directement à cet e-mail.</p>
            <p>Bien à toi,<br>Ton équipe du camp</p>`,
       pl: `<p>Cześć {{ registration.computedData.firstName }},</p>
-           <p>Twoje zgłoszenie na obóz <strong>{{ event.name }}</strong> zostało umieszczone na liście oczekujących, ponieważ limit dla Twojej grupy został osiągnięty. Będziemy Cię informować i damy znać, gdy tylko zwolni się miejsce.</p>
+           <p>Twoje zgłoszenie na obóz <strong>{{ event.name }}</strong> zostało umieszczone na liście oczekujących, ponieważ wszystkie miejsca są obecnie zajęte. Będziemy Cię informować i damy znać, gdy tylko zwolni się miejsce.</p>
            <p>W razie pytań możesz odpowiedzieć na tego maila.</p>
            <p>Serdecznie pozdrawiamy,<br>Zespół obozu</p>`,
       cs: `<p>Ahoj {{ registration.computedData.firstName }},</p>
-           <p>tvoje registrace na tábor <strong>{{ event.name }}</strong> byla zařazena na čekací listinu, protože byl dosažen limit pro tvou skupinu. Dáme ti vědět, jakmile se uvolní místo.</p>
+           <p>tvoje registrace na tábor <strong>{{ event.name }}</strong> byla zařazena na čekací listinu, protože jsou momentálně všechna místa obsazena. Dáme ti vědět, jakmile se uvolní místo.</p>
            <p>Pokud máš dotazy, neváhej odpovědět na tento e-mail.</p>
            <p>S pozdravem,<br>Tým tábora</p>`,
     },
@@ -176,19 +176,19 @@ const campMessageTemplates: PresetMessageTemplates = {
     },
     body: {
       en: `<p>Hi {{ registration.computedData.firstName }},</p>
-           <p>We're sorry to inform you that your registration for the camp <strong>{{ event.name }}</strong> has been canceled. If you believe this is a mistake or have any questions, please reply to this email.</p>
+           <p>Your registration for the camp <strong>{{ event.name }}</strong> has been canceled. If you believe this is a mistake or have any questions, please reply to this email.</p>
            <p>Best regards,<br>Your Camp Team</p>`,
       de: `<p>Hallo {{ registration.computedData.firstName }},</p>
-           <p>wir bedauern, dir mitteilen zu müssen, dass deine Anmeldung für das Camp <strong>{{ event.name }}</strong> storniert wurde. Falls du denkst, dass dies ein Fehler ist oder du Fragen hast, antworte bitte auf diese E-Mail.</p>
+           <p>deine Anmeldung für das Camp <strong>{{ event.name }}</strong> wurde storniert. Falls du denkst, dass dies ein Fehler ist oder du Fragen hast, antworte bitte auf diese E-Mail.</p>
            <p>Herzliche Grüße<br>Dein Camp-Team</p>`,
       fr: `<p>Salut {{ registration.computedData.firstName }},</p>
-           <p>nous sommes désolés de t'informer que ton inscription au camp <strong>{{ event.name }}</strong> a été annulée. Si tu penses qu'il s'agit d'une erreur ou si tu as des questions, réponds à cet e-mail.</p>
+           <p>ton inscription au camp <strong>{{ event.name }}</strong> a été annulée. Si tu penses qu'il s'agit d'une erreur ou si tu as des questions, réponds à cet e-mail.</p>
            <p>Bien à toi,<br>Ton équipe du camp</p>`,
       pl: `<p>Cześć {{ registration.computedData.firstName }},</p>
-           <p>z przykrością informujemy, że Twoje zgłoszenie na obóz <strong>{{ event.name }}</strong> zostało anulowane. Jeśli uważasz, że to pomyłka lub masz pytania, odpowiedz na tego maila.</p>
+           <p>Twoje zgłoszenie na obóz <strong>{{ event.name }}</strong> zostało anulowane. Jeśli uważasz, że to pomyłka lub masz pytania, odpowiedz na tego maila.</p>
            <p>Serdecznie pozdrawiamy,<br>Zespół obozu</p>`,
       cs: `<p>Ahoj {{ registration.computedData.firstName }},</p>
-           <p>s politováním ti oznamujeme, že tvoje registrace na tábor <strong>{{ event.name }}</strong> byla zrušena. Pokud si myslíš, že jde o omyl, nebo máš dotazy, odpověz na tento e-mail.</p>
+           <p>tvoje registrace na tábor <strong>{{ event.name }}</strong> byla zrušena. Pokud si myslíš, že jde o omyl, nebo máš dotazy, odpověz na tento e-mail.</p>
            <p>S pozdravem,<br>Tým tábora</p>`,
     },
   },

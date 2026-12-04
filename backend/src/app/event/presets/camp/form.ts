@@ -1,5 +1,4 @@
 export default {
-  locale: 'de',
   title: '{event.name}',
   description: '{event.startAtDate} - {event.endAtDate}',
   logo: '{event.logo}',
@@ -170,6 +169,17 @@ export default {
                 default: 'female',
               },
             },
+            {
+              value: 'd',
+              text: {
+                en: 'diverse',
+                de: 'divers',
+                fr: 'divers',
+                pl: 'inna',
+                cs: 'jiné',
+                default: 'diverse',
+              },
+            },
           ],
           eventDataType: 'gender',
           autocomplete: 'sex',
@@ -231,13 +241,13 @@ export default {
     {
       name: 'p_contact',
       description: {
-        en: "This page is for the participant's contact information only. Legal guardians can enter their own contact details and emergency contacts later.",
-        de: 'Diese Seite ist ausschließlich für die Kontaktdaten des Teilnehmenden. Sorgeberechtigte können ihre eigenen Kontaktdaten und Notfallkontakte später eingeben.',
-        fr: "Cette page est exclusivement destinée aux coordonnées du participant. Les responsables légaux peuvent saisir leurs propres coordonnées et les contacts d'urgence plus tard.",
-        pl: 'Ta strona dotyczy wyłącznie danych kontaktowych uczestnika. Opiekunowie prawni mogą podać własne dane kontaktowe i kontakty awaryjne później.',
-        cs: 'Tato stránka je určena pouze pro kontaktní údaje účastníka. Zákonní zástupci mohou své vlastní kontaktní údaje a nouzové kontakty zadat později.',
+        en: "This page is for the participant's own contact details. For minors, the legal guardians enter their contact details later.",
+        de: 'Diese Seite ist für die Kontaktdaten des Teilnehmenden. Bei Minderjährigen geben die Sorgeberechtigten ihre eigenen Kontaktdaten später ein.',
+        fr: 'Cette page est destinée aux coordonnées du participant. Pour les mineurs, les responsables légaux saisissent leurs propres coordonnées plus tard.',
+        pl: 'Ta strona dotyczy danych kontaktowych uczestnika. W przypadku osób niepełnoletnich opiekunowie prawni podają swoje dane kontaktowe później.',
+        cs: 'Tato stránka je určena pro kontaktní údaje účastníka. U nezletilých zadají zákonní zástupci své kontaktní údaje později.',
         default:
-          "This page is for the participant's contact information only. Legal guardians can enter their own contact details and emergency contacts later.",
+          "This page is for the participant's own contact details. For minors, the legal guardians enter their contact details later.",
       },
       elements: [
         {
@@ -282,13 +292,13 @@ export default {
             default: 'Phone Number',
           },
           description: {
-            en: 'If you do not have your own telephone number, you can leave this field blank',
-            de: 'Wenn du keine eigene Telefonnummer hast, kannst du dieses Feld leer lassen',
-            fr: "Si tu n'as pas de numéro de téléphone personnel, tu peux laisser ce champ vide",
-            pl: 'Jeśli nie masz własnego numeru telefonu, możesz pozostawić to pole puste',
-            cs: 'Pokud nemáš vlastní telefonní číslo, můžeš toto pole nechat prázdné',
+            en: 'Minors without a phone number of their own can leave this field blank.',
+            de: 'Minderjährige ohne eigene Telefonnummer können dieses Feld leer lassen.',
+            fr: 'Les mineurs sans numéro de téléphone personnel peuvent laisser ce champ vide.',
+            pl: 'Osoby niepełnoletnie bez własnego numeru telefonu mogą pozostawić to pole puste.',
+            cs: 'Nezletilí bez vlastního telefonního čísla mohou toto pole nechat prázdné.',
             default:
-              'If you do not have your own telephone number, you can leave this field blank',
+              'Minors without a phone number of their own can leave this field blank.',
           },
           requiredIf: '{isadult}',
           eventDataType: 'phone',
@@ -310,7 +320,7 @@ export default {
       visibleIf: '{isminor}',
       title: {
         en: 'Information about legal guardians',
-        de: 'Informationen über Sorgeberechtigten',
+        de: 'Informationen über die Sorgeberechtigten',
         fr: 'Informations sur les tuteurs légaux',
         pl: 'Informacje o opiekunach prawnych',
         cs: 'Informace o zákonných zástupcích',
@@ -427,7 +437,6 @@ export default {
           },
           valueName: 'emergency_contacts',
           isRequired: true,
-          requiredIf: '{isminor} = true',
           templateElements: [
             {
               type: 'text',
@@ -856,7 +865,7 @@ export default {
           },
           description: {
             en: 'Consent is voluntary and can be revoked at any time without giving reasons.',
-            de: 'Die Zustimmung ist Freiwillig und kann jederzeit ohne Angabe von Gründen widerrufen werden.',
+            de: 'Die Zustimmung ist freiwillig und kann jederzeit ohne Angabe von Gründen widerrufen werden.',
             fr: 'Le consentement est volontaire et peut être retiré à tout moment sans justification.',
             pl: 'Zgoda jest dobrowolna i może zostać w każdej chwili odwołana bez podania przyczyny.',
             cs: 'Souhlas je dobrovolný a lze jej kdykoli bez udání důvodu odvolat.',
@@ -871,7 +880,7 @@ export default {
           title: {
             en: 'Updates on future events',
             de: 'Infos zu zukünftigen Veranstaltungen',
-            fr: 'Informations sur les futurs events',
+            fr: 'Informations sur les futurs événements',
             pl: 'Informacje o przyszłych wydarzeniach',
             cs: 'Informace o budoucích akcích',
             default: 'Updates on future events',
@@ -879,7 +888,7 @@ export default {
           description: {
             en: 'I would like to receive updates by email about future events and similar offers.',
             de: 'Ich möchte per E-Mail über zukünftige Veranstaltungen und ähnliche Angebote informiert werden.',
-            fr: 'Je souhaite recevoir des informations par e-mail sur les prochains events.',
+            fr: 'Je souhaite recevoir par e-mail des informations sur les futurs événements et des offres similaires.',
             pl: 'Chcę otrzymywać e-mailem informacje o przyszłych wydarzeniach i podobnych ofertach.',
             cs: 'Chci e-mailem dostávat informace o budoucích akcích a podobných nabídkách.',
             default:
@@ -895,14 +904,13 @@ export default {
           visibleIf: '{isminor} = true',
           title: {
             en: 'I confirm that I am the legal guardian of {first_name} {last_name}.',
-            de: 'Ich bestätige, dass ich Sorgeberechtige:r von {first_name} {last_name} bin.',
+            de: 'Ich bestätige, dass ich Sorgeberechtigte:r von {first_name} {last_name} bin.',
             fr: "Je confirme que je suis l'autorité parentale de {first_name} {last_name}.",
             pl: 'Potwierdzam, że jestem opiekunem prawnym {first_name} {last_name}.',
             cs: 'Potvrzuji, že jsem zákonným zástupcem {first_name} {last_name}.',
             default:
               'I confirm that I am the legal guardian of {first_name} {last_name}.',
           },
-          correctAnswer: false,
           isRequired: true,
           validators: [
             {
@@ -922,7 +930,7 @@ export default {
       ],
       title: {
         en: 'Consents',
-        fr: 'Approbations',
+        fr: 'Consentements',
         de: 'Zustimmung',
         pl: 'Zgody',
         cs: 'Souhlasy',
