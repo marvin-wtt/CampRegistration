@@ -18,7 +18,6 @@ export function buildHomePageMeta(locale: string): PageMeta {
 
   return {
     title: `${t('title')} | ${appName}`,
-    siteName: appName,
     description: t('description', { appName }),
     url: generateWebUrl('home', {}),
     locale: language === locale ? language : locale.replace('-', '_'),

@@ -2,7 +2,6 @@ import type { Event } from '@inscriva/common/entities';
 import type { PageMeta } from '#core/seo/pageMeta';
 import { eventGroupFields, translate } from '@inscriva/common/utils';
 import { generateWebUrl } from '#utils/url';
-import config from '#config/index';
 import { naiveDateTimeToUtcCarrier } from '@inscriva/common/utils';
 
 /** Translatable fields are JSON columns — not guaranteed to hold a string. */
@@ -65,7 +64,6 @@ export function buildEventPageMeta(event: Event, locale: string): PageMeta {
 
   return {
     title: text(translate(event.name, locale) ?? ''),
-    siteName: config.appName,
     description,
     url: generateWebUrl('event', { eventId: event.id }),
     locale: language === locale ? language : locale.replace('-', '_'),

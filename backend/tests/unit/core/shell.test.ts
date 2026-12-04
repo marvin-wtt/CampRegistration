@@ -1,71 +1,189 @@
-import { describe, expect, it } from 'vitest';
-import { injectAppName } from '#core/seo/shell';
-import { escapeHtml } from '#core/seo/pageMeta';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import type { ShellContext } from '@inscriva/common/shell';
+import { defaultShellContext, renderShell } from '#core/seo/shell';
+import config from '#config/index';
+import {
+  canonicalOf,
+  metaContent,
+  SHELL_BODY,
+  SHELL_TEMPLATE,
+  titleOf,
+} from '../../support/shell.js';
 
-/** The shell as Quasar emits it: minified, comments stripped, quotes dropped. */
-const SHELL =
-  '<!doctype html><html><head><title>Inscriva</title>' +
-  '<meta charset=utf-8></head><body><div id=q-app></div></body></html>';
+const directory = path.join(os.tmpdir(), `shell-${process.pid}`);
+const shellPath = path.join(directory, 'index.html');
 
-describe('injectAppName', () => {
-  it('names the title and adds the application-name meta', () => {
-    const html = injectAppName(SHELL, 'Sommerlager Online');
+const render = async (context: ShellContext): Promise<string> => {
+  const html = await renderShell(context, shellPath);
+  if (html === null) {
+    throw new Error('The shell did not render');
+  }
 
-    expect(html).toContain('<title>Sommerlager Online</title>');
-    expect(html).toContain(
-      '<meta name="application-name" content="Sommerlager Online"></head>',
-    );
-    expect(html).toContain('<div id=q-app></div>');
+  return html;
+};
+
+const full: ShellContext = {
+  appName: 'Sommerlager Online',
+  title: 'Sommerlager',
+  description: 'Berlin · Beispiel e.V.',
+  url: 'https://example.org/events/1',
+  locale: 'de_DE',
+  image: 'https://example.org/logo.png',
+  robots: 'noindex',
+};
+
+beforeAll(async () => {
+  await fs.mkdir(directory, { recursive: true });
+  await fs.writeFile(shellPath, SHELL_TEMPLATE);
+});
+
+afterAll(async () => {
+  await fs.rm(directory, { recursive: true, force: true });
+});
+
+describe('renderShell', () => {
+  it('names the shell after the deployment by default', async () => {
+    const html = await render(defaultShellContext());
+
+    expect(titleOf(html)).toBe(config.appName);
+    expect(metaContent(html, 'name', 'application-name')).toBe(config.appName);
+    expect(metaContent(html, 'property', 'og:site_name')).toBe(config.appName);
+    expect(metaContent(html, 'property', 'og:title')).toBe(config.appName);
   });
 
-  it('escapes the name', () => {
-    const html = injectAppName(SHELL, '<Camp> "A&B"');
+  it('keeps the build-time description when the page has none', async () => {
+    const html = await render(defaultShellContext());
 
-    expect(html).toContain('<title>&lt;Camp&gt; &quot;A&amp;B&quot;</title>');
-    expect(html).toContain('content="&lt;Camp&gt; &quot;A&amp;B&quot;"');
+    // Quasar fills it in at build time, as `productDescription`.
+    expect(metaContent(html, 'name', 'description')).toBe(
+      'Built-in description',
+    );
+  });
+
+  it('writes every tag of a full preview exactly once', async () => {
+    const html = await render(full);
+
+    expect(titleOf(html)).toBe('Sommerlager');
+    expect(metaContent(html, 'name', 'application-name')).toBe(
+      'Sommerlager Online',
+    );
+    expect(metaContent(html, 'name', 'description')).toBe(
+      'Berlin · Beispiel e.V.',
+    );
+    expect(metaContent(html, 'name', 'robots')).toBe('noindex');
+    expect(canonicalOf(html)).toBe('https://example.org/events/1');
+    expect(metaContent(html, 'property', 'og:title')).toBe('Sommerlager');
+    expect(metaContent(html, 'property', 'og:description')).toBe(
+      'Berlin · Beispiel e.V.',
+    );
+    expect(metaContent(html, 'property', 'og:url')).toBe(
+      'https://example.org/events/1',
+    );
+    expect(metaContent(html, 'property', 'og:locale')).toBe('de_DE');
+    expect(metaContent(html, 'property', 'og:image')).toBe(
+      'https://example.org/logo.png',
+    );
+  });
+
+  it('omits the optional tags it has no value for', async () => {
+    const html = await render({ appName: 'X', title: 'Y' });
+
+    expect(metaContent(html, 'name', 'robots')).toBeNull();
+    expect(canonicalOf(html)).toBeNull();
+    expect(metaContent(html, 'property', 'og:url')).toBeNull();
+    expect(metaContent(html, 'property', 'og:locale')).toBeNull();
+    expect(metaContent(html, 'property', 'og:image')).toBeNull();
+  });
+
+  it('announces a large card only when there is an image', async () => {
+    expect(metaContent(await render(full), 'name', 'twitter:card')).toBe(
+      'summary_large_image',
+    );
+    expect(
+      metaContent(
+        await render({ ...full, image: undefined }),
+        'name',
+        'twitter:card',
+      ),
+    ).toBe('summary');
   });
 
   it.each([
-    ['unquoted', '<meta name=application-name content=Old>'],
-    ['quoted', '<meta name="application-name" content="Old">'],
-    ['self-closing', '<meta name=application-name content=Old />'],
-  ])('replaces a %s application-name the shell already has', (_, tag) => {
-    const html = injectAppName(
-      SHELL.replace('</head>', `${tag}</head>`),
-      'New',
+    ['markup', '<script>alert(1)</script>'],
+    ['quotes', 'Say "hi" & \'bye\''],
+    ['replacement patterns', "Camps $' $& $$ Co"],
+    ['template syntax', '{{appName}} {{#if x}}'],
+  ])('escapes %s in every value', async (_, value) => {
+    const html = await render({
+      ...full,
+      appName: value,
+      title: value,
+      description: value,
+    });
+
+    // No value can open a tag or close the attribute it sits in…
+    expect(html).not.toContain('<script>');
+    expect(html).not.toContain('"hi"');
+    // …nor move the document around it.
+    expect(html.match(/<head>/g)).toHaveLength(1);
+    expect(html.match(/<\/head>/g)).toHaveLength(1);
+    expect(html.indexOf(SHELL_BODY)).toBeGreaterThan(html.indexOf('</head>'));
+  });
+
+  it('keeps the body untouched', async () => {
+    expect(await render(full)).toContain(SHELL_BODY);
+  });
+});
+
+describe('renderShell failures', () => {
+  const write = async (name: string, content: string) => {
+    const file = path.join(directory, name);
+    await fs.writeFile(file, content);
+
+    return file;
+  };
+
+  it('returns null when there is no build', async () => {
+    expect(
+      await renderShell(full, path.join(directory, 'absent.html')),
+    ).toBeNull();
+  });
+
+  it('returns null for a template that does not parse', async () => {
+    const file = await write('broken.html', '<title>{{#if}}</title>');
+
+    expect(await renderShell(full, file)).toBeNull();
+  });
+
+  it('returns null for a template that uses an unknown helper', async () => {
+    const file = await write('helper.html', '<title>{{shout title}}</title>');
+
+    expect(await renderShell(full, file)).toBeNull();
+  });
+
+  it('serves a template-free shell as it is', async () => {
+    const plain = '<html><head><title>Plain</title></head><body></body></html>';
+    const file = await write('plain.html', plain);
+
+    expect(await renderShell(full, file)).toBe(plain);
+  });
+
+  it('picks up a rebuilt shell', async () => {
+    const file = await write('rebuilt.html', '<title>{{title}} one</title>');
+    expect(await renderShell(full, file)).toBe(
+      '<title>Sommerlager one</title>',
     );
 
-    expect(html.match(/application-name/g)).toHaveLength(1);
-    expect(html).not.toContain('Old');
-  });
+    // A later mtime, as a rebuild would leave.
+    await fs.writeFile(file, '<title>{{title}} two</title>');
+    const later = new Date(Date.now() + 5_000);
+    await fs.utimes(file, later, later);
 
-  it('leaves other meta tags alone', () => {
-    const shell = SHELL.replace(
-      '</head>',
-      '<meta name=application-name-extra content=Keep></head>',
+    expect(await renderShell(full, file)).toBe(
+      '<title>Sommerlager two</title>',
     );
-
-    expect(injectAppName(shell, 'New')).toContain('application-name-extra');
   });
-
-  it('returns a shell without a head unchanged', () => {
-    const broken = '<html><body>no head</body></html>';
-
-    expect(injectAppName(broken, 'New')).toBe(broken);
-  });
-
-  it.each(["Camps $' Co", 'Camps $& Co', 'Camps $` Co', 'Camps $$ Co'])(
-    'keeps %s literal',
-    (appName) => {
-      const html = injectAppName(SHELL, appName);
-      const escaped = escapeHtml(appName);
-
-      expect(html).toContain(`<title>${escaped}</title>`);
-      expect(html).toContain(`content="${escaped}"></head>`);
-      expect(html.match(/<\/head>/g)).toHaveLength(1);
-      expect(html.indexOf('<div id=q-app>')).toBeGreaterThan(
-        html.indexOf('</head>'),
-      );
-    },
-  );
 });

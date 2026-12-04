@@ -54,8 +54,8 @@
   "dependencies": {
     "@anoyomoose/q2-fresh-paint-core": "^0.1.7",
     "@anoyomoose/q2-fresh-paint-md3e": "^0.1.13",
-    "@inscriva/common": "*",
     "@floating-ui/dom": "^1.7.6",
+    "@inscriva/common": "*",
     "@quasar/extras": "^2.0.1",
     "@quasar/quasar-ui-qcalendar": "^5.0.0",
     "@timestamp-js/core": "^1.0.0",
@@ -110,6 +110,7 @@
     "eslint": "^10.5.0",
     "eslint-plugin-vue": "^10.9.2",
     "globals": "^17.6.0",
+    "handlebars": "^4.7.10",
     "happy-dom": "^21.0.4",
     "jiti": "^2.7.0",
     "prettier": "^3.8.4",

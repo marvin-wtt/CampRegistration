@@ -27,10 +27,6 @@ describe('buildHomePageMeta', () => {
     },
   );
 
-  it('names the site after the configured app name', () => {
-    expect(buildHomePageMeta('en').siteName).toBe(config.appName);
-  });
-
   it('uses a regional locale in Open Graph form', () => {
     expect(buildHomePageMeta('de-DE').locale).toBe('de_DE');
     expect(buildHomePageMeta('de').locale).toBe('de');

@@ -23,6 +23,20 @@ export function renderTemplate(
   context: object,
   format: 'html' | 'text',
 ): string {
+  return compileTemplate(source, format)(context);
+}
+
+/**
+ * `renderTemplate` split in two, for a template rendered many times: parses
+ * once here, and the returned function renders. The SPA shell
+ * (`#core/seo/shell`) is one, rendered for every page served.
+ *
+ * @throws TemplateError from either step, as `renderTemplate` does.
+ */
+export function compileTemplate(
+  source: string,
+  format: 'html' | 'text',
+): (context: object) => string {
   let ast: hbs.AST.Program;
   try {
     ast = Handlebars.parse(source);
@@ -42,14 +56,16 @@ export function renderTemplate(
     },
   });
 
-  try {
-    return render(context);
-  } catch (error) {
-    // Compiling is deferred to the first render, which is where unknown
-    // helpers are found.
-    if (error instanceof Handlebars.Exception) {
-      throw new TemplateError(error.message);
+  return (context) => {
+    try {
+      return render(context);
+    } catch (error) {
+      // Compiling is deferred to the first render, which is where unknown
+      // helpers are found.
+      if (error instanceof Handlebars.Exception) {
+        throw new TemplateError(error.message);
+      }
+      throw error;
     }
-    throw error;
-  }
+  };
 }

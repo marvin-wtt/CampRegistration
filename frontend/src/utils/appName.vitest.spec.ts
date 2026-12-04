@@ -29,6 +29,12 @@ describe('appName', () => {
     expect(appName()).toBe(DEFAULT_APP_NAME);
   });
 
+  it('falls back on an unrendered template placeholder', () => {
+    setMeta('{{appName}}');
+
+    expect(appName()).toBe(DEFAULT_APP_NAME);
+  });
+
   it('falls back on a blank name', () => {
     setMeta('   ');
 

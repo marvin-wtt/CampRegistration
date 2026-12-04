@@ -52,6 +52,7 @@
     "./realtime": "./dist/realtime/index.js",
     "./routes": "./dist/routes/index.js",
     "./settings": "./dist/settings/index.js",
+    "./shell": "./dist/shell/index.js",
     "./utils": "./dist/utils/index.js"
   },
   "imports": {

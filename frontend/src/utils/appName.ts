@@ -5,16 +5,18 @@ export const DEFAULT_APP_NAME = 'Inscriva';
  * The deployment's name — the backend's `APP_NAME`.
  *
  * The bundle is built once (into the Docker image), so the name cannot be
- * compiled in. The backend writes it into the shell it serves instead, as
- * `<meta name="application-name">` (`backend/src/core/seo/shell.ts`). The Quasar
- * dev server serves its own, unnamed shell, hence the fallback.
+ * compiled in. `index.html` is a template, rendered with it into
+ * `<meta name="application-name">` by the backend in production
+ * (`backend/src/core/seo/shell.ts`) and by the dev server in development. A
+ * shell served unrendered — the backend's fallback when the template fails —
+ * still carries the placeholder, hence the fallback.
  */
 export function appName(doc: Document = document): string {
   const content = doc
     .querySelector<HTMLMetaElement>('meta[name="application-name"]')
     ?.content.trim();
 
-  return content || DEFAULT_APP_NAME;
+  return content && !content.includes('{{') ? content : DEFAULT_APP_NAME;
 }
 
 // vue-i18n's message syntax: `{…}` interpolation, `@` linked messages, `|`

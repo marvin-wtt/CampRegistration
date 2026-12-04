@@ -1,9 +1,8 @@
 import express from 'express';
 import { staticLimiter } from '#core/rate-limit/limiters';
-import { injectAppName, loadShell } from '#core/seo/shell';
+import { defaultShellContext, renderShell } from '#core/seo/shell';
 import { spaIndexPath, spaPath } from '#utils/paths';
 import webRoutes from '#routes/web';
-import config from '#config/index';
 
 const router = express.Router();
 
@@ -12,8 +11,8 @@ router.use(staticLimiter);
 // public content
 router.use(express.static('public'));
 
-// Serve frontend content. `index: false`: the shell is never sent as-is — `/`
-// falls through like every other page path, so it is named below.
+// Serve frontend content. `index: false`: the shell is a template, never sent
+// as-is — `/` falls through like every other page path and is rendered below.
 router.use(
   express.static(spaPath(), {
     maxAge: 300000,
@@ -27,11 +26,11 @@ router.use(
 // through to the shell.
 router.use(webRoutes);
 
-// Respond all other get requests with frontend content, named after this
-// deployment's `APP_NAME` (`#core/seo/shell`).
+// Respond all other get requests with the shell, rendered with the default
+// head (`#core/seo/shell`).
 router.get('*splat', async (_req, res) => {
-  const document = await loadShell();
-  if (document === null) {
+  const html = await renderShell(defaultShellContext());
+  if (html === null) {
     res.sendFile(spaIndexPath());
     return;
   }
@@ -41,7 +40,7 @@ router.get('*splat', async (_req, res) => {
     // Revalidate on every visit, as `sendFile` did: the shell names the
     // current bundle, so a stale copy would load assets a deploy removed.
     .set('Cache-Control', 'no-cache')
-    .send(injectAppName(document, config.appName));
+    .send(html);
 });
 
 export default router;

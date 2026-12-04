@@ -1,6 +1,6 @@
 import type { Request, RequestHandler } from 'express';
-import { injectPageMeta, type PageMeta } from '#core/seo/pageMeta';
-import { injectAppName, loadShell } from '#core/seo/shell';
+import { pageShellContext, type PageMeta } from '#core/seo/pageMeta';
+import { renderShell } from '#core/seo/shell';
 import { spaIndexPath } from '#utils/paths';
 import logger from '#core/logger';
 import config from '#config/index';
@@ -18,14 +18,15 @@ type MaybePromise<T> = T | Promise<T>;
 export type PageMetaResolver = (req: Request) => MaybePromise<PageMeta | null>;
 
 /**
- * Serves the SPA shell with its `<head>` rewritten for one page, so a link
+ * Serves the SPA shell with its `<head>` rendered for one page, so a link
  * pasted into WhatsApp, Slack or Signal previews the page rather than the
  * product name. Crawlers never run the SPA, which is why this happens here.
  *
  * Every way of not producing a page — the resolver declines, there is no build,
- * the shell is unrecognised, something throws — continues to the next handler,
- * which serves the shell unchanged. A preview is therefore never wrong, only
- * ever absent, and a path that the SPA owns keeps working.
+ * the template does not render, something throws — continues to the next
+ * handler, which serves the shell with the default head. A preview is
+ * therefore never wrong, only ever absent, and a path that the SPA owns keeps
+ * working.
  */
 export function metaRoute(
   resolve: PageMetaResolver,
@@ -39,17 +40,11 @@ export function metaRoute(
         return;
       }
 
-      const document = await loadShell(indexPath);
-      if (document === null) {
-        next();
-        return;
-      }
-
-      // The deployment's name, never the page's `siteName`: what the SPA reads
-      // back here renames its whole UI, not just this page's preview card.
-      const html = injectPageMeta(
-        injectAppName(document, config.appName),
-        meta,
+      // The deployment's name, never anything of the page's: what the SPA
+      // reads back from the shell renames its whole UI, not just this card.
+      const html = await renderShell(
+        pageShellContext(meta, config.appName),
+        indexPath,
       );
       if (html === null) {
         next();
