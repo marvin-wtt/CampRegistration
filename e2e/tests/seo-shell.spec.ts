@@ -21,7 +21,7 @@ function metaContents(
   key: string,
 ): string[] {
   const pattern = new RegExp(
-    `<meta ${attribute}="${key.replace(/[.:]/g, '\\$&')}" content="([^"]*)"`,
+    `<meta ${attribute}="${escapeRegExp(key)}" content="([^"]*)"`,
     'g',
   );
 
