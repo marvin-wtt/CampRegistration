@@ -13,19 +13,5 @@
     "tests/**/*.ts",
     "**/*.test.ts",
     "**/*.spec.ts"
-  ],
-  "exclude": [
-    // Baselined before the data-migration runner existed and therefore never
-    // re-run (see prisma/data-migrations/runner.ts). It was written against the
-    // schema shape that predates the Message/MessageDelivery split, so it cannot
-    // compile against the current client — and rewriting an applied migration is
-    // not an option.
-    "prisma/migrations/20260121175357_update_message_templates_add_country_column/migration.ts",
-    // Released, and written while a translatable could be a bare string: they
-    // still run, and 20261201120000_translatable_default_key wraps what they
-    // wrote, but they no longer match the narrowed JSON column types.
-    "prisma/migrations/20260927120000_chore_planner_rework/migration.ts",
-    "prisma/migrations/20261112120000_add_finances/migration.ts",
-    "prisma/migrations/20261125120000_add_incomes/migration.ts"
   ]
 }

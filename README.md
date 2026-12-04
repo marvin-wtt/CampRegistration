@@ -23,8 +23,9 @@ monorepo with four packages:
 
 - Node.js `>=24`
 - npm 10+
-- MySQL >= 8.0.1 or MariaDB >= 10.6 (for the backend) — see
-  [Local Services](#local-services) for a Docker setup
+- PostgreSQL >= 15 (for the backend) — see
+  [Local Services](#local-services) for a Docker setup. Moving an install
+  from MySQL / MariaDB: [docs/postgres-migration.md](docs/postgres-migration.md)
 - Redis 7 — optional, only required when the backend uses `QUEUE_DRIVER=redis`
 
 ## Getting Started
@@ -60,8 +61,8 @@ monorepo with four packages:
 
 ## Local Services
 
-A Docker Compose file provisions the services the backend depends on (MariaDB,
-MailDev, PhpMyAdmin, and Redis):
+A Docker Compose file provisions the services the backend depends on
+(PostgreSQL, MailDev, and Redis):
 
 ```bash
 docker-compose -f backend/docker-compose.yml --profile dev up -d
@@ -69,12 +70,11 @@ docker-compose -f backend/docker-compose.yml --profile dev up -d
 
 | Service    | Port                    | Notes                                    |
 | ---------- | ----------------------- | ---------------------------------------- |
-| MariaDB    | 3306                    | Dev database                             |
+| PostgreSQL | 5432                    | Dev database                             |
 | MailDev    | 1080 (web), 1025 (SMTP) | Catches outgoing emails                  |
-| PhpMyAdmin | 8080                    | Database GUI                             |
 | Redis      | 6379                    | Optional — only for `QUEUE_DRIVER=redis` |
 
-Integration tests use a separate database on port 3307 (`--profile test`).
+Integration tests use a separate database on port 5433 (`--profile test`).
 
 ## Development
 

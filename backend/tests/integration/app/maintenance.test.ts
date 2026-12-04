@@ -1,28 +1,34 @@
 import { afterAll, describe, it } from 'vitest';
 import { request } from '../utils/request.js';
 
-const resetEmvVariables = () => {
-  process.env.MAINTENANCE_MODE = undefined;
+const resetEnvVariables = () => {
+  delete process.env.MAINTENANCE_MODE;
 };
 
 describe('maintenance', () => {
-  afterAll(resetEmvVariables);
-
-  it('should respond with `200` status code when maintenance mode is disabled', async () => {
-    process.env.MAINTENANCE_MODE = 'true';
-
-    await request().get(`/api/v1/health`).expect(503);
-  });
+  afterAll(resetEnvVariables);
 
   it('should respond with `503` status code when maintenance mode is enabled', async () => {
-    process.env.MAINTENANCE_MODE = 'false';
+    process.env.MAINTENANCE_MODE = 'true';
+
+    await request().get(`/api/v1/events`).expect(503);
+  });
+
+  it('should keep the health check up when maintenance mode is enabled', async () => {
+    process.env.MAINTENANCE_MODE = 'true';
 
     await request().get(`/api/v1/health`).expect(200);
+  });
+
+  it('should respond with `200` status code when maintenance mode is disabled', async () => {
+    process.env.MAINTENANCE_MODE = 'false';
+
+    await request().get(`/api/v1/events`).expect(200);
   });
 
   it('should respond with `200` status code when maintenance mode is not set', async () => {
-    process.env.MAINTENANCE_MODE = undefined;
+    delete process.env.MAINTENANCE_MODE;
 
-    await request().get(`/api/v1/health`).expect(200);
+    await request().get(`/api/v1/events`).expect(200);
   });
 });

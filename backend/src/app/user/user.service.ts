@@ -97,13 +97,17 @@ export class UserService extends BaseService {
       ...(filter.search
         ? {
             OR: [
-              { name: { contains: filter.search } },
-              { email: { contains: filter.search } },
+              { name: { contains: filter.search, mode: 'insensitive' } },
+              { email: { contains: filter.search, mode: 'insensitive' } },
             ],
           }
         : {}),
-      name: filter.name ? { contains: filter.name } : undefined,
-      email: filter.email ? { contains: filter.email } : undefined,
+      name: filter.name
+        ? { contains: filter.name, mode: 'insensitive' }
+        : undefined,
+      email: filter.email
+        ? { contains: filter.email, mode: 'insensitive' }
+        : undefined,
       role: filter.role,
       ...status,
     };
@@ -134,7 +138,18 @@ export class UserService extends BaseService {
       where,
       take: limit + 1,
       ...(options.cursor ? { cursor: { id: options.cursor }, skip: 1 } : {}),
-      orderBy: [{ [sortBy]: sortType }, { id: sortType }],
+      // Never-set values sort as the smallest, as they did on MySQL.
+      orderBy: [
+        sortBy === 'lastSeen'
+          ? {
+              lastSeen: {
+                sort: sortType,
+                nulls: sortType === 'desc' ? 'last' : 'first',
+              },
+            }
+          : { [sortBy]: sortType },
+        { id: sortType },
+      ],
       select: {
         id: true,
         name: true,

@@ -1,37 +1,55 @@
 import { pathToFileURL } from 'node:url';
+import type { PrismaClient } from '#generated/prisma/client.js';
 import prisma from '../client.js';
 
+type RawClient = Pick<PrismaClient, '$queryRaw' | '$executeRawUnsafe'>;
+
+const tableCache = new WeakMap<RawClient, string>();
+
+async function tableList(client: RawClient): Promise<string> {
+  const cached = tableCache.get(client);
+  if (cached !== undefined) return cached;
+
+  const rows = await client.$queryRaw<Array<{ table_name: string }>>`
+    SELECT table_name
+    FROM information_schema.tables
+    WHERE table_schema = 'public'
+      AND table_type = 'BASE TABLE'
+      AND table_name <> '_prisma_migrations'
+    ORDER BY table_name
+  `;
+
+  const list = rows
+    .map(({ table_name }) => `public."${table_name.replace(/"/g, '""')}"`)
+    .join(', ');
+  tableCache.set(client, list);
+
+  return list;
+}
+
+/**
+ * Empties every table in one TRUNCATE, which satisfies the foreign keys. A
+ * running app can hold the same tables in another order (e.g. a queue poll),
+ * so a deadlock (P2034) is retried rather than failing the reset.
+ */
+export async function truncateTables(client: RawClient): Promise<void> {
+  const tables = await tableList(client);
+  if (tables === '') return;
+
+  for (let attempt = 1; ; attempt++) {
+    try {
+      await client.$executeRawUnsafe(`TRUNCATE TABLE ${tables} RESTRICT`);
+      return;
+    } catch (error) {
+      const code = (error as { code?: unknown }).code;
+      if (code !== 'P2034' || attempt >= 5) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 50 * attempt));
+    }
+  }
+}
+
 export async function main() {
-  // https://www.prisma.io/docs/orm/prisma-client/using-raw-sql/raw-queries
-  const tableNames = await prisma.$queryRaw<
-    Array<{ TABLE_NAME: string }>
-  >`SELECT TABLE_NAME FROM information_schema.tables WHERE table_schema = DATABASE();`;
-
-  // An interactive transaction rather than a batch, because
-  // `SET FOREIGN_KEY_CHECKS` is session-scoped and every statement therefore
-  // has to run on one connection. It buys no atomicity: TRUNCATE is DDL and
-  // implicitly commits in MariaDB. The batch form also takes no timeout, and
-  // the 5s default is not enough for a full truncate on a loaded CI runner —
-  // the seed then fails with P2028.
-  await prisma.$transaction(
-    async (tx) => {
-      await tx.$executeRaw`SET FOREIGN_KEY_CHECKS = 0;`;
-
-      for (const { TABLE_NAME } of tableNames) {
-        if (TABLE_NAME === '_prisma_migrations') {
-          continue;
-        }
-
-        await tx.$executeRawUnsafe(`TRUNCATE ${TABLE_NAME};`);
-      }
-
-      await tx.$executeRaw`SET FOREIGN_KEY_CHECKS = 1;`;
-    },
-    // Sometimes CI fails due to timeout.
-    // This is an attempt to fix it.
-    // But I really don't understand why it should ever take that long.
-    { maxWait: 10_000, timeout: 60_000 },
-  );
+  await truncateTables(prisma);
 }
 
 const isMainModule =

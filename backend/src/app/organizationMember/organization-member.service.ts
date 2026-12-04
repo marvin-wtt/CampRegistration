@@ -190,10 +190,8 @@ export class OrganizationMemberService extends BaseService {
 
   async resolveMemberInvitations({ id: userId, email }: VerifiedAccount) {
     await this.transaction(async (tx) => {
-      // Selected first: MySQL rejects an UPDATE whose filter subqueries the
-      // same table (error 1093), which the `organization` relation filter
-      // would do. Only the oldest invitation per organization is claimed, to
-      // respect the (organizationId, userId) unique constraint.
+      // Selected first: only the oldest invitation per organization is
+      // claimed, to respect the (organizationId, userId) unique constraint.
       const claimable = await tx.organizationMember.groupBy({
         by: ['organizationId'],
         where: {

@@ -8,8 +8,8 @@ const backendRoot = path.resolve(import.meta.dirname, '..', '..');
  * Recreates and migrates one database per worker (see `workers.ts`), so the
  * workers never share rows and each starts from the current schema.
  *
- * The database user needs CREATE and DROP on `<database>_*`, not just on the
- * database named in DATABASE_URL — CI connects as root.
+ * The database user needs CREATEDB, not just access to the database named in
+ * DATABASE_URL — CI connects as the `postgres` superuser.
  */
 export default async function setup(): Promise<void> {
   const baseUrl = process.env.DATABASE_URL;
@@ -21,18 +21,26 @@ export default async function setup(): Promise<void> {
     workerDatabaseUrl(baseUrl, i + 1),
   );
 
-  const sql = urls
-    .map((url) => {
-      const name = new URL(url).pathname.slice(1);
-      return `DROP DATABASE IF EXISTS \`${name}\`; CREATE DATABASE \`${name}\`;`;
-    })
-    .join('\n');
-
   // `db execute` runs against the configured datasource, i.e. the base
-  // database, which only has to exist for the connection to open.
-  await prisma(['db', 'execute', '--stdin'], baseUrl, sql);
-
-  await Promise.all(urls.map((url) => prisma(['migrate', 'deploy'], url)));
+  // database, which only has to exist for the connection to open. One
+  // statement per call: Postgres runs a multi-statement script as one
+  // transaction, and DROP/CREATE DATABASE refuse to run inside one.
+  await Promise.all(
+    urls.map(async (url) => {
+      const name = new URL(url).pathname.slice(1);
+      await prisma(
+        ['db', 'execute', '--stdin'],
+        baseUrl,
+        `DROP DATABASE IF EXISTS "${name}" WITH (FORCE);`,
+      );
+      await prisma(
+        ['db', 'execute', '--stdin'],
+        baseUrl,
+        `CREATE DATABASE "${name}";`,
+      );
+      await prisma(['migrate', 'deploy'], url);
+    }),
+  );
 }
 
 function prisma(args: string[], databaseUrl: string, stdin?: string) {

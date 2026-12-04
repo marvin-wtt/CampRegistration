@@ -42,7 +42,9 @@ export class OrganizationService extends BaseService {
     const sortType = options.sortType ?? 'desc';
 
     const where: Prisma.OrganizationWhereInput = {
-      name: filter.name ? { contains: filter.name } : undefined,
+      name: filter.name
+        ? { contains: filter.name, mode: 'insensitive' }
+        : undefined,
       verificationStatus: filter.verificationStatus,
     };
 
@@ -52,7 +54,18 @@ export class OrganizationService extends BaseService {
       where,
       take: limit + 1,
       ...(options.cursor ? { cursor: { id: options.cursor }, skip: 1 } : {}),
-      orderBy: [{ [sortBy]: sortType }, { id: sortType }],
+      // Never-set values sort as the smallest, as they did on MySQL.
+      orderBy: [
+        sortBy === 'submittedAt'
+          ? {
+              submittedAt: {
+                sort: sortType,
+                nulls: sortType === 'desc' ? 'last' : 'first',
+              },
+            }
+          : { [sortBy]: sortType },
+        { id: sortType },
+      ],
     });
 
     const hasMore = items.length > limit;

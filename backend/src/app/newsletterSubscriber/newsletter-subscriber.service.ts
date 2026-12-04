@@ -6,6 +6,7 @@ import {
   type NewsletterSubscriberImportResult,
 } from '@camp-registration/common/entities';
 import type { NewsletterSubscriber } from '#generated/prisma/client';
+import { uniqueLowerCase } from '#utils/string';
 
 /** How long a confirmation link stays valid; pending entries are then deleted. */
 const CONFIRMATION_VALID_DAYS = 30;
@@ -147,7 +148,9 @@ export class NewsletterSubscriberService extends BaseService {
           .filter(Boolean)
           .join(' ') || null;
 
-      for (const email of emails) {
+      // Registrations keep addresses as typed; subscribers are matched by
+      // the normalized one.
+      for (const email of uniqueLowerCase(emails)) {
         if (!email || seen.has(email)) {
           continue;
         }
@@ -165,26 +168,17 @@ export class NewsletterSubscriberService extends BaseService {
       }
     }
 
-    const result = await this.prisma.newsletterSubscriber.createMany({
-      data: candidates,
-      skipDuplicates: true,
-    });
-
-    // MariaDB has no createManyAndReturn; the fresh tokens find the new rows.
     const created =
-      result.count > 0
-        ? await this.prisma.newsletterSubscriber.findMany({
-            where: {
-              confirmationToken: {
-                in: candidates.map((c) => c.confirmationToken),
-              },
-            },
+      candidates.length > 0
+        ? await this.prisma.newsletterSubscriber.createManyAndReturn({
+            data: candidates,
+            skipDuplicates: true,
           })
         : [];
 
     return {
-      added: result.count,
-      skipped: candidates.length - result.count,
+      added: created.length,
+      skipped: candidates.length - created.length,
       created,
     };
   }

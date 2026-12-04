@@ -20,7 +20,7 @@ This is an **npm workspaces monorepo** with the following workspaces:
 - **Runtime**: Node.js >=24
 - **Language**: TypeScript (strict mode)
 - **Framework**: Express 5
-- **ORM**: Prisma (MySQL/MariaDB)
+- **ORM**: Prisma (PostgreSQL)
 - **Dependency Injection**: InversifyJS
 - **Queue**: BullMQ + Redis
 - **Auth**: Passport.js + JWT + TOTP 2FA
@@ -233,7 +233,7 @@ src/
 
 ### Integration Tests (Backend)
 
-- Use a real MariaDB + Redis instance (see CI config for env vars)
+- Use a real PostgreSQL + Redis instance (see CI config for env vars)
 - Tests live in `backend/tests/`
 - Run migrations before the test suite
 

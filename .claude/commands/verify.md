@@ -28,13 +28,13 @@ stages (plus stage 1, which everything depends on). Otherwise run all of them.
 
 6. **Tests** — `npm run test --workspace common`,
    `npm run test --workspace frontend`, `npm run test --workspace backend`.
-   The backend suite includes integration tests, which need MariaDB on port 3307
+   The backend suite includes integration tests, which need PostgreSQL on port 5433
    and Redis. If they aren't up, say so and run `npm run test:unit --workspace backend`
    instead — report clearly that integration tests were skipped, don't silently
    narrow the gate.
 
 E2E is **not** part of this command: it needs production builds of all three
-workspaces plus MariaDB and MailDev. Mention it if the change touches user-facing
+workspaces plus PostgreSQL and MailDev. Mention it if the change touches user-facing
 flows, but don't run it unless asked.
 
 Report as a short pass/fail list per stage, then the failure details. If everything

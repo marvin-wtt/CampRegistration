@@ -1,4 +1,5 @@
 import { z, type ZodType } from 'zod';
+import { EmailSchema } from '#core/validation/helper';
 import type {
   OrganizationMemberCreateData,
   OrganizationMemberUpdateData,
@@ -15,7 +16,7 @@ const store = z.object({
     organizationId: z.ulid(),
   }),
   body: z.object({
-    email: z.email().max(255),
+    email: EmailSchema,
     role: z.enum(['ADMIN', 'MEMBER']),
   }) satisfies ZodType<OrganizationMemberCreateData>,
 });

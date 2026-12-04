@@ -1,4 +1,5 @@
 import { z, type ZodType } from 'zod';
+import { EmailSchema } from '#core/validation/helper';
 import type { NewsletterManagerCreateData } from '@camp-registration/common/entities';
 
 const index = z.object({
@@ -12,7 +13,7 @@ const store = z.object({
     newsletterId: z.ulid(),
   }),
   body: z.object({
-    email: z.email(),
+    email: EmailSchema,
     role: z.enum(['OWNER', 'EDITOR', 'VIEWER']).optional(),
   }) satisfies ZodType<NewsletterManagerCreateData>,
 });

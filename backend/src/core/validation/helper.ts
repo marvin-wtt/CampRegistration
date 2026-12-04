@@ -11,6 +11,14 @@ import { z, type ZodType } from 'zod';
 
 export const PasswordSchema = z.string().min(8).max(72);
 
+// Email columns are VARCHAR(255).
+export const EmailSchema = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .max(255)
+  .pipe(z.email());
+
 // eslint-disable-next-line security/detect-unsafe-regex
 export const LocaleSchema = z.string().regex(/^[a-z]{2}(?:[_-][A-Z]{2})?$/);
 

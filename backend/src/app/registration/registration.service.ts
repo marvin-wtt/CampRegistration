@@ -155,9 +155,9 @@ export class RegistrationService extends BaseService {
     assertPriceUnchanged(quotedAmount, displayed.total);
 
     // Which privacy information this person was shown, resolved before the
-    // transaction: it is a read of published state, and the create runs
-    // Serializable. Sensitive answers need the consent they rest on
-    // (docs/privacy.md, 5), checked against that same notice.
+    // transaction: it is a read of published state. Sensitive answers need the
+    // consent they rest on (docs/privacy.md, 5), checked against that same
+    // notice.
     const { stamp: privacyStamp, notice } =
       await this.privacyNoticeService.getNoticeForRegistration(
         event.id,
@@ -171,11 +171,8 @@ export class RegistrationService extends BaseService {
 
     return this.transaction(
       async (transaction) => {
-        // Re-read inside the transaction: a deletion that started after this
-        // request loaded the event must still stop it.
-        await assertNotPurged(transaction, event.id);
-        // First, so concurrent registrations of the event queue on this row
-        // lock instead of deadlocking over the capacity reads below.
+        // Concurrent registrations of the event queue on this row lock, so
+        // the capacity count below sees every one committed before it.
         const paymentReference = await nextPaymentReference(
           transaction,
           event.id,
@@ -218,6 +215,10 @@ export class RegistrationService extends BaseService {
             ),
           },
         });
+        // After the insert, never before: its foreign key holds the event row
+        // (KEY SHARE), so a deletion (FOR UPDATE) either waits for this commit
+        // and deletes it too, or committed first and this read sees it.
+        await assertNotPurged(transaction, event.id);
 
         // A registration is created by an external party via the public
         // form — always system-attributed, never the logged-in manager who
@@ -228,7 +229,9 @@ export class RegistrationService extends BaseService {
 
         return registration;
       },
-      { isolationLevel: Prisma.TransactionIsolationLevel.Serializable },
+      // Not Serializable: in Postgres every registration queued behind the
+      // counter lock would then fail with a serialization error instead.
+      { isolationLevel: Prisma.TransactionIsolationLevel.ReadCommitted },
     );
   }
 
