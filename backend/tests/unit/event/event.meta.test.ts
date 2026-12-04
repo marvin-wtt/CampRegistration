@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Event } from '@camp-registration/common/entities';
+import type { Event } from '@inscriva/common/entities';
 import { buildEventPageMeta } from '#app/event/event.meta';
 
 const event = (data: Partial<Event> = {}): Event =>

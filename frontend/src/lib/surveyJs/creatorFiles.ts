@@ -1,6 +1,6 @@
 import type { SurveyCreatorModel } from 'survey-creator-core';
 import { Base, type ITheme, Serializer } from 'survey-core';
-import { FILE_VARIABLE } from '@camp-registration/common/form';
+import { FILE_VARIABLE } from '@inscriva/common/form';
 import { fieldFromParts } from '@/utils/fileField';
 
 export interface CreatorFileOptions {

@@ -3,7 +3,7 @@ import {
   SurveyCreatorModel,
   TabJsonEditorBasePlugin,
 } from 'survey-creator-core';
-import '@camp-registration/common/form';
+import '@inscriva/common/form';
 import { attachNameRules } from './nameRules';
 
 function createCreator() {

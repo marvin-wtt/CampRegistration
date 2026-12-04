@@ -1,5 +1,5 @@
 import { api } from '@/services/api';
-import type { CaptchaClientConfig } from '@camp-registration/common/captcha';
+import type { CaptchaClientConfig } from '@inscriva/common/captcha';
 
 // Fixed for the backend's lifetime, so fetched once per page load.
 let config: Promise<CaptchaClientConfig> | undefined;

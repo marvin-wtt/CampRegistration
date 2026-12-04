@@ -5,7 +5,7 @@ import type {
   PrivacyNoticeAddendum,
   PrivacyNoticeContent,
   PublishedPrivacyNotice,
-} from '@camp-registration/common/privacy';
+} from '@inscriva/common/privacy';
 
 /**
  * Publishing is the only write on either notice: there is no server-side draft,

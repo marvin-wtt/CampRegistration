@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Event } from '@camp-registration/common/entities';
+import type { Event } from '@inscriva/common/entities';
 import { eventPhaseOf } from '@/composables/eventPhase';
 
 // Arrival at 14:00 on 10.08., departure at 11:00 on 15.08., Berlin summer

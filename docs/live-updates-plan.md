@@ -22,24 +22,24 @@ stays in exactly one place (the REST guards).
 
 ## Stream model
 
-**One stream per camp**: `GET /camps/:campId/events` (mounted in
-`camp.routes.ts`), guarded by `auth()` + `campManager('camp.view')`. It carries
-**all** camp resources; per-event filtering makes it safe to include resources
+**One stream per event**: `GET /events/:eventId/stream` (mounted in
+`event.routes.ts`), guarded by `auth()` + `hasEventPermission('event.view')`. It carries
+**all** event resources; per-event filtering makes it safe to include resources
 not every role may see.
 
 ### Per-event permission filtering
 
-- At connect, `campManagerSubscriber` (camp-manager.guard.ts) resolves the
+- At connect, `eventManagerSubscriber` (`event-manager.guard.ts`) resolves the
   subscriber's role → permission set (+ manager `expiresAt`).
 - Each event is delivered only if the subscriber holds the event's
   `requiredPermission` (see `shouldDeliver` in `realtime.stream.ts`).
-- Whenever a `manager` event arrives for _that subscriber's own_ camp-manager
+- Whenever a `manager` event arrives for _that subscriber's own_ event-manager
   record (`event.id === subscriber.managerId`, see `shouldRefreshOn`), the
   handler re-resolves permissions — independently of delivery, so a role
   that can't see manager events (e.g. VIEWER) still refreshes its own. A
   change to one manager's role/expiry can't affect anyone else's permissions,
   so this only costs one DB lookup for the affected manager's own
-  connection(s), not one per connection in the camp.
+  connection(s), not one per connection in the event.
 - **Staleness window**: one bus hop (memory: same tick; Redis: ~1–5 ms) plus
   one DB round-trip for the refresh — the same freshness class as a REST
   request's guard check. Events arriving inside the window are filtered with
@@ -47,7 +47,7 @@ not every role may see.
   delivered under the old set). Manager `expiresAt` is checked both reactively
   (on every delivered event) and proactively (on every heartbeat tick), so an
   expired manager's connection closes within one heartbeat cycle even on an
-  idle camp.
+  idle event.
 - **Fail-closed**: if the refresh resolves to `null` (removed/expired) or
   throws (e.g. DB error), the stream ends; the client's `EventSource`
   reconnects (retry: 5000) and the connect guard re-validates. No events are
@@ -55,17 +55,26 @@ not every role may see.
 
 ### Resources
 
-| Resource         | View permission             | Notes                                                                                                                                       |
-| ---------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `camp`           | `camp.view`                 |                                                                                                                                             |
-| `registration`   | `camp.registrations.view`   |                                                                                                                                             |
-| `program_event`  | `camp.program_events.view`  |                                                                                                                                             |
-| `room`           | `camp.rooms.view`           | Bed changes emit `room updated` for the parent room (beds render embedded in rooms). Bulk reorders emit one collection `invalidated` event. |
-| `task`           | `camp.tasks.view`           |                                                                                                                                             |
-| `manager`        | `camp.managers.view`        | Not visible to VIEWER.                                                                                                                      |
-| `message`        | `camp.messages.view`        | DIRECTOR/COORDINATOR only.                                                                                                                  |
-| `file`           | `camp.files.view`           | Camp-owned files only. The async upload-completion (`READY`) status flip does **not** emit (see known gaps).                                |
-| `table_template` | `camp.table_templates.view` |                                                                                                                                             |
+| Resource                | View permission                | Notes                                                                                                                                       |
+| ----------------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `event`                 | `event.view`                   |                                                                                                                                             |
+| `registration`          | `event.registrations.view`     |                                                                                                                                             |
+| `program_item`          | `event.program_items.view`     |                                                                                                                                             |
+| `program_published_day` | `event.program_items.view`     |                                                                                                                                             |
+| `room`                  | `event.rooms.view`             | Bed changes emit `room updated` for the parent room (beds render embedded in rooms). Bulk reorders emit one collection `invalidated` event. |
+| `task`                  | `event.tasks.view`             |                                                                                                                                             |
+| `chore`                 | `event.chores.view`            |                                                                                                                                             |
+| `choreAssignment`       | `event.chore_assignments.view` |                                                                                                                                             |
+| `manager`               | `event.managers.view`          | Not visible to VIEWER.                                                                                                                      |
+| `message`               | `event.messages.view`          | DIRECTOR/COORDINATOR only.                                                                                                                  |
+| `file`                  | `event.files.view`             | Event-owned files only. The async upload-completion (`READY`) status flip does **not** emit (see known gaps).                               |
+| `table_template`        | `event.table_templates.view`   |                                                                                                                                             |
+| `setting`               | `event.view`                   |                                                                                                                                             |
+| `expense`               | `event.expenses.view`          | Counselors see only their own expenses: no events about others'.                                                                            |
+| `payout`                | `event.payouts.view`           | As for expenses.                                                                                                                            |
+| `income`                | `event.expenses.view`          |                                                                                                                                             |
+| `finance_category`      | `event.expenses.create`        | Everyone who records needs the category picker current.                                                                                     |
+| `registration_fee`      | `event.payments.view`          | Keyed by registration id: its balance, payments and refunds.                                                                                |
 
 ## Event payload (invalidation-only)
 
@@ -100,10 +109,10 @@ send custom headers.
 
 ## Frontend
 
-- `stores/realtime-store.ts` owns the single `EventSource` for the active camp
+- `stores/realtime-store.ts` owns the single `EventSource` for the active event
   and acts as a registry: feature stores subscribe via `on(resource, handler)` /
   `onReconnect(resource, handler)`. `connect()` is called once from
-  `CampManagementLayout`; the stream closes on logout / leaving the camp.
+  `EventManagementLayout`; the stream closes on logout / leaving the event.
 - `composables/realtimeCollection.ts` — **`useRealtimeCollection(resource, options)`**
   implements the shared reconciliation in one place:
   - list not loaded → `invalidate()` only;
@@ -123,8 +132,8 @@ send custom headers.
 1. **common**: add the resource to `RealtimeResource` and
    `RESOURCE_VIEW_PERMISSION` in `common/src/realtime/events.ts`; rebuild.
 2. **backend**: inject `RealtimeService` into the module's **controller** and
-   call `void realtimeService.emit(campId, '<resource>', id, 'created'|'updated'|'deleted')`
-   after each successful write (`emitInvalidation(campId, '<resource>')` for
+   call `void realtimeService.emit(eventId, '<resource>', id, 'created'|'updated'|'deleted')`
+   after each successful write (`emitInvalidation(eventId, '<resource>')` for
    bulk operations). **Fire-and-forget** (`void`, not `await`): `RealtimeService`
    swallows all publish errors internally, so awaiting it before responding
    would only add latency (a real network round-trip with the Redis bus) for
@@ -142,7 +151,7 @@ No routes, streams, or realtime-layer changes needed.
 
 - Changes outside the HTTP layer do not emit (controllers-only rule):
   the async file upload-completion (`READY`) status flip,
-  `resolveManagerInvitations` (cross-camp `updateMany` on signup), and message
+  `resolveManagerInvitations` (cross-event `updateMany` on signup), and message
   delivery-status updates from mail jobs — stale until the next event or
   visit. If one of these ever needs realtime, add a completion hook at the
   queue layer rather than injecting `RealtimeService` into a service.

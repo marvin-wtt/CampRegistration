@@ -1,8 +1,8 @@
-import { untranslated } from '@camp-registration/common/utils';
+import { untranslated } from '@inscriva/common/utils';
 import TableComponentRegistry from '@/components/event/table/ComponentRegistry';
 import { computed, type Ref, ref, watch } from 'vue';
 import { ExpressionEvaluator } from '@/lib/surveyJs/ExpressionEvaluator';
-import { valueAtPath } from '@camp-registration/common/form';
+import { valueAtPath } from '@inscriva/common/form';
 import { useRegistrationHelper } from '@/composables/registrationHelper';
 import { TableCellRenderer } from '@/components/event/table/TableCellRenderer';
 import { PURGED_CELL } from '@/components/event/table/tableCells/purgedCell';
@@ -15,7 +15,7 @@ import type {
   Registration,
   TableTemplate,
   TableColumnTemplate,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import type {
   CTableTemplate,
   CTableColumnTemplate,

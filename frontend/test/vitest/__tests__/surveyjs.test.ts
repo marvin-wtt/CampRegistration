@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { ComponentCollection, FunctionFactory } from 'survey-core';
-import '@camp-registration/common/form';
+import '@inscriva/common/form';
 
 describe('surveyjs integration', () => {
   it('should load custom questions', () => {

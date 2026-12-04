@@ -95,7 +95,7 @@ import type { RouteLocationRaw } from 'vue-router';
 import DangerCard from '@/components/common/DangerCard.vue';
 import DangerIcon from '@/components/common/DangerIcon.vue';
 import { useOrganizationPermissions } from '@/composables/organizationPermissions';
-import type { OrganizationVerificationStatus } from '@camp-registration/common/entities';
+import type { OrganizationVerificationStatus } from '@inscriva/common/entities';
 
 const { organizationId, organizationName, verificationStatus, subject } =
   defineProps<{

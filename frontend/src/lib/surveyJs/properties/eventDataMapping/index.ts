@@ -8,7 +8,7 @@ import {
   eventDataTagsFor,
   eventDataTypeOf,
   isEventDataTag,
-} from '@camp-registration/common/form';
+} from '@inscriva/common/form';
 
 // The tags come from the registry in `common`; their labels are the creator's
 // `pv.eventDataType.<tag>` strings (`form-editor-translations.ts`).

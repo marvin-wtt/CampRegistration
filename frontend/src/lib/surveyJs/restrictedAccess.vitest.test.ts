@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { SurveyCreatorModel } from 'survey-creator-core';
 import { Serializer } from 'survey-core';
-import '@camp-registration/common/form';
+import '@inscriva/common/form';
 import { addRestrictedAccessRules, restrictToolbox } from './restrictedAccess';
 
 function createCreator() {

@@ -5,7 +5,7 @@
   "bootstrap-sha": "5f8205113799e1e435ec65905b3b8f03bdea5add",
   "packages": {
     ".": {
-      "package-name": "camp-registration",
+      "package-name": "inscriva",
       "skip-changelog": true,
       "extra-files": [
         {

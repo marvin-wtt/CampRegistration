@@ -16,13 +16,13 @@ import {
 } from '../../../prisma/factories/index.js';
 import { Event, Prisma } from '#generated/prisma/client.js';
 import { eventRegistrationStatus } from '#app/event/event.util';
-import { localesForCountries } from '@camp-registration/common/locales';
+import { localesForCountries } from '@inscriva/common/locales';
 import moment from 'moment';
 import { ulid } from 'ulidx';
 import {
   naiveDateTimeToUtcCarrier,
   utcCarrierToNaiveDateTime,
-} from '@camp-registration/common/utils';
+} from '@inscriva/common/utils';
 import {
   eventListed,
   eventUnlisted,
@@ -39,7 +39,7 @@ import { request } from '../utils/request.js';
 import config from '#config/index';
 import { resolve } from '#core/ioc/container';
 import { SettingsRegistry } from '#app/setting/setting.registry';
-import { EVENT_COPY_PERMISSIONS } from '@camp-registration/common/permissions';
+import { EVENT_COPY_PERMISSIONS } from '@inscriva/common/permissions';
 import { eventWithMaxParticipantsRolesInternational } from './fixtures/registration.fixtures.js';
 
 type PartialBy<T, K extends keyof T> = Omit<T, K> & Partial<Pick<T, K>>;

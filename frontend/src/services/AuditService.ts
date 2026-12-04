@@ -3,7 +3,7 @@ import type {
   AuditLogEntry,
   AuditLogQuery,
   CursorPaginated,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { api } from '@/services/api';
 
 // The backend accepts list filters in comma form only (see `audit.validation.ts`).

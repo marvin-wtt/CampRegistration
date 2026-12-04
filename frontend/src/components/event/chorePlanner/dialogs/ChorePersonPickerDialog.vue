@@ -75,7 +75,7 @@ import type {
   ChoreAssignment,
   ChoreAssignmentSuggestionCandidate,
   ChoreMemberRole,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { useChoreAssignmentStore } from '@/stores/chore-assignment-store';
 import ResponsiveDialog from '@/components/common/dialogs/ResponsiveDialog.vue';
 import DialogCard from '@/components/common/dialogs/DialogCard.vue';

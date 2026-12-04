@@ -129,7 +129,7 @@ import DashboardCardHeader from '@/components/event/dashboard/DashboardCardHeade
 import { useTaskStore } from '@/stores/task-store';
 import { useCurrentManager } from '@/composables/currentManager';
 import { usePermissions } from '@/composables/permissions';
-import type { Task } from '@camp-registration/common/entities';
+import type { Task } from '@inscriva/common/entities';
 import { taskPhaseOf } from '@/utils/taskPhase';
 import { parseLocalDate } from '@/utils/date';
 import { useTaskDialogs } from '@/composables/taskDialogs';

@@ -1,4 +1,4 @@
-import { isParticipant } from '@camp-registration/common/form';
+import { isParticipant } from '@inscriva/common/form';
 import { BaseService } from '#core/base/BaseService';
 import ApiError from '#core/router/ApiError';
 import httpStatus from 'http-status';
@@ -18,7 +18,7 @@ import type {
   ChoreRotationUnit,
   ChoreSeriesPlanData,
   ChoreSeriesPlanResult,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import type { ChoreSlot, Prisma } from '#generated/prisma/client.js';
 import {
   buildLedger,

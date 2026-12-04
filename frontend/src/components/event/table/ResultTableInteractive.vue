@@ -22,7 +22,7 @@ import type {
   TableTemplate,
   TableColumnTemplate,
   Registration,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import ResultTableSkeleton from '@/components/event/table/ResultTableSkeleton.vue';
 import ResultTableInteractiveContent from '@/components/event/table/ResultTableInteractiveContent.vue';
 import { computed } from 'vue';

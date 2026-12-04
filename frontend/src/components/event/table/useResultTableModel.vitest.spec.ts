@@ -14,7 +14,7 @@ import type {
   Registration,
   TableColumnTemplate,
   TableTemplate,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 // The helper pulls in the event/registration stores; the template selection
 // under test never calls into it.

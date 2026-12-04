@@ -1,8 +1,5 @@
 import type { QTableBodyCellProps } from '@/types/quasar/QTableBodyCellProps';
-import type {
-  EventDetails,
-  Registration,
-} from '@camp-registration/common/entities';
+import type { EventDetails, Registration } from '@inscriva/common/entities';
 
 export interface TableCellProps<
   Options extends object | undefined = undefined,

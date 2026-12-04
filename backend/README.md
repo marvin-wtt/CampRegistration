@@ -1,16 +1,20 @@
-# Camp Registration Backend
+# Inscriva Backend
 
-`@camp-registration/api` — a RESTful API service that powers the Camp Registration
-system. It provides endpoints for managing camps, registrations, participants,
-room assignments, users, files, and email notifications.
+`@inscriva/api` — the REST API of the Inscriva event registration platform. It
+serves the built frontend and provides endpoints for organizations, events and
+their registrations, forms, files, rooms and beds, program and chore planning,
+tasks, finances (incomes, expenses, payments, payouts), email templates and
+delivery, newsletters, privacy notices and data retention, audit logs, and
+administration. Live updates are streamed to open clients over Server-Sent Events.
 
 ## Technologies
 
-- **Node.js** v22+ with **TypeScript** (ESM)
+- **Node.js** v24+ with **TypeScript** (ESM)
 - **Express 5** — web framework
 - **Prisma ORM** — database access and migrations (MySQL / MariaDB)
 - **InversifyJS** — dependency injection
-- **BullMQ** — background job queue (Redis-backed)
+- **Job queues** — driver-based (`database` or Redis-backed BullMQ), with a
+  croner scheduler for recurring jobs
 - **Passport.js** + JWT — authentication, with TOTP 2FA
 - **Zod** — schema validation
 - **Nodemailer** + **MJML** — email sending and templating
@@ -163,12 +167,13 @@ Request → Router → Controller → Service (business logic) → Prisma → Re
   using `@inject(TYPES.ServiceName)`. All bindings are singletons; symbols live in
   `src/container/types.ts`.
 - Routers extend `ModuleRouter` and use model binding for route params
-  (`:campId` → `Camp` entity).
+  (`:eventId` → `Event` entity).
 - Throw `ApiError` from services; centralized error middleware handles the
   response.
 - Authorization uses RBAC permission guards — never write ad-hoc role checks.
-  System roles: `USER`, `ADMIN`. Camp-scoped roles: `DIRECTOR`, `COORDINATOR`,
-  `COUNSELOR`, `VIEWER`.
+  System roles: `USER`, `ADMIN`. Permissions are scoped to an event
+  (`DIRECTOR`, `COORDINATOR`, `TREASURER`, `COUNSELOR`, `VIEWER`), a newsletter
+  (`OWNER`, `EDITOR`, `VIEWER`), or an organization (`ADMIN`, `MEMBER`).
 
 ### Email
 

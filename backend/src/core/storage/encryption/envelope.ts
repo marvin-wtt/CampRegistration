@@ -33,7 +33,7 @@ const SUITE_ID =
 // today, since decryption reads it back from the header rather than
 // requiring a match), but keep it paired with KEY_NAMESPACE above regardless.
 const ENCRYPTION_CONTEXT = {
-  app: 'camp-registration',
+  app: 'inscriva',
   purpose: 'file-storage',
 };
 

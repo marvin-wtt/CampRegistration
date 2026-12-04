@@ -1,7 +1,7 @@
 import type { Event } from '#generated/prisma/client.js';
-import { localesForCountries } from '@camp-registration/common/locales';
-import type { Translatable } from '@camp-registration/common/entities';
-import { untranslated } from '@camp-registration/common/utils';
+import { localesForCountries } from '@inscriva/common/locales';
+import type { Translatable } from '@inscriva/common/entities';
+import { untranslated } from '@inscriva/common/utils';
 
 /** The locales a event can actually render, derived from its countries. */
 export function eventLocales(event: Event): string[] {

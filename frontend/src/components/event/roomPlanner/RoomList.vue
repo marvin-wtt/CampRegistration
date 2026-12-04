@@ -102,7 +102,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { Translatable } from '@camp-registration/common/entities';
+import type { Translatable } from '@inscriva/common/entities';
 import RoomListItem from '@/components/event/roomPlanner/RoomListItem.vue';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';

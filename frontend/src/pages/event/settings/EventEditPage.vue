@@ -411,9 +411,9 @@ import {
   fromMinorUnits,
   mapPerGroup,
   toMinorUnits,
-} from '@camp-registration/common/utils';
+} from '@inscriva/common/utils';
 import { computed, ref } from 'vue';
-import type { Event, EventDetails } from '@camp-registration/common/entities';
+import type { Event, EventDetails } from '@inscriva/common/entities';
 import { useRoute, useRouter } from 'vue-router';
 import { useEventDetailsStore } from '@/stores/event-details-store';
 import { storeToRefs } from 'pinia';

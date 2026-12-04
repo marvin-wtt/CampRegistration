@@ -6,7 +6,7 @@ import type {
   EventManager,
   EventManagerCreateData,
   EventManagerUpdateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 export const useEventManagerStore = defineStore('eventManager', () => {
   const api = useAPIService();

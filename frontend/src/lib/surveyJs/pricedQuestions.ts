@@ -4,7 +4,7 @@ import {
   EVENT_DATA_TYPE_PROPERTY,
   isPriced,
   PRICE_PROPERTY,
-} from '@camp-registration/common/form';
+} from '@inscriva/common/form';
 
 // Prices count only on questions tagged `payment_amount`
 // (`extractPaymentAmounts`), so the editor offers them only there.

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { SurveyModel } from 'survey-core';
-import { extractPaymentAmounts } from '@camp-registration/common/form';
-import { computeAmountDue } from '@camp-registration/common/utils';
-import { EVENT_PRESET_NAMES } from '@camp-registration/common/entities';
+import { extractPaymentAmounts } from '@inscriva/common/form';
+import { computeAmountDue } from '@inscriva/common/utils';
+import { EVENT_PRESET_NAMES } from '@inscriva/common/entities';
 import {
   EVENT_PRESETS,
   defaultMessageTemplatesForCountries,

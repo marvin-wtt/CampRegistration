@@ -186,7 +186,7 @@ import {
   sortOrderOf,
   type EventSortOption,
 } from '@/components/listedEvents/filters';
-import type { Event, EventQuery } from '@camp-registration/common/entities';
+import type { Event, EventQuery } from '@inscriva/common/entities';
 
 const { t } = useI18n();
 const api = useAPIService();

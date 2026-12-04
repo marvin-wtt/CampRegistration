@@ -2,7 +2,7 @@ import type { Organization } from '#generated/prisma/client.js';
 import type {
   Organization as OrganizationData,
   OrganizationDetails as OrganizationDetailsData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { JsonResource } from '#core/resource/JsonResource';
 
 export interface OrganizationWithCounts extends Organization {

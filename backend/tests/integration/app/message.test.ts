@@ -20,7 +20,7 @@ import { expectEmailCount, expectEmailWith } from '../utils/mail.js';
 import { Registration, Message, User } from '#generated/prisma/client';
 import Handlebars from 'handlebars';
 import sanitizeHtml from 'sanitize-html';
-import { formatMoney, fromMinorUnits } from '@camp-registration/common/utils';
+import { formatMoney, fromMinorUnits } from '@inscriva/common/utils';
 
 // The message body is HTML: Handlebars escapes interpolated values, then
 // sanitize-html re-encodes the result (`&#x27;` back to `'`, `&` stays `&amp;`).

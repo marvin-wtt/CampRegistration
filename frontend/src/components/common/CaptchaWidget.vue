@@ -31,7 +31,7 @@ import { useI18n } from 'vue-i18n';
 import type {
   CaptchaAction,
   CaptchaClientConfig,
-} from '@camp-registration/common/captcha';
+} from '@inscriva/common/captcha';
 import { type CaptchaChallenge, registerCaptcha } from '@/lib/captcha';
 import { useCaptchaService } from '@/services/CaptchaService';
 import TurnstileChallenge from '@/components/common/captcha/TurnstileChallenge.vue';

@@ -9,7 +9,7 @@ import { NewsletterConfirmationMail } from './newsletter-subscriber.mail.js';
 import { MailableRegistry } from '#core/mail/mail.registry';
 import { resolve } from '#core/ioc/container';
 import logger from '#core/logger';
-import type { ScopedPermissions } from '@camp-registration/common/permissions';
+import type { ScopedPermissions } from '@inscriva/common/permissions';
 
 export class NewsletterSubscriberModule implements AppModule {
   bindContainers(options: BindOptions) {

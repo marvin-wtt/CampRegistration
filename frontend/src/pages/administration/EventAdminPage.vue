@@ -167,7 +167,7 @@ import type {
   EventUpdateData,
   EventQuery,
   EventRegistrationStatus,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { useI18n } from 'vue-i18n';
 import PageStateHandler from '@/components/common/PageStateHandler.vue';
 import AdminListToolbar from '@/components/administration/AdminListToolbar.vue';
@@ -189,7 +189,7 @@ import { useServerTable } from '@/composables/serverTable';
 import TranslationTd from '@/components/administration/events/TranslationTd.vue';
 import CountryIcon from '@/components/common/localization/CountryIcon.vue';
 import { useRouteQueryParams } from '@/composables/useRouteQueryParams';
-import { allGroupValues, formatMoney } from '@camp-registration/common/utils';
+import { allGroupValues, formatMoney } from '@inscriva/common/utils';
 
 const { t, locale } = useI18n();
 

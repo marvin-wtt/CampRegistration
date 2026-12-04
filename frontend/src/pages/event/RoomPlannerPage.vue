@@ -303,15 +303,15 @@ import type {
   RoomCreateData,
   RoomUpdateData,
   Registration,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { useI18n } from 'vue-i18n';
 import { usePermissions } from '@/composables/permissions';
 import RegistrationDataPurgedState from '@/components/privacy/RegistrationDataPurgedState.vue';
 import { formatPersonName } from '@/utils/formatters';
 import { useRegistrationHelper } from '@/composables/registrationHelper';
 import { useEventSettings } from '@/composables/eventSettings';
-import { SETTING_KEYS } from '@camp-registration/common/settings';
-import type { RoomPlannerSettings } from '@camp-registration/common/settings';
+import { SETTING_KEYS } from '@inscriva/common/settings';
+import type { RoomPlannerSettings } from '@inscriva/common/settings';
 import { MBtn } from '@anoyomoose/q2-fresh-paint-md3e/components/Md3eBtn';
 
 const quasar = useQuasar();

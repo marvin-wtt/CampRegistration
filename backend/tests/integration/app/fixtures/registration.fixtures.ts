@@ -1,6 +1,6 @@
 import { createForm } from '../utils/form.js';
 import { Prisma } from '#generated/prisma/client';
-import { PAYMENT_AMOUNT_TAG } from '@camp-registration/common/utils';
+import { PAYMENT_AMOUNT_TAG } from '@inscriva/common/utils';
 
 export const eventPrivate = {
   listed: false,

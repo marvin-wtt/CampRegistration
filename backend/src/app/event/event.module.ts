@@ -4,9 +4,9 @@ import type {
   BindOptions,
   ModuleOptions,
 } from '#core/base/AppModule';
-import type { ScopedPermissions } from '@camp-registration/common/permissions';
+import type { ScopedPermissions } from '@inscriva/common/permissions';
 import type { ScopeResolvers } from '#core/permission/permission.guard';
-import { SETTING_KEYS } from '@camp-registration/common/settings';
+import { SETTING_KEYS } from '@inscriva/common/settings';
 import { EventRouter } from '#app/event/event.routes';
 import { registerFileGuard } from '#app/file/file.guard';
 import { eventFileGuards, eventScopeResolver } from '#app/event/event.guard';

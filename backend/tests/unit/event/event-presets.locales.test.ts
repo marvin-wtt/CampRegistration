@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { APP_LOCALES } from '@camp-registration/common/locales';
-import { EVENT_PRESET_NAMES } from '@camp-registration/common/entities';
+import { APP_LOCALES } from '@inscriva/common/locales';
+import { EVENT_PRESET_NAMES } from '@inscriva/common/entities';
 import { EVENT_PRESETS } from '#app/event/presets/index';
 
 // SurveyJS's fallback text, shown when no locale matches.

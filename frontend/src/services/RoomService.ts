@@ -3,7 +3,7 @@ import type {
   Room,
   RoomCreateData,
   RoomUpdateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 export function useRoomService() {
   async function fetchRooms(eventId: string): Promise<Room[]> {

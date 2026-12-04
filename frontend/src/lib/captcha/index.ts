@@ -1,4 +1,4 @@
-import type { CaptchaAction } from '@camp-registration/common/captcha';
+import type { CaptchaAction } from '@inscriva/common/captcha';
 
 // What every driver's challenge component exposes to `CaptchaWidget`. It also
 // takes an `action` prop and reports `v-model:interactive` while it waits for

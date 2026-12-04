@@ -4,9 +4,9 @@ import type { Prisma } from '#generated/prisma/client.js';
 import type {
   EventScopedPermission,
   ScopeGrant,
-} from '@camp-registration/common/permissions';
-import type { AccountDeletionBlocker } from '@camp-registration/common/entities';
-import { RESOURCE_VIEW_PERMISSION } from '@camp-registration/common/realtime';
+} from '@inscriva/common/permissions';
+import type { AccountDeletionBlocker } from '@inscriva/common/entities';
+import { RESOURCE_VIEW_PERMISSION } from '@inscriva/common/realtime';
 import { inject, injectable } from 'inversify';
 import { OrganizationMemberService } from '#app/organizationMember/organization-member.service';
 import { AuditService } from '#app/audit/audit.service';

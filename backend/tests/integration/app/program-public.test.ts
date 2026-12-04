@@ -7,7 +7,7 @@ import {
   ProgramPublishedDayFactory,
 } from '../../../prisma/factories/index.js';
 import { request } from '../utils/request.js';
-import { SETTING_KEYS } from '@camp-registration/common/settings';
+import { SETTING_KEYS } from '@inscriva/common/settings';
 import type { Event } from '#generated/prisma/client.js';
 
 describe('/api/v1/events/:eventId/program-public', () => {

@@ -1,5 +1,5 @@
-import type { EventScopedPermission } from '@camp-registration/common/permissions';
-import type { SettingKey } from '@camp-registration/common/settings';
+import type { EventScopedPermission } from '@inscriva/common/permissions';
+import type { SettingKey } from '@inscriva/common/settings';
 import type { ZodType } from 'zod';
 import { injectable } from 'inversify';
 import ApiError from '#core/router/ApiError';

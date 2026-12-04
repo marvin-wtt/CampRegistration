@@ -21,7 +21,7 @@ import { createDecryptStream } from '#core/storage/encryption/envelope';
 const KEY_ID = 'fixture-key';
 const KEY_B64 = 'MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=';
 const PLAINTEXT =
-  'CampRegistration production backward-compatibility fixture — do not touch.';
+  'Inscriva production backward-compatibility fixture — do not touch.';
 
 describe('encryption backward compatibility', () => {
   it('decrypts a file encrypted under the production key namespace and context', async () => {

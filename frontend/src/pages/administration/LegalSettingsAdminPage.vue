@@ -87,7 +87,7 @@ import LegalDocumentEditor from '@/components/administration/legal/LegalDocument
 import { useLegalService } from '@/services/LegalService';
 import { useErrorExtractor } from '@/composables/errorText';
 import { useRouteTab } from '@/composables/routeTab';
-import type { LegalDocument } from '@camp-registration/common/entities';
+import type { LegalDocument } from '@inscriva/common/entities';
 
 const TABS = ['IMPRINT', 'PRIVACY_POLICY'] as const;
 

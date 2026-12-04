@@ -2,7 +2,7 @@ import { api } from '@/services/api';
 import type {
   NewsletterMessage,
   NewsletterMessageCreateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 export function useNewsletterMessageService() {
   async function sendNewsletterMessage(

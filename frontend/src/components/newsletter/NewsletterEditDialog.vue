@@ -70,7 +70,7 @@ import { ref } from 'vue';
 import type {
   Newsletter,
   NewsletterUpdateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 const { dialogRef, onDialogHide, onDialogOK, onDialogCancel } =
   useDialogPluginComponent();

@@ -17,11 +17,8 @@ import {
   eventRegistrationStatus,
   type FreePlaces,
 } from '#app/event/event.util';
-import { isRetentionPurged } from '@camp-registration/common/privacy';
-import {
-  EVENT_LOGO_SLOT,
-  EVENT_BANNER_SLOT,
-} from '@camp-registration/common/form';
+import { isRetentionPurged } from '@inscriva/common/privacy';
+import { EVENT_LOGO_SLOT, EVENT_BANNER_SLOT } from '@inscriva/common/form';
 
 type TableTemplateCreateData = OptionalByKeys<
   Prisma.TableTemplateCreateManyEventInput,

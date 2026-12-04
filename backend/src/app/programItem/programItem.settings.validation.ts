@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { ProgramPlannerSettings } from '@camp-registration/common/settings';
+import type { ProgramPlannerSettings } from '@inscriva/common/settings';
 
 export const ProgramSettingsValidation = z.object({
   dayStart: z.string(),

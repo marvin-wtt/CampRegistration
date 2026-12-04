@@ -53,7 +53,7 @@ import {
   type ForwardedFieldSlots,
   usePassthroughProps,
 } from '@/composables/passthroughProps';
-import { localDateToNaiveDateTime } from '@camp-registration/common/utils';
+import { localDateToNaiveDateTime } from '@inscriva/common/utils';
 
 type Props = Omit<
   QInputProps,

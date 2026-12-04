@@ -3,7 +3,7 @@ import type {
   OrganizationMember,
   User,
 } from '#generated/prisma/client.js';
-import type { OrganizationMember as OrganizationMemberData } from '@camp-registration/common/entities';
+import type { OrganizationMember as OrganizationMemberData } from '@inscriva/common/entities';
 import { JsonResource } from '#core/resource/JsonResource';
 
 export interface MemberWithRelationships extends OrganizationMember {

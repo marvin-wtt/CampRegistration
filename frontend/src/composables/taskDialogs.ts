@@ -1,7 +1,7 @@
 import { computed, watch } from 'vue';
 import { useQuasar } from 'quasar';
 import { useI18n } from 'vue-i18n';
-import type { Task } from '@camp-registration/common/entities';
+import type { Task } from '@inscriva/common/entities';
 import { useTaskStore } from '@/stores/task-store';
 import { useEventManagerStore } from '@/stores/event-manager-store';
 import { usePermissions } from '@/composables/permissions';

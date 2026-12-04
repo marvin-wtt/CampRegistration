@@ -61,7 +61,7 @@
 <script lang="ts" setup>
 import { useDialogPluginComponent } from 'quasar';
 import { useI18n } from 'vue-i18n';
-import type { OrganizationRole } from '@camp-registration/common/entities';
+import type { OrganizationRole } from '@inscriva/common/entities';
 
 const { dialogRef, onDialogHide } = useDialogPluginComponent();
 // Wrapped rather than destructured: `tm` and `rt` read `this` internally, and

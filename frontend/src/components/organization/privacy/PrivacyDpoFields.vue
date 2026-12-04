@@ -40,7 +40,7 @@
 <script lang="ts" setup>
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { PrivacyDataProtectionOfficer } from '@camp-registration/common/privacy';
+import type { PrivacyDataProtectionOfficer } from '@inscriva/common/privacy';
 
 const dpo = defineModel<PrivacyDataProtectionOfficer | null>({
   required: true,

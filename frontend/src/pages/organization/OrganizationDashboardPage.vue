@@ -199,7 +199,7 @@ import { useCreateEventFlow } from '@/composables/createEventFlow';
 import { usePrivacyNoticeService } from '@/services/PrivacyNoticeService';
 import { useRetentionService } from '@/services/RetentionService';
 import RetentionOverviewCard from '@/components/retention/RetentionOverviewCard.vue';
-import type { RetentionOverviewEntry } from '@camp-registration/common/privacy';
+import type { RetentionOverviewEntry } from '@inscriva/common/privacy';
 
 const { t } = useI18n();
 const quasar = useQuasar();

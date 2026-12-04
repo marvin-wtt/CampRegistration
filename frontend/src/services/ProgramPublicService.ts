@@ -1,4 +1,4 @@
-import type { ProgramPublicView } from '@camp-registration/common/entities';
+import type { ProgramPublicView } from '@inscriva/common/entities';
 import { api } from '@/services/api';
 import { extendAxiosConfig } from '@/services/AuthService';
 

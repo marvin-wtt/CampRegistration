@@ -28,7 +28,7 @@ import {
   isAdvisorySpecialCategory,
   requiresConsentQuestion,
   type PrivacyDataCategoryRef,
-} from '@camp-registration/common/privacy';
+} from '@inscriva/common/privacy';
 
 const props = defineProps<{
   categoryKey: PrivacyDataCategoryRef;

@@ -299,8 +299,8 @@ import type {
   EventRetentionDeadlineKind,
   EventRetentionDeadlineStatus,
   RetentionPostponeData,
-} from '@camp-registration/common/privacy';
-import { zonedInstant } from '@camp-registration/common/utils';
+} from '@inscriva/common/privacy';
+import { zonedInstant } from '@inscriva/common/utils';
 import { parseLocalDate } from '@/utils/date';
 import PageHeader from '@/components/common/PageHeader.vue';
 import PageStateHandler from '@/components/common/PageStateHandler.vue';

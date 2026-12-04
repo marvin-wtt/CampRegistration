@@ -5,7 +5,7 @@ import {
 } from '#app/audit/audit.diff';
 import type { AuditChangePolicy } from '#app/audit/audit.policy';
 import type { Payout } from '#generated/prisma/client';
-import type { AuditDetails } from '@camp-registration/common/entities';
+import type { AuditDetails } from '@inscriva/common/entities';
 
 const FIELD_ALLOWLIST: (keyof Payout)[] = [
   'recipientUserId',

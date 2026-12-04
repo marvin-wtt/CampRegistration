@@ -82,7 +82,7 @@ import ResponsiveDialog from '@/components/common/dialogs/ResponsiveDialog.vue';
 import DialogCard from '@/components/common/dialogs/DialogCard.vue';
 import { reactive, toRaw } from 'vue';
 import TimeOfDayInput from '@/components/common/inputs/TimeOfDayInput.vue';
-import type { ProgramPlannerSettings } from '@camp-registration/common/settings';
+import type { ProgramPlannerSettings } from '@inscriva/common/settings';
 
 const { settings } = defineProps<{
   settings: Partial<ProgramPlannerSettings>;

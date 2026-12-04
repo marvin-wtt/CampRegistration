@@ -1,7 +1,7 @@
 import {
   SETTING_KEYS,
   type ProgramPlannerSettings,
-} from '@camp-registration/common/settings';
+} from '@inscriva/common/settings';
 import { useEventSettings } from '@/composables/eventSettings';
 
 /** The program planner's shared settings, with one set of defaults for every view. */

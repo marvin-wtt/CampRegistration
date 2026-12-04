@@ -94,7 +94,7 @@
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { type RouteLocationRaw, useRouter } from 'vue-router';
-import type { AdminOverview } from '@camp-registration/common/entities';
+import type { AdminOverview } from '@inscriva/common/entities';
 import PageStateHandler from '@/components/common/PageStateHandler.vue';
 import AdministrationCard from '@/components/administration/AdministrationCard.vue';
 import AdministrationStatCard from '@/components/administration/AdministrationStatCard.vue';

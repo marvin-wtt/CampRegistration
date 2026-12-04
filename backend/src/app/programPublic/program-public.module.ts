@@ -4,7 +4,7 @@ import type {
   BindOptions,
   ModuleOptions,
 } from '#core/base/AppModule';
-import { SETTING_KEYS } from '@camp-registration/common/settings';
+import { SETTING_KEYS } from '@inscriva/common/settings';
 import { resolve } from '#core/ioc/container';
 import { SettingsRegistry } from '#app/setting/setting.registry';
 import { ProgramPublicSettingsValidation } from './program-public.validation.js';

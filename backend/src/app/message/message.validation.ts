@@ -2,7 +2,7 @@ import { z, type ZodType } from 'zod';
 import type {
   MessageCreateData,
   MessagePreviewData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 const show = z.object({
   params: z.object({

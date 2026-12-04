@@ -6,7 +6,7 @@ import type {
   Newsletter,
   NewsletterCreateData,
   NewsletterUpdateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 /** The newsletters the signed-in user manages. */
 export const useNewsletterStore = defineStore('newsletter', () => {

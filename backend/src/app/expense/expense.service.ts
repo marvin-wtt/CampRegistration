@@ -9,7 +9,7 @@ import { FinancePartyService } from '#app/finance/finance-party.service';
 import { expenseAuditPolicy } from '#app/expense/expense.audit';
 import { nextFinanceNumber } from '#app/finance/finance.sequence';
 import { toDateString } from '#utils/date';
-import type { ExpenseType } from '@camp-registration/common/entities';
+import type { ExpenseType } from '@inscriva/common/entities';
 
 export type ExpenseWithFiles = Expense & { files: File[] };
 

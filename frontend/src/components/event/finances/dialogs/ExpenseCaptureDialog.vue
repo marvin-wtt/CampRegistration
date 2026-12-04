@@ -342,7 +342,7 @@
 </template>
 
 <script lang="ts">
-import type { ExpenseType as PrefillType } from '@camp-registration/common/entities';
+import type { ExpenseType as PrefillType } from '@inscriva/common/entities';
 import type { ReceiptFile as PrefillFile } from '@/composables/receiptUploads';
 
 /** A new expense started elsewhere, e.g. a refund first entered as income. */
@@ -362,7 +362,7 @@ import { storeToRefs } from 'pinia';
 import { type QForm, useDialogPluginComponent, useQuasar } from 'quasar';
 import { useI18n } from 'vue-i18n';
 import { MBtn } from '@anoyomoose/q2-fresh-paint-md3e/components/Md3eBtn';
-import type { Expense, ExpenseType } from '@camp-registration/common/entities';
+import type { Expense, ExpenseType } from '@inscriva/common/entities';
 import { useConfirmStatementChange } from '@/composables/payoutStatements';
 import {
   type ReceiptFile,

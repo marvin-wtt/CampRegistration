@@ -509,7 +509,7 @@ import type {
   ChoreSeriesPlanData,
   Registration,
   Room,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { MBtn } from '@anoyomoose/q2-fresh-paint-md3e/components/Md3eBtn';
 
 type View = 'today' | 'week' | 'list';

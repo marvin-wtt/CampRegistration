@@ -2,8 +2,8 @@ import { z, type ZodType } from 'zod';
 import type {
   FinancePartyLinkData,
   FinanceSettingsUpdateData,
-} from '@camp-registration/common/entities';
-import { RECORD_VIEWS } from '@camp-registration/common/permissions';
+} from '@inscriva/common/entities';
+import { RECORD_VIEWS } from '@inscriva/common/permissions';
 
 const eventParams = z.object({ eventId: z.ulid() });
 

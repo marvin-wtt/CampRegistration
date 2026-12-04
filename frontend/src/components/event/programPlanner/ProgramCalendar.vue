@@ -383,7 +383,7 @@ import type {
   ProgramItem,
   ProgramItemCreateData,
   ProgramItemUpdateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { useQuasar } from 'quasar';
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import CalendarNavigationBar from '@/components/event/programPlanner/CalendarNavigationBar.vue';
@@ -393,7 +393,7 @@ import type { DragAndDropScope } from '@/components/event/programPlanner/DragAnd
 import type {
   ProgramPlannerSettings,
   ProgramPublicSettings,
-} from '@camp-registration/common/settings';
+} from '@inscriva/common/settings';
 import ProgramItemAddDialog from '@/components/event/programPlanner/dialogs/ProgramItemAddDialog.vue';
 import ProgramItemEditDialog from '@/components/event/programPlanner/dialogs/ProgramItemEditDialog.vue';
 import CalendarSettingsDialog from '@/components/event/programPlanner/dialogs/CalendarSettingsDialog.vue';
@@ -418,7 +418,7 @@ import { openPrintIframe } from '@/utils/printIframe';
 import { programItemMinutesRange } from '@/utils/programItem';
 import { useEventSettings } from '@/composables/eventSettings';
 import { useObjectTranslation } from '@/composables/objectTranslation';
-import { SETTING_KEYS } from '@camp-registration/common/settings';
+import { SETTING_KEYS } from '@inscriva/common/settings';
 import { usePermissions } from '@/composables/permissions';
 import { useEventBirthdays } from '@/composables/eventBirthdays';
 import { useProgramPlannerSettings } from '@/composables/programPlannerSettings';

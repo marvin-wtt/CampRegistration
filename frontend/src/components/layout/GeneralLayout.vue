@@ -232,7 +232,7 @@ import LayoutFloatingControls from '@/components/layout/LayoutFloatingControls.v
 import AdminAccessButton from '@/components/administration/access/AdminAccessButton.vue';
 import AdminAccessRequired from '@/components/administration/access/AdminAccessRequired.vue';
 import NotFoundState from '@/components/common/NotFoundState.vue';
-import type { PermissionScope } from '@camp-registration/common/permissions';
+import type { PermissionScope } from '@inscriva/common/permissions';
 import {
   type AdminAccessSubject,
   useAdminAccess,

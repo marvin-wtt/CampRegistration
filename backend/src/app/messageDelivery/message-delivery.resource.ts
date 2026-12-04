@@ -1,5 +1,5 @@
 import { JsonResource } from '#core/resource/JsonResource';
-import type { MessageDelivery as MessageDeliveryData } from '@camp-registration/common/entities';
+import type { MessageDelivery as MessageDeliveryData } from '@inscriva/common/entities';
 import { FileResource } from '#app/file/file.resource';
 import type { MessageDelivery, File, User } from '#generated/prisma/client.js';
 

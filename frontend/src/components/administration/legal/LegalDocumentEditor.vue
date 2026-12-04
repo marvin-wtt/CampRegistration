@@ -85,7 +85,7 @@ import {
   DEFAULT_LOCALE_KEY,
   type LegalDocumentType,
   type Translatable,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 const { type, content: initialContent } = defineProps<{
   type: LegalDocumentType;

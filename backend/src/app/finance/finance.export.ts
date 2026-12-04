@@ -5,12 +5,8 @@ import {
   computeCategoryTotals,
   summarizeIncome,
 } from '#app/finance/finance.balances';
-import {
-  formatIban,
-  fromMinorUnits,
-  translate,
-} from '@camp-registration/common/utils';
-import type { Translatable } from '@camp-registration/common/entities';
+import { formatIban, fromMinorUnits, translate } from '@inscriva/common/utils';
+import type { Translatable } from '@inscriva/common/entities';
 import type { FeeExportPayment } from '#app/payment/payment.service';
 import type {
   Expense,

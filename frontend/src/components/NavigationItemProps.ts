@@ -1,4 +1,4 @@
-import type { PermissionScope } from '@camp-registration/common/permissions';
+import type { PermissionScope } from '@inscriva/common/permissions';
 import type { PermissionRequirement } from '@/composables/scopePermissions';
 
 interface BaseProps<S extends PermissionScope> {

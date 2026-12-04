@@ -5,7 +5,7 @@ import { NewsletterMessageController } from './newsletter-message.controller.js'
 import { MailableRegistry } from '#core/mail/mail.registry';
 import { NewsletterMessageMail } from '#app/newsletterMessage/newsletter-message.mail';
 import { resolve } from '#core/ioc/container';
-import type { ScopedPermissions } from '@camp-registration/common/permissions';
+import type { ScopedPermissions } from '@inscriva/common/permissions';
 
 export class NewsletterMessageModule implements AppModule {
   bindContainers(options: BindOptions) {

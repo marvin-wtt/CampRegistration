@@ -97,7 +97,7 @@ import { storeToRefs } from 'pinia';
 import PageStateHandler from '@/components/common/PageStateHandler.vue';
 import PageHeader from '@/components/common/PageHeader.vue';
 import { useOrganizationNewslettersStore } from '@/stores/organization-newsletters-store';
-import type { Newsletter } from '@camp-registration/common/entities';
+import type { Newsletter } from '@inscriva/common/entities';
 
 const { t } = useI18n();
 const store = useOrganizationNewslettersStore();

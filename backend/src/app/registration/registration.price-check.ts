@@ -1,5 +1,5 @@
 import httpStatus from 'http-status';
-import { REGISTRATION_PRICE_CHANGED } from '@camp-registration/common/entities';
+import { REGISTRATION_PRICE_CHANGED } from '@inscriva/common/entities';
 import ApiError from '#core/router/ApiError';
 
 /**

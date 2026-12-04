@@ -35,7 +35,7 @@ only appear here where they touch registrant data.
   `common/src/privacy/catalogue.ts`).
 - **[review]** Each event belongs to exactly one organization (`Event.organizationId`),
   so the model has one controller per event. Joint controllership (Art. 26), e.g. a
-  camp run jointly by a French and a German organization, cannot be expressed.
+  youth exchange run jointly by a French and a German organization, cannot be expressed.
 - **[implemented]** Above the publish button on both privacy pages, for whoever
   may publish, a note that the page only helps write the information, that the
   author must check it, and that the organization is responsible for it
@@ -396,7 +396,7 @@ Findings, most important first:
   consent; it is not a basis for collecting health data at registration.
 - **[review]** (d) not-for-profit bodies covers members and regular contacts of a
   body with a political, philosophical, religious or trade-union aim, and no
-  disclosure outside it. Few camp organizers qualify for all registrants.
+  disclosure outside it. Few event organizers qualify for all registrants.
 
 ### Multi-country events
 
@@ -1259,7 +1259,7 @@ keep data.
   (`eventRegistrationStatus`; an event without a window is closed once it has
   started), both checked under the event's row lock (409 otherwise; the data page
   disables both actions and says why). Before the end the team may still need the
-  data, health details above all, and a slip on the day before a camp cannot be
+  data, health details above all, and a slip on the day before an event cannot be
   undone. Nothing requires deleting earlier: a person's erasure request deletes
   that one registration, and a cancelled or mistaken event is removed by
   deleting the event, both at any time. From

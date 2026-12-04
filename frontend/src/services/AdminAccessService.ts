@@ -5,7 +5,7 @@ import type {
   AdminAccessGrantQuery,
   AdminAccessGrantReview,
   CursorPaginated,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 export function useAdminAccessService() {
   async function fetchAdminAccessGrants(

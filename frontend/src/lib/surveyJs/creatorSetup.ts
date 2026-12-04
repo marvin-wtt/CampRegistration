@@ -15,7 +15,7 @@ import {
   PropertyGridEditorCollection,
 } from 'survey-creator-core';
 import { SvgRegistry } from 'survey-core';
-import { REGISTRATION_PROPERTY_CATEGORY } from '@camp-registration/common/form';
+import { REGISTRATION_PROPERTY_CATEGORY } from '@inscriva/common/form';
 import eventDataMapping from '@/lib/surveyJs/properties/eventDataMapping';
 import { hideIrrelevantProperties } from '@/lib/surveyJs/hiddenProperties';
 import { surveyCreatorCustomLocaleConfig } from '@/components/event/settings/form/form-editor-translations';

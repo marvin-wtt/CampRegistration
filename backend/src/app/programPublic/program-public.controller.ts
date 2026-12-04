@@ -1,6 +1,6 @@
 import { inject, injectable } from 'inversify';
 import type { Request, Response } from 'express';
-import { utcCarrierToNaiveDateTime } from '@camp-registration/common/utils';
+import { utcCarrierToNaiveDateTime } from '@inscriva/common/utils';
 import { BaseController } from '#core/base/BaseController';
 import { ProgramPublicService } from './program-public.service.js';
 import { ProgramPublicResource } from './program-public.resource.js';

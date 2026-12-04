@@ -315,7 +315,7 @@ import type {
   ChoreAssignmentMember,
   ChoreAssignmentStatus,
   Room,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { useObjectTranslation } from '@/composables/objectTranslation';
 import {
   findSlot,

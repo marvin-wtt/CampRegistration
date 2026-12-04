@@ -218,7 +218,7 @@ import type {
   PaymentMethod,
   PaymentRefund,
   RegistrationFee,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import ResponsiveDialog from '@/components/common/dialogs/ResponsiveDialog.vue';
 import DialogCard from '@/components/common/dialogs/DialogCard.vue';
 import ResponsiveMenu, {

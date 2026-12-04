@@ -1,6 +1,6 @@
 import type { AppModule, AppRouter, BindOptions } from '#core/base/AppModule';
 import { MessageRouter } from '#app/message/message.routes';
-import type { ScopedPermissions } from '@camp-registration/common/permissions';
+import type { ScopedPermissions } from '@inscriva/common/permissions';
 import { registerFileGuard } from '#app/file/file.guard';
 import { messageFileGuard } from '#app/message/message.guard';
 import { MessageService } from '#app/message/message.service';

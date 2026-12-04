@@ -8,7 +8,7 @@ import {
 import type {
   ProgramItemCreateData,
   ProgramItemUpdateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 const planSchema = z.enum(['a', 'b', 'both']);
 const colorSchema = z.string().regex(/^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/);

@@ -2,7 +2,7 @@ import { z, type ZodType } from 'zod';
 import {
   AUDIT_ENTITY_TYPES,
   type AuditLogQuery,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 // Lists come comma-separated (`?entityType=event,message`); Express 5's query
 // parser doesn't decode the `entityType[]=` form.

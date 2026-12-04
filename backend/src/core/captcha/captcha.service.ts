@@ -2,7 +2,7 @@ import { injectable } from 'inversify';
 import type {
   CaptchaAction,
   CaptchaClientConfig,
-} from '@camp-registration/common/captcha';
+} from '@inscriva/common/captcha';
 import config, { type AppConfig } from '#config/index';
 import type { CaptchaCspSources, CaptchaProvider } from './captcha.provider.js';
 import { TurnstileProvider } from './turnstile.provider.js';

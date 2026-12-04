@@ -3,10 +3,7 @@ import {
   eventManagerAuditPolicy,
   managerGrant,
 } from '#app/eventManager/event-manager.audit';
-import type {
-  AuditDetails,
-  AuditEntityType,
-} from '@camp-registration/common/entities';
+import type { AuditDetails, AuditEntityType } from '@inscriva/common/entities';
 
 const policy = eventManagerAuditPolicy as unknown as {
   entityType: AuditEntityType;

@@ -2,7 +2,7 @@ import type {
   EventDataTag,
   PaymentTotalMode,
   GroupCountryMatch,
-} from '@camp-registration/common/form';
+} from '@inscriva/common/form';
 import privacyCs from '@/i18n/cs-CZ/privacy';
 import privacyDe from '@/i18n/de-DE/privacy';
 import privacyEn from '@/i18n/en-US/privacy';

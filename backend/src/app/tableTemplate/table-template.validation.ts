@@ -3,7 +3,7 @@ import { translatable } from '#core/validation/helper';
 import {
   EVENT_PHASES,
   type TableTemplateCreateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 const TableTemplateBodySchema = z.object({
   title: translatable(z.string()),

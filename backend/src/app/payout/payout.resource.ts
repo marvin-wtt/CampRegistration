@@ -1,4 +1,4 @@
-import type { Payout as PayoutData } from '@camp-registration/common/entities';
+import type { Payout as PayoutData } from '@inscriva/common/entities';
 import { JsonResource } from '#core/resource/JsonResource';
 import { ownedByRequester } from '#core/permission/ownership';
 import { FileResource } from '#app/file/file.resource';

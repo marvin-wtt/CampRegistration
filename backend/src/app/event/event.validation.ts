@@ -11,9 +11,9 @@ import {
   type EventQuery,
   type EventOrganizationUpdateData,
   type FormJson,
-} from '@camp-registration/common/entities';
-import { naiveDateTimeToUtcCarrier } from '@camp-registration/common/utils';
-import { localesForCountries } from '@camp-registration/common/locales';
+} from '@inscriva/common/entities';
+import { naiveDateTimeToUtcCarrier } from '@inscriva/common/utils';
+import { localesForCountries } from '@inscriva/common/locales';
 
 // A form is read through SurveyJS, which copes with any JSON object.
 const FormJsonSchema = z.record(

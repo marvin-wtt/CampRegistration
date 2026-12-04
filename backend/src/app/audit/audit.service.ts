@@ -6,7 +6,7 @@ import type {
   AuditActor,
   AuditDetails,
   AuditEntityType,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import {
   composeDetails,
   hasNoChanges,

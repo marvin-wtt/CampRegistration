@@ -3,14 +3,14 @@ import {
   type AppLocale,
   EVENT_COUNTRIES as EVENT_COUNTRIES_READONLY,
   localesForCountries,
-} from '@camp-registration/common/locales';
+} from '@inscriva/common/locales';
 
 export type { AppLocale };
-export { COUNTRY_LOCALES } from '@camp-registration/common/locales';
+export { COUNTRY_LOCALES } from '@inscriva/common/locales';
 
 /**
  * The languages the application ships content in — shared with the backend
- * (`@camp-registration/common/locales`) so forms, table templates, message
+ * (`@inscriva/common/locales`) so forms, table templates, message
  * templates and this list can't drift apart on what "supported" means.
  *
  * Mutable on purpose: it is passed straight to `string[]` component props.

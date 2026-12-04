@@ -4,7 +4,7 @@ import { createMemoryHistory, createRouter, type Router } from 'vue-router';
 import { defineComponent, h } from 'vue';
 import { Dialog, Meta } from 'quasar';
 import type * as QuasarModule from 'quasar';
-import type { EventDetails } from '@camp-registration/common/entities';
+import type { EventDetails } from '@inscriva/common/entities';
 import { installQuasarPlugin } from '@/../test/vitest/utils/quasar';
 import EventPage from '@/pages/listedEvents/EventPage.vue';
 

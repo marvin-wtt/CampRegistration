@@ -65,7 +65,7 @@ jobs:
             PREVIOUS RELEASE: ${{ steps.range.outputs.base }}
             PULL REQUESTS: ${{ steps.range.outputs.prs }}
 
-            Write the release notes for RELEASE of CampRegistration, an event
+            Write the release notes for RELEASE of Inscriva, an event
             registration app (camps, seminars, workshops) for event organizers.
 
             Read each pull request with `gh pr view <n> --json title,body,labels,files`.

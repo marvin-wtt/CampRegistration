@@ -1,8 +1,5 @@
 import { useQuasar } from 'quasar';
-import type {
-  Payment,
-  RegistrationFee,
-} from '@camp-registration/common/entities';
+import type { Payment, RegistrationFee } from '@inscriva/common/entities';
 import RegistrationFeeDialog from '@/components/event/finances/fees/dialogs/RegistrationFeeDialog.vue';
 import RecordPaymentDialog from '@/components/event/finances/fees/dialogs/RecordPaymentDialog.vue';
 import RefundPaymentDialog from '@/components/event/finances/fees/dialogs/RefundPaymentDialog.vue';

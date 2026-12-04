@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import type { Event } from '@camp-registration/common/entities';
+import type { Event } from '@inscriva/common/entities';
 import { initI18n } from '#core/i18n/i18n.client';
 import { buildProgramPublicPageMeta } from '#app/programPublic/program-public.meta';
 

@@ -7,7 +7,7 @@ import type { TableCellProps } from '@/components/event/table/tableCells/TableCe
 import { computed } from 'vue';
 import { FormSelectCache } from '@/components/event/table/tableCells/FormSelectCache';
 import { useObjectTranslation } from '@/composables/objectTranslation';
-import { fromSurveyText } from '@camp-registration/common/utils';
+import { fromSurveyText } from '@inscriva/common/utils';
 import { formSelectLabels } from '@/utils/formatters/formSelectLabels';
 
 const { props: cellProps, event } = defineProps<TableCellProps>();

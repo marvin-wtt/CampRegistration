@@ -1,5 +1,5 @@
 import type { TableTemplate } from '#generated/prisma/client.js';
-import type { TableTemplate as TableTemplateData } from '@camp-registration/common/entities';
+import type { TableTemplate as TableTemplateData } from '@inscriva/common/entities';
 import { JsonResource } from '#core/resource/JsonResource';
 
 export class TableTemplateResource extends JsonResource<

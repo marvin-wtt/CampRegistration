@@ -5,7 +5,7 @@
 <script lang="ts" setup>
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { EventRetentionDeadline } from '@camp-registration/common/privacy';
+import type { EventRetentionDeadline } from '@inscriva/common/privacy';
 import { parseLocalDate } from '@/utils/date';
 
 // What a deadline says about its date: deleted on, postponed until, or due by;

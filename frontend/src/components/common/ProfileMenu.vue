@@ -227,7 +227,7 @@ import { computed } from 'vue';
 import { initials as nameInitials } from '@/utils/initials';
 import CountryIcon from '@/components/common/localization/CountryIcon.vue';
 import { useQuasar, type QSelectOption, type QMenuProps } from 'quasar';
-import type { Profile } from '@camp-registration/common/entities';
+import type { Profile } from '@inscriva/common/entities';
 import { useProfileStore } from '@/stores/profile-store';
 import { useAuthStore } from '@/stores/auth-store';
 import { MBtn } from '@anoyomoose/q2-fresh-paint-md3e/components/Md3eBtn';

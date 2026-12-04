@@ -4,7 +4,7 @@ import { organizationScopeResolver } from './organization.guard.js';
 import { OrganizationService } from './organization.service.js';
 import { OrganizationController } from './organization.controller.js';
 import type { ScopeResolvers } from '#core/permission/permission.guard';
-import type { ScopedPermissions } from '@camp-registration/common/permissions';
+import type { ScopedPermissions } from '@inscriva/common/permissions';
 import { resolve } from '#core/ioc/container';
 import { MailableRegistry } from '#core/mail/mail.registry';
 import {

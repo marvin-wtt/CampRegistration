@@ -1,6 +1,6 @@
 import { isoToLocalDate } from '@/utils/date';
-import type { Translatable } from '@camp-registration/common/entities';
-import { fromSurveyText } from '@camp-registration/common/utils';
+import type { Translatable } from '@inscriva/common/entities';
+import { fromSurveyText } from '@inscriva/common/utils';
 import {
   formSelectLabels,
   type SelectOptions,

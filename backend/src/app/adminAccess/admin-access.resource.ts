@@ -2,7 +2,7 @@ import type {
   AdminAccessGrant as AdminAccessGrantData,
   AdminAccessGrantReview,
   Translatable,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import type { AdminAccessGrant, User } from '#generated/prisma/client';
 import { JsonResource } from '#core/resource/JsonResource';
 

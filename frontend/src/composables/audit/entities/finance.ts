@@ -1,7 +1,7 @@
 import { useI18n } from 'vue-i18n';
 import { storeToRefs } from 'pinia';
-import { formatMoney } from '@camp-registration/common/utils';
-import type { AuditValue } from '@camp-registration/common/entities';
+import { formatMoney } from '@inscriva/common/utils';
+import type { AuditValue } from '@inscriva/common/entities';
 import type { AuditEntityView } from '@/composables/audit/auditEntityView';
 import { useEventDetailsStore } from '@/stores/event-details-store';
 

@@ -1,5 +1,5 @@
 import { api } from '@/services/api';
-import type { QueueInfo } from '@camp-registration/common/entities';
+import type { QueueInfo } from '@inscriva/common/entities';
 
 export type { QueueInfo };
 

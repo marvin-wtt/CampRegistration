@@ -9,18 +9,15 @@ import {
   useRouteKey,
 } from '@/composables/resource';
 import { removeById, replaceById, upsertById } from '@/utils/collection';
-import { payerKey } from '@camp-registration/common/utils';
+import { payerKey } from '@inscriva/common/utils';
 import { usePermissions } from '@/composables/permissions';
 import { useProfileStore } from '@/stores/profile-store';
 import { useEventSettings } from '@/composables/eventSettings';
 import {
   SETTING_KEYS,
   type FinanceDisplaySettings,
-} from '@camp-registration/common/settings';
-import type {
-  RecordView,
-  ScopePermission,
-} from '@camp-registration/common/permissions';
+} from '@inscriva/common/settings';
+import type { RecordView, ScopePermission } from '@inscriva/common/permissions';
 import type {
   Expense,
   FinanceCategory,
@@ -41,7 +38,7 @@ import type {
   PayoutCreateData,
   PayoutSignatureData,
   PayoutUpdateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { hasNoCategory } from '@/utils/expenseState';
 
 /** Which categories the expenses use, as a key that changes when that does. */

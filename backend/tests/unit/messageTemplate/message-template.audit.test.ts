@@ -1,9 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { messageTemplateAuditPolicy } from '#app/messageTemplate/message-template.audit';
-import type {
-  AuditDetails,
-  AuditEntityType,
-} from '@camp-registration/common/entities';
+import type { AuditDetails, AuditEntityType } from '@inscriva/common/entities';
 
 const policy = messageTemplateAuditPolicy as unknown as {
   entityType: AuditEntityType;

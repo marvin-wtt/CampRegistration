@@ -1,8 +1,5 @@
-import type { Translatable } from '@camp-registration/common/entities';
-import {
-  localesForCountries,
-  type Localized,
-} from '@camp-registration/common/locales';
+import type { Translatable } from '@inscriva/common/entities';
+import { localesForCountries, type Localized } from '@inscriva/common/locales';
 
 const DEFAULT_CATEGORIES: Localized[] = [
   {

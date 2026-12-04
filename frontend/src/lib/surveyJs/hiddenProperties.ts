@@ -1,5 +1,5 @@
 import { type Base, Serializer } from 'survey-core';
-import { EVENT_DATA_TYPE_PROPERTY } from '@camp-registration/common/form';
+import { EVENT_DATA_TYPE_PROPERTY } from '@inscriva/common/form';
 
 function hideProperty(className: string, propertyName: string) {
   const property = Serializer.getProperty(className, propertyName);

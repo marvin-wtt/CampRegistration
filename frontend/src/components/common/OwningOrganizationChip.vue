@@ -41,7 +41,7 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { RouteLocationRaw } from 'vue-router';
 import { useOrganizationPermissions } from '@/composables/organizationPermissions';
-import type { OrganizationVerificationStatus } from '@camp-registration/common/entities';
+import type { OrganizationVerificationStatus } from '@inscriva/common/entities';
 
 const { organizationId, subject } = defineProps<{
   organizationId: string;

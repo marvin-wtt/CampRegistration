@@ -5,7 +5,7 @@ import type { EffectScope, Ref } from 'vue';
 import type {
   RealtimeEvent,
   RealtimeResource,
-} from '@camp-registration/common/realtime';
+} from '@inscriva/common/realtime';
 import { useRealtimeCollection } from '@/composables/realtimeCollection';
 
 interface Item {

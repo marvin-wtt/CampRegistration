@@ -115,7 +115,7 @@
 <script lang="ts" setup>
 import { useI18n } from 'vue-i18n';
 import { computed } from 'vue';
-import type { Task } from '@camp-registration/common/entities';
+import type { Task } from '@inscriva/common/entities';
 import { taskPhaseOf } from '@/utils/taskPhase';
 import { parseLocalDate } from '@/utils/date';
 import { checklistProgress } from '@/utils/taskNotes';

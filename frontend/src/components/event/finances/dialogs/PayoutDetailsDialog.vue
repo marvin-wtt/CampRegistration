@@ -183,8 +183,8 @@ import { computed, watch } from 'vue';
 import { copyToClipboard, useDialogPluginComponent, useQuasar } from 'quasar';
 import { useI18n } from 'vue-i18n';
 import { MBtn } from '@anoyomoose/q2-fresh-paint-md3e/components/Md3eBtn';
-import type { Payout } from '@camp-registration/common/entities';
-import { formatIban } from '@camp-registration/common/utils';
+import type { Payout } from '@inscriva/common/entities';
+import { formatIban } from '@inscriva/common/utils';
 import ResponsiveDialog from '@/components/common/dialogs/ResponsiveDialog.vue';
 import DialogCard from '@/components/common/dialogs/DialogCard.vue';
 import ResponsiveMenu, {

@@ -18,7 +18,7 @@ import {
 import type {
   PayoutBankAccount,
   PayoutDirection,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import type { PrismaTransaction } from '#core/database/transaction';
 
 export type PayoutWithPrefix = Payout & {

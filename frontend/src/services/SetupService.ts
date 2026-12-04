@@ -1,5 +1,5 @@
 import { api } from '@/services/api';
-import type { Authentication } from '@camp-registration/common/entities';
+import type { Authentication } from '@inscriva/common/entities';
 
 /**
  * Setup (first-run admin bootstrap) API.

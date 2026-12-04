@@ -2,11 +2,8 @@ import { describe, expect, it } from 'vitest';
 // Registers the survey locales; without them every `locale` is reported invalid.
 import 'survey-core/i18n';
 import { lintSurvey, type ISuppression } from 'survey-core/linter';
-import {
-  formLintOptions,
-  reservedNameUses,
-} from '@camp-registration/common/form';
-import { EVENT_PRESET_NAMES } from '@camp-registration/common/entities';
+import { formLintOptions, reservedNameUses } from '@inscriva/common/form';
+import { EVENT_PRESET_NAMES } from '@inscriva/common/entities';
 import { EVENT_PRESETS } from '#app/event/presets/index';
 
 // The linter reports a valueName inside a dynamic-panel template as shadowing

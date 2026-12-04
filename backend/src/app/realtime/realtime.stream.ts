@@ -1,7 +1,7 @@
 import type { Request, RequestHandler, Response } from 'express';
 import httpStatus from 'http-status';
-import type { RealtimeEvent } from '@camp-registration/common/realtime';
-import type { ScopeGrant } from '@camp-registration/common/permissions';
+import type { RealtimeEvent } from '@inscriva/common/realtime';
+import type { ScopeGrant } from '@inscriva/common/permissions';
 import { RealtimeService } from '#core/realtime/RealtimeService';
 import { resolve } from '#core/ioc/container';
 import ApiError from '#core/router/ApiError';

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '@vue/test-utils';
-import type { EventDetails } from '@camp-registration/common/entities';
+import type { EventDetails } from '@inscriva/common/entities';
 import { installQuasarPlugin } from '@/../test/vitest/utils/quasar';
 import EventCover from '@/components/listedEvents/EventCover.vue';
 import RegistrationGroupSelect from '@/components/listedEvents/RegistrationGroupSelect.vue';

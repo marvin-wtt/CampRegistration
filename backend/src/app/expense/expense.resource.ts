@@ -1,4 +1,4 @@
-import type { Expense as ExpenseData } from '@camp-registration/common/entities';
+import type { Expense as ExpenseData } from '@inscriva/common/entities';
 import { JsonResource } from '#core/resource/JsonResource';
 import { ownedByRequester } from '#core/permission/ownership';
 import { FileResource } from '#app/file/file.resource';

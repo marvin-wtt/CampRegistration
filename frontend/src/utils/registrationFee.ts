@@ -1,8 +1,8 @@
 import type {
   PaymentBalance,
   RegistrationFee,
-} from '@camp-registration/common/entities';
-import { parsePaymentReference } from '@camp-registration/common/utils';
+} from '@inscriva/common/entities';
+import { parsePaymentReference } from '@inscriva/common/utils';
 import { formatPersonName } from '@/utils/formatters/personName';
 
 export const FEE_FILTERS = ['owing', 'overpaid', 'paid', 'all'] as const;

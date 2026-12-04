@@ -1,6 +1,6 @@
 import { EventEmitter } from 'node:events';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { RealtimeEvent } from '@camp-registration/common/realtime';
+import type { RealtimeEvent } from '@inscriva/common/realtime';
 import { RedisRealtimeBus } from '#core/realtime/RedisRealtimeBus';
 import logger from '#core/logger';
 

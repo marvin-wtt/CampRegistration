@@ -194,10 +194,7 @@
 <script lang="ts" setup>
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type {
-  Chore,
-  ChoreAssignment,
-} from '@camp-registration/common/entities';
+import type { Chore, ChoreAssignment } from '@inscriva/common/entities';
 import { useObjectTranslation } from '@/composables/objectTranslation';
 import { addDays, formatLocalDate, parseLocalDate } from '@/utils/date';
 import { openSpots, sortByName } from '@/utils/chores';

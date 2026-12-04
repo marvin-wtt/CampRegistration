@@ -1,5 +1,5 @@
-import { emptyPrivacyNoticeContent } from '@camp-registration/common/privacy';
-import type { PrivacyNoticeContent } from '@camp-registration/common/privacy';
+import { emptyPrivacyNoticeContent } from '@inscriva/common/privacy';
+import type { PrivacyNoticeContent } from '@inscriva/common/privacy';
 
 /**
  * The notice every seeded organization publishes. It declares what the

@@ -1,5 +1,5 @@
 import type { Prisma } from '#generated/prisma/client.js';
-import type { EventDataTag } from '@camp-registration/common/form';
+import type { EventDataTag } from '@inscriva/common/form';
 import type { RegistrationForm } from '#app/registration/registration.form';
 
 /** The answers of a form's tagged questions, by `eventDataType`. */

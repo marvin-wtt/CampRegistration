@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from 'express';
-import { CLIENT_ID_HEADER } from '@camp-registration/common/realtime';
+import { CLIENT_ID_HEADER } from '@inscriva/common/realtime';
 import {
   extendRequestContext,
   runWithRequestContext,

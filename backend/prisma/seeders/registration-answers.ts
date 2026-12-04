@@ -8,7 +8,7 @@ import type {
   QuestionSelectBase,
   QuestionTextModel,
 } from 'survey-core';
-import { prepareEventSurvey } from '@camp-registration/common/form';
+import { prepareEventSurvey } from '@inscriva/common/form';
 import type { Event } from '#generated/prisma/client.js';
 
 /** A registrant as the seeder invents them, before any form is involved. */

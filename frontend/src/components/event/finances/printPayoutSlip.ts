@@ -2,7 +2,7 @@ import type {
   PayoutBankAccount,
   PayoutDirection,
   PayoutStatementContent,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { openPrintIframe } from '@/utils/printIframe';
 
 /**

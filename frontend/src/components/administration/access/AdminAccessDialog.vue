@@ -75,8 +75,8 @@
 import { ref } from 'vue';
 import { useDialogPluginComponent } from 'quasar';
 import { useI18n } from 'vue-i18n';
-import { ADMIN_ACCESS_GRANT_MINUTES } from '@camp-registration/common/entities';
-import type { PermissionScope } from '@camp-registration/common/permissions';
+import { ADMIN_ACCESS_GRANT_MINUTES } from '@inscriva/common/entities';
+import type { PermissionScope } from '@inscriva/common/permissions';
 import { useProfileStore } from '@/stores/profile-store';
 import { useErrorExtractor } from '@/composables/errorText';
 

@@ -1,4 +1,4 @@
-import type { Task } from '@camp-registration/common/entities';
+import type { Task } from '@inscriva/common/entities';
 import { daysBetweenDates, parseLocalDate } from '@/utils/date';
 
 export type TaskPhase =

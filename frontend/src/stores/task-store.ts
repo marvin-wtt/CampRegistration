@@ -6,7 +6,7 @@ import type {
   Task,
   TaskCreateData,
   TaskUpdateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 // Results show in place (rows appear, move or vanish), so writes only report
 // failures.

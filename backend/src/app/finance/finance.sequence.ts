@@ -4,7 +4,7 @@ import {
   formatPaymentReference,
   REFERENCE_ALPHABET,
   REFERENCE_CODE_LENGTH,
-} from '@camp-registration/common/utils';
+} from '@inscriva/common/utils';
 
 /**
  * The next receipt, payout or income number of an event, never reused. The row lock

@@ -1,11 +1,11 @@
-import { addToDate, daysBetween } from '@camp-registration/common/utils';
+import { addToDate, daysBetween } from '@inscriva/common/utils';
 import {
   MAX_RETENTION_POSTPONE_MONTHS,
   type EventRetentionDeadlineKind,
   type EventRetentionDeadlineStatus,
   type PrivacyRetention,
   type RetentionPeriods,
-} from '@camp-registration/common/privacy';
+} from '@inscriva/common/privacy';
 
 /** Days before the deadline a reminder goes out; 0 is the deadline itself. */
 const RETENTION_REMINDER_STAGES = [30, 0] as const;

@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import { SurveyCreatorModel } from 'survey-creator-core';
 import type { Question } from 'survey-core';
-import '@camp-registration/common/form';
-import type { ComposedPrivacyNotice } from '@camp-registration/common/privacy';
+import '@inscriva/common/form';
+import type { ComposedPrivacyNotice } from '@inscriva/common/privacy';
 import { attachPrivacyIssues, type PrivacyIssueOptions } from './privacyIssues';
 
 // Declares no data categories, so every tag is undeclared.

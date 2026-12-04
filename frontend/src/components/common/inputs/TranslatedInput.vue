@@ -257,7 +257,7 @@ import {
 import { useTranslationStore } from '@/stores/translation-store';
 import { COUNTRY_LOCALES } from '@/i18n/locales';
 import { useAddedLocales, useLanguageName } from '@/composables/addedLocales';
-import { DEFAULT_LOCALE_KEY } from '@camp-registration/common/entities';
+import { DEFAULT_LOCALE_KEY } from '@inscriva/common/entities';
 
 type Translations = Record<string, string | number>;
 type ModelValueType = undefined | null | string | number | Translations;

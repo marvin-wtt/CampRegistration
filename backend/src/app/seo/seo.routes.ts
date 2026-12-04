@@ -3,7 +3,7 @@ import type { AppRouter } from '#core/base/AppModule';
 import { resolve } from '#core/ioc/container';
 import { EventService } from '#app/event/event.service';
 import { renderSitemap } from '#core/seo/sitemap';
-import { NON_INDEXED_PATHS } from '@camp-registration/common/routes';
+import { NON_INDEXED_PATHS } from '@inscriva/common/routes';
 import { generateUrl, generateWebUrl } from '#utils/url';
 
 /**

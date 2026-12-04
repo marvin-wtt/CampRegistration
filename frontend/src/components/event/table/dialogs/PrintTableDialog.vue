@@ -82,7 +82,7 @@
 
 <script lang="ts" setup>
 import { useDialogPluginComponent } from 'quasar';
-import type { TableTemplate } from '@camp-registration/common/entities';
+import type { TableTemplate } from '@inscriva/common/entities';
 import { useI18n } from 'vue-i18n';
 import { computed, ref } from 'vue';
 import { useObjectTranslation } from '@/composables/objectTranslation';

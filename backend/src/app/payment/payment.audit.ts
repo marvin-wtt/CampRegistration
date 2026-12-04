@@ -1,5 +1,5 @@
 import type { AuditRecordInput } from '#app/audit/audit.service';
-import type { AuditValue } from '@camp-registration/common/entities';
+import type { AuditValue } from '@inscriva/common/entities';
 
 export type PaymentAuditAction =
   | 'payment_recorded'

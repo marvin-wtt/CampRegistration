@@ -10,7 +10,7 @@
 import { onBeforeUnmount, useTemplateRef } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { loadTurnstile, type TurnstileApi } from '@/lib/captcha/turnstile';
-import type { CaptchaAction } from '@camp-registration/common/captcha';
+import type { CaptchaAction } from '@inscriva/common/captcha';
 import type { CaptchaChallenge } from '@/lib/captcha';
 
 const { action, siteKey } = defineProps<{

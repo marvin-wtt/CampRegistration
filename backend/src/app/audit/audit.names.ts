@@ -1,4 +1,4 @@
-import type { AuditEntityType } from '@camp-registration/common/entities';
+import type { AuditEntityType } from '@inscriva/common/entities';
 
 // Display names of the event's entities that still exist, by id. An id missing
 // from the result means the entity has been deleted.

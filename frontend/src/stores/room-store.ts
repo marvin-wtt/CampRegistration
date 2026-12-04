@@ -12,7 +12,7 @@ import type {
   Room,
   RoomCreateData,
   RoomUpdateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 export interface RoomOrderData {
   id: string;

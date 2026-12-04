@@ -1,6 +1,6 @@
 import { useQuasar } from 'quasar';
 import { useRouter } from 'vue-router';
-import type { Event, Organization } from '@camp-registration/common/entities';
+import type { Event, Organization } from '@inscriva/common/entities';
 import EventCreateDialog from '@/components/event/index/EventCreateDialog.vue';
 import EventOrganizationRequiredDialog from '@/components/event/index/EventOrganizationRequiredDialog.vue';
 import OrganizationCreateDialog from '@/components/organization/OrganizationCreateDialog.vue';

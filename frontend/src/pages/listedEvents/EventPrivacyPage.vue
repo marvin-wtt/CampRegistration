@@ -39,7 +39,7 @@ import { useI18n } from 'vue-i18n';
 import { useMeta } from 'quasar';
 import { useRouter } from 'vue-router';
 import { MBtn } from '@anoyomoose/q2-fresh-paint-md3e/components/Md3eBtn';
-import type { PublishedPrivacyNotice } from '@camp-registration/common/privacy';
+import type { PublishedPrivacyNotice } from '@inscriva/common/privacy';
 import PageStateHandler from '@/components/common/PageStateHandler.vue';
 import PrivacyNotice from '@/components/privacy/PrivacyNotice.vue';
 import { usePrivacyNoticeService } from '@/services/PrivacyNoticeService';

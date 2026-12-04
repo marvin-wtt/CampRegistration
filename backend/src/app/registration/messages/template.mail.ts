@@ -1,11 +1,11 @@
 import type { Event, Registration } from '#generated/prisma/client.js';
-import type { RegistrationMessageContext } from '@camp-registration/common/entities';
+import type { RegistrationMessageContext } from '@inscriva/common/entities';
 import {
   countryName,
   formatMoney,
   fromMinorUnits,
   translate,
-} from '@camp-registration/common/utils';
+} from '@inscriva/common/utils';
 import { eventContactFor, translateEventContext } from '#app/event/event.util';
 import type {
   Address,
@@ -56,7 +56,7 @@ const NUMERIC_DATE_TIME: Intl.DateTimeFormatOptions = {
 
 /**
  * Event dates and birth dates are UTC carriers of the digits the organizer or
- * participant entered (see `@camp-registration/common/utils`), so they format
+ * participant entered (see `@inscriva/common/utils`), so they format
  * in UTC. A real instant, like `createdAt`, formats in the event's timezone.
  * Queued payloads went through JSON, so their dates arrive as ISO strings.
  */

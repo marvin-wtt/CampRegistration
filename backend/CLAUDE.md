@@ -272,7 +272,7 @@ is served with the shell's `<head>` rewritten. Three layers:
   collects every module's web routes and `#routes/static` mounts them ahead of the shell.
 
 Paths are never written by hand: meta routes are declared with
-`webRoutes[...]` (`@camp-registration/common/routes`) and links to frontend pages
+`webRoutes[...]` (`@inscriva/common/routes`) and links to frontend pages
 (`og:url`, emails, sitemap) built with `generateWebUrl(name, params, query?)`
 from `#utils/url`. A backend link to a new page needs its frontend route name
 added to `webRoutes`;

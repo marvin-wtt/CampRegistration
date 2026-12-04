@@ -174,7 +174,7 @@ import type {
   Newsletter,
   NewsletterCreateData,
   NewsletterUpdateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import NewsletterCreateDialog from '@/components/newsletter/NewsletterCreateDialog.vue';
 import NewsletterEditDialog from '@/components/newsletter/NewsletterEditDialog.vue';
 import NewsletterCardSkeleton from '@/components/newsletter/NewsletterCardSkeleton.vue';

@@ -55,7 +55,7 @@
 <script lang="ts" setup>
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { EventDetails } from '@camp-registration/common/entities';
+import type { EventDetails } from '@inscriva/common/entities';
 import CountryIcon from '@/components/common/localization/CountryIcon.vue';
 import EventIdentity from '@/components/listedEvents/EventIdentity.vue';
 import { countryName } from '@/utils/countries';

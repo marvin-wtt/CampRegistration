@@ -1,11 +1,11 @@
 import { inject, injectable } from 'inversify';
 import httpStatus from 'http-status';
-import type { PermissionScope } from '@camp-registration/common/permissions';
+import type { PermissionScope } from '@inscriva/common/permissions';
 import {
   ADMIN_ACCESS_GRANT_MINUTES,
   type Translatable,
-} from '@camp-registration/common/entities';
-import { untranslated } from '@camp-registration/common/utils';
+} from '@inscriva/common/entities';
+import { untranslated } from '@inscriva/common/utils';
 import type { AdminAccessGrant, Prisma } from '#generated/prisma/client';
 import { BaseService } from '#core/base/BaseService';
 import ApiError from '#core/router/ApiError';

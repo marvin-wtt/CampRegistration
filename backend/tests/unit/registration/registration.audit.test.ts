@@ -1,9 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { registrationAuditPolicy } from '#app/registration/registration.audit';
-import type {
-  AuditDetails,
-  AuditEntityType,
-} from '@camp-registration/common/entities';
+import type { AuditDetails, AuditEntityType } from '@inscriva/common/entities';
 
 // The policy is typed against the Prisma `Registration`; tests exercise behaviour
 // with plain fixtures, so view it through a loose structural type.

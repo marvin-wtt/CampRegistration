@@ -4,7 +4,7 @@ import type {
   NewsletterUpdateData,
   NewsletterOrganizationUpdateData,
   NewsletterQuery,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 const index = z.object({
   query: z

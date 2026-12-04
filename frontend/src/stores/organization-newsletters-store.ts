@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia';
 import { useAPIService } from '@/services/APIService';
 import { useCollection, useRouteKey } from '@/composables/resource';
-import type { Newsletter } from '@camp-registration/common/entities';
+import type { Newsletter } from '@inscriva/common/entities';
 
 /** The newsletters owned by the organization in the current route. */
 export const useOrganizationNewslettersStore = defineStore(

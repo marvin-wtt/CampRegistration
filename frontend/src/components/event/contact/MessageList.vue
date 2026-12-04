@@ -89,7 +89,7 @@
 <script lang="ts" setup>
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { Message } from '@camp-registration/common/entities';
+import type { Message } from '@inscriva/common/entities';
 import { undeliveredRecipients } from '@/components/event/contact/contactHelpers';
 
 const { messages, selectedId = null } = defineProps<{

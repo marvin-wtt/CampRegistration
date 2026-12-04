@@ -1,9 +1,9 @@
-import type { Event } from '@camp-registration/common/entities';
+import type { Event } from '@inscriva/common/entities';
 import type { PageMeta } from '#core/seo/pageMeta';
-import { eventGroupFields, translate } from '@camp-registration/common/utils';
+import { eventGroupFields, translate } from '@inscriva/common/utils';
 import { generateWebUrl } from '#utils/url';
 import config from '#config/index';
-import { naiveDateTimeToUtcCarrier } from '@camp-registration/common/utils';
+import { naiveDateTimeToUtcCarrier } from '@inscriva/common/utils';
 
 /** Translatable fields are JSON columns — not guaranteed to hold a string. */
 const text = (value: unknown): string =>

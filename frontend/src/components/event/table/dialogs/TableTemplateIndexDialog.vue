@@ -66,16 +66,16 @@
 import { useDialogPluginComponent, useQuasar } from 'quasar';
 import { useI18n } from 'vue-i18n';
 import { useObjectTranslation } from '@/composables/objectTranslation';
-import { untranslated } from '@camp-registration/common/utils';
+import { untranslated } from '@inscriva/common/utils';
 import type {
   EventDetails,
   Registration,
   TableTemplate,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import TableTemplateEditDialog from '@/components/event/table/dialogs/TableTemplateEditDialog.vue';
 import SortableList from '@/components/common/SortableList.vue';
 import { computed, ref, toRaw } from 'vue';
-import { TableTemplateReferenceChecker } from '@camp-registration/common/form';
+import { TableTemplateReferenceChecker } from '@inscriva/common/form';
 import { usePermissions } from '@/composables/permissions';
 import { deepToRaw } from '@/utils/deepToRaw';
 

@@ -3,7 +3,7 @@ import type {
   EventRetention,
   EventRetentionDeadlineKind,
   RetentionPostponeData,
-} from '@camp-registration/common/privacy';
+} from '@inscriva/common/privacy';
 import { useRetentionService } from '@/services/RetentionService';
 import { useResource, useRouteKey } from '@/composables/resource';
 import { useEventDetailsStore } from '@/stores/event-details-store';

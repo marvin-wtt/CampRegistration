@@ -764,8 +764,8 @@ import {
   type PrivacyPurposeKey,
   type PrivacyPurposeRef,
   type PublishedPrivacyNotice,
-} from '@camp-registration/common/privacy';
-import type { Translatable } from '@camp-registration/common/entities';
+} from '@inscriva/common/privacy';
+import type { Translatable } from '@inscriva/common/entities';
 import PageStateHandler from '@/components/common/PageStateHandler.vue';
 import RichTextEditor from '@/components/common/inputs/RichTextEditor.vue';
 import TranslatedInput from '@/components/common/inputs/TranslatedInput.vue';

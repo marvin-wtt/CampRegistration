@@ -126,8 +126,8 @@
 <script lang="ts" setup>
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { ProgramItem } from '@camp-registration/common/entities';
-import { currentDateInTimeZone } from '@camp-registration/common/utils';
+import type { ProgramItem } from '@inscriva/common/entities';
+import { currentDateInTimeZone } from '@inscriva/common/utils';
 import { addDays } from '@/utils/date';
 import { programItemMinutesRange } from '@/utils/programItem';
 import PublicProgramItemCard from '@/components/event/programPlanner/PublicProgramItemCard.vue';

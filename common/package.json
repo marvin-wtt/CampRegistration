@@ -1,20 +1,36 @@
 {
-  "name": "@camp-registration/common",
+  "name": "@inscriva/common",
   "version": "1.5.0",
+  "description": "Shared types, entities, SurveyJS form extensions, permissions and utilities for the Inscriva event registration platform",
+  "keywords": [
+    "inscriva",
+    "event-management",
+    "event-registration",
+    "registration",
+    "camp",
+    "seminar",
+    "youth-exchange",
+    "international-events",
+    "multilingual",
+    "surveyjs",
+    "form-builder",
+    "rbac",
+    "permissions",
+    "typescript"
+  ],
   "type": "module",
   "private": true,
-  "description": "Common utils for camp registration",
   "author": "marvin-wtt <31454580+marvin-wtt@users.noreply.github.com>",
+  "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/marvin-wtt/Inscriva#readme",
+  "bugs": {
+    "url": "https://github.com/marvin-wtt/Inscriva/issues"
+  },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/marvin-wtt/CampRegistration.git",
+    "url": "https://github.com/marvin-wtt/Inscriva",
     "directory": "common"
   },
-  "bugs": {
-    "url": "https://github.com/marvin-wtt/CampRegistration/issues"
-  },
-  "homepage": "https://github.com/marvin-wtt/CampRegistration#readme",
-  "license": "ISC",
   "scripts": {
     "clean": "rimraf ./dist/ && rimraf ./node_modules/",
     "build": "tsc",

@@ -43,7 +43,7 @@
 <script lang="ts" setup>
 import PageHeader from '@/components/common/PageHeader.vue';
 import SettingsSection from '@/components/common/SettingsSection.vue';
-import type { ProfileUpdateData } from '@camp-registration/common/entities';
+import type { ProfileUpdateData } from '@inscriva/common/entities';
 import { useProfileStore } from '@/stores/profile-store';
 import { storeToRefs } from 'pinia';
 import PageStateHandler from '@/components/common/PageStateHandler.vue';

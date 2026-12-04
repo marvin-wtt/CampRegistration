@@ -1,10 +1,10 @@
 import axios, { type AxiosRequestConfig } from 'axios';
-import { CLIENT_ID_HEADER } from '@camp-registration/common/realtime';
+import { CLIENT_ID_HEADER } from '@inscriva/common/realtime';
 import { clientId } from '@/services/clientId';
 import {
   type CaptchaAction,
   CAPTCHA_TOKEN_HEADER,
-} from '@camp-registration/common/captcha';
+} from '@inscriva/common/captcha';
 import { solveCaptcha } from '@/lib/captcha';
 
 // Axios config flag used to coordinate the CSRF bootstrap: the token request

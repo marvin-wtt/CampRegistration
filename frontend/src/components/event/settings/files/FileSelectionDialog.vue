@@ -119,7 +119,7 @@ import {
 } from '@/stores/event-files-store';
 import { storeToRefs } from 'pinia';
 import { computed, ref } from 'vue';
-import type { ServiceFile } from '@camp-registration/common/entities';
+import type { ServiceFile } from '@inscriva/common/entities';
 import FileUploadDialog from '@/components/event/settings/files/FileUploadDialog.vue';
 
 const quasar = useQuasar();

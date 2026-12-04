@@ -210,7 +210,7 @@ import type {
   ChoreEffort,
   ChoreEligibility,
   Translatable,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 import { useChoreAssignmentStore } from '@/stores/chore-assignment-store';
 import TranslatedInput from '@/components/common/inputs/TranslatedInput.vue';
 import DialogCard from '@/components/common/dialogs/DialogCard.vue';

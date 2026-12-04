@@ -1,5 +1,5 @@
 import { z, type ZodType } from 'zod';
-import type { Bed } from '@camp-registration/common/entities';
+import type { Bed } from '@inscriva/common/entities';
 
 const store = z.object({
   params: z.object({

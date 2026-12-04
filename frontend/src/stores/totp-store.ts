@@ -2,7 +2,7 @@ import { defineStore } from 'pinia';
 import { ref } from 'vue';
 import { useAPIService } from '@/services/APIService';
 import { useFormSubmission } from '@/composables/formSubmission';
-import type { TotpData } from '@camp-registration/common/entities';
+import type { TotpData } from '@inscriva/common/entities';
 import { useProfileStore } from '@/stores/profile-store';
 
 // The two-factor dialogs show failures inline.

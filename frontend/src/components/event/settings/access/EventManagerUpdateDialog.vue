@@ -72,7 +72,7 @@ import ManagerExpirationInput from '@/components/event/settings/access/ManagerEx
 import type {
   EventManager,
   EventManagerUpdateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 const { dialogRef, onDialogHide, onDialogOK, onDialogCancel } =
   useDialogPluginComponent();

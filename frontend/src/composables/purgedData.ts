@@ -1,14 +1,14 @@
 import { computed, type MaybeRefOrGetter, toValue } from 'vue';
-import type { EventDetails } from '@camp-registration/common/entities';
+import type { EventDetails } from '@inscriva/common/entities';
 import {
   isSpecialCategory,
   privacyCategoryOf,
   specialCategoryFieldTest,
-} from '@camp-registration/common/form';
+} from '@inscriva/common/form';
 import {
   isRetentionPurged,
   isSensitiveDataCleared,
-} from '@camp-registration/common/privacy';
+} from '@inscriva/common/privacy';
 import type { Question, SurveyModel } from 'survey-core';
 
 type PurgeState = Pick<

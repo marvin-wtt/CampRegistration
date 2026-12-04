@@ -22,7 +22,7 @@ import { Queue } from '#core/queue/Queue';
 import { QueueManager } from '#core/queue/QueueManager';
 import type { StorageFile } from '#core/storage/storage';
 import type { MailAttachment } from '#core/mail/mail.types';
-import { selectFileByLocale } from '@camp-registration/common/form';
+import { selectFileByLocale } from '@inscriva/common/form';
 
 type RequestFile = Express.Multer.File;
 

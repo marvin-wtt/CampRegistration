@@ -1,7 +1,7 @@
 import { changedKeysByAllowList, composeDetails } from '#app/audit/audit.diff';
 import type { AuditChangePolicy } from '#app/audit/audit.policy';
 import type { MessageTemplate } from '#generated/prisma/client';
-import type { AuditDetails } from '@camp-registration/common/entities';
+import type { AuditDetails } from '@inscriva/common/entities';
 
 // Editable content — only the names of changed fields are recorded.
 const FIELD_ALLOWLIST: (keyof MessageTemplate)[] = [

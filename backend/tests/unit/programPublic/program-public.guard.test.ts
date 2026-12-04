@@ -4,7 +4,7 @@ import { mock } from 'vitest-mock-extended';
 import * as container from '#core/ioc/container';
 import { EventService } from '#app/event/event.service';
 import { programPublicSubscriber } from '#app/programPublic/program-public.guard';
-import { RESOURCE_VIEW_PERMISSION } from '@camp-registration/common/realtime';
+import { RESOURCE_VIEW_PERMISSION } from '@inscriva/common/realtime';
 
 const eventService = mock<EventService>();
 

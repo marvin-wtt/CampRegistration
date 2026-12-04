@@ -1,4 +1,4 @@
-import type { Translatable } from '@camp-registration/common/entities';
+import type { Translatable } from '@inscriva/common/entities';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { initI18n } from '#core/i18n/i18n.client';
 import {

@@ -1,6 +1,6 @@
 import httpStatus from 'http-status';
-import { PARTICIPANT_ROLE } from '@camp-registration/common/form';
-import type { PerGroup } from '@camp-registration/common/entities';
+import { PARTICIPANT_ROLE } from '@inscriva/common/form';
+import type { PerGroup } from '@inscriva/common/entities';
 import type { Prisma } from '#generated/prisma/client.js';
 import ApiError from '#core/router/ApiError';
 

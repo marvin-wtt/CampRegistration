@@ -4,7 +4,7 @@ import type {
   TotpEnableData,
   TotpDisableData,
   TotpRecoveryCodesGenerateData,
-} from '@camp-registration/common/entities';
+} from '@inscriva/common/entities';
 
 const setup = z.object({
   body: z.object({

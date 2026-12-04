@@ -10,7 +10,7 @@
 <script lang="ts" setup>
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { PaymentBalanceStatus } from '@camp-registration/common/entities';
+import type { PaymentBalanceStatus } from '@inscriva/common/entities';
 
 const { status } = defineProps<{ status: PaymentBalanceStatus }>();
 

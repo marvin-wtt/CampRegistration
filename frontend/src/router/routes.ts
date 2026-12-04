@@ -11,7 +11,7 @@ declare module 'vue-router' {
 
 // Public pages are children of `/`; every other top-level path is private and
 // must fall under `NON_INDEXED_PATHS`. The backend links to routes through
-// `webRoutes` (both in `@camp-registration/common/routes`);
+// `webRoutes` (both in `@inscriva/common/routes`);
 // `webRoutes.vitest.spec.ts` fails when either drifts from this file.
 const routes: RouteRecordRaw[] = [
   {

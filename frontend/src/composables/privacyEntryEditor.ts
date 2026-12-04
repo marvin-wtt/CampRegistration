@@ -8,8 +8,8 @@ import {
   type PrivacyRecipientEntry,
   type PrivacyRecipientRef,
   type SpecialCategoryBasisKey,
-} from '@camp-registration/common/privacy';
-import type { Translatable } from '@camp-registration/common/entities';
+} from '@inscriva/common/privacy';
+import type { Translatable } from '@inscriva/common/entities';
 
 /** The entry lists an organization notice and an event addendum share. */
 interface EditableEntries {
