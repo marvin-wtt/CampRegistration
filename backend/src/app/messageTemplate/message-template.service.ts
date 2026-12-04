@@ -112,7 +112,7 @@ export class MessageTemplateService extends BaseService {
     },
     sessionId: string,
   ) {
-    const fileIds = data.attachmentIds ?? [];
+    const fileIds = data.attachmentIds;
 
     return this.transaction(async (tx) => {
       const before = await tx.messageTemplate.findUniqueOrThrow({
@@ -120,13 +120,16 @@ export class MessageTemplateService extends BaseService {
         include: { attachments: { select: { id: true } } },
       });
 
-      const attachments = await this.fileService.syncFilesForOwner(
-        tx,
-        'messageTemplateId',
-        id,
-        fileIds,
-        sessionId,
-      );
+      // Left out, the attachments stay: pausing alone must not drop them.
+      const attachments = fileIds
+        ? await this.fileService.syncFilesForOwner(
+            tx,
+            'messageTemplateId',
+            id,
+            fileIds,
+            sessionId,
+          )
+        : undefined;
 
       const after = await tx.messageTemplate.update({
         where: {
@@ -140,6 +143,7 @@ export class MessageTemplateService extends BaseService {
               ? sanitizeHtmlContent(data.body)
               : undefined,
           priority: data.priority,
+          paused: data.paused,
           attachments,
         },
         include: {

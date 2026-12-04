@@ -185,7 +185,7 @@ function hasTemplateForTrigger(
   const group = registration.group ?? null;
 
   return allTemplates
-    .filter((tmpl) => tmpl.trigger === trigger)
+    .filter((tmpl) => tmpl.trigger === trigger && !tmpl.paused)
     .some(
       (tmpl) => group === null || tmpl.group === null || tmpl.group === group,
     );

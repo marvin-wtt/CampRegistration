@@ -58,10 +58,14 @@
                 font-size="20px"
                 :icon="TEMPLATE_ICONS[trigger] ?? 'mail_outline'"
                 :color="
-                  template ? 'secondary-container' : 'surface-container-highest'
+                  template && !template.paused
+                    ? 'secondary-container'
+                    : 'surface-container-highest'
                 "
                 :text-color="
-                  template ? 'on-secondary-container' : 'on-surface-variant'
+                  template && !template.paused
+                    ? 'on-secondary-container'
+                    : 'on-surface-variant'
                 "
               />
             </q-item-section>
@@ -74,7 +78,17 @@
                 caption
                 class="ellipsis"
               >
-                <template v-if="template">
+                <span
+                  v-if="template?.paused"
+                  class="row items-center no-wrap q-gutter-x-xs"
+                >
+                  <q-icon
+                    name="pause_circle"
+                    size="14px"
+                  />
+                  <span>{{ t('status.paused') }}</span>
+                </span>
+                <template v-else-if="template">
                   {{ subjectPreview(template.subject) }}
                 </template>
                 <span
@@ -122,6 +136,26 @@
                       </q-item-section>
                       <q-item-section>
                         {{ t('action.edit') }}
+                      </q-item-section>
+                    </q-item>
+                    <q-item
+                      v-if="can('event.message_templates.edit')"
+                      clickable
+                      v-close-popup
+                      @click="setPaused(template, !template.paused)"
+                    >
+                      <q-item-section avatar>
+                        <q-icon
+                          :name="template.paused ? 'play_arrow' : 'pause'"
+                          size="sm"
+                        />
+                      </q-item-section>
+                      <q-item-section>
+                        {{
+                          template.paused
+                            ? t('action.resume')
+                            : t('action.pause')
+                        }}
                       </q-item-section>
                     </q-item>
                     <q-item
@@ -363,6 +397,14 @@ function editTemplate(template: MessageTemplate | undefined) {
   });
 }
 
+function setPaused(template: MessageTemplate, paused: boolean) {
+  void mutate(
+    paused ? 'pause' : 'resume',
+    (eventId) => api.updateMessageTemplate(eventId, template.id, { paused }),
+    { feedback: 'result', reload: true },
+  );
+}
+
 function deleteTemplate(id: string) {
   quasar
     .dialog({
@@ -422,12 +464,20 @@ action:
   edit: 'Edit template'
   delete: 'Delete template'
   menu: 'Actions'
+  pause: 'Pause'
+  resume: 'Resume'
 
 page:
   title: 'Automated emails'
   description: 'Customize the email sent to participants each time their registration changes.'
 
 request:
+  pause:
+    success: 'Email paused'
+    error: 'Failed to pause email'
+  resume:
+    success: 'Email resumed'
+    error: 'Failed to resume email'
   create:
     success: 'Message template created successfully'
     error: 'Failed to create message template'
@@ -460,6 +510,7 @@ template:
 
 status:
   notSent: 'No email is sent'
+  paused: 'Paused — no email is sent'
 
 dialog:
   delete:
@@ -473,12 +524,20 @@ action:
   edit: 'Vorlage bearbeiten'
   delete: 'Vorlage löschen'
   menu: 'Aktionen'
+  pause: 'Pausieren'
+  resume: 'Fortsetzen'
 
 page:
   title: 'Automatische E-Mails'
   description: 'Passe die E-Mails an, die Teilnehmende bei jeder Änderung ihrer Anmeldung erhalten.'
 
 request:
+  pause:
+    success: 'E-Mail pausiert'
+    error: 'Fehler beim Pausieren der E-Mail'
+  resume:
+    success: 'E-Mail wird wieder gesendet'
+    error: 'Fehler beim Fortsetzen der E-Mail'
   create:
     success: 'Nachrichtenvorlage wurde erfolgreich erstellt'
     error: 'Fehler beim Erstellen der Nachrichtenvorlage'
@@ -511,6 +570,7 @@ template:
 
 status:
   notSent: 'Es wird keine E-Mail gesendet'
+  paused: 'Pausiert – es wird keine E-Mail gesendet'
 
 dialog:
   delete:
@@ -524,12 +584,20 @@ action:
   edit: 'Modifier le modèle'
   delete: 'Supprimer le modèle'
   menu: 'Actions'
+  pause: 'Mettre en pause'
+  resume: 'Reprendre'
 
 page:
   title: 'E-mails automatiques'
   description: "Personnalisez l'e-mail envoyé aux participants à chaque changement de leur inscription."
 
 request:
+  pause:
+    success: 'E-mail mis en pause'
+    error: "Échec de la mise en pause de l'e-mail"
+  resume:
+    success: 'E-mail réactivé'
+    error: "Échec de la reprise de l'e-mail"
   create:
     success: 'Le modèle de message a été créé avec succès'
     error: 'Échec de la création du modèle de message'
@@ -562,6 +630,7 @@ template:
 
 status:
   notSent: "Aucun e-mail n'est envoyé"
+  paused: "En pause — aucun e-mail n'est envoyé"
 
 dialog:
   delete:
@@ -575,12 +644,20 @@ action:
   edit: 'Edytuj szablon'
   delete: 'Usuń szablon'
   menu: 'Akcje'
+  pause: 'Wstrzymaj'
+  resume: 'Wznów'
 
 page:
   title: 'Automatyczne e-maile'
   description: 'Dostosuj e-maile wysyłane uczestnikom przy każdej zmianie ich rejestracji.'
 
 request:
+  pause:
+    success: 'E-mail wstrzymany'
+    error: 'Błąd podczas wstrzymywania e-maila'
+  resume:
+    success: 'E-mail wznowiony'
+    error: 'Błąd podczas wznawiania e-maila'
   create:
     success: 'Szablon wiadomości został pomyślnie utworzony'
     error: 'Błąd podczas tworzenia szablonu wiadomości'
@@ -613,6 +690,7 @@ template:
 
 status:
   notSent: 'Żaden e-mail nie jest wysyłany'
+  paused: 'Wstrzymano — żaden e-mail nie jest wysyłany'
 
 dialog:
   delete:
@@ -626,12 +704,20 @@ action:
   edit: 'Upravit šablonu'
   delete: 'Smazat šablonu'
   menu: 'Akce'
+  pause: 'Pozastavit'
+  resume: 'Obnovit'
 
 page:
   title: 'Automatické e-maily'
   description: 'Upravte e-maily zasílané účastníkům při každé změně jejich registrace.'
 
 request:
+  pause:
+    success: 'E-mail pozastaven'
+    error: 'Chyba při pozastavení e-mailu'
+  resume:
+    success: 'E-mail obnoven'
+    error: 'Chyba při obnovení e-mailu'
   create:
     success: 'Šablona zprávy byla úspěšně vytvořena'
     error: 'Chyba při vytváření šablony zprávy'
@@ -664,6 +750,7 @@ template:
 
 status:
   notSent: 'Žádný e-mail se neodesílá'
+  paused: 'Pozastaveno – žádný e-mail se neodesílá'
 
 dialog:
   delete:

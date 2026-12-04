@@ -69,14 +69,14 @@ export class MessageTemplateController extends BaseController {
 
   async update(req: Request, res: Response) {
     const {
-      body: { subject, body, priority, attachmentIds },
+      body: { subject, body, priority, paused, attachmentIds },
     } = await req.validate(validator.update);
     const messageTemplate = req.modelOrFail('messageTemplate');
 
     const template = await this.messageTemplateService.updateMessageTemplate(
       messageTemplate.id,
       messageTemplate.eventId,
-      { subject, body, priority, attachmentIds },
+      { subject, body, priority, paused, attachmentIds },
       req.sessionId,
     );
 

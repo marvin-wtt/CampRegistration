@@ -218,6 +218,7 @@ export default {
         priority: 'Priorytet',
         replyTo: 'Adres odpowiedzi',
         attachments: 'Załączniki',
+        paused: 'Wstrzymany',
       },
       values: {
         trigger: {

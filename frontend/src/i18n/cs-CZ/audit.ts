@@ -218,6 +218,7 @@ export default {
         priority: 'Priorita',
         replyTo: 'Adresa pro odpověď',
         attachments: 'Přílohy',
+        paused: 'Pozastaveno',
       },
       values: {
         trigger: {

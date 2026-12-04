@@ -1312,6 +1312,34 @@ describe('/api/v1/events/:eventId/registrations', () => {
           .expect(201);
       });
 
+      it('should not send a message when message template is paused', async () => {
+        const event = await EventFactory.create({
+          ...eventWithEmailAndCountry,
+          messageTemplates: {
+            create: MessageTemplateFactory.build({
+              trigger: 'registration_confirmed',
+              subject: 'Registration confirmed',
+              group: 'fr',
+              paused: true,
+            }),
+          },
+        });
+
+        const data = {
+          email: 'test@example.com',
+          first_name: 'Jhon',
+          last_name: 'Doe',
+          country: 'fr',
+        };
+
+        await request()
+          .post(`/api/v1/events/${event.id}/registrations`)
+          .send({ data, group: 'fr' })
+          .expect(201);
+
+        expectEmailCount(0);
+      });
+
       it('should send a confirmation email to the user with country', async () => {
         const event = await createEventWithTemplates(eventWithEmailAndCountry);
 

@@ -58,6 +58,12 @@ export class RegistrationEventMessage extends RegistrationTemplateMessage {
       );
       return [];
     }
+    if (messageTemplate.paused) {
+      logger.debug(
+        `Message template for trigger ${this.trigger} and event ${event.id} is paused`,
+      );
+      return [];
+    }
 
     return (
       this.prepareForRegistration(

@@ -34,6 +34,15 @@ describe('messageTemplateAuditPolicy.details', () => {
     });
   });
 
+  it('reports a pause', () => {
+    const base = { trigger: 'registration_confirmation', group: 'de' };
+
+    expect(
+      policy.details({ ...base, paused: false }, { ...base, paused: true })
+        .changedFields,
+    ).toEqual(['paused']);
+  });
+
   it('reports a changed attachment set, ignoring order', () => {
     const base = { trigger: 'registration_confirmation', group: 'de' };
 

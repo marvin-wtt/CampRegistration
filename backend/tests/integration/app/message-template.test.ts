@@ -730,7 +730,45 @@ describe('/api/v1/events/:eventId/message-templates', () => {
         },
         expected: 400,
       },
+      // Paused
+      {
+        name: 'paused is boolean',
+        data: {
+          paused: true,
+        },
+        expected: 200,
+      },
+      {
+        name: 'paused is string',
+        data: {
+          paused: 'yes',
+        },
+        expected: 400,
+      },
     ];
+
+    it('should pause and resume a template', async () => {
+      const { event, accessToken } = await createEventWithManagerAndToken();
+      const messageTemplate = await MessageTemplateFactory.create({
+        event: { connect: { id: event.id } },
+        trigger: 'some-event',
+      });
+      const url = `/api/v1/events/${event.id}/message-templates/${messageTemplate.id}`;
+
+      const paused = await request()
+        .patch(url)
+        .send({ paused: true })
+        .auth(accessToken, { type: 'bearer' })
+        .expect(200);
+      expect(paused.body.data.paused).toBe(true);
+
+      const resumed = await request()
+        .patch(url)
+        .send({ paused: false })
+        .auth(accessToken, { type: 'bearer' })
+        .expect(200);
+      expect(resumed.body.data.paused).toBe(false);
+    });
 
     it.each(messageCreateBody)(
       'should respond with `$expected` status code when $name',
@@ -885,6 +923,28 @@ describe('/api/v1/events/:eventId/message-templates', () => {
 
         expect(files.length).toBe(1);
         expect(files[0].id).toBe(file.id);
+      });
+
+      it('should keep attachments when they are left out', async () => {
+        const { event, accessToken } = await createEventWithManagerAndToken();
+        const messageTemplate = await MessageTemplateFactory.create({
+          event: { connect: { id: event.id } },
+          trigger: 'some-event',
+        });
+        const file = await FileFactory.create({
+          messageTemplate: { connect: { id: messageTemplate.id } },
+        });
+
+        const { body } = await request()
+          .patch(
+            `/api/v1/events/${event.id}/message-templates/${messageTemplate.id}`,
+          )
+          .send({ paused: true })
+          .auth(accessToken, { type: 'bearer' })
+          .expect(200);
+
+        expect(body.data.attachments).toHaveLength(1);
+        expect(body.data.attachments[0]).toHaveProperty('id', file.id);
       });
 
       it('should respond with 200 status code when attachments are replaced', async () => {

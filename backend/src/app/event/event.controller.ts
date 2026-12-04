@@ -166,7 +166,12 @@ export class EventController extends BaseController {
         id: referenceEventId,
       }),
       this.tableTemplateService.queryTemplates(referenceEventId),
-      this.messageTemplateService.queryMessageTemplates(referenceEventId),
+      // A pause belongs to the reference event; the copy sends from the start.
+      this.messageTemplateService
+        .queryMessageTemplates(referenceEventId)
+        .then((templates) =>
+          templates.map((template) => ({ ...template, paused: false })),
+        ),
       this.settingService.querySettings(referenceEventId),
       this.financeCategoryService.cloneCategories(referenceEventId),
       this.eventService.getFinancePrefixes(referenceEventId),
