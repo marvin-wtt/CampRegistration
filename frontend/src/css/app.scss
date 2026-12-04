@@ -3,19 +3,15 @@
 // The wordmark's typeface, self-hosted: only the weight the brand uses.
 @import '@fontsource/manrope/700.css';
 
-// The app name set as the wordmark, in the logo's own ink. Fixed brand colors
-// rather than theme tokens, like the logo beside it, so it matches the symbol
-// in both modes.
+// The app name set as the wordmark. Its ink is the theme's text color rather
+// than the logo's navy, so it reads as part of the UI around it; the symbol
+// beside it carries the brand color.
 .brand-name {
   font-family: 'Manrope', sans-serif;
   font-weight: 700;
   letter-spacing: -0.04em;
   font-size: 24px;
-  color: #33406d;
-}
-
-.body--dark .brand-name {
-  color: #dde2ff;
+  color: var(--md3-on-surface);
 }
 
 // q-bar — used as dialog title headers; align with MD3 surface tokens
