@@ -34,6 +34,7 @@
     "./permissions": "./dist/permissions/index.js",
     "./privacy": "./dist/privacy/index.js",
     "./realtime": "./dist/realtime/index.js",
+    "./routes": "./dist/routes/index.js",
     "./settings": "./dist/settings/index.js",
     "./utils": "./dist/utils/index.js"
   },

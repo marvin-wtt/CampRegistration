@@ -3,25 +3,8 @@ import type { AppRouter } from '#core/base/AppModule';
 import { resolve } from '#core/ioc/container';
 import { EventService } from '#app/event/event.service';
 import { renderSitemap } from '#core/seo/sitemap';
-import { generateUrl } from '#utils/url';
-
-// A block-list, not "Disallow: /" plus exceptions: crawlers must still fetch
-// the SPA's scripts and styles to render the public pages.
-// Every top-level route of `frontend/src/router/routes.ts` except `/`.
-const DISALLOWED_PATHS = [
-  '/setup',
-  '/login',
-  '/register',
-  '/forgot-password',
-  '/reset-password',
-  '/verify-email',
-  '/verify-otp',
-  '/management',
-  '/administration',
-  '/settings',
-  '/newsletters',
-  '/print',
-] as const;
+import { NON_INDEXED_PATHS } from '@camp-registration/common/routes';
+import { generateUrl, generateWebUrl } from '#utils/url';
 
 /**
  * Served here rather than as static files, because both must name the
@@ -34,7 +17,9 @@ export function createSeoRouter(): AppRouter {
   router.get('/robots.txt', (_req, res) => {
     const body = [
       'User-agent: *',
-      ...DISALLOWED_PATHS.map((path) => `Disallow: ${path}`),
+      // A block-list, not "Disallow: /" plus exceptions: crawlers must still
+      // fetch the SPA's scripts and styles to render the public pages.
+      ...NON_INDEXED_PATHS.map((path) => `Disallow: ${path}`),
       '',
       `Sitemap: ${generateUrl('sitemap.xml')}`,
     ];
@@ -49,10 +34,10 @@ export function createSeoRouter(): AppRouter {
     const events = await resolve(EventService).getSitemapEvents();
 
     const xml = renderSitemap([
-      { url: generateUrl('') },
-      { url: generateUrl('events') },
+      { url: generateWebUrl('home', {}) },
+      { url: generateWebUrl('events', {}) },
       ...events.map((event) => ({
-        url: generateUrl(['events', event.id]),
+        url: generateWebUrl('event', { eventId: event.id }),
         lastModified: event.updatedAt,
       })),
     ]);

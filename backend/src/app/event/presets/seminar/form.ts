@@ -220,7 +220,7 @@ export default {
       name: 'p_consent',
       title: {
         en: 'Consents',
-        fr: 'Approbations',
+        fr: 'Consentements',
         de: 'Zustimmung',
         pl: 'Zgody',
         cs: 'Souhlasy',
