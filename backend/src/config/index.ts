@@ -1,4 +1,4 @@
-import { env } from '#config/enviroment';
+import { env } from '#config/environment';
 import { appPath } from '#utils/paths';
 
 interface S3Config {
