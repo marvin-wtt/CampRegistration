@@ -24,11 +24,11 @@ import type {
 } from '@inscriva/common/entities';
 import type { PrismaTransaction } from '#core/database/transaction';
 
-export type PayoutWithPrefix = Payout & {
+export interface PayoutWithPrefix extends Payout {
   finance: { payoutNumberPrefix: string };
   createdBy: { name: string } | null;
   files: File[];
-};
+}
 
 /** As the resource shows it: with the statement checked. */
 export type PayoutView = PayoutWithPrefix & {
