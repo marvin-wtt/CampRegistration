@@ -1,18 +1,16 @@
-version: "3.9"
-
-name: "app_dev"
+name: 'app_dev'
 
 services:
   db:
     image: mariadb:10.11.15
-    profiles: ["_base"]          # avoids accidental start
+    profiles: ['_base'] # avoids accidental start
     environment:
-      MYSQL_DATABASE: "database"
+      MYSQL_DATABASE: 'database'
       MYSQL_USER: user
       MYSQL_PASSWORD: password
       MYSQL_ROOT_PASSWORD: root
     healthcheck:
-      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      test: ['CMD', 'healthcheck.sh', '--connect', '--innodb_initialized']
       interval: 5s
       timeout: 3s
       retries: 30
@@ -21,9 +19,9 @@ services:
   db_dev:
     extends:
       service: db
-    profiles: ["dev"]
+    profiles: ['dev']
     ports:
-      - "3306:3306"
+      - '3306:3306'
     volumes:
       - db:/var/lib/mysql
 
@@ -31,18 +29,18 @@ services:
   db_test:
     extends:
       service: db
-    profiles: ["test"]
+    profiles: ['test']
     ports:
-      - "3307:3306"
+      - '3307:3306'
 
   # Redis
   redis:
     image: redis:7-alpine
-    command: ["redis-server", "--appendonly", "no"]
+    command: ['redis-server', '--appendonly', 'no']
     ports:
-      - "6379:6379"
+      - '6379:6379'
     healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
+      test: ['CMD', 'redis-cli', 'ping']
       interval: 5s
       timeout: 3s
       retries: 30
@@ -50,14 +48,14 @@ services:
   # MailDev
   maildev:
     image: maildev/maildev:2.2.1
-    profiles: ["dev", "test"]
+    profiles: ['dev', 'test']
     ports:
-      - "1080:1080" # Web UI
-      - "1025:1025" # SMTP
+      - '1080:1080' # Web UI
+      - '1025:1025' # SMTP
 
   phpmyadmin:
     image: phpmyadmin
-    profiles: ["dev"]
+    profiles: ['dev']
     restart: always
     ports:
       - 8080:80

@@ -1,9 +1,10 @@
 import { Cron, type CronOptions } from 'croner';
-import { injectable } from 'inversify';
+import { inject, injectable } from 'inversify';
 import moment from 'moment';
 import logger from '#core/logger';
 import { describeError } from '#utils/errors';
 import { runWithJobContext } from '#core/context/jobContext';
+import { RunClaims } from '#core/scheduler/RunClaims';
 
 export type JobHandler = () => void | Promise<void>;
 
@@ -14,10 +15,13 @@ export type JobHandler = () => void | Promise<void>;
  * Modules register their jobs through the `registerJobs(scheduler)` lifecycle
  * hook during boot; the scheduler keeps its own list so it can be stopped
  * deterministically on shutdown (independent of croner's global registry).
+ * Each tick runs on one instance only: the first to claim it (`RunClaims`).
  */
 @injectable()
 export class JobScheduler {
   private readonly jobs: Cron[] = [];
+
+  constructor(@inject(RunClaims) private readonly claims: RunClaims) {}
 
   /**
    * Schedules a named job. Duplicate names are ignored so registration is
@@ -69,6 +73,17 @@ export class JobScheduler {
 
   private run(fn: JobHandler, job: Cron): Promise<void> {
     return this.withContext(job, async () => {
+      // Patterns have minute resolution, so every instance derives the same
+      // tick from its own clock.
+      const tick = new Date(
+        Math.floor((job.currentRun() ?? new Date()).getTime() / 60_000) *
+          60_000,
+      );
+      if (!(await this.claims.claim(job.name ?? '??', tick))) {
+        logger.debug('Job skipped: another instance runs this tick');
+        return;
+      }
+
       this.onExecution();
       await fn();
       this.onCompletion(job);

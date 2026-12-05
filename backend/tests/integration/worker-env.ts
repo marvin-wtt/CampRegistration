@@ -1,6 +1,6 @@
 // First setup file of the integration suite: points this worker at its own
 // database, Redis database and storage directories before anything reads the
-// environment (`#config/enviroment` validates it once, on first import).
+// environment (`#config/environment` validates it once, on first import).
 //
 // Setup files run again for every test file, and with `isolate: false` the
 // process — and its environment — outlives them, so this must be idempotent:

@@ -28,8 +28,26 @@ export const MainEnvSchema = z.object({
     .enum(['error', 'warn', 'info', 'http', 'debug'])
     .optional()
     .describe('Override the default log level.'),
+  LOG_FILES: z
+    .stringbool()
+    .default(false)
+    .describe(
+      'Also write rotating log files to `logs/`. Console logging is always on.',
+    ),
   RATE_LIMIT_DISABLED: z
     .stringbool()
     .default(false)
     .describe('Disable IP rate limiting. Opt-in override for e2e tests.'),
+  TRUST_PROXY: z
+    .string()
+    .default('loopback, linklocal, uniquelocal')
+    .describe(
+      "Express's `trust proxy`: `true`, `false`, a hop count, or " +
+        'comma-separated addresses/subnets of the reverse proxies whose ' +
+        '`X-Forwarded-For` is trusted.',
+    ),
+  SURVEYJS_LICENSE_KEY: z
+    .string()
+    .optional()
+    .describe('SurveyJS license key, served to the form editor at runtime.'),
 });

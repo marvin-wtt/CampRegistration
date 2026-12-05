@@ -1,6 +1,7 @@
 # Production stack for Coolify. Both services share the CI-built image; the
 # migrate service just overrides the command. MariaDB and Redis are separate
-# Coolify-managed resources, pointed at via env settings.
+# Coolify-managed resources, pointed at via env settings. Self-hosting without
+# Coolify? Start from compose.example.yaml instead.
 name: inscriva
 
 x-image: &image ghcr.io/marvin-wtt/inscriva:${TAG:-latest}
@@ -14,7 +15,7 @@ services:
     environment:
       DATABASE_URL: ${DATABASE_URL}
     init: true
-    restart: "no"
+    restart: 'no'
 
   app:
     image: *image
@@ -23,38 +24,90 @@ services:
     depends_on:
       migrate:
         condition: service_completed_successfully
+    # Every setting the app reads is passed through: one left out here would
+    # be dropped without an error. Empty values count as unset; see
+    # backend/.env.example for what each one does.
     environment:
       NODE_ENV: production
-      APP_PORT: "3000"
-      APP_URL: ${APP_URL}
-      APP_NAME: ${APP_NAME}
-      DATABASE_URL: ${DATABASE_URL}
-      JWT_SECRET: ${JWT_SECRET}
-      CSRF_SECRET: ${CSRF_SECRET}
-      TOTP_RECOVERY_CODE_SECRET: ${TOTP_RECOVERY_CODE_SECRET}
-      REDIS_HOST: ${REDIS_HOST}
-      REDIS_PORT: ${REDIS_PORT:-6379}
-      EMAIL_FROM: ${EMAIL_FROM}
-      EMAIL_REPLY_TO: ${EMAIL_REPLY_TO:-}
-      EMAIL_ADMIN: ${EMAIL_ADMIN}
-      SMTP_HOST: ${SMTP_HOST}
-      SMTP_PORT: ${SMTP_PORT:-587}
-      SMTP_USERNAME: ${SMTP_USERNAME}
-      SMTP_PASSWORD: ${SMTP_PASSWORD}
-      STORAGE_LOCATION: disk
+      APP_PORT: '3000'
+      # Required
+      APP_URL: ${APP_URL:?}
+      DATABASE_URL: ${DATABASE_URL:?}
+      JWT_SECRET: ${JWT_SECRET:?}
+      CSRF_SECRET: ${CSRF_SECRET:?}
+      TOTP_RECOVERY_CODE_SECRET: ${TOTP_RECOVERY_CODE_SECRET:?}
+      EMAIL_FROM: ${EMAIL_FROM:?}
+      EMAIL_ADMIN: ${EMAIL_ADMIN:?}
+      # Fixed by the image's volume layout
       UPLOAD_DIR: /data/uploads/
       TMP_DIR: /data/tmp/
+      # Optional
+      APP_NAME: ${APP_NAME:-}
+      TRUST_PROXY: ${TRUST_PROXY:-}
+      LOG_LEVEL: ${LOG_LEVEL:-}
+      LOG_FILES: ${LOG_FILES:-}
+      SENTRY_DSN: ${SENTRY_DSN:-}
+      ERROR_TRACKING_DRIVERS: ${ERROR_TRACKING_DRIVERS:-}
+      TOKEN_EXPIRATION_ACCESS: ${TOKEN_EXPIRATION_ACCESS:-}
+      TOKEN_EXPIRATION_REFRESH: ${TOKEN_EXPIRATION_REFRESH:-}
+      TOKEN_EXPIRATION_RESET_PASSWORD: ${TOKEN_EXPIRATION_RESET_PASSWORD:-}
+      TOKEN_EXPIRATION_VERIFY_EMAIL: ${TOKEN_EXPIRATION_VERIFY_EMAIL:-}
+      QUEUE_DRIVER: ${QUEUE_DRIVER:-}
+      REALTIME_DRIVER: ${REALTIME_DRIVER:-}
+      REDIS_HOST: ${REDIS_HOST:-}
+      REDIS_PORT: ${REDIS_PORT:-}
+      REDIS_USERNAME: ${REDIS_USERNAME:-}
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+      REDIS_DB: ${REDIS_DB:-}
+      EMAIL_DRIVER: ${EMAIL_DRIVER:-}
+      EMAIL_REPLY_TO: ${EMAIL_REPLY_TO:-}
+      EMAIL_ENVELOPE_FROM: ${EMAIL_ENVELOPE_FROM:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-}
+      SMTP_SECURE: ${SMTP_SECURE:-}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      EMAIL_BOUNCE_IMAP_HOST: ${EMAIL_BOUNCE_IMAP_HOST:-}
+      EMAIL_BOUNCE_IMAP_PORT: ${EMAIL_BOUNCE_IMAP_PORT:-}
+      EMAIL_BOUNCE_IMAP_SECURE: ${EMAIL_BOUNCE_IMAP_SECURE:-}
+      EMAIL_BOUNCE_IMAP_USERNAME: ${EMAIL_BOUNCE_IMAP_USERNAME:-}
+      EMAIL_BOUNCE_IMAP_PASSWORD: ${EMAIL_BOUNCE_IMAP_PASSWORD:-}
+      MAILJET_API_KEY: ${MAILJET_API_KEY:-}
+      MAILJET_API_SECRET: ${MAILJET_API_SECRET:-}
+      MAILJET_WEBHOOK_SECRET: ${MAILJET_WEBHOOK_SECRET:-}
+      STORAGE_LOCATION: ${STORAGE_LOCATION:-}
+      MAX_FILE_SIZE: ${MAX_FILE_SIZE:-}
+      STORAGE_ENCRYPTION_KEYS: ${STORAGE_ENCRYPTION_KEYS:-}
+      S3_ENDPOINT: ${S3_ENDPOINT:-}
+      S3_REGION: ${S3_REGION:-}
+      S3_BUCKET: ${S3_BUCKET:-}
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-}
+      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-}
+      S3_FORCE_PATH_STYLE: ${S3_FORCE_PATH_STYLE:-}
+      S3_OBJECT_PREFIX: ${S3_OBJECT_PREFIX:-}
+      TRANSLATION_DRIVER: ${TRANSLATION_DRIVER:-}
+      AZURE_TRANSLATOR_KEY: ${AZURE_TRANSLATOR_KEY:-}
+      AZURE_TRANSLATOR_REGION: ${AZURE_TRANSLATOR_REGION:-}
+      AZURE_TRANSLATOR_ENDPOINT: ${AZURE_TRANSLATOR_ENDPOINT:-}
+      DEEPL_API_KEY: ${DEEPL_API_KEY:-}
+      DEEPL_API_URL: ${DEEPL_API_URL:-}
+      GOOGLE_TRANSLATE_API_KEY: ${GOOGLE_TRANSLATE_API_KEY:-}
+      CAPTCHA_DRIVER: ${CAPTCHA_DRIVER:-}
+      TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
+      TURNSTILE_SECRET: ${TURNSTILE_SECRET:-}
+      TURNSTILE_HOSTNAMES: ${TURNSTILE_HOSTNAMES:-}
+      SURVEYJS_LICENSE_KEY: ${SURVEYJS_LICENSE_KEY:-}
     volumes:
       - storage:/data
-      - logs:/app/backend/logs
     expose:
-      - "3000"
+      - '3000'
     restart: unless-stopped
 
     # Scale out on a single host: uncomment and keep `expose` (not `ports`).
+    # Check docs/self-hosting.md ("Running several instances") first: replicas
+    # need Redis for live updates and shared rate limits.
     # deploy:
     #   replicas: 3
 
 volumes:
   storage:
-  logs:

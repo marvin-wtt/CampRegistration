@@ -1,10 +1,12 @@
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import argon2 from 'argon2';
 import prisma from '../utils/prisma.js';
 import { UserFactory } from '../../../prisma/factories/index.js';
 import { request } from '../utils/request.js';
 import { verifyToken } from './utils/token.js';
 import { fetchCsrf } from '../utils/csrf';
+import { resolve } from '#core/ioc/container';
+import { SetupService } from '#app/setup/setup.service';
 
 describe('/api/v1/setup', () => {
   describe('GET /api/v1/setup', () => {
@@ -32,11 +34,62 @@ describe('/api/v1/setup', () => {
   });
 
   describe('POST /api/v1/setup', () => {
-    const validData = {
-      name: 'Admin User',
-      email: 'admin@email.net',
-      password: 'Password1',
+    let validData: {
+      token: string;
+      name: string;
+      email: string;
+      password: string;
     };
+
+    beforeEach(() => {
+      validData = {
+        token: resolve(SetupService).issueToken(),
+        name: 'Admin User',
+        email: 'admin@email.net',
+        password: 'Password1',
+      };
+    });
+
+    it.each([
+      ['missing', undefined],
+      ['wrong', 'not-the-token'],
+    ])(
+      'should respond with a `400` status code when the token is %s',
+      async (_case, token) => {
+        await request()
+          .post('/api/v1/setup')
+          .send({ ...validData, token })
+          .expect(400);
+
+        const userCount = await prisma.user.count();
+        expect(userCount).toBe(0);
+      },
+    );
+
+    it('should accept the token again after a failed attempt', async () => {
+      await UserFactory.create({ email: validData.email, role: 'USER' });
+
+      await request().post('/api/v1/setup').send(validData).expect(400);
+
+      await request()
+        .post('/api/v1/setup')
+        .send({ ...validData, email: 'other@email.net' })
+        .expect(201);
+    });
+
+    it('should accept only one of two concurrent requests', async () => {
+      const responses = await Promise.all([
+        request().post('/api/v1/setup').send(validData),
+        request()
+          .post('/api/v1/setup')
+          .send({ ...validData, email: 'other@email.net' }),
+      ]);
+
+      const created = responses.filter((res) => res.status === 201);
+      expect(created).toHaveLength(1);
+      const adminCount = await prisma.user.count({ where: { role: 'ADMIN' } });
+      expect(adminCount).toBe(1);
+    });
 
     it('should respond with a `201` status code when no admin exists', async () => {
       await request().post('/api/v1/setup').send(validData).expect(201);
@@ -177,7 +230,11 @@ describe('/api/v1/setup', () => {
     it('should respond with a `400` status code when the name is missing', async () => {
       await request()
         .post('/api/v1/setup')
-        .send({ email: validData.email, password: validData.password })
+        .send({
+          token: validData.token,
+          email: validData.email,
+          password: validData.password,
+        })
         .expect(400);
 
       const userCount = await prisma.user.count();

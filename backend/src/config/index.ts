@@ -1,4 +1,4 @@
-import { env } from '#config/enviroment';
+import { env } from '#config/environment';
 import { appPath } from '#utils/paths';
 
 interface S3Config {
@@ -161,11 +161,21 @@ function turnstileConfig(): TurnstileConfig | undefined {
   };
 }
 
+function trustProxy(value: string): boolean | number | string {
+  if (value === 'true' || value === 'false') {
+    return value === 'true';
+  }
+
+  return /^\d+$/.test(value) ? Number(value) : value;
+}
+
 const config = {
   env: env.NODE_ENV,
   appName: env.APP_NAME,
   port: env.APP_PORT,
   origin: env.APP_URL,
+  trustProxy: trustProxy(env.TRUST_PROXY.trim()),
+  surveyJsLicenseKey: env.SURVEYJS_LICENSE_KEY,
   database: {
     url: env.DATABASE_URL,
   },
@@ -243,9 +253,13 @@ const config = {
   },
   log: {
     level: env.LOG_LEVEL,
+    files: env.LOG_FILES,
   },
   rateLimit: {
     disabled: env.RATE_LIMIT_DISABLED,
+    // Counters must be shared once there are several instances; whenever
+    // Redis is configured, they are.
+    store: env.REDIS_HOST ? ('redis' as const) : ('memory' as const),
   },
   captcha: {
     driver: env.CAPTCHA_DRIVER,

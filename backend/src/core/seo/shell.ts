@@ -1,5 +1,5 @@
 import fs from 'node:fs/promises';
-import type { ShellContext } from '@inscriva/common/shell';
+import type { PublicConfig, ShellContext } from '@inscriva/common/shell';
 import { compileTemplate } from '#core/mail/templating';
 import { spaIndexPath } from '#utils/paths';
 import { describeError } from '#utils/errors';
@@ -84,7 +84,7 @@ export async function renderShell(
   }
 
   try {
-    return render(context);
+    return render({ ...context, config: JSON.stringify(publicConfig()) });
   } catch (error) {
     logger.error(
       `Failed to render the SPA shell ${indexPath}: ${describeError(error)}`,
@@ -92,6 +92,11 @@ export async function renderShell(
 
     return null;
   }
+}
+
+/** The deployment settings the SPA reads from its shell. */
+export function publicConfig(): PublicConfig {
+  return { surveyJsLicenseKey: config.surveyJsLicenseKey };
 }
 
 /** The head of every page without a preview of its own. */

@@ -23,11 +23,12 @@ export class SetupController extends BaseController {
 
   async setup(req: Request, res: Response) {
     const {
-      body: { name, email, password },
+      body: { token, name, email, password },
     } = await req.validate(validator.setup);
     const locale = req.preferredLocale();
 
     const user = await this.setupService.createInitialAdmin({
+      token,
       name,
       email,
       password,

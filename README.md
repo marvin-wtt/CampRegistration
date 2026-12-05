@@ -69,37 +69,47 @@ monorepo with four packages:
    npm install
    ```
 
-2. **Configure environments:**
+2. **Start the local services** — MariaDB, MailDev, PhpMyAdmin and Redis (see
+   [Local Services](#local-services)):
+
+   ```bash
+   docker compose -f backend/docker-compose.yml --profile dev up -d
+   ```
+
+3. **Configure the backend.** `.env.dev` is a ready-made configuration for
+   these services; [`backend/.env.example`](./backend/.env.example) documents
+   every option. The frontend has no configuration of its own.
 
    ```bash
    cp ./backend/.env.dev ./backend/.env
-   cp ./frontend/.env.example ./frontend/.env
    ```
 
-   Adjust the values to match your environment. See each package's README for the
-   available options.
-
-3. **Build all workspaces:**
+4. **Build all workspaces** (`common` first, which the script handles):
 
    ```bash
    npm run build
    ```
 
-4. **Set up the database** (after starting the local services below):
+5. **Set up the database:** apply the schema and data migrations, then load
+   the development seed. Its accounts, including a system administrator, are
+   listed in the [seed README](./backend/prisma/seeders/README.md).
 
    ```bash
-   npm run db:migrate --workspace backend
+   npm run migrate --workspace backend
    npm run db:seed --workspace backend
+   ```
+
+6. **Start the dev servers** in separate terminals. The frontend opens in the
+   browser and proxies API requests to the backend.
+
+   ```bash
+   npm run dev --workspace backend
+   npm run dev --workspace frontend
    ```
 
 ## Local Services
 
-A Docker Compose file provisions the services the backend depends on (MariaDB,
-MailDev, PhpMyAdmin, and Redis):
-
-```bash
-docker-compose -f backend/docker-compose.yml --profile dev up -d
-```
+`backend/docker-compose.yml` provisions the services the backend depends on:
 
 | Service    | Port                    | Notes                                    |
 | ---------- | ----------------------- | ---------------------------------------- |
@@ -108,15 +118,11 @@ docker-compose -f backend/docker-compose.yml --profile dev up -d
 | PhpMyAdmin | 8080                    | Database GUI                             |
 | Redis      | 6379                    | Optional — only for `QUEUE_DRIVER=redis` |
 
-Integration tests use a separate database on port 3307 (`--profile test`).
-
-## Development
-
-Run the backend and frontend dev servers (in separate terminals):
+The backend's integration tests and the e2e suite use a separate database on
+port 3307:
 
 ```bash
-npm run dev --workspace backend
-npm run dev --workspace frontend
+docker compose -f backend/docker-compose.yml --profile test up -d
 ```
 
 ## Common Tasks
@@ -125,7 +131,7 @@ npm run dev --workspace frontend
 # Build everything (common first)
 npm run build
 
-# Run all tests
+# Run all tests (needs the test database, see Local Services)
 npm run test --workspaces
 
 # Lint and format checks across all workspaces
@@ -138,13 +144,25 @@ npm run format
 
 ## Production
 
-Build all workspaces and run the database migrations, then start the server
-(serves the API and the built frontend):
+See **[Self-hosting](./docs/self-hosting.md)** for the full guide: the Docker
+image, required settings, the first administrator, reverse proxies, scaling,
+backups and upgrades. Without Docker, build all workspaces and run the database
+migrations, then start the server (it serves the API and the built frontend):
 
 ```bash
 npm run build-and-migrate
 npm run production
 ```
+
+### Form editor license
+
+The registration form editor is [SurveyJS Creator](https://surveyjs.io/survey-creator),
+which requires a SurveyJS developer license; without a key it shows an alert
+banner. Generate a key restricted to your domain
+([how to remove the alert banner](https://surveyjs.io/remove-alert-banner)) and
+set it as `SURVEYJS_LICENSE_KEY` on the backend. The frontend reads it from the
+served page at runtime, so the build needs no configuration; the key is visible
+to visitors, which a domain-restricted key makes harmless.
 
 ### Bot protection
 

@@ -27,11 +27,10 @@ platform.
 ## Setup
 
 Install dependencies (preferably from the repository root so the workspace is
-linked) and create an env file:
+linked):
 
 ```bash
 npm install
-cp .env.example .env
 ```
 
 The [`common`](../common) workspace must be built before running the frontend:
@@ -42,9 +41,10 @@ npm run build --workspace common
 
 ## Configuration
 
-Environment variables are defined in `.env`:
-
-- `SURVEYJS_LICENSE_KEY` — SurveyJS developer license key (used by the form editor)
+The frontend has no environment of its own: deployment settings (`APP_NAME`,
+`SURVEYJS_LICENSE_KEY`, …) are set on the backend, which writes them into the
+served page at runtime (`<meta name="app-config">`, read by
+`src/utils/publicConfig.ts`). The dev server reads them from `backend/.env`.
 
 ## Development
 

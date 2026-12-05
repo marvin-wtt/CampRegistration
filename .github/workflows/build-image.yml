@@ -59,8 +59,6 @@ jobs:
         with:
           context: .
           push: true
-          build-args: |
-            SURVEYJS_LICENSE_KEY=${{ secrets.SURVEYJS_LICENSE_KEY }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha

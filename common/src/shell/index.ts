@@ -21,4 +21,15 @@ export interface ShellContext {
   image?: string;
   /** e.g. `noindex`; omitted means indexable. */
   robots?: string;
+  /** `PublicConfig` as JSON — filled in for every page by the renderer. */
+  config?: string;
+}
+
+/**
+ * Deployment settings the SPA reads at runtime, so one build serves every
+ * deployment. Everything here is visible to any visitor.
+ */
+export interface PublicConfig {
+  /** The form editor's SurveyJS license key — the backend's `SURVEYJS_LICENSE_KEY`. */
+  surveyJsLicenseKey?: string;
 }

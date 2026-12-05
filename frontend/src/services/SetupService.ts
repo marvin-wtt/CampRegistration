@@ -19,11 +19,13 @@ export async function isSetupRequired(): Promise<boolean> {
 }
 
 export async function createInitialAdmin(
+  token: string,
   name: string,
   email: string,
   password: string,
 ): Promise<Authentication> {
   const response = await api.post('setup', {
+    token,
     name,
     email,
     password,
