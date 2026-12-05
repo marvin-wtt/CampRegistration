@@ -23,6 +23,10 @@ export default {
       error: "Échec de l'enregistrement du versement",
     },
     update: { error: 'Échec de la mise à jour du versement' },
+    regenerate: {
+      success: 'Versement régénéré',
+      error: 'Impossible de régénérer le versement',
+    },
     delete: {
       success: 'Versement annulé',
       error: "Échec de l'annulation du versement",

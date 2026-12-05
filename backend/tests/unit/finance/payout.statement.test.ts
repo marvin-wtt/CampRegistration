@@ -4,6 +4,7 @@ import {
   buildPayoutStatement,
   freezeStatement,
   isStatementOutdated,
+  statementWordingChanges,
   type StatementCategory,
   type StatementExpense,
   type StatementPayout,
@@ -337,5 +338,39 @@ describe('frozen statements', () => {
       isStatementOutdated(payout2, expenses, [{ ...advance, paidOn: null }]),
     ).toBe(false);
     expect(isStatementOutdated(payout2, expenses, [])).toBe(true);
+  });
+
+  it('reports reworded and redated receipts apart from the figures', () => {
+    const changes = (list: StatementExpense[]) =>
+      statementWordingChanges(frozen(), list);
+
+    expect(changes(expenses)).toEqual([]);
+    expect(changes([expense({ amount: 4000 })])).toEqual([]);
+    expect(changes([])).toEqual([]);
+    expect(
+      changes([expense({ amount: 4780, description: 'Breakfast' })]),
+    ).toEqual([{ number: '#1', description: 'Breakfast' }]);
+    expect(changes([expense({ amount: 4780, date: null })])).toEqual([
+      { number: '#1', date: null },
+    ]);
+  });
+
+  it('compares no dates on a statement frozen without them', () => {
+    const statement = freezeStatement(settle, expenses, [], 1, context);
+    const legacy = {
+      statement: {
+        ...statement,
+        basis: {
+          ...statement.basis,
+          expenses: statement.basis.expenses.map(({ date: _, ...e }) => e),
+        },
+      },
+    };
+
+    expect(
+      statementWordingChanges(legacy, [
+        expense({ amount: 4780, date: '2026-07-21' }),
+      ]),
+    ).toEqual([]);
   });
 });

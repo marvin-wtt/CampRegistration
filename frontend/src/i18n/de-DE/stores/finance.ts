@@ -23,6 +23,10 @@ export default {
       error: 'Fehler beim Erfassen der Auszahlung',
     },
     update: { error: 'Fehler beim Aktualisieren der Auszahlung' },
+    regenerate: {
+      success: 'Auszahlung neu erstellt',
+      error: 'Auszahlung konnte nicht neu erstellt werden',
+    },
     delete: {
       success: 'Auszahlung rückgängig gemacht',
       error: 'Fehler beim Rückgängigmachen der Auszahlung',

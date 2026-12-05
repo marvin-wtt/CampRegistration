@@ -7,6 +7,14 @@ export function isSigned(payout: Payout): boolean {
   return payout.signedAt !== null || payout.files.length > 0;
 }
 
+/**
+ * Receipts were reworded since the slip was made, its figures still hold.
+ * Outdated payouts say more already.
+ */
+export function isReworded(payout: Payout): boolean {
+  return !payout.outdated && payout.statementChanges.length > 0;
+}
+
 export type PayoutStatusKey =
   'outdated' | 'unsigned' | 'toPay' | 'toReceive' | 'done';
 
@@ -67,5 +75,12 @@ export function usePayoutStatus() {
       : t('finance.statement.outdatedHint');
   }
 
-  return { status, paidText, signedText, outdatedHint };
+  /** Paid payouts keep their slip; others can be regenerated. */
+  function rewordedHint(payout: Payout): string {
+    return payout.paidOn
+      ? t('finance.statement.rewordedPaidHint')
+      : t('finance.statement.rewordedHint');
+  }
+
+  return { status, paidText, signedText, outdatedHint, rewordedHint };
 }

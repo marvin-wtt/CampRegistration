@@ -33,6 +33,7 @@ export class PayoutResource extends JsonResource<PayoutView, PayoutData> {
       statementReceiptsUpTo: statement.basis.receiptsUpTo,
       statementIncludesUnpaid: statement.basis.includesUnpaid ?? false,
       outdated: this.data.outdated,
+      statementChanges: this.data.statementChanges,
       createdByUserId: this.data.createdByUserId,
       createdByName: this.data.createdBy?.name ?? null,
       owned: ownedByRequester('payout', this.data),

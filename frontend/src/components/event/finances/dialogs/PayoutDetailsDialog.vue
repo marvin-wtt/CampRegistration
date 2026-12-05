@@ -138,12 +138,38 @@
           </template>
           {{ outdatedHint(payout) }}
         </q-banner>
+        <q-banner
+          v-else-if="reworded"
+          dense
+          rounded
+          class="bg-warning-container text-on-warning-container"
+          data-test="payout-details-reworded"
+        >
+          <template #avatar>
+            <q-icon name="edit_note" />
+          </template>
+          {{ rewordedHint(payout) }}
+          <template
+            v-if="actions.regenerate"
+            #action
+          >
+            <m-btn
+              :label="actions.regenerate.label"
+              color="on-warning-container"
+              flat
+              rounded
+              data-test="payout-details-regenerate"
+              @click="actions.regenerate.onClick()"
+            />
+          </template>
+        </q-banner>
 
         <!-- No declaration: nobody signs here. -->
         <payout-statement-view
           :payout
           :declaration="false"
           :preview="3"
+          show-changes
         />
       </div>
 
@@ -195,7 +221,11 @@ import FinanceHero from '@/components/event/finances/FinanceHero.vue';
 import PayoutStatementView from '@/components/event/finances/PayoutStatementView.vue';
 import { useFinanceFormat } from '@/composables/financeFormat';
 import { usePayoutActions } from '@/composables/payoutActions';
-import { isSigned, usePayoutStatus } from '@/composables/payoutStatus';
+import {
+  isReworded,
+  isSigned,
+  usePayoutStatus,
+} from '@/composables/payoutStatus';
 import { useFinanceStore } from '@/stores/finance-store';
 
 const { payout: opened } = defineProps<{
@@ -209,7 +239,7 @@ const { dialogRef, onDialogHide, onDialogCancel } = useDialogPluginComponent();
 
 const { t, d } = useI18n();
 const { money } = useFinanceFormat();
-const { paidText, signedText, outdatedHint } = usePayoutStatus();
+const { paidText, signedText, outdatedHint, rewordedHint } = usePayoutStatus();
 const { actionsFor } = usePayoutActions();
 const financeStore = useFinanceStore();
 const quasar = useQuasar();
@@ -239,6 +269,7 @@ const current = computed(
 const payout = computed(() => current.value ?? opened);
 const actions = computed(() => actionsFor(payout.value));
 const signed = computed(() => isSigned(payout.value));
+const reworded = computed(() => isReworded(payout.value));
 
 // Undone, here or by someone else: nothing left to show.
 watch(current, (found) => {
@@ -253,9 +284,9 @@ const primary = computed(
 );
 
 const menu = computed<ResponsiveMenuItem[]>(() => {
-  const { edit, copyLink, markUnpaid, uploadScan, unsign, remove } =
+  const { edit, copyLink, markUnpaid, uploadScan, regenerate, unsign, remove } =
     actions.value;
-  return [edit, copyLink, markUnpaid, uploadScan, unsign, remove]
+  return [edit, copyLink, markUnpaid, uploadScan, regenerate, unsign, remove]
     .filter((a) => a !== undefined)
     .map((a) => ({
       ...a,

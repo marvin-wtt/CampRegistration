@@ -10,6 +10,7 @@ import {
 import type {
   ExpenseType,
   PayoutDirection,
+  PayoutStatementChange,
   PayoutStatementContent,
   PerGroup,
   Translatable,
@@ -42,7 +43,8 @@ export interface StatementPayout {
 
 /**
  * What the outdated check compares: the figures only. A receipt's date or
- * description may still change without invalidating the slip.
+ * description may still change without invalidating the slip; that is
+ * reported apart, see `statementWordingChanges`.
  */
 interface PayoutStatementBasis {
   /** The event's last receipt number at creation: later ones aren't listed. */
@@ -57,6 +59,8 @@ interface PayoutStatementBasis {
     receiptNumber: number;
     type: ExpenseType;
     amount: number;
+    /** The receipt date as frozen; missing on statements frozen before. */
+    date?: string | null | undefined;
   }[];
   payouts: { id: string; direction: PayoutDirection; amount: number }[];
 }
@@ -111,6 +115,7 @@ const FrozenStatementSchema = z.object({
         receiptNumber: z.number().int(),
         type: z.enum(['EXPENSE', 'REFUND']),
         amount: z.number().int(),
+        date: z.string().nullable().optional(),
       }),
     ),
     payouts: z.array(
@@ -210,6 +215,7 @@ function statementBasis(statement: Statement): PayoutStatementBasis {
       receiptNumber: e.receiptNumber,
       type: e.type,
       amount: e.amount,
+      date: e.date,
     })),
     payouts: statement.earlier.map((p) => ({
       id: p.id,
@@ -458,4 +464,39 @@ export function isStatementOutdated(
   );
 
   return !sameBasis(frozen.basis, current);
+}
+
+/**
+ * Listed receipts reworded or redated since the slip was frozen: its figures
+ * still hold, only a label is stale. Receipts no longer listed are left to
+ * the outdated check.
+ */
+export function statementWordingChanges(
+  payout: { statement: unknown },
+  expenses: readonly StatementExpense[],
+): PayoutStatementChange[] {
+  const { basis, content } = readStatement(payout.statement);
+  const byId = new Map(expenses.map((e) => [e.id, e]));
+
+  return basis.expenses.flatMap((listed, index) => {
+    const current = byId.get(listed.id);
+    // Built from the same list: one line per receipt, in the same order.
+    const line = content.expenses[index];
+    if (!current) {
+      return [];
+    }
+    const reworded = current.description !== line.description;
+    const redated = listed.date !== undefined && current.date !== listed.date;
+    if (!reworded && !redated) {
+      return [];
+    }
+
+    return [
+      {
+        number: line.number,
+        ...(reworded && { description: current.description }),
+        ...(redated && { date: current.date }),
+      },
+    ];
+  });
 }

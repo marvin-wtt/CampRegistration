@@ -208,6 +208,15 @@ export default {
     linkCopied: 'Link skopiowany',
     linkFailed: 'Nie udało się skopiować linku',
     notFound: 'Nie znaleziono wypłaty',
+    regenerate: {
+      action: 'Utwórz ponownie',
+      title: 'Utworzyć wypłatę {label} ponownie?',
+      message:
+        'Wypłata zostanie cofnięta i zastąpiona nową na tę samą kwotę, z nowym numerem i aktualną treścią. Wydrukowane kopie starego rozliczenia przestają obowiązywać.',
+      messageSigned:
+        'Podpis nie zostaje przeniesiony: nowe rozliczenie trzeba podpisać ponownie.',
+      ok: 'Utwórz ponownie',
+    },
     delete: {
       title: 'Cofnąć wypłatę {label}?',
       message:
@@ -290,6 +299,12 @@ export default {
       'Paragon z tego rozliczenia zmienił się od tego czasu. Usuń wypłatę i utwórz nową.',
     correctedLaterHint:
       'Paragon zmienił się po tej wypłacie. Wypłata zostaje bez zmian; różnica jest w saldzie i rozlicza się ją nową wypłatą.',
+    reworded: 'Opis lub data paragonu zmieniły się od utworzenia',
+    rewordedHint:
+      'Opis lub data paragonu z tego rozliczenia zmieniły się od tego czasu. Kwoty nadal się zgadzają. Utwórz wypłatę ponownie, aby rozliczenie miało aktualną treść.',
+    rewordedPaidHint:
+      'Opis lub data paragonu z tego rozliczenia zmieniły się od tego czasu. Kwoty nadal się zgadzają, więc zrealizowana wypłata zachowuje swoje rozliczenie.',
+    now: 'Teraz: {value}',
     outdatedNoSign:
       'Paragon z tego rozliczenia zmienił się od jego utworzenia, więc nie można go już podpisać.',
     uploadScan: 'Prześlij podpisane rozliczenie',

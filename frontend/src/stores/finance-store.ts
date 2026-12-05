@@ -50,18 +50,24 @@ function categoryUse(list: readonly Expense[] | undefined): string {
 }
 
 /**
- * What payout statements depend on: the figures a statement freezes, and
- * whether it is paid. A description, date or file change leaves every
- * statement as it was.
+ * What payout statements depend on: the figures a statement freezes, whether
+ * it is paid, and the wording it prints. A file or category change leaves
+ * every statement as it was.
  */
 function statementUse(list: readonly Expense[] | undefined): string {
-  return (list ?? [])
-    .map(
-      (e) =>
-        `${e.id}:${e.type}:${e.amount.toString()}:${payerKey(e) ?? ''}:${e.paidOn === null ? 'unpaid' : 'paid'}`,
-    )
-    .sort()
-    .join(',');
+  return JSON.stringify(
+    (list ?? [])
+      .map((e) => [
+        e.id,
+        e.type,
+        e.amount,
+        payerKey(e),
+        e.paidOn === null,
+        e.description,
+        e.date,
+      ])
+      .sort(([a], [b]) => String(a).localeCompare(String(b))),
+  );
 }
 
 function ids(list: readonly Payout[] | undefined): Set<string> {
@@ -183,8 +189,9 @@ export const useFinanceStore = defineStore('finance', () => {
 
   // Derived data follows every change of what it is derived from, including
   // realtime ones; a first load (nothing before) has nothing to refresh.
-  // `outdated` is computed by the server from other records, so the payouts
-  // reload when those change: a statement's figures, or a payout going. Then
+  // `outdated` and `statementChanges` are computed by the server from other
+  // records, so the payouts reload when those change: a statement's figures
+  // or wording, or a payout going. Then
   // balances and the summary reload once, after both.
   let followingChange = false;
 
@@ -411,6 +418,21 @@ export const useFinanceStore = defineStore('finance', () => {
     reloadDerived();
   }
 
+  /** The old payout goes, its successor on the current statement comes. */
+  async function regeneratePayout(payoutId: string): Promise<Payout> {
+    const payout = await payouts.mutate(
+      'regenerate',
+      (eventId) => api.regeneratePayout(eventId, payoutId),
+      {
+        apply: (list, created) =>
+          upsertById(removeById(list, payoutId), created),
+        feedback: 'result',
+      },
+    );
+    reloadDerived();
+    return payout;
+  }
+
   function createCategory(
     data: FinanceCategoryCreateData,
     kind: FinanceCategoryKind = 'EXPENSE',
@@ -532,6 +554,7 @@ export const useFinanceStore = defineStore('finance', () => {
     updatePayout,
     attachPayoutScan,
     deletePayout,
+    regeneratePayout,
     signPayout,
     unsignPayout,
     createCategory,

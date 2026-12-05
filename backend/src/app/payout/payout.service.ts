@@ -12,12 +12,15 @@ import { payoutAuditPolicy } from '#app/payout/payout.audit';
 import {
   freezeStatement,
   isStatementOutdated,
+  readStatement,
+  statementWordingChanges,
   type StatementExpense,
   type StatementPayout,
 } from '#app/payout/payout.statement';
 import type {
   PayoutBankAccount,
   PayoutDirection,
+  PayoutStatementChange,
 } from '@inscriva/common/entities';
 import type { PrismaTransaction } from '#core/database/transaction';
 
@@ -27,8 +30,11 @@ export type PayoutWithPrefix = Payout & {
   files: File[];
 };
 
-/** As the resource shows it: with the outdated check done. */
-export type PayoutView = PayoutWithPrefix & { outdated: boolean };
+/** As the resource shows it: with the statement checked. */
+export type PayoutView = PayoutWithPrefix & {
+  outdated: boolean;
+  statementChanges: PayoutStatementChange[];
+};
 
 const include = {
   finance: { select: { payoutNumberPrefix: true } },
@@ -119,10 +125,7 @@ export class PayoutService extends BaseService {
     }
     const ledger = await this.loadLedger(this.prisma, eventId);
 
-    return payouts.map((payout) => ({
-      ...payout,
-      outdated: isStatementOutdated(payout, ledger.expenses, ledger.payouts),
-    }));
+    return payouts.map((payout) => checked(payout, ledger));
   }
 
   async createPayout(
@@ -207,7 +210,11 @@ export class PayoutService extends BaseService {
       await this.audit.created(payoutAuditPolicy, payout);
 
       // Frozen just now from the same records: current by definition.
-      return { ...payout, outdated: false } satisfies PayoutView;
+      return {
+        ...payout,
+        outdated: false,
+        statementChanges: [],
+      } satisfies PayoutView;
     });
   }
 
@@ -274,8 +281,7 @@ export class PayoutService extends BaseService {
         });
       }
 
-      // Its own date, note and files aren't on its statement.
-      return { ...after, outdated: before.outdated };
+      return { ...after, ...statementState(before) };
     });
   }
 
@@ -309,7 +315,7 @@ export class PayoutService extends BaseService {
           bankAccount !== undefined ? { changedFields: ['bankAccount'] } : {},
       });
 
-      return { ...signed, outdated: before.outdated };
+      return { ...signed, ...statementState(before) };
     });
   }
 
@@ -344,7 +350,54 @@ export class PayoutService extends BaseService {
             : {},
       });
 
-      return { ...unsigned, outdated: before.outdated };
+      return { ...unsigned, ...statementState(before) };
+    });
+  }
+
+  /**
+   * A slip in the current wording: replaces a current payout not yet paid
+   * with one of the same recipient, direction, amount, note and bank details,
+   * under a new number and unsigned. One transaction, so neither is left
+   * alone.
+   */
+  async regeneratePayout(
+    payout: PayoutWithPrefix,
+    createdByUserId: string,
+  ): Promise<PayoutView> {
+    return this.transaction(async (tx) => {
+      const before = await this.lock(tx, payout);
+      if (before.paidOn !== null) {
+        throw new ApiError(
+          httpStatus.CONFLICT,
+          'A paid payout stays; a correction is settled by a new payout.',
+          { code: 'PAYOUT_ALREADY_PAID' },
+        );
+      }
+      // Its figures changed, so the same amount may be wrong.
+      if (before.outdated) {
+        throw new ApiError(
+          httpStatus.CONFLICT,
+          'The statement is outdated; delete the payout and create a new one.',
+          { code: 'PAYOUT_STATEMENT_OUTDATED' },
+        );
+      }
+
+      await this.deletePayout(before);
+
+      // In the slip's language, not the language of whoever regenerates it.
+      return this.createPayout(
+        before.eventId,
+        {
+          recipientUserId: before.recipientUserId,
+          recipientName: before.recipientName,
+          direction: before.direction,
+          amount: before.amount,
+          note: before.note,
+          bankAccount: readBankAccount(before),
+        },
+        createdByUserId,
+        readStatement(before.statement).content.locale,
+      );
     });
   }
 
@@ -391,16 +444,13 @@ export class PayoutService extends BaseService {
     });
     const ledger = await this.loadLedger(tx, payout.eventId);
 
-    return {
-      ...current,
-      outdated: isStatementOutdated(current, ledger.expenses, ledger.payouts),
-    };
+    return checked(current, ledger);
   }
 
   private async loadLedger(
     db: PrismaTransaction,
     eventId: string,
-  ): Promise<{ expenses: StatementExpense[]; payouts: StatementPayout[] }> {
+  ): Promise<Ledger> {
     const [expenses, payouts] = await Promise.all([
       db.expense.findMany({
         where: { eventId },
@@ -431,6 +481,26 @@ export class PayoutService extends BaseService {
 
     return { userId: party.userId, name: party.name };
   }
+}
+
+type Ledger = { expenses: StatementExpense[]; payouts: StatementPayout[] };
+
+function checked(payout: PayoutWithPrefix, ledger: Ledger): PayoutView {
+  return {
+    ...payout,
+    outdated: isStatementOutdated(payout, ledger.expenses, ledger.payouts),
+    statementChanges: statementWordingChanges(payout, ledger.expenses),
+  };
+}
+
+/** Its own date, note, files and signature aren't on its statement. */
+function statementState(
+  payout: PayoutView,
+): Pick<PayoutView, 'outdated' | 'statementChanges'> {
+  return {
+    outdated: payout.outdated,
+    statementChanges: payout.statementChanges,
+  };
 }
 
 /** The columns as one value; `null` unless all required ones are set. */

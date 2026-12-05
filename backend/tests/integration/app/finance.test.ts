@@ -1212,6 +1212,60 @@ describe('finances', () => {
         );
       });
 
+      it('is regenerated in the current wording, unless paid or outdated', async () => {
+        const { event, user, token } = await setup();
+        const expense = await createExpense(event, token, {
+          paidByUserId: user.id,
+        });
+        const payout = await createPayout(event, token, user.id);
+        const regenerate = (id: string) =>
+          request()
+            .post(`/api/v1/events/${event.id}/payouts/${id}/regenerate`)
+            .auth(token, { type: 'bearer' });
+        const update = (url: string, data: object) =>
+          request()
+            .patch(`/api/v1/events/${event.id}/${url}`)
+            .send(data)
+            .auth(token, { type: 'bearer' })
+            .expect(200);
+
+        await update(`expenses/${expense.id}`, {
+          description: 'Ice cream and drinks',
+        });
+        expect(await fetchPayout(event, token, payout.id)).toEqual(
+          expect.objectContaining({
+            outdated: false,
+            statementChanges: [
+              { number: '#1', description: 'Ice cream and drinks' },
+            ],
+          }),
+        );
+
+        const { body } = await regenerate(payout.id).expect(201);
+        const successor = body.data as { id: string };
+        expect(body.data).toEqual(
+          expect.objectContaining({
+            amount: 4780,
+            statementChanges: [],
+            statement: expect.objectContaining({
+              expenses: [
+                expect.objectContaining({
+                  description: 'Ice cream and drinks',
+                }),
+              ],
+            }),
+          }),
+        );
+        expect(await fetchPayout(event, token, payout.id)).toBeUndefined();
+
+        await update(`payouts/${successor.id}`, { paidOn: '2026-07-30' });
+        await regenerate(successor.id).expect(409);
+
+        await update(`payouts/${successor.id}`, { paidOn: null });
+        await update(`expenses/${expense.id}`, { amount: 999 });
+        await regenerate(successor.id).expect(409);
+      });
+
       it('stays current when the recipient’s account is deleted', async () => {
         const { event, token } = await setup();
         const lena = await addManager(event, 'COUNSELOR');
