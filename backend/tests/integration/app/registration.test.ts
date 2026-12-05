@@ -43,7 +43,11 @@ import {
 import { request } from '../utils/request.js';
 import { NoOpMailer } from '#core/mail/drivers/noop.mailer.js';
 import { uploadFile } from './utils/file.js';
-import { expectEmailCount, expectEmailWith } from '../utils/mail.js';
+import {
+  expectEmailCount,
+  expectEmailWith,
+  expectNoEmailWith,
+} from '../utils/mail.js';
 import moment from 'moment';
 
 const mailer = NoOpMailer.prototype;
@@ -1337,7 +1341,8 @@ describe('/api/v1/events/:eventId/registrations', () => {
           .send({ data, group: 'fr' })
           .expect(201);
 
-        expectEmailCount(0);
+        // The event contact is still notified; only the registrant's mail pauses.
+        expectNoEmailWith({ to: data.email });
       });
 
       it('should send a confirmation email to the user with country', async () => {
