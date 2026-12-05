@@ -218,6 +218,7 @@ export default {
         priority: 'Priorité',
         replyTo: 'Adresse de réponse',
         attachments: 'Pièces jointes',
+        paused: 'En pause',
       },
       values: {
         trigger: {
@@ -228,6 +229,7 @@ export default {
             'Inscription acceptée depuis la liste d’attente',
           registration_updated: 'Inscription mise à jour',
           registration_canceled: 'Inscription annulée',
+          payment_received: 'Paiement reçu',
         },
       },
     },

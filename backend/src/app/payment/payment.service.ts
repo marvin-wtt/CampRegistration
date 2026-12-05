@@ -6,6 +6,7 @@ import type { PrismaTransaction } from '#core/database/transaction';
 import ApiError from '#core/router/ApiError';
 import { AuditService } from '#app/audit/audit.service';
 import { paymentAuditEntry } from '#app/payment/payment.audit';
+import { PaymentReceivedMessage } from '#app/registration/messages/payment-received.mail';
 import {
   paymentBalance,
   refundableAmount,
@@ -15,6 +16,7 @@ import {
   PAYMENT_SETTLEMENT_REQUIRED,
   type AmountDueUpdateData,
   type PaymentCreateData,
+  type PaymentCreateQuery,
   type PaymentRefundCreateData,
   type PaymentSettlement,
   type PaymentUpdateData,
@@ -129,14 +131,19 @@ export class PaymentService extends BaseService {
     });
   }
 
+  /**
+   * Mails the registration its "payment received" template unless
+   * `suppressMessage`: a manager may skip it, a provider never sets it.
+   */
   async recordPayment(
     fee: RegistrationFeeData,
     data: PaymentCreateData,
     createdByUserId: string,
+    { suppressMessage = false }: PaymentCreateQuery = {},
   ) {
     const { registration } = fee;
 
-    return this.transaction(async (tx) => {
+    const payment = await this.transaction(async (tx) => {
       const payment = await tx.payment.create({
         data: {
           eventId: registration.eventId,
@@ -161,6 +168,33 @@ export class PaymentService extends BaseService {
       );
 
       return payment;
+    });
+
+    if (!suppressMessage) {
+      await this.notifyPaymentReceived(payment);
+    }
+
+    return payment;
+  }
+
+  private async notifyPaymentReceived(payment: Payment): Promise<void> {
+    const registration = await this.prisma.registration.findUniqueOrThrow({
+      where: { id: payment.registrationRef },
+      include: {
+        event: true,
+        payments: { include: paymentInclude },
+      },
+    });
+    const { event, payments, ...rest } = registration;
+    const balance = paymentBalance(registration, payment.currency, payments);
+
+    await PaymentReceivedMessage.enqueueFor(event, rest, {
+      payment: {
+        amount: payment.amount,
+        currency: payment.currency,
+        paidOn: payment.paidOn,
+        outstanding: balance.outstanding,
+      },
     });
   }
 

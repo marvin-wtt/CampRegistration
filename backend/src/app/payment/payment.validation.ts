@@ -6,6 +6,7 @@ import {
   PAYMENT_METHODS,
   type AmountDueUpdateData,
   type PaymentCreateData,
+  type PaymentCreateQuery,
   type PaymentRefundCreateData,
   type PaymentUpdateData,
 } from '@inscriva/common/entities';
@@ -37,6 +38,9 @@ const store = z.object({
     paidOn: DateSchema,
     note: NOTE.optional(),
   }) satisfies ZodType<PaymentCreateData>,
+  query: z
+    .object({ suppressMessage: z.stringbool() })
+    .partial() satisfies ZodType<PaymentCreateQuery>,
 });
 
 const updateAmountDue = z.object({

@@ -49,8 +49,28 @@ export interface RegistrationMessageContext {
     locale: string;
     /** The group's country name. */
     group: string | null;
+    /**
+     * Stored values for conditions to compare (`{{#if (eq … "x")}}`): the same
+     * in every language, unlike the labels above. Not offered for printing.
+     */
+    values: {
+      role: string | null;
+      /** The group's country code. */
+      group: string | null;
+      /** The answers as stored, special-category ones cleared. */
+      data: Record<string, unknown>;
+    };
     createdAt: string;
     updatedAt: string;
+  };
+  /** The payment just recorded; empty outside the "payment received" trigger. */
+  payment: {
+    amount: number | null;
+    amountWithCurrency: string | null;
+    paidOn: string | null;
+    /** What is still open after it, 0 once paid in full. */
+    outstanding: number | null;
+    outstandingWithCurrency: string | null;
   };
 }
 

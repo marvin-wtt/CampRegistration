@@ -70,11 +70,6 @@ export function usePayoutActions() {
     return canOn('event.payouts.sign', payout);
   }
 
-  /** Whether opening a link to it should go straight to signing. */
-  function awaitsSignature(payout: Payout): boolean {
-    return canSign(payout) && !isSigned(payout) && !payout.outdated;
-  }
-
   function pickScan(payout: Payout) {
     pickFile('payout-scan-input', (file) => {
       financeStore.attachPayoutScan(payout, file).catch(() => undefined);
@@ -227,5 +222,5 @@ export function usePayoutActions() {
     };
   }
 
-  return { create, sign, awaitsSignature, actionsFor };
+  return { create, actionsFor };
 }

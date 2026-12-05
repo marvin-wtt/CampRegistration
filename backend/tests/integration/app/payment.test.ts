@@ -1,13 +1,17 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   EventFactory,
   EventManagerFactory,
+  MessageTemplateFactory,
   RegistrationFactory,
   UserFactory,
 } from '../../../prisma/factories/index.js';
 import { request } from '../utils/request.js';
 import prisma from '../utils/prisma.js';
 import { generateAccessToken } from './utils/token.js';
+import { expectEmailCount, expectEmailTo, mailer } from '../utils/mail.js';
+import { EVENT_PRESETS } from '#app/event/presets/index';
+import type { BuiltMail } from '#core/mail/mail.types';
 import { resolve } from '#core/ioc/container';
 import { PaymentService } from '#app/payment/payment.service';
 import type { Event, Registration } from '#generated/prisma/client.js';
@@ -160,6 +164,69 @@ describe('payments', () => {
         registrationRef: registration.id,
         currency: 'EUR',
       });
+    });
+  });
+
+  describe('payment email', () => {
+    const preset = EVENT_PRESETS.camp.messageTemplates.payment_received;
+
+    const withTemplate = async () => {
+      const context = await setup();
+      await MessageTemplateFactory.create({
+        event: { connect: { id: context.event.id } },
+        trigger: 'payment_received',
+        group: 'de',
+        subject: preset.subject.en,
+        body: preset.body.en,
+      });
+
+      return context;
+    };
+
+    const sentMail = (index = 0) =>
+      vi.mocked(mailer.sendMail).mock.calls[index]?.[0] as BuiltMail;
+
+    it('names what is still open after a partial payment', async () => {
+      const { event, token, registration } = await withTemplate();
+
+      await pay(event, registration, token, 5000);
+
+      expectEmailTo(registration.emails?.[0] as string);
+      const mail = sentMail();
+      expect(mail.html).toContain('<strong>€50.00</strong> on 01/06/2026');
+      expect(mail.html).toContain('<strong>€150.00</strong> is still open');
+      expect(mail.html).toContain(registration.paymentReference);
+      expect(mail.html).not.toContain('paid in full');
+    });
+
+    it('says the registration is paid once nothing is open', async () => {
+      const { event, token, registration } = await withTemplate();
+
+      await pay(event, registration, token, 20000);
+
+      expectEmailCount(1);
+      expect(sentMail().html).toContain('paid in full');
+      expect(sentMail().html).not.toContain('still open');
+    });
+
+    it('is not sent when the manager suppresses it', async () => {
+      const { event, token, registration } = await withTemplate();
+
+      await request()
+        .post(`${feeUrl(event, registration)}?suppressMessage=true`)
+        .send({ amount: 5000, method: 'CASH', paidOn: '2026-06-01' })
+        .auth(token, { type: 'bearer' })
+        .expect(201);
+
+      expectEmailCount(0);
+    });
+
+    it('is not sent without a template', async () => {
+      const { event, token, registration } = await setup();
+
+      await pay(event, registration, token, 5000);
+
+      expectEmailCount(0);
     });
   });
 

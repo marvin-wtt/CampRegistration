@@ -218,6 +218,7 @@ export default {
         priority: 'Priorytet',
         replyTo: 'Adres odpowiedzi',
         attachments: 'Załączniki',
+        paused: 'Wstrzymany',
       },
       values: {
         trigger: {
@@ -228,6 +229,7 @@ export default {
             'Rejestracja z listy oczekujących zaakceptowana',
           registration_updated: 'Rejestracja zaktualizowana',
           registration_canceled: 'Rejestracja anulowana',
+          payment_received: 'Płatność otrzymana',
         },
       },
     },

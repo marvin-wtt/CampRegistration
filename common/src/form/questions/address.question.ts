@@ -7,7 +7,6 @@ import type { Localized } from '../../locales.js';
 
 const address: ICustomQuestionTypeConfiguration = {
   name: 'address',
-  title: 'Address',
   elementsJSON: [
     {
       type: 'text',

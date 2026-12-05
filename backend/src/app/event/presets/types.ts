@@ -10,7 +10,8 @@ type MessageTemplateTrigger =
   | 'registration_waitlisted'
   | 'registration_waitlist_accepted'
   | 'registration_updated'
-  | 'registration_canceled';
+  | 'registration_canceled'
+  | 'payment_received';
 
 interface PresetMessageTemplate {
   subject: Record<AppLocale, string>;

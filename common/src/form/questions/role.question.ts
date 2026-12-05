@@ -24,7 +24,6 @@ type RoleQuestionConfiguration = ICustomQuestionTypeConfiguration & {
 
 const roleQuestion: RoleQuestionConfiguration = {
   name: 'role',
-  title: 'Role',
   questionJSON: {
     type: 'dropdown',
     placeholder: {

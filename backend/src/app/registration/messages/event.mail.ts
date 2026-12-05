@@ -1,8 +1,8 @@
 import type { Event, Registration } from '#generated/prisma/client.js';
 import logger from '#core/logger';
-import type { RegistrationChange } from '../registration.changes.js';
 import {
   RegistrationTemplateMessage,
+  type RegistrationMessageExtras,
   type RegistrationTemplatePayload,
 } from './template.mail.js';
 import {
@@ -23,9 +23,9 @@ export class RegistrationEventMessage extends RegistrationTemplateMessage {
     this: typeof RegistrationEventMessage,
     event: Event,
     registration: Registration,
-    changes?: RegistrationChange[],
+    extras?: RegistrationMessageExtras,
   ): Promise<void> {
-    const payloads = await this.payloadsFor(event, registration, changes);
+    const payloads = await this.payloadsFor(event, registration, extras);
 
     await this.enqueueMany(payloads);
   }
@@ -34,9 +34,9 @@ export class RegistrationEventMessage extends RegistrationTemplateMessage {
     this: typeof RegistrationEventMessage,
     event: Event,
     registration: Registration,
-    changes?: RegistrationChange[],
+    extras?: RegistrationMessageExtras,
   ): Promise<void> {
-    const payloads = await this.payloadsFor(event, registration, changes);
+    const payloads = await this.payloadsFor(event, registration, extras);
 
     await this.sendMany(payloads);
   }
@@ -45,7 +45,7 @@ export class RegistrationEventMessage extends RegistrationTemplateMessage {
     this: typeof RegistrationEventMessage,
     event: Event,
     registration: Registration,
-    changes?: RegistrationChange[],
+    extras?: RegistrationMessageExtras,
   ): Promise<RegistrationTemplatePayload[]> {
     const messageTemplate = await loadMessageTemplate(
       event,
@@ -58,13 +58,19 @@ export class RegistrationEventMessage extends RegistrationTemplateMessage {
       );
       return [];
     }
+    if (messageTemplate.paused) {
+      logger.debug(
+        `Message template for trigger ${this.trigger} and event ${event.id} is paused`,
+      );
+      return [];
+    }
 
     return (
       this.prepareForRegistration(
         event,
         registration,
         templateToRenderable(messageTemplate),
-        changes,
+        extras,
       ) ?? []
     );
   }

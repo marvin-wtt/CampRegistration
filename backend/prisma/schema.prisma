@@ -817,6 +817,8 @@ model MessageTemplate {
   replyTo   String?   @map("reply_to")
   subject   String    @db.Text
   body      String    @db.LongText
+  // A paused template is kept but not sent.
+  paused    Boolean   @default(false)
   createdAt DateTime  @default(now()) @map("created_at")
   updatedAt DateTime? @updatedAt @map("updated_at")
 

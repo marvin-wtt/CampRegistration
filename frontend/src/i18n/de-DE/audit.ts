@@ -218,6 +218,7 @@ export default {
         priority: 'Priorität',
         replyTo: 'Antwortadresse',
         attachments: 'Anhänge',
+        paused: 'Pausiert',
       },
       values: {
         trigger: {
@@ -227,6 +228,7 @@ export default {
           registration_waitlist_accepted: 'Wartelistenanmeldung akzeptiert',
           registration_updated: 'Anmeldung aktualisiert',
           registration_canceled: 'Anmeldung storniert',
+          payment_received: 'Zahlung eingegangen',
         },
       },
     },

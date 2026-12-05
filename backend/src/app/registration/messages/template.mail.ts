@@ -70,14 +70,36 @@ function formatDate(
   );
 }
 
+/** A recorded payment, with what was still open right after it. */
+export interface PaymentMessageData {
+  /** Minor units, like `outstanding`. */
+  amount: number;
+  currency: string;
+  paidOn: string;
+  outstanding: number;
+}
+
+/** What only some triggers render: the "updated" and "payment" tokens. */
+export type RegistrationMessageExtras = Pick<
+  RegistrationTemplatePayload,
+  'changes' | 'payment'
+>;
+
 export interface RegistrationTemplatePayload {
   registration: Registration;
   event: Event;
   message: RenderableMessage;
   email: string;
   changes?: RegistrationChange[];
+  payment?: PaymentMessageData;
   // Groups this send's per-address deliveries; absent on jobs queued before it.
   batchId?: string;
+}
+
+interface MailAnswers {
+  data: Record<string, unknown>;
+  role: unknown;
+  stored: Record<string, unknown>;
 }
 
 export class RegistrationTemplateMessage extends RegistrationMessage<RegistrationTemplatePayload> {
@@ -178,7 +200,34 @@ export class RegistrationTemplateMessage extends RegistrationMessage<Registratio
     };
   }
 
-  private mailAnswers?: { data: Record<string, unknown>; role: unknown };
+  /** Empty outside the "payment received" trigger. */
+  private paymentContext(): RegistrationMessageContext['payment'] {
+    const { payment } = this.payload;
+    if (!payment) {
+      return {
+        amount: null,
+        amountWithCurrency: null,
+        paidOn: null,
+        outstanding: null,
+        outstandingWithCurrency: null,
+      };
+    }
+    const locale = this.locale();
+
+    return {
+      amount: fromMinorUnits(payment.amount, payment.currency),
+      amountWithCurrency: formatMoney(payment.amount, payment.currency, locale),
+      paidOn: formatDate(payment.paidOn, locale, NUMERIC_DATE),
+      outstanding: fromMinorUnits(payment.outstanding, payment.currency),
+      outstandingWithCurrency: formatMoney(
+        payment.outstanding,
+        payment.currency,
+        locale,
+      ),
+    };
+  }
+
+  private mailAnswers?: MailAnswers;
 
   /**
    * The answers a template may print, as shown in the template's language:
@@ -186,7 +235,7 @@ export class RegistrationTemplateMessage extends RegistrationMessage<Registratio
    * here, at render time, so the mail shows the snapshot it was queued with. A
    * form that can't be read yields none — never all of them.
    */
-  private answers(): { data: Record<string, unknown>; role: unknown } {
+  private answers(): MailAnswers {
     if (this.mailAnswers) {
       return this.mailAnswers;
     }
@@ -199,7 +248,7 @@ export class RegistrationTemplateMessage extends RegistrationMessage<Registratio
         registration.group,
         this.contact().locale,
       ).load(registration.data);
-      form.withoutSensitiveAnswers();
+      const stored = { ...form.withoutSensitiveAnswers() };
       // A tag no question carries is missing.
       const tagged: Partial<Record<string, unknown[]>> =
         form.extractEventData('displayValue');
@@ -208,12 +257,13 @@ export class RegistrationTemplateMessage extends RegistrationMessage<Registratio
         // Dates like the other dates: in the registration's full locale.
         data: form.displayData(this.locale()),
         role: tagged.role?.[0],
+        stored,
       };
     } catch (error) {
       logger.warn(
         `Registration ${registration.id}: answers left out of the mail, form unreadable: ${describeError(error)}`,
       );
-      this.mailAnswers = { data: {}, role: undefined };
+      this.mailAnswers = { data: {}, role: undefined, stored: {} };
     }
 
     return this.mailAnswers;
@@ -281,6 +331,11 @@ export class RegistrationTemplateMessage extends RegistrationMessage<Registratio
         reference: registration.paymentReference,
         locale: registration.locale,
         group: country(registration.group),
+        values: {
+          role: registration.role,
+          group: registration.group,
+          data: answers.stored,
+        },
         createdAt: formatDate(
           registration.createdAt,
           locale,
@@ -294,6 +349,7 @@ export class RegistrationTemplateMessage extends RegistrationMessage<Registratio
           event.timezone,
         ),
       },
+      payment: this.paymentContext(),
     };
   }
 
@@ -424,7 +480,7 @@ export class RegistrationTemplateMessage extends RegistrationMessage<Registratio
     event: Event,
     registration: Registration,
     message: RenderableMessage,
-    changes?: RegistrationChange[],
+    extras: RegistrationMessageExtras = {},
   ): RegistrationTemplatePayload[] | null {
     const emails = Array.from(new Set(registration.emails));
     if (emails.length === 0) {
@@ -439,7 +495,7 @@ export class RegistrationTemplateMessage extends RegistrationMessage<Registratio
       registration,
       message,
       email,
-      changes,
+      ...extras,
       batchId,
     }));
   }

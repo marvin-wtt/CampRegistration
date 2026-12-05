@@ -99,6 +99,7 @@ import type {
 } from '@inscriva/common/entities';
 import { useRegistrationsStore } from '@/stores/registration-store';
 import { usePermissions } from '@/composables/permissions';
+import { hasTemplateForTrigger } from '@/utils/messageTemplates';
 import RegistrationDeleteDialog from '@/components/event/table/dialogs/RegistrationDeleteDialog.vue';
 import RegistrationAcceptDialog from '@/components/event/table/dialogs/RegistrationAcceptDialog.vue';
 import RegistrationMoveDialog from '@/components/event/table/dialogs/RegistrationMoveDialog.vue';
@@ -185,23 +186,15 @@ function ensureTemplates(): Promise<MessageTemplate[] | null> {
   });
 }
 
-function hasTemplateForTrigger(
+function hasTemplateFor(
   allTemplates: MessageTemplate[] | null,
   trigger: string,
 ): boolean {
-  // Unknown counts as yes: otherwise the dialog hides the "send email" choice
-  // and the backend sends one without asking.
-  if (allTemplates === null) {
-    return true;
-  }
-
-  const group = registration.group ?? null;
-
-  return allTemplates
-    .filter((tmpl) => tmpl.trigger === trigger)
-    .some(
-      (tmpl) => group === null || tmpl.group === null || tmpl.group === group,
-    );
+  return hasTemplateForTrigger(
+    allTemplates,
+    trigger,
+    registration.group ?? null,
+  );
 }
 
 function showDetails(): void {
@@ -224,10 +217,7 @@ function sendMessage(): void {
 
 async function deleteItem(): Promise<void> {
   const allTemplates = await ensureTemplates();
-  const hasTemplate = hasTemplateForTrigger(
-    allTemplates,
-    'registration_canceled',
-  );
+  const hasTemplate = hasTemplateFor(allTemplates, 'registration_canceled');
 
   quasar
     .dialog({
@@ -248,7 +238,7 @@ async function accept(): Promise<void> {
     registration.status === 'WAITLISTED'
       ? 'registration_waitlist_accepted'
       : 'registration_confirmed';
-  const hasTemplate = hasTemplateForTrigger(allTemplates, trigger);
+  const hasTemplate = hasTemplateFor(allTemplates, trigger);
 
   quasar
     .dialog({
@@ -274,10 +264,7 @@ interface EditCallbackData {
 
 async function editItem(): Promise<void> {
   const allTemplates = await ensureTemplates();
-  const hasTemplate = hasTemplateForTrigger(
-    allTemplates,
-    'registration_updated',
-  );
+  const hasTemplate = hasTemplateFor(allTemplates, 'registration_updated');
 
   quasar
     .dialog({

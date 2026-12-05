@@ -44,6 +44,7 @@ const update = z.object({
       body: z.string(),
       priority: z.enum(['low', 'normal', 'high']),
       attachmentIds: z.array(z.ulid()),
+      paused: z.boolean(),
     })
     .partial() satisfies ZodType<MessageTemplateUpdateData>,
 });

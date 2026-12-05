@@ -2,6 +2,7 @@ import type {
   AmountDueUpdateData,
   Payment,
   PaymentCreateData,
+  PaymentCreateQuery,
   PaymentRefundCreateData,
   PaymentUpdateData,
   RegistrationFee,
@@ -38,10 +39,12 @@ export function usePaymentService() {
     eventId: string,
     registrationId: string,
     data: PaymentCreateData,
+    query?: PaymentCreateQuery,
   ): Promise<RegistrationFee> {
     const response = await api.post(
       `events/${eventId}/payments/registrations/${registrationId}/`,
       data,
+      { params: query },
     );
 
     return response?.data?.data;

@@ -9,6 +9,7 @@ const FIELD_ALLOWLIST: (keyof MessageTemplate)[] = [
   'body',
   'priority',
   'replyTo',
+  'paused',
 ];
 
 type AuditedTemplate = MessageTemplate & { attachments?: { id: string }[] };

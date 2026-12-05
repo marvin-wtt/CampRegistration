@@ -435,8 +435,11 @@ function t(key: string, named: Record<string, unknown> = {}): string {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
   gap: 1.5mm 5mm;
-  /* Blank lines have no baseline; their labels sit on the line instead. */
-  align-items: end;
+  /*
+   * Labels align with a value's first line. A blank line has no text, so its
+   * baseline is synthesized from its bottom edge and the label sits on the line.
+   */
+  align-items: baseline;
   margin: 4mm 0 0;
   font-size: 9.5pt;
 }

@@ -359,15 +359,17 @@ describe('RegistrationController.update', () => {
     expect(RegistrationUpdatedMessage.enqueueFor).toHaveBeenCalledWith(
       event,
       registration,
-      [
-        {
-          path: 'first_name',
-          label: 'First name',
-          value: 'John',
-          isFile: false,
-          isSensitive: false,
-        },
-      ],
+      {
+        changes: [
+          {
+            path: 'first_name',
+            label: 'First name',
+            value: 'John',
+            isFile: false,
+            isSensitive: false,
+          },
+        ],
+      },
     );
   });
 

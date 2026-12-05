@@ -341,10 +341,12 @@ describe('/api/v1/events/:eventId/messages', () => {
         emails: ['test@example.com'],
       });
 
-      // Neither by name nor by walking every answer.
+      // Neither by name nor by walking every answer, shown or stored.
       const template =
         '{{ registration.data.first_name }}|{{ registration.data.allergies }}|' +
-        '{{#each registration.data}}{{this}};{{/each}}';
+        '{{#each registration.data}}{{this}};{{/each}}|' +
+        '{{#each registration.values.data}}{{this}};{{/each}}|' +
+        '{{#if (eq registration.values.data.allergies "nuts")}}leak{{/if}}';
       const { body } = await request()
         .post(`/api/v1/events/${event.id}/messages`)
         .send({
@@ -359,7 +361,52 @@ describe('/api/v1/events/:eventId/messages', () => {
       await assertMessages(body.data.id, [
         {
           subject: 'Hello',
-          body: 'Max||Max;',
+          body: 'Max||Max;|Max;|',
+          priority: 'normal',
+          replyTo: event.contactEmail as string,
+          emails: ['test@example.com'],
+        },
+      ]);
+    });
+
+    it('should compare stored answers, whatever language the labels are in', async () => {
+      const { event, accessToken } = await crateEventWithManager({
+        form: {
+          elements: [
+            {
+              type: 'radiogroup',
+              name: 'diet',
+              choices: [
+                {
+                  value: 'veg',
+                  text: { default: 'Veggie', de: 'Vegetarisch' },
+                },
+              ],
+            },
+          ],
+        },
+      });
+      const registration = await RegistrationFactory.create({
+        event: { connect: { id: event.id } },
+        data: { diet: 'veg' },
+        emails: ['test@example.com'],
+      });
+
+      const { body } = await request()
+        .post(`/api/v1/events/${event.id}/messages`)
+        .send({
+          registrationIds: [registration.id],
+          subject: 'Hello',
+          body: '{{#if (eq registration.values.data.diet "veg")}}yes{{else}}no{{/if}}',
+          priority: 'normal',
+        })
+        .auth(accessToken, { type: 'bearer' })
+        .expect(201);
+
+      await assertMessages(body.data.id, [
+        {
+          subject: 'Hello',
+          body: 'yes',
           priority: 'normal',
           replyTo: event.contactEmail as string,
           emails: ['test@example.com'],

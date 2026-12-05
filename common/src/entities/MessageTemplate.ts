@@ -12,6 +12,7 @@ export interface MessageTemplate extends Identifiable {
   body: string;
   replyTo: string | null;
   priority: string;
+  paused: boolean;
   attachments: ServiceFile[] | null;
   updatedAt: string | null;
   createdAt: string | null;
@@ -30,5 +31,6 @@ export interface MessageTemplateUpdateData {
   subject?: string | undefined;
   body?: string | undefined;
   priority?: string | undefined | null;
+  paused?: boolean | undefined;
   attachmentIds?: string[] | undefined | null;
 }

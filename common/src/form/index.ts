@@ -53,10 +53,12 @@ export {
   joinPath,
   valueAtPath,
   valuesAtPath,
+  withoutWildcard,
 } from './answerPaths.js';
 export {
   buildFieldIndex,
   extractFormFields,
+  taggedField,
   extractEventDataTypes,
   getSelectOptions,
 } from './fields.js';

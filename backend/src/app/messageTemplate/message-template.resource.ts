@@ -19,6 +19,7 @@ export class MessageTemplateResource extends JsonResource<
       subject: this.data.subject,
       body: this.data.body,
       priority: this.data.priority,
+      paused: this.data.paused,
       replyTo: this.data.replyTo ?? null,
       attachments: FileResource.collection(this.data.attachments).transform(),
       updatedAt: this.data.updatedAt?.toISOString() ?? null,

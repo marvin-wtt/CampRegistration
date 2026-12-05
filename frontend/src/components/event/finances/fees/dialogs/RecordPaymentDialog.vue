@@ -61,6 +61,24 @@
           rounded
           data-test="payment-note"
         />
+
+        <!-- Without an address there is nobody to tell. -->
+        <template v-if="fee.email">
+          <q-checkbox
+            v-if="hasTemplate"
+            v-model="sendMessage"
+            :label="t('sendMessage')"
+            color="primary"
+            dense
+            data-test="payment-send-message"
+          />
+          <span
+            v-else
+            class="text-caption text-on-surface-variant"
+          >
+            {{ t('noTemplate') }}
+          </span>
+        </template>
       </div>
 
       <template #actions>
@@ -102,7 +120,10 @@ import { useFeeStore } from '@/stores/fee-store';
 import { formatLocalDate } from '@/utils/date';
 import { feeName } from '@/utils/registrationFee';
 
-const { fee } = defineProps<{ fee: RegistrationFee }>();
+const { fee, hasTemplate = false } = defineProps<{
+  fee: RegistrationFee;
+  hasTemplate?: boolean;
+}>();
 
 defineEmits([...useDialogPluginComponent.emits]);
 
@@ -120,6 +141,7 @@ const amount = ref<number | null>(fee.balance.outstanding || null);
 const method = ref<PaymentMethod>('BANK_TRANSFER');
 const paidOn = ref<string | null>(today);
 const note = ref('');
+const sendMessage = ref(true);
 const saving = ref(false);
 
 const methods = computed(() =>
@@ -136,12 +158,16 @@ async function submit() {
   saving.value = true;
   try {
     onDialogOK(
-      await feeStore.recordPayment(fee.id, {
-        amount: amount.value,
-        method: method.value,
-        paidOn: paidOn.value,
-        note: note.value.trim() || null,
-      }),
+      await feeStore.recordPayment(
+        fee.id,
+        {
+          amount: amount.value,
+          method: method.value,
+          paidOn: paidOn.value,
+          note: note.value.trim() || null,
+        },
+        { suppressMessage: hasTemplate ? !sendMessage.value : undefined },
+      ),
     );
   } catch {
     // Reported by the store.
@@ -157,6 +183,8 @@ prefillHint: 'Filled in with what is still open.'
 paidOn: 'Booked on'
 noteHint: 'E.g. who paid, if it was someone else'
 submit: 'Record'
+sendMessage: 'Send payment confirmation email'
+noTemplate: 'No message template configured — no notification will be sent.'
 </i18n>
 
 <i18n lang="yaml" locale="de">
@@ -165,6 +193,8 @@ prefillHint: 'Mit dem noch offenen Betrag vorausgefüllt.'
 paidOn: 'Gebucht am'
 noteHint: 'Z. B. wer bezahlt hat, wenn es jemand anderes war'
 submit: 'Erfassen'
+sendMessage: 'Zahlungsbestätigung per E-Mail senden'
+noTemplate: 'Keine Nachrichtenvorlage konfiguriert — es wird keine Benachrichtigung gesendet.'
 </i18n>
 
 <i18n lang="yaml" locale="fr">
@@ -173,6 +203,8 @@ prefillHint: 'Prérempli avec ce qui reste à payer.'
 paidOn: 'Reçu le'
 noteHint: "Par ex. qui a payé, si c'était quelqu'un d'autre"
 submit: 'Enregistrer'
+sendMessage: 'Envoyer un e-mail de confirmation du paiement'
+noTemplate: 'Aucun modèle de message configuré — aucune notification ne sera envoyée.'
 </i18n>
 
 <i18n lang="yaml" locale="pl">
@@ -181,6 +213,8 @@ prefillHint: 'Wypełnione kwotą, która pozostała do zapłaty.'
 paidOn: 'Zaksięgowano'
 noteHint: 'Np. kto zapłacił, jeśli była to inna osoba'
 submit: 'Zarejestruj'
+sendMessage: 'Wyślij e-mail z potwierdzeniem płatności'
+noTemplate: 'Brak skonfigurowanego szablonu wiadomości — nie zostanie wysłane żadne powiadomienie.'
 </i18n>
 
 <i18n lang="yaml" locale="cs">
@@ -189,4 +223,6 @@ prefillHint: 'Předvyplněno zbývající částkou.'
 paidOn: 'Připsáno'
 noteHint: 'Např. kdo platil, pokud to byl někdo jiný'
 submit: 'Zaznamenat'
+sendMessage: 'Odeslat e-mail s potvrzením platby'
+noTemplate: 'Žádná šablona zprávy není nakonfigurována — žádné oznámení nebude odesláno.'
 </i18n>

@@ -43,7 +43,11 @@ import {
 import { request } from '../utils/request.js';
 import { NoOpMailer } from '#core/mail/drivers/noop.mailer.js';
 import { uploadFile } from './utils/file.js';
-import { expectEmailCount, expectEmailWith } from '../utils/mail.js';
+import {
+  expectEmailCount,
+  expectEmailWith,
+  expectNoEmailWith,
+} from '../utils/mail.js';
 import moment from 'moment';
 
 const mailer = NoOpMailer.prototype;
@@ -1310,6 +1314,35 @@ describe('/api/v1/events/:eventId/registrations', () => {
           .post(`/api/v1/events/${event.id}/registrations`)
           .send({ data, group: 'fr' })
           .expect(201);
+      });
+
+      it('should not send a message when message template is paused', async () => {
+        const event = await EventFactory.create({
+          ...eventWithEmailAndCountry,
+          messageTemplates: {
+            create: MessageTemplateFactory.build({
+              trigger: 'registration_confirmed',
+              subject: 'Registration confirmed',
+              group: 'fr',
+              paused: true,
+            }),
+          },
+        });
+
+        const data = {
+          email: 'test@example.com',
+          first_name: 'Jhon',
+          last_name: 'Doe',
+          country: 'fr',
+        };
+
+        await request()
+          .post(`/api/v1/events/${event.id}/registrations`)
+          .send({ data, group: 'fr' })
+          .expect(201);
+
+        // The event contact is still notified; only the registrant's mail pauses.
+        expectNoEmailWith({ to: data.email });
       });
 
       it('should send a confirmation email to the user with country', async () => {
