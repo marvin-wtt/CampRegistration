@@ -331,6 +331,7 @@ export const useAuthStore = defineStore('auth', () => {
   }
 
   async function setup(
+    token: string,
     name: string,
     email: string,
     password: string,
@@ -343,7 +344,7 @@ export const useAuthStore = defineStore('auth', () => {
       await apiService.requestCsrfToken();
 
       try {
-        const result = await createInitialAdmin(name, email, password);
+        const result = await createInitialAdmin(token, name, email, password);
 
         await handleAuthentication(result);
       } catch (e) {

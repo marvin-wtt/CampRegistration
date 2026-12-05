@@ -11,6 +11,7 @@ export const webRoutes = {
   'event.privacy': '/events/:eventId/privacy',
   'event.program': '/events/:eventId/program',
   login: '/login',
+  setup: '/setup',
   'reset-password': '/reset-password',
   'newsletter.confirm': '/newsletters/confirm/:token',
   'newsletter.unsubscribe': '/newsletters/unsubscribe/:token',
