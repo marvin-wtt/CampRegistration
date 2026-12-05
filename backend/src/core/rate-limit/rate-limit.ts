@@ -6,6 +6,7 @@ import {
 } from 'express-rate-limit';
 import type { Request } from 'express';
 import config from '#config/index';
+import { redisStore } from '#core/rate-limit/redis-store';
 
 export type RateLimitPolicy = Omit<Partial<Options>, 'skip' | 'keyGenerator'>;
 
@@ -20,6 +21,12 @@ export function createRateLimiter(
   return rateLimit({
     windowMs: DEFAULT_WINDOW_MS,
     ...policy,
+    // In memory unless Redis is configured. A Redis outage lets requests
+    // through rather than failing every one of them.
+    ...(config.rateLimit.store === 'redis' && {
+      store: redisStore(name),
+      passOnStoreError: true,
+    }),
     skip: () => config.rateLimit.disabled,
     keyGenerator: (req: Request) => `${name}:${ipKeyGenerator(req.ip ?? '')}`,
   });

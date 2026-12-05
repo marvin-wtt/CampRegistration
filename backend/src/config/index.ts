@@ -257,6 +257,9 @@ const config = {
   },
   rateLimit: {
     disabled: env.RATE_LIMIT_DISABLED,
+    // Counters must be shared once there are several instances; whenever
+    // Redis is configured, they are.
+    store: env.REDIS_HOST ? ('redis' as const) : ('memory' as const),
   },
   captcha: {
     driver: env.CAPTCHA_DRIVER,
