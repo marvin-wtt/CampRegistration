@@ -189,6 +189,9 @@ recurring tasks (e.g. token cleanup, pruning old job records).
   `scheduler.schedule('job-name', '0 3 * * *', () => resolve(Service).method())`.
 - Registration is idempotent (duplicate names ignored); the scheduler owns job
   lifecycle logging and is stopped deterministically on shutdown.
+- Every instance schedules every job, but each tick runs on one: the first to
+  insert its `scheduled_job_runs` row (`RunClaims` → `DatabaseRunClaims`). Patterns
+  have minute resolution — a seconds field would break the tick key.
 
 Both run their handlers inside a job context (`core/context/jobContext.ts`,
 AsyncLocalStorage). The logger stamps it on every entry as `job`, including

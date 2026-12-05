@@ -865,6 +865,15 @@ model JobRateLimit {
   @@map("job_rate_limits")
 }
 
+/// One row per scheduled tick that ran: the key lets a single instance claim it.
+model ScheduledJobRun {
+  name  String   @db.VarChar(255)
+  runAt DateTime @map("run_at") @db.DateTime(0)
+
+  @@id([name, runAt])
+  @@map("scheduled_job_runs")
+}
+
 model Newsletter {
   id             String    @id @unique(map: "newsletters_id_unique") @default(ulid()) @db.Char(26)
   organizationId String    @map("organization_id") @db.Char(26)

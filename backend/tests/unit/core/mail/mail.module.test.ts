@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { IMailer } from '#core/mail/mailer.types';
+import { EveryTick } from '../../scheduler/everyTick.js';
 
 const { resolveMock } = vi.hoisted(() => ({ resolveMock: vi.fn() }));
 
@@ -60,7 +61,7 @@ describe('MailModule.registerJobs', () => {
         getBouncePollJob: () => vi.fn().mockResolvedValue(undefined),
       }),
     );
-    scheduler = new JobScheduler();
+    scheduler = new JobScheduler(new EveryTick());
 
     new MailModule().registerJobs(scheduler);
 
@@ -71,7 +72,7 @@ describe('MailModule.registerJobs', () => {
 
   it('schedules nothing when the active mailer has no poll job to describe', () => {
     resolveMock.mockReturnValue(fakeMailService({}));
-    scheduler = new JobScheduler();
+    scheduler = new JobScheduler(new EveryTick());
 
     new MailModule().registerJobs(scheduler);
 
