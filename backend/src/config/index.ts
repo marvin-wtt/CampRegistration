@@ -253,6 +253,7 @@ const config = {
   },
   log: {
     level: env.LOG_LEVEL,
+    files: env.LOG_FILES,
   },
   rateLimit: {
     disabled: env.RATE_LIMIT_DISABLED,

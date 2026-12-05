@@ -70,24 +70,33 @@ const prodFormat = winston.format.combine(
   winston.format.json(),
 );
 
-const fileTransport = new winston.transports.DailyRotateFile({
-  filename: '%DATE%-app.log',
-  datePattern: 'YYYY-MM-DD',
-  maxSize: '20m',
-  maxFiles: '14d',
-  zippedArchive: true,
-  dirname: appPath('logs'),
-});
+// Opt-in (`LOG_FILES`): containers log to stdout, and a transport creates its
+// directory as soon as it is constructed.
+function fileTransports(): winston.transport[] {
+  if (!config.log.files) {
+    return [];
+  }
 
-const fileErrorTransport = new winston.transports.DailyRotateFile({
-  level: 'error',
-  filename: '%DATE%-app-error.log',
-  datePattern: 'YYYY-MM-DD',
-  maxSize: '20m',
-  maxFiles: '14d',
-  zippedArchive: true,
-  dirname: appPath('logs'),
-});
+  const rotation = {
+    datePattern: 'YYYY-MM-DD',
+    maxSize: '20m',
+    maxFiles: '14d',
+    zippedArchive: true,
+    dirname: appPath('logs'),
+  };
+
+  return [
+    new winston.transports.DailyRotateFile({
+      ...rotation,
+      filename: '%DATE%-app.log',
+    }),
+    new winston.transports.DailyRotateFile({
+      ...rotation,
+      level: 'error',
+      filename: '%DATE%-app-error.log',
+    }),
+  ];
+}
 
 const consoleTransport = new winston.transports.Console({
   stderrLevels: ['error'],
@@ -100,12 +109,7 @@ const errorTrackingTransport = new ErrorTrackingTransport({ level: 'error' });
 const logger = winston.createLogger({
   level: config.log.level ?? (isDevEnv ? 'debug' : 'info'),
   format: isDevEnv ? devFormat : prodFormat,
-  transports: [
-    consoleTransport,
-    fileTransport,
-    fileErrorTransport,
-    errorTrackingTransport,
-  ],
+  transports: [consoleTransport, ...fileTransports(), errorTrackingTransport],
 });
 
 export default logger;
