@@ -25,7 +25,7 @@ The tests run against a real backend and frontend build. Before running them:
    separate database on port 3307:
 
    ```bash
-   docker-compose -f backend/docker-compose.yml --profile test up -d
+   docker compose -f backend/docker-compose.yml --profile test up -d
    ```
 
 The backend uses the `.env.e2e` configuration when run for end-to-end testing.

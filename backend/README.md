@@ -33,29 +33,17 @@ running is the Docker Compose setup documented in the
 
 ## Setup
 
-1. Install dependencies (preferably from the repository root so the workspace is
-   linked):
+The [root README](../README.md#getting-started) walks through the full setup.
+For the backend alone, from the repository root:
 
-   ```bash
-   npm install
-   ```
-
-2. Configure environment variables:
-
-   ```bash
-   cp .env.dev .env
-   ```
-
-   Update the database connection string and other values to match your
-   environment.
-
-3. Build the [`common`](../common) workspace, then set up the database:
-
-   ```bash
-   npm run build --workspace common
-   npm run db:migrate
-   npm run db:seed
-   ```
+```bash
+npm install
+docker compose -f backend/docker-compose.yml --profile dev up -d
+cp backend/.env.dev backend/.env
+npm run build --workspace common
+npm run migrate --workspace backend
+npm run db:seed --workspace backend
+```
 
 ## Configuration
 
@@ -78,13 +66,19 @@ include:
 - `EMAIL_FROM`, `EMAIL_REPLY_TO`, `EMAIL_ADMIN` — email addresses
 - `EMAIL_ENVELOPE_FROM` — envelope sender (return-path) used for bounce
   handling; defaults to `EMAIL_FROM`
+- `TRUST_PROXY` — which reverse proxies may report the client IP; the default
+  trusts proxies on private networks
+- `SURVEYJS_LICENSE_KEY` — license key for the form editor, served to the
+  frontend at runtime
 - `CAPTCHA_DRIVER` — bot protection for signup, forgot password, event
   registrations and the contact form (`turnstile`; unset disables it). With
   `turnstile`, set `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET` and optionally
   `TURNSTILE_HOSTNAMES` (defaults to the hostname of `APP_URL`). The frontend
   picks up the driver and site key from `GET /api/v1/captcha`.
 
-See `.env.dev` for the complete list of options.
+[`.env.example`](./.env.example) documents every option; `.env.dev` is a
+working configuration for the local Docker services. Deploying? See
+[Self-hosting](../docs/self-hosting.md).
 
 ## Development
 
@@ -119,12 +113,14 @@ npm run db:studio    # Open Prisma Studio (database GUI)
 
 > Primary keys are **ULID strings** (26 chars), never integers. Multilingual
 > fields are stored as **JSON columns**. After changing `schema.prisma`, run
-> `prisma migrate dev` — never edit the generated migration SQL by hand.
+> `prisma migrate dev`. Never edit a migration that has already been applied;
+> data migrations are described in
+> [`prisma/data-migrations/README.md`](./prisma/data-migrations/README.md).
 
 ## Testing
 
 ```bash
-npm run test         # Integration tests
+npm run test         # Unit and integration tests, with merged coverage
 npm run test:unit    # Unit tests
 npm run test:int     # Integration tests
 npm run test:unit:ui # Unit tests with the Vitest UI
@@ -133,7 +129,8 @@ npm run test:int:ui  # Integration tests with the Vitest UI
 
 - **Unit tests** mock dependencies (`vitest-mock-extended`) and perform no real
   I/O.
-- **Integration tests** require MariaDB. They run in parallel, one database per
+- **Integration tests** require MariaDB on port 3307
+  (`docker compose -f docker-compose.yml --profile test up -d`). They run in parallel, one database per
   Vitest worker: before the suite, `tests/integration/global-setup.ts` recreates
   and migrates `<database>_1` … `<database>_N` next to the database named in
   `DATABASE_URL` (port 3307), so that user needs CREATE and DROP on them. Set
@@ -148,46 +145,25 @@ npm run production   # Run the production build
 
 ## Architecture
 
-### Module System
+Each feature is an `AppModule` in `src/app/<feature>/` that binds its services,
+registers routes, permissions and recurring jobs through lifecycle hooks;
+cross-cutting mechanisms (database, queues, scheduler, mail, realtime) are
+`CoreModule`s in `src/core/`. A request flows
+`Router → Controller → Service → Prisma`:
 
-Each feature is an `AppModule` with four responsibilities:
+- Services are `@injectable()` singletons, injected by class
+  (`@inject(EventService)`).
+- Routers extend `ModuleRouter` and bind route params to models
+  (`:eventId` → `Event`).
+- Services throw `ApiError`; a central error middleware builds the response.
+- Authorization uses scoped RBAC guards, never ad-hoc role checks. System
+  roles are `USER` and `ADMIN`; permissions are scoped to an event, a
+  newsletter or an organization.
+- Emails are MJML templates in `src/views/emails/`, sent through `Mailable`s.
+  In development MailDev catches them at http://localhost:1080.
+- `#app/*`, `#core/*`, … map to `src/*` (the `imports` field in `package.json`).
 
-```ts
-class ExampleModule implements AppModule {
-  bindContainers(container: Container): void {} // DI bindings
-  configure(app: Application): void {} // middleware
-  registerRoutes(app: Application): void {} // mount router
-  registerPermissions(): void {} // RBAC permissions
-}
-```
-
-### Request Flow
-
-```
-Request → Router → Controller → Service (business logic) → Prisma → Response
-```
-
-- Services are decorated with `@injectable()` and injected via the constructor
-  using `@inject(TYPES.ServiceName)`. All bindings are singletons; symbols live in
-  `src/container/types.ts`.
-- Routers extend `ModuleRouter` and use model binding for route params
-  (`:eventId` → `Event` entity).
-- Throw `ApiError` from services; centralized error middleware handles the
-  response.
-- Authorization uses RBAC permission guards — never write ad-hoc role checks.
-  System roles: `USER`, `ADMIN`. Permissions are scoped to an event
-  (`DIRECTOR`, `COORDINATOR`, `TREASURER`, `COUNSELOR`, `VIEWER`), a newsletter
-  (`OWNER`, `EDITOR`, `VIEWER`), or an organization (`ADMIN`, `MEMBER`).
-
-### Email
-
-- MJML templates live in `src/views/emails/`.
-- Use the `Mailable` pattern and register each mailable in the mailable registry.
-- In development, outgoing email is captured by MailDev at http://localhost:1080.
-
-### Path Alias
-
-`#*` maps to `src/*` (see the `imports` field in `package.json`).
+[`CLAUDE.md`](./CLAUDE.md) documents these conventions in depth.
 
 ## License
 

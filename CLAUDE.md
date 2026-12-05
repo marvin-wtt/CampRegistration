@@ -83,7 +83,7 @@ Before opening a PR, `/verify` runs the same gates CI does.
 ## Local Services (Docker)
 
 ```bash
-docker-compose -f backend/docker-compose.yml --profile dev up -d
+docker compose -f backend/docker-compose.yml --profile dev up -d
 ```
 
 Starts: MariaDB 10.11 (port 3306), Redis 7 (port 6379), MailDev (web: 1080, SMTP: 1025), PhpMyAdmin (port 8080).
