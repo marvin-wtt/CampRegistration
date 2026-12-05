@@ -40,4 +40,8 @@ export const MainEnvSchema = z.object({
         'comma-separated addresses/subnets of the reverse proxies whose ' +
         '`X-Forwarded-For` is trusted.',
     ),
+  SURVEYJS_LICENSE_KEY: z
+    .string()
+    .optional()
+    .describe('SurveyJS license key, served to the form editor at runtime.'),
 });

@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { parseEnv } from 'node:util';
 import Handlebars from 'handlebars';
 import type { Plugin } from 'vite';
-import type { ShellContext } from '@inscriva/common/shell';
+import type { PublicConfig, ShellContext } from '@inscriva/common/shell';
 // From source: `quasar prepare` runs on install, before common/dist is built.
 import { BRAND_SOURCE_COLOR } from '../common/src/brand/index.js';
 import { freshPaint } from '@anoyomoose/q2-fresh-paint-core';
@@ -72,10 +72,6 @@ export default defineConfig((ctx) => {
 
       // publicPath: '/',
       // analyze: true,
-      defineEnv: {
-        SURVEYJS_LICENSE_KEY: import.meta.env.SURVEYJS_LICENSE_KEY,
-      },
-
       // index.html is a Handlebars template the backend renders at runtime.
       // Unquoted, `content="{{x}}"` would become `content={{x}}` and the
       // rendered value would end at its first space. Deep-merged with
@@ -303,8 +299,16 @@ function shellTemplatePlugin(): Plugin[] {
         // Before Vite injects its client scripts: only our template is rendered.
         order: 'pre',
         handler(html) {
-          const appName = devAppName();
-          const context: ShellContext = { appName, title: appName };
+          const appName = backendEnv('APP_NAME') ?? 'Inscriva';
+          const surveyJsLicenseKey = backendEnv('SURVEYJS_LICENSE_KEY');
+          const config: PublicConfig = surveyJsLicenseKey
+            ? { surveyJsLicenseKey }
+            : {};
+          const context: ShellContext = {
+            appName,
+            title: appName,
+            config: JSON.stringify(config),
+          };
 
           // The backend's settings (`#core/mail/templating`): built-in blocks
           // only, values escaped.
@@ -327,22 +331,19 @@ function shellTemplatePlugin(): Plugin[] {
   ];
 }
 
-/** The backend's `APP_NAME`: from the environment, else its own `.env`. */
-function devAppName(): string {
-  if (process.env.APP_NAME) {
-    return process.env.APP_NAME;
+/** A backend setting: from the environment, else the backend's own `.env`. */
+function backendEnv(name: string): string | undefined {
+  if (process.env[name]) {
+    return process.env[name];
   }
 
   try {
     const env = parseEnv(
       readFileSync(new URL('../backend/.env', import.meta.url), 'utf8'),
     );
-    if (env.APP_NAME) {
-      return env.APP_NAME;
-    }
+    return env[name] || undefined;
   } catch {
-    // No backend env file: fall through to the built-in name.
+    // No backend env file.
+    return undefined;
   }
-
-  return 'Inscriva';
 }

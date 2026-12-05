@@ -175,6 +175,7 @@ const config = {
   port: env.APP_PORT,
   origin: env.APP_URL,
   trustProxy: trustProxy(env.TRUST_PROXY.trim()),
+  surveyJsLicenseKey: env.SURVEYJS_LICENSE_KEY,
   database: {
     url: env.DATABASE_URL,
   },

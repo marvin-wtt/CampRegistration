@@ -276,6 +276,10 @@ Crawlers never run the SPA, so `/` (`app/seo`), `/events/:eventId` (and the lega
   renames the web UI (the SPA reads `application-name` into `app_name`,
   `frontend/src/utils/appName.ts`) without rebuilding the frontend. The SPA's
   `express.static` runs with `index: false`, so `/` is never sent unrendered.
+  Other deployment settings the SPA needs go in `PublicConfig`
+  (`@inscriva/common/shell`): `renderShell` writes it as JSON into
+  `<meta name="app-config">` on every page, `publicConfig()` reads it. Never
+  `defineEnv` — the image is built once. Everything in it is public.
 - **`#core/seo/metaRoute`** — `metaRoute(resolver)` owns the mechanism: resolve,
   render, set cache headers (`public, no-cache`: shareable, but the entry
   document must not outlive a deploy). A resolver returns `PageMeta` or `null`,
