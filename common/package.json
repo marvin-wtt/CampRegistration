@@ -1,6 +1,6 @@
 {
   "name": "@inscriva/common",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "description": "Shared types, entities, SurveyJS form extensions, permissions and utilities for the Inscriva event registration platform",
   "keywords": [
     "inscriva",
