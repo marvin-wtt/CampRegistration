@@ -1212,6 +1212,379 @@
         />
       </g>
 
+      <!-- ================================================== CONSENT -->
+      <!-- The ticked question on the left, its wording kept on the right. -->
+      <g v-else-if="variant === 'consent'">
+        <rect
+          x="16"
+          y="38"
+          width="132"
+          height="148"
+          rx="11"
+          fill="var(--md3-surface-container-low)"
+          stroke="var(--md3-outline-variant)"
+        />
+        <rect
+          x="28"
+          y="52"
+          width="72"
+          height="7"
+          rx="3.5"
+          fill="var(--md3-on-surface-variant)"
+          opacity="0.5"
+        />
+        <g
+          v-for="(y, i) in [76, 124]"
+          :key="y"
+        >
+          <rect
+            x="28"
+            :y="y"
+            width="18"
+            height="18"
+            rx="5"
+            :fill="i === 0 ? 'var(--md3-primary)' : 'none'"
+            :stroke="i === 0 ? 'none' : 'var(--md3-outline)'"
+            stroke-width="1.5"
+          />
+          <path
+            v-if="i === 0"
+            :d="`M32 ${y + 9}l4 4 7-8`"
+            stroke="var(--md3-on-primary)"
+            stroke-width="2.2"
+            fill="none"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <rect
+            v-for="(w, j) in [82, 70, 48]"
+            :key="j"
+            x="54"
+            :y="y + 2 + j * 11"
+            :width="w"
+            height="5"
+            rx="2.5"
+            fill="var(--md3-outline-variant)"
+          />
+        </g>
+
+        <path
+          d="M154 112h12m-5-5 5 5-5 5"
+          stroke="var(--md3-primary)"
+          stroke-width="2"
+          fill="none"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+
+        <rect
+          x="172"
+          y="38"
+          width="132"
+          height="148"
+          rx="11"
+          fill="var(--md3-surface-container-low)"
+          stroke="var(--md3-outline-variant)"
+        />
+        <circle
+          cx="190"
+          cy="56"
+          r="8"
+          fill="var(--md3-secondary-container)"
+        />
+        <rect
+          x="204"
+          y="53"
+          width="64"
+          height="6"
+          rx="3"
+          fill="var(--md3-on-surface-variant)"
+          opacity="0.5"
+        />
+        <rect
+          x="182"
+          y="76"
+          width="112"
+          height="64"
+          rx="9"
+          fill="var(--md3-tertiary-container)"
+        />
+        <path
+          d="M192 88h5v7h-4l-2 5m11-12h5v7h-4l-2 5"
+          stroke="var(--md3-on-tertiary-container)"
+          stroke-width="2"
+          fill="none"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <rect
+          v-for="(w, j) in [82, 70, 48]"
+          :key="j"
+          x="194"
+          :y="106 + j * 10"
+          :width="w"
+          height="5"
+          rx="2.5"
+          fill="var(--md3-on-tertiary-container)"
+          opacity="0.45"
+        />
+        <rect
+          x="182"
+          y="154"
+          width="58"
+          height="16"
+          rx="8"
+          fill="var(--md3-surface-container-high)"
+        />
+        <rect
+          x="190"
+          y="160"
+          width="42"
+          height="4"
+          rx="2"
+          fill="var(--md3-on-surface-variant)"
+          opacity="0.5"
+        />
+      </g>
+
+      <!-- ============================================ FORM ↔ NOTICE -->
+      <!-- A question asks for data the notice lacks, so registration pauses. -->
+      <g v-else-if="variant === 'coverage'">
+        <g
+          v-for="(y, i) in [40, 70, 100]"
+          :key="y"
+        >
+          <rect
+            x="16"
+            :y="y"
+            width="150"
+            height="24"
+            rx="8"
+            :fill="
+              i === 2
+                ? 'var(--md3-error-container)'
+                : 'var(--md3-surface-container)'
+            "
+            :stroke="i === 2 ? 'none' : 'var(--md3-outline-variant)'"
+          />
+          <rect
+            x="26"
+            :y="y + 10"
+            :width="[70, 54, 62][i]"
+            height="5"
+            rx="2.5"
+            :fill="
+              i === 2
+                ? 'var(--md3-on-error-container)'
+                : 'var(--md3-outline-variant)'
+            "
+            :opacity="i === 2 ? 0.55 : 1"
+          />
+          <rect
+            x="122"
+            :y="y + 6"
+            width="34"
+            height="12"
+            rx="6"
+            :fill="i === 2 ? 'var(--md3-error)' : statusFill(i)"
+          />
+        </g>
+
+        <rect
+          x="182"
+          y="40"
+          width="122"
+          height="84"
+          rx="11"
+          fill="var(--md3-surface-container-low)"
+          stroke="var(--md3-outline-variant)"
+        />
+        <rect
+          x="194"
+          y="52"
+          width="60"
+          height="6"
+          rx="3"
+          fill="var(--md3-on-surface-variant)"
+          opacity="0.5"
+        />
+        <rect
+          v-for="(x, i) in [194, 236]"
+          :key="x"
+          :x="x"
+          y="70"
+          width="34"
+          height="12"
+          rx="6"
+          :fill="statusFill(i)"
+        />
+        <!-- the category the notice never mentions -->
+        <rect
+          x="194"
+          y="94"
+          width="34"
+          height="12"
+          rx="6"
+          fill="none"
+          stroke="var(--md3-error)"
+          stroke-dasharray="3 3"
+        />
+
+        <rect
+          x="16"
+          y="140"
+          width="288"
+          height="46"
+          rx="12"
+          fill="var(--md3-error-container)"
+        />
+        <circle
+          cx="42"
+          cy="163"
+          r="13"
+          fill="var(--md3-error)"
+        />
+        <path
+          d="M38 157v12m8-12v12"
+          stroke="var(--md3-on-error)"
+          stroke-width="3"
+          stroke-linecap="round"
+        />
+        <rect
+          x="64"
+          y="154"
+          width="120"
+          height="7"
+          rx="3.5"
+          fill="var(--md3-on-error-container)"
+          opacity="0.6"
+        />
+        <rect
+          x="64"
+          y="167"
+          width="176"
+          height="5"
+          rx="2.5"
+          fill="var(--md3-on-error-container)"
+          opacity="0.35"
+        />
+      </g>
+
+      <!-- ================================================ RETENTION -->
+      <!-- Event end, the reminder, then the sensitive and the full deadline. -->
+      <g v-else-if="variant === 'retention'">
+        <rect
+          x="16"
+          y="42"
+          width="96"
+          height="8"
+          rx="4"
+          fill="var(--md3-on-surface-variant)"
+          opacity="0.5"
+        />
+        <rect
+          x="16"
+          y="58"
+          width="150"
+          height="5"
+          rx="2.5"
+          fill="var(--md3-outline-variant)"
+        />
+
+        <line
+          x1="40"
+          y1="112"
+          x2="276"
+          y2="112"
+          stroke="var(--md3-outline-variant)"
+          stroke-width="3"
+          stroke-linecap="round"
+        />
+        <line
+          x1="40"
+          y1="112"
+          x2="200"
+          y2="112"
+          stroke="var(--md3-primary)"
+          stroke-width="3"
+          stroke-linecap="round"
+        />
+
+        <g
+          v-for="(stop, i) in retentionStops"
+          :key="stop.x"
+        >
+          <circle
+            :cx="stop.x"
+            cy="112"
+            r="16"
+            :fill="stop.fill"
+          />
+          <rect
+            :x="stop.x - 24"
+            y="140"
+            width="48"
+            height="14"
+            rx="7"
+            fill="var(--md3-surface-container-high)"
+          />
+          <rect
+            :x="stop.x - 16"
+            y="145"
+            width="32"
+            height="4"
+            rx="2"
+            fill="var(--md3-on-surface-variant)"
+            :opacity="i === 3 ? 0.3 : 0.5"
+          />
+          <rect
+            :x="stop.x - 18"
+            y="162"
+            width="36"
+            height="4"
+            rx="2"
+            fill="var(--md3-outline-variant)"
+          />
+        </g>
+
+        <!-- event end: a flag -->
+        <path
+          d="M35 121v-18h11l-2 4 2 4H35"
+          stroke="var(--md3-on-surface)"
+          stroke-width="2"
+          fill="none"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <!-- reminder: a bell -->
+        <path
+          d="M120 117h16l-2-3v-5a6 6 0 0 0-12 0v5zm5 3h6"
+          stroke="var(--md3-on-secondary-container)"
+          stroke-width="2"
+          fill="none"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <!-- sensitive details: already deleted -->
+        <path
+          d="M193 112l5 5 9-10"
+          stroke="var(--md3-on-tertiary-container)"
+          stroke-width="2.5"
+          fill="none"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <!-- all registrations: still ahead -->
+        <path
+          d="M269 106h14m-11 0v-2h8v2m-9 0 1 13h8l1-13"
+          stroke="var(--md3-on-surface-variant)"
+          stroke-width="2"
+          fill="none"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+
       <!-- ========================================== EVENT DIRECTORY -->
       <g v-else-if="variant === 'directory'">
         <rect
@@ -1381,6 +1754,13 @@ const recipientChips = [
   { x: 16, w: 72 },
   { x: 96, w: 58 },
   { x: 162, w: 84 },
+];
+
+const retentionStops = [
+  { x: 40, fill: 'var(--md3-surface-container-high)' },
+  { x: 128, fill: 'var(--md3-secondary-container)' },
+  { x: 200, fill: 'var(--md3-tertiary-container)' },
+  { x: 276, fill: 'var(--md3-surface-container-high)' },
 ];
 
 const taskFilterChips = [

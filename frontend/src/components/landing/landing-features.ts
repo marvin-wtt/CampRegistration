@@ -17,6 +17,9 @@ export type FeaturePreviewVariant =
   | 'files'
   | 'org'
   | 'shield'
+  | 'consent'
+  | 'coverage'
+  | 'retention'
   | 'directory';
 
 export interface LandingFeature {
@@ -170,6 +173,27 @@ export const LANDING_FEATURES: LandingFeature[] = [
     icon: 'privacy_tip',
     category: 'trust',
     preview: 'shield',
+    points: 4,
+  },
+  {
+    id: 'consent',
+    icon: 'task_alt',
+    category: 'trust',
+    preview: 'consent',
+    points: 3,
+  },
+  {
+    id: 'coverage',
+    icon: 'rule',
+    category: 'trust',
+    preview: 'coverage',
+    points: 3,
+  },
+  {
+    id: 'retention',
+    icon: 'auto_delete',
+    category: 'trust',
+    preview: 'retention',
     points: 4,
   },
 ];
