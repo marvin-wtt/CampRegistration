@@ -6,7 +6,12 @@ export function validateEnv<T extends z.ZodType>(schema: T): z.output<T> {
     // Parse a shallow copy rather than `process.env` directly: `process.env`
     // is an exotic host object that cannot be frozen, so a schema ending in
     // `.readonly()` would throw when the parsed value still aliases it.
-    return schema.parse({ ...process.env });
+    // An empty value counts as unset: compose files pass optional variables
+    // through as `${VAR:-}`.
+    const values = Object.fromEntries(
+      Object.entries(process.env).filter(([, value]) => value !== ''),
+    );
+    return schema.parse(values);
   } catch (error) {
     if (error instanceof ZodError) {
       console.error('❌ Invalid environment variables:');

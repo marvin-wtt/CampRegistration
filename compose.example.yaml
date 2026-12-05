@@ -1,0 +1,60 @@
+# Self-contained stack for self-hosting: the app, its migrations and MariaDB.
+# See docs/self-hosting.md. Copy backend/.env.example to .env next to this
+# file and fill it in; DATABASE_URL must point at the `db` service:
+#
+#   DATABASE_URL=mysql://inscriva:<DB_PASSWORD>@db:3306/inscriva
+#
+# Put a TLS-terminating reverse proxy in front of port 3000.
+name: inscriva
+
+x-image: &image ghcr.io/marvin-wtt/inscriva:${TAG:-latest}
+
+services:
+  db:
+    image: mariadb:10.11
+    environment:
+      MARIADB_DATABASE: inscriva
+      MARIADB_USER: inscriva
+      MARIADB_PASSWORD: ${DB_PASSWORD:?}
+      MARIADB_RANDOM_ROOT_PASSWORD: 'yes'
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      test: ['CMD', 'healthcheck.sh', '--connect', '--innodb_initialized']
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  # One-shot: applies schema + data migrations, then exits.
+  migrate:
+    image: *image
+    command: npm run migrate
+    env_file: .env
+    init: true
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: 'no'
+
+  app:
+    image: *image
+    init: true
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      APP_PORT: '3000'
+      UPLOAD_DIR: /data/uploads/
+      TMP_DIR: /data/tmp/
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    volumes:
+      - storage:/data
+    ports:
+      - '127.0.0.1:3000:3000'
+    restart: unless-stopped
+
+volumes:
+  db:
+  storage:
