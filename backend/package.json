@@ -1,6 +1,6 @@
 {
   "name": "@inscriva/api",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "description": "REST API of the Inscriva event registration platform — events, registrations, organizations, rooms, program, finances, email and newsletters",
   "keywords": [
     "inscriva",

@@ -1,6 +1,6 @@
 {
   "name": "@inscriva/e2e",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "productName": "Inscriva E2E",
   "description": "End-to-end tests for the Inscriva event registration platform",
   "keywords": [
