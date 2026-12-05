@@ -158,6 +158,17 @@
                 />
                 {{ payoutState.label }}
               </q-badge>
+              <q-icon
+                v-if="isReworded(payout)"
+                name="edit_note"
+                color="warning"
+                size="18px"
+                role="img"
+                :aria-label="t('finance.statement.reworded')"
+                data-test="payout-reworded"
+              >
+                <q-tooltip>{{ t('finance.statement.reworded') }}</q-tooltip>
+              </q-icon>
             </q-item-label>
             <q-item-label
               v-if="payout.note"
@@ -218,6 +229,7 @@ import type {
 import { initials } from '@/utils/initials';
 import { useFinanceFormat } from '@/composables/financeFormat';
 import {
+  isReworded,
   type PayoutStatusKey,
   usePayoutStatus,
 } from '@/composables/payoutStatus';

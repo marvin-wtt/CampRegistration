@@ -20,6 +20,10 @@ export default {
       error: 'Failed to record the payout',
     },
     update: { error: 'Failed to update the payout' },
+    regenerate: {
+      success: 'Payout regenerated',
+      error: 'Failed to regenerate the payout',
+    },
     delete: { success: 'Payout undone', error: 'Failed to undo the payout' },
   },
   income: {

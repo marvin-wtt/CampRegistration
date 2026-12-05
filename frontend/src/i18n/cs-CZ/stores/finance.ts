@@ -20,6 +20,10 @@ export default {
       error: 'Zaznamenání výplaty se nezdařilo',
     },
     update: { error: 'Úprava výplaty se nezdařila' },
+    regenerate: {
+      success: 'Výplata vytvořena znovu',
+      error: 'Výplatu se nepodařilo vytvořit znovu',
+    },
     delete: {
       success: 'Výplata zrušena',
       error: 'Zrušení výplaty se nezdařilo',

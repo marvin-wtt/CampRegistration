@@ -234,6 +234,18 @@ export function useFinanceService() {
     return response?.data?.data;
   }
 
+  /** Replaces it with a new payout on the current statement. */
+  async function regeneratePayout(
+    eventId: string,
+    payoutId: string,
+  ): Promise<Payout> {
+    const response = await api.post(
+      `events/${eventId}/payouts/${payoutId}/regenerate/`,
+    );
+
+    return response?.data?.data;
+  }
+
   async function deletePayout(
     eventId: string,
     payoutId: string,
@@ -345,6 +357,7 @@ export function useFinanceService() {
     createPayout,
     updatePayout,
     deletePayout,
+    regeneratePayout,
     signPayout,
     unsignPayout,
     fetchFinanceBalances,

@@ -207,6 +207,15 @@ export default {
     linkCopied: 'Odkaz zkopírován',
     linkFailed: 'Odkaz se nepodařilo zkopírovat',
     notFound: 'Výplata nenalezena',
+    regenerate: {
+      action: 'Vytvořit znovu',
+      title: 'Vytvořit výplatu {label} znovu?',
+      message:
+        'Výplata se zruší a nahradí ji nová se stejnou částkou, pod novým číslem a s aktuálním zněním. Vytištěné kopie starého vyúčtování pak již neplatí.',
+      messageSigned:
+        'Podpis se nepřenáší: nové vyúčtování je třeba podepsat znovu.',
+      ok: 'Vytvořit znovu',
+    },
     delete: {
       title: 'Zrušit výplatu {label}?',
       message:
@@ -289,6 +298,12 @@ export default {
       'Doklad na tomto vyúčtování se mezitím změnil. Smažte výplatu a vytvořte novou.',
     correctedLaterHint:
       'Doklad se po této výplatě změnil. Výplata zůstává, jak je; rozdíl je v zůstatku a vyrovná se novou výplatou.',
+    reworded: 'Popis nebo datum dokladu se od vytvoření změnily',
+    rewordedHint:
+      'Popis nebo datum dokladu na tomto vyúčtování se mezitím změnily. Částky stále platí. Vytvořte výplatu znovu, aby vyúčtování mělo aktuální znění.',
+    rewordedPaidHint:
+      'Popis nebo datum dokladu na tomto vyúčtování se mezitím změnily. Částky stále platí, proto si provedená výplata ponechává své vyúčtování.',
+    now: 'Nyní: {value}',
     outdatedNoSign:
       'Doklad na tomto vyúčtování se od jeho vytvoření změnil, proto ho už nelze podepsat.',
     uploadScan: 'Nahrát podepsané vyúčtování',

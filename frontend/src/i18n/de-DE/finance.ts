@@ -210,6 +210,15 @@ export default {
     linkCopied: 'Link kopiert',
     linkFailed: 'Link konnte nicht kopiert werden',
     notFound: 'Auszahlung nicht gefunden',
+    regenerate: {
+      action: 'Neu erstellen',
+      title: 'Auszahlung {label} neu erstellen?',
+      message:
+        'Die Auszahlung wird rückgängig gemacht und durch eine neue mit demselben Betrag ersetzt, mit neuer Nummer und dem aktuellen Text. Gedruckte Exemplare der alten Erklärung gelten dann nicht mehr.',
+      messageSigned:
+        'Die Unterschrift wird nicht übernommen: Die neue Erklärung muss neu unterschrieben werden.',
+      ok: 'Neu erstellen',
+    },
     delete: {
       title: 'Auszahlung {label} rückgängig machen?',
       message: 'Der Saldo wird wie vorher. Die Nummer wird nicht neu vergeben.',
@@ -291,6 +300,12 @@ export default {
       'Ein Beleg auf dieser Erklärung hat sich seitdem geändert. Lösche die Auszahlung und lege eine neue an.',
     correctedLaterHint:
       'Ein Beleg hat sich nach dieser Auszahlung geändert. Die Auszahlung bleibt, wie sie ist; die Differenz steht im Saldo und wird mit einer neuen Auszahlung ausgeglichen.',
+    reworded: 'Belegtext oder -datum seit der Erstellung geändert',
+    rewordedHint:
+      'Beschreibung oder Datum eines Belegs auf dieser Erklärung haben sich seitdem geändert. Die Beträge stimmen weiterhin. Erstelle die Auszahlung neu, damit die Erklärung den aktuellen Text zeigt.',
+    rewordedPaidHint:
+      'Beschreibung oder Datum eines Belegs auf dieser Erklärung haben sich seitdem geändert. Die Beträge stimmen weiterhin, daher behält die bezahlte Auszahlung ihre Erklärung.',
+    now: 'Jetzt: {value}',
     outdatedNoSign:
       'Ein Beleg auf dieser Erklärung hat sich geändert, seit sie erstellt wurde. Sie kann daher nicht mehr unterschrieben werden.',
     uploadScan: 'Unterschriebene Erklärung hochladen',

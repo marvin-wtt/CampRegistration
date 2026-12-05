@@ -101,6 +101,31 @@ export class PayoutController extends BaseController {
     res.resource(new PayoutResource(unsigned));
   }
 
+  async regenerate(req: Request, res: Response) {
+    await req.validate(validator.regenerate);
+    const payout = req.modelOrFail('payout');
+
+    const created = await this.payoutService.regeneratePayout(
+      payout,
+      req.authUserId(),
+    );
+
+    void this.realtimeService.emit(
+      payout.eventId,
+      'payout',
+      payout.id,
+      'deleted',
+    );
+    void this.realtimeService.emit(
+      created.eventId,
+      'payout',
+      created.id,
+      'created',
+    );
+
+    res.status(httpStatus.CREATED).resource(new PayoutResource(created));
+  }
+
   async destroy(req: Request, res: Response) {
     await req.validate(validator.destroy);
     const payout = req.modelOrFail('payout');

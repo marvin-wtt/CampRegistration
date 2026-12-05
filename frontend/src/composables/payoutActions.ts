@@ -12,7 +12,7 @@ import PayoutDialog from '@/components/event/finances/dialogs/PayoutDialog.vue';
 import PayoutSignDialog from '@/components/event/finances/dialogs/PayoutSignDialog.vue';
 import { usePermissions } from '@/composables/permissions';
 import { usePayoutSlip } from '@/composables/payoutSlip';
-import { isSigned } from '@/composables/payoutStatus';
+import { isReworded, isSigned } from '@/composables/payoutStatus';
 import { useFinanceStore } from '@/stores/finance-store';
 import { formatLocalDate } from '@/utils/date';
 import { pickFile } from '@/utils/pickFile';
@@ -28,6 +28,7 @@ export interface PayoutActions {
   print: ResponsiveMenuItem;
   copyLink: ResponsiveMenuItem;
   edit?: ResponsiveMenuItem | undefined;
+  regenerate?: ResponsiveMenuItem | undefined;
   remove?: ResponsiveMenuItem | undefined;
 }
 
@@ -148,6 +149,24 @@ export function usePayoutActions() {
       });
   }
 
+  /** A new slip in the current wording; the signature doesn't carry over. */
+  function regenerate(payout: Payout) {
+    quasar
+      .dialog({
+        component: ConfirmDialog,
+        componentProps: {
+          title: t('finance.payout.regenerate.title', { label: payout.label }),
+          message: isSigned(payout)
+            ? `${t('finance.payout.regenerate.message')} ${t('finance.payout.regenerate.messageSigned')}`
+            : t('finance.payout.regenerate.message'),
+          okLabel: t('finance.payout.regenerate.ok'),
+        },
+      })
+      .onOk(() => {
+        financeStore.regeneratePayout(payout.id).catch(() => undefined);
+      });
+  }
+
   function actionsFor(payout: Payout): PayoutActions {
     const editable = can('event.payouts.edit');
     const signed = isSigned(payout);
@@ -212,6 +231,16 @@ export function usePayoutActions() {
       },
       edit: action(editable, t('finance.payout.editTitle'), 'edit', () =>
         edit(payout),
+      ),
+      // Only the wording changed: the same amount still fits.
+      regenerate: action(
+        isReworded(payout) &&
+          !payout.paidOn &&
+          can('event.payouts.create') &&
+          can('event.payouts.delete'),
+        t('finance.payout.regenerate.action'),
+        'autorenew',
+        () => regenerate(payout),
       ),
       remove: action(
         can('event.payouts.delete'),

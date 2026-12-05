@@ -207,6 +207,15 @@ export default {
     linkCopied: 'Link copied',
     linkFailed: 'Could not copy the link',
     notFound: 'Payout not found',
+    regenerate: {
+      action: 'Regenerate',
+      title: 'Regenerate payout {label}?',
+      message:
+        'The payout is undone and a new one with the same amount takes its place, under a new number and with the current wording. Printed copies of the old slip no longer apply.',
+      messageSigned:
+        'Its signature doesn’t carry over: the new slip has to be signed again.',
+      ok: 'Regenerate',
+    },
     delete: {
       title: 'Undo payout {label}?',
       message:
@@ -289,6 +298,12 @@ export default {
       'A receipt on this statement changed since. Delete the payout and create a new one.',
     correctedLaterHint:
       'A receipt changed after this payout was made. The payout stays as it is; the difference is in the balance and is settled with a new payout.',
+    reworded: 'Receipts reworded since the slip was made',
+    rewordedHint:
+      'Receipts on this slip were reworded or redated since it was made. The amounts still hold. Regenerate the payout for a slip with the current wording.',
+    rewordedPaidHint:
+      'Receipts on this slip were reworded or redated since it was made. The amounts still hold, so the paid payout keeps its slip.',
+    now: 'Now: {value}',
     outdatedNoSign:
       'A receipt on this statement changed since it was made, so it can no longer be signed.',
     uploadScan: 'Upload signed slip',

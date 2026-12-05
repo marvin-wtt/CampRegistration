@@ -366,14 +366,26 @@ function findFormQuestion(
   return getNestedQuestion(model.getQuestionByValueName(firstField), parts);
 }
 
+type SelectOptions = Record<string, string | Record<string, string>>;
+
+/** A lookup of each field's options; the form is parsed only once. */
+export function selectOptionsOf(
+  form: object,
+): (field: string) => SelectOptions | undefined {
+  const model = new SurveyModel(form);
+  const index = buildFieldIndex(model);
+
+  return (field) => {
+    // The walk also resolves paths that leave out a dynamic panel's wildcard.
+    const question = index.get(field) ?? findFormQuestion(model, field);
+
+    return question ? getQuestionOptions(question) : undefined;
+  };
+}
+
 export function getSelectOptions(
   form: object,
   field: string,
-): Record<string, string | Record<string, string>> | undefined {
-  const model = new SurveyModel(form);
-  // The walk also resolves paths that leave out a dynamic panel's wildcard.
-  const question =
-    buildFieldIndex(model).get(field) ?? findFormQuestion(model, field);
-
-  return question ? getQuestionOptions(question) : undefined;
+): SelectOptions | undefined {
+  return selectOptionsOf(form)(field);
 }

@@ -99,4 +99,6 @@ const sign = z.object({
 
 const unsign = z.object({ params: payoutParams });
 
-export default { index, store, update, destroy, sign, unsign };
+const regenerate = z.object({ params: payoutParams });
+
+export default { index, store, update, destroy, sign, unsign, regenerate };

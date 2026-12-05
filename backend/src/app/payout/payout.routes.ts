@@ -1,6 +1,6 @@
 import { inject, injectable } from 'inversify';
 import { auth } from '#core/auth/auth.middleware';
-import { guard } from '#core/guard';
+import { and, guard } from '#core/guard';
 import { ModuleRouter } from '#core/router/ModuleRouter';
 import { controller } from '#core/router/bindController';
 import { hasEventPermission, hasEventView } from '#app/event/event.guard';
@@ -57,6 +57,17 @@ export class PayoutRouter extends ModuleRouter {
       '/:payoutId/signature',
       guard(hasEventPermission('event.payouts.edit')),
       controller(this.payoutController, 'unsign'),
+    );
+    // Deletes it and creates its successor: needs both rights.
+    this.router.post(
+      '/:payoutId/regenerate',
+      guard(
+        and(
+          hasEventPermission('event.payouts.create'),
+          hasEventPermission('event.payouts.delete'),
+        ),
+      ),
+      controller(this.payoutController, 'regenerate'),
     );
     this.router.delete(
       '/:payoutId',

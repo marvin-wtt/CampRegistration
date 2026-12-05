@@ -20,6 +20,10 @@ export default {
       error: 'Nie udało się zapisać wypłaty',
     },
     update: { error: 'Nie udało się zaktualizować wypłaty' },
+    regenerate: {
+      success: 'Wypłata utworzona ponownie',
+      error: 'Nie udało się ponownie utworzyć wypłaty',
+    },
     delete: {
       success: 'Wypłata cofnięta',
       error: 'Nie udało się cofnąć wypłaty',

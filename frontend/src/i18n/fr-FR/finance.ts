@@ -210,6 +210,15 @@ export default {
     linkCopied: 'Lien copié',
     linkFailed: 'Impossible de copier le lien',
     notFound: 'Versement introuvable',
+    regenerate: {
+      action: 'Régénérer',
+      title: 'Régénérer le versement {label} ?',
+      message:
+        'Le versement est annulé et remplacé par un nouveau du même montant, avec un nouveau numéro et le libellé actuel. Les exemplaires imprimés de l’ancienne déclaration ne sont plus valables.',
+      messageSigned:
+        'La signature n’est pas reprise : la nouvelle déclaration doit être signée à nouveau.',
+      ok: 'Régénérer',
+    },
     delete: {
       title: 'Annuler le versement {label} ?',
       message:
@@ -292,6 +301,12 @@ export default {
       'Un justificatif de cette déclaration a changé depuis. Supprimez le versement et créez-en un nouveau.',
     correctedLaterHint:
       'Un justificatif a changé après ce versement. Le versement reste tel quel ; la différence figure dans le solde et se règle par un nouveau versement.',
+    reworded: 'Libellé ou date d’un justificatif modifié depuis la création',
+    rewordedHint:
+      'Le libellé ou la date d’un justificatif de cette déclaration a changé depuis. Les montants restent exacts. Régénérez le versement pour obtenir une déclaration à jour.',
+    rewordedPaidHint:
+      'Le libellé ou la date d’un justificatif de cette déclaration a changé depuis. Les montants restent exacts ; le versement payé garde donc sa déclaration.',
+    now: 'Désormais : {value}',
     outdatedNoSign:
       'Un justificatif de cette déclaration a changé depuis sa création ; elle ne peut plus être signée.',
     uploadScan: 'Importer la déclaration signée',

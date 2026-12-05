@@ -21,6 +21,19 @@
           <q-item-section>
             <q-item-label class="ellipsis">{{ line.description }}</q-item-label>
             <q-item-label caption>{{ line.date }}</q-item-label>
+            <q-item-label
+              v-if="line.now"
+              caption
+              class="text-warning row items-center no-wrap"
+              data-test="statement-line-changed"
+            >
+              <q-icon
+                name="edit_note"
+                size="16px"
+                class="q-mr-xs"
+              />
+              <span class="ellipsis">{{ line.now }}</span>
+            </q-item-label>
           </q-item-section>
           <q-item-section
             side
@@ -92,33 +105,62 @@
 <script lang="ts" setup>
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { Payout } from '@inscriva/common/entities';
+import type { Payout, PayoutStatementChange } from '@inscriva/common/entities';
+import { parseLocalDate } from '@/utils/date';
 
 const {
   payout,
   declaration = true,
   preview = undefined,
+  showChanges = false,
 } = defineProps<{
   payout: Payout;
   /** What the recipient confirms; only where they sign. */
   declaration?: boolean;
   /** Receipts listed before "show all"; all of them when unset. */
   preview?: number | undefined;
+  /** Notes the current wording under receipts reworded since. */
+  showChanges?: boolean;
 }>();
 
-const { t } = useI18n();
+const { t, d } = useI18n();
+
+const changes = computed(
+  () =>
+    new Map(
+      showChanges ? payout.statementChanges.map((c) => [c.number, c]) : [],
+    ),
+);
+
+function nowText(change: PayoutStatementChange): string {
+  const parts = [
+    change.description,
+    change.date === undefined
+      ? undefined
+      : change.date === null
+        ? t('finance.receiptPending')
+        : d(parseLocalDate(change.date), 'date'),
+  ].filter((part) => part !== undefined);
+
+  return t('finance.statement.now', { value: parts.join(' · ') });
+}
 
 const statement = computed(() => payout.statement);
 
-const expanded = ref(false);
+// Open from the start when a changed line could hide behind "show all".
+const expanded = ref(showChanges && payout.statementChanges.length > 0);
 // One more line costs no more than the button that would replace it.
 const collapsible = computed(
   () => preview !== undefined && statement.value.expenses.length > preview + 1,
 );
 const shownExpenses = computed(() =>
-  collapsible.value && !expanded.value
+  (collapsible.value && !expanded.value
     ? statement.value.expenses.slice(0, preview)
-    : statement.value.expenses,
+    : statement.value.expenses
+  ).map((line) => {
+    const change = changes.value.get(line.number);
+    return { ...line, now: change ? nowText(change) : undefined };
+  }),
 );
 </script>
 

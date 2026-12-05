@@ -16,7 +16,7 @@ import type {
 import { computed } from 'vue';
 import {
   extractFormFields,
-  getSelectOptions,
+  selectOptionsOf,
   taggedField,
   withoutWildcard,
 } from '@inscriva/common/form';
@@ -67,9 +67,13 @@ function token(
 
 const NUMBER = { type: 'number' } as const;
 
+const selectOptions = computed(() =>
+  form ? selectOptionsOf(form) : undefined,
+);
+
 /** The choices a form field offers, compared by their stored values. */
 function choicesOf(field: string): TokenCondition<Path>['choices'] {
-  const options = form ? getSelectOptions(form, field) : undefined;
+  const options = selectOptions.value?.(field);
   return options
     ? Object.entries(options).map(([value, label]) => ({
         value,

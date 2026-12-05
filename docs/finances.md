@@ -260,6 +260,17 @@ hashes or certificates.
   never a silent change. Editing or deleting an expense that sits on a current
   statement warns first ("This receipt is on payout P3"), as does moving one to
   a payer whose current statement would list it.
+- **Reworded** is computed alongside, and only shown: a listed receipt's
+  description or date differs from the slip's (`Payout.statementChanges`; dates
+  only on statements frozen with `basis.expenses[].date`). The figures still
+  hold, so nothing is blocked and no warning comes before the edit. The payout
+  row shows an icon, the details a hint and the current wording under each
+  changed line. A current payout not yet paid can be regenerated
+  (`POST /payouts/:id/regenerate`, create and delete rights): deleted and
+  replaced in one transaction by one with the same recipient, direction,
+  amount, note and bank details, under a new number, unsigned, in the old
+  slip's language. A paid one keeps its slip; an outdated one is refused
+  (`409`), since its amount needs a decision.
 - **Resolving it depends on whether money moved:**
 
   | Payout   | When outdated                                                                                                                                                                                                               |

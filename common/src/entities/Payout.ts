@@ -46,6 +46,8 @@ export interface Payout extends Identifiable, Ownable, Timestamps {
   statementIncludesUnpaid: boolean;
   /** The data behind the statement changed since it was frozen. */
   outdated: boolean;
+  /** Listed receipts whose wording changed since; the figures still hold. */
+  statementChanges: PayoutStatementChange[];
   createdByUserId: string | null;
   /** Who recorded it, for the slip; `null` once the account is gone. */
   createdByName: string | null;
@@ -76,6 +78,16 @@ export interface PayoutStatementContent {
   /** The slip's calculation; missing on statements frozen before it existed. */
   breakdown?: PayoutStatementBreakdown | undefined;
   declaration: string;
+}
+
+/** A receipt on the slip, reworded or redated since it was frozen. */
+export interface PayoutStatementChange {
+  /** As on the slip: `#17`. */
+  number: string;
+  /** The current description, when it differs from the slip's. */
+  description?: string | undefined;
+  /** The current `YYYY-MM-DD` receipt date when it differs; `null` once pending. */
+  date?: string | null | undefined;
 }
 
 /** From the receipts per category down to this payout's amount. */
