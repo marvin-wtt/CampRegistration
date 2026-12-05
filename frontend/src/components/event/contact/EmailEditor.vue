@@ -4,13 +4,14 @@
     :dense
     class="email-editor"
     :class="singleLine ? '' : 'email-editor__multiline'"
-    @focus="onFieldClick"
+    @focus="onFieldFocus"
+    @blur="onFieldBlur"
   >
-    <template #control="{ focused }">
+    <template #control>
       <transition name="fade">
         <!-- Only show editor when focused or with content to prevent the label to float -->
         <div
-          v-if="editor && (focused || model.length > 0)"
+          v-if="editor && (active || model.length > 0)"
           class="email-editor__layout column fit q-gutter-sm no-wrap"
         >
           <bubble-menu
@@ -206,7 +207,7 @@
 
           <!-- Action buttons -->
           <div
-            v-if="focused"
+            v-if="active"
             class="col-shrink row q-gutter-xs"
           >
             <template v-if="tokens.length > 0">
@@ -302,7 +303,7 @@
           </div>
 
           <div
-            v-if="focused"
+            v-if="active"
             class="col-shrink"
           >
             <q-separator inset />
@@ -327,7 +328,9 @@ import {
   computed,
   nextTick,
   onBeforeUnmount,
+  onMounted,
   reactive,
+  ref,
   useAttrs,
   watch,
 } from 'vue';
@@ -539,8 +542,53 @@ watch(
   (disabled) => editor.value?.setEditable(!disabled, false),
 );
 
-async function onFieldClick() {
+// The toolbars stay until the press that took focus away is released:
+// collapsing them earlier moves the button under the pointer, losing its click.
+const active = ref(false);
+let pressed = false;
+let collapsePending = false;
+
+function onPress() {
+  pressed = true;
+}
+
+function onRelease() {
+  pressed = false;
+  if (collapsePending) {
+    // After the click the release belongs to.
+    setTimeout(() => {
+      if (collapsePending) {
+        collapsePending = false;
+        active.value = false;
+      }
+    });
+  }
+}
+
+onMounted(() => {
+  document.addEventListener('pointerdown', onPress, true);
+  document.addEventListener('pointerup', onRelease, true);
+  document.addEventListener('pointercancel', onRelease, true);
+});
+
+onBeforeUnmount(() => {
+  document.removeEventListener('pointerdown', onPress, true);
+  document.removeEventListener('pointerup', onRelease, true);
+  document.removeEventListener('pointercancel', onRelease, true);
+});
+
+async function onFieldFocus() {
+  active.value = true;
+  collapsePending = false;
   await nextTick(() => editor.value?.commands.focus());
+}
+
+function onFieldBlur() {
+  if (pressed) {
+    collapsePending = true;
+  } else {
+    active.value = false;
+  }
 }
 
 function onAddToken() {

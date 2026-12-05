@@ -61,6 +61,7 @@ export {
   taggedField,
   extractEventDataTypes,
   getSelectOptions,
+  selectOptionsOf,
 } from './fields.js';
 export {
   TableTemplateReferenceChecker,
