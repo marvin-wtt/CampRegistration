@@ -32,4 +32,12 @@ export const MainEnvSchema = z.object({
     .stringbool()
     .default(false)
     .describe('Disable IP rate limiting. Opt-in override for e2e tests.'),
+  TRUST_PROXY: z
+    .string()
+    .default('loopback, linklocal, uniquelocal')
+    .describe(
+      "Express's `trust proxy`: `true`, `false`, a hop count, or " +
+        'comma-separated addresses/subnets of the reverse proxies whose ' +
+        '`X-Forwarded-For` is trusted.',
+    ),
 });

@@ -62,8 +62,9 @@ export function createApp() {
     }),
   );
 
-  // use forwarded ip address from reverse proxy - required for throttling and logging
-  app.enable('trust proxy');
+  // Forwarded client IPs, for throttling and logging, from trusted proxies only:
+  // a client reaching the app directly must not be able to spoof its address.
+  app.set('trust proxy', config.trustProxy);
 
   // register api routes
   app.use('/api/v1', apiRouter);

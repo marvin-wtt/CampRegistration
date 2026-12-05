@@ -161,11 +161,20 @@ function turnstileConfig(): TurnstileConfig | undefined {
   };
 }
 
+function trustProxy(value: string): boolean | number | string {
+  if (value === 'true' || value === 'false') {
+    return value === 'true';
+  }
+
+  return /^\d+$/.test(value) ? Number(value) : value;
+}
+
 const config = {
   env: env.NODE_ENV,
   appName: env.APP_NAME,
   port: env.APP_PORT,
   origin: env.APP_URL,
+  trustProxy: trustProxy(env.TRUST_PROXY.trim()),
   database: {
     url: env.DATABASE_URL,
   },
